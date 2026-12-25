@@ -494,7 +494,7 @@ function flushDirty(){needTiles();flushOcc();let n=0;for(const k of dirty){if(!i
 let vw=8,vh=8,css=1,ROT=false;
 const GW=()=>ROT?innerHeight:innerWidth,GH=()=>ROT?innerWidth:innerHeight;
 /* сколько точек мира помещается по короткой стороне: лёжа и стоя */
-const CAMR={n:[182,168,'близко'],m:[236,206,'средне'],f:[292,250,'далеко']};let camK='m',OUTK=1;try{const v=localStorage.getItem('rubka.cam');if(CAMR[v])camK=v}catch{}
+const CAMR={n:[182,168,'близко'],m:[236,206,'средне'],f:[292,250,'далеко']};/* на компьютере по умолчанию далеко, на телефоне средне; выбор в настройках важнее */let camK=matchMedia('(pointer:coarse)').matches?'m':'f',OUTK=1;try{const v=localStorage.getItem('rubka.cam');if(CAMR[v])camK=v}catch{}
 function resize(){const W=GW(),H=GH();let r=Math.min(devicePixelRatio||1,3);r*=Math.min(1,Math.sqrt(3.4e6/(W*H*r*r)));cv.width=Math.round(W*r);cv.height=Math.round(H*r);cv.style.width=W+'px';cv.style.height=H+'px';
   const w=cv.width,h=cv.height,sc=Math.max(Math.min(w,h)/CAMR[camK][w<h?1:0],w/WW,h/WH);OUTK=sc/SC;vw=Math.min(WW,Math.ceil(w/sc));vh=Math.min(WH,Math.ceil(h/sc));css=sc/r;D=liveLayer(vw,vh)}
 function beginFrame(cx,cy){D.ox=cx;D.oy=cy;D.fx=Math.round(cx*D.s);D.fy=Math.round(cy*D.s);D.oc.ox=Math.floor(cx);D.oc.oy=Math.floor(cy);D.alb.fill(0);D.nrm.fill(0);D.oc.occ.fill(0);D.by.fill(-9999);D.tag=0;FRN++;T=D}
@@ -5743,7 +5743,7 @@ for(const k of['dragstart','contextmenu'])$('list').addEventListener(k,e=>e.prev
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.26-12251615',NAME='0.26';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.26.1-12251657',NAME='0.26.1';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
