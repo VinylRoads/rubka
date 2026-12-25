@@ -7288,11 +7288,15 @@ drawOpt=function(){do_();const b=$('opts').querySelector('[data-o="dv"]');if(b&&
 $('opts').addEventListener('click',e=>{if(e.target.tagName!=='H4'||e.target.textContent!=='Игра')return;if(++dvN>4){dvU=1;try{localStorage.setItem('rubka.dvu','1')}catch{}drawOpt()}})}
 /* итог под концовкой */
 function finStat(k){notch('e'+k);let e=$('fnc');if(!e){e=document.createElement('p');e.id='fnc';$('fns').after(e)}e.textContent=[pl_(DAYN+1,'день','дня','дней'),hm(stN().t),pl_(bossN(),'хозяин','хозяина','хозяев'),pl_(rollN(),'имя','имени','имён')].join(' · ')}
+/* в поле остались те, кто знает о войске: одна зацепка за раз, прямо никто не посылает */
+{const dd=deeds,LEAD=[['kn','Знамя войска видели тут, в поле. Кто-то стоит с ним и не уходит.'],['dr','На болоте по ночам воет женщина. Зовёт барабанщика.'],['ki','Под часовней кто-то считает вслух. До тридцати пяти, и сначала.']];
+deeds=function(){const A=dd();if(!REG&&WLD.nr&&!doneS()&&!/^m/.test(goal().id)){const q=LEAD.find(q=>!kinDead(q[0]));if(q)A.unshift(q[1])}return A};
+NEWS.unshift([0,'hk',()=>WLD.nr&&!kinDead('kn'),'На перевал собрался? А знамя их не там. В поле кто-то с ним стоит, я издали видела.'],[0,'hd',()=>WLD.nr&&kinDead('kn')&&!kinDead('dr'),'С болота опять выли. Мальчика зовёт. У войска-то барабанщик совсем малой был.'])}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.40-12260256',NAME='0.40';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.41-12260336',NAME='0.41';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
