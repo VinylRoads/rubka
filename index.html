@@ -1133,15 +1133,15 @@ let roam=8;
 function stepWaves(dt){
   if(h.st==='dead'||inCrypt())return;const n=mob().length;
   if(spawnQ.length){nextT-=dt;if(nextT<=0&&n<9){spawn(spawnQ.shift());nextT=.5+R()*.6}return}
-  if(phase==='intro'){if(!n){nextT-=dt;if(nextT<-.6){phase='hunt';say('Иди по стрелке');SND.horn()}}}
+  if(phase==='intro'){if(!n){nextT-=dt;if(nextT<-.6){phase='hunt';say('Вороны поднялись');SND.horn()}}}
   else if(phase==='hunt'||phase==='free'){if(SITES.some(s=>s.st===1))return;roam-=dt;if(roam<=0&&n<3){roam=9+R()*7;const p=['sh','sh','hd','sb','fa'];spawnQ=[p[R()*(2+cleared)|0]||'sh'];if(R()<.6)spawnQ.push('sh');nextT=0}}
   else if(!n){nextT-=dt;if(nextT<=0){if(wave)dryBlood();
-      if(!endless&&wave>=LAST.length){phase='free';endless=false;wave=0;mode='over2';SND.fire(0);show('Поле твоё','Все четыре места свободны. Дороги на перевал, к затопленному городу и в бор открыты, ведёт стрелка.','Дальше');save();return}
+      if(!endless&&wave>=LAST.length){phase='free';endless=false;wave=0;mode='over2';SND.fire(0);show('Поле твоё','Все четыре места свободны. Дороги на перевал, к затопленному городу и в бор открыты, смотри на карту.','Дальше');save();return}
       let w=LAST[wave];if(endless||!w){w=[];const m=wave-1;for(let i=0;i<6+m;i++)w.push(['sh','sh','hd','sb','fa','sh'][R()*6|0]);for(let i=0;i<m/2;i++)w.push('br')}
       wave++;h.hp=Math.min(ST.hpm,h.hp+30);spawnQ=w.slice().sort(()=>R()-.5);nextT=.6;say(endless?'Волна '+wave:wave===1?'Они идут за тобой':wave===3?'Последний натиск':'Ещё идут');SND.horn()}}
   else nextT=2.4}
 const hudText=()=>inCrypt()?(DUN.done?DUN.s.free:DUN_DEF[REG].hud):(phase==='hunt'||phase==='intro'||phase==='free'?`${RNAME[REG]}: свободно ${cleared} из ${SITES.length}`:`Волна ${wave||1}`),stat=()=>hudText()+'.';
-function arrow(){const el=$('arr'),s=phase==='free'&&!REG&&!inCrypt()?PORTAL.find(p=>p.reg&&PROG[p.reg[0]].sites.filter(Boolean).length<SITE_DEF[p.reg[0]].length):phase==='hunt'&&!inCrypt()&&!SITES.some(q=>q.st===1)&&SITES.filter(q=>q.st===0).sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y*KY)-Math.hypot(b.x-h.x,b.y-h.y*KY))[0];if(!s||h.st==='dead'){el.style.opacity=0;return}const a=Math.atan2(s.y-h.y*KY,s.x-h.x),r=Math.min(GW(),GH())*.36;el.style.opacity=.9;el.style.transform=`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(${a}rad)`}
+function arrow(){$('arr').style.opacity=0}
 let bbk='';function bossBar(){const e=[...SITES,DUN.s].map(s=>s.st===1&&s.e).find(e=>e&&!e.dead&&!zoneOf(e)===!zoneOf(h)&&Math.hypot(e.x-h.x,e.y-h.y)<420)||EN.find(e=>!e.dead&&e.theme&&e.awake&&e.mh&&Math.hypot(e.x-h.x,e.y-h.y)<420),b=$('bb');if(!e){if(bbk){bbk='';b.hidden=true}return}const n=K[e.kind];if(bbk!==e.kind){bbk=e.kind;b.hidden=false;$('bn').textContent=e.big?(COLD?'Белая Мать':'Вепрь-пращур'):n.name}$('bh').style.width=Math.max(0,e.hp/(e.mh||n.hp)*100)+'%'}
 function revive(){
   if(mode==='over2'){$('menu').hidden=true;mode='play';last=0;roam=12;return}
@@ -1698,7 +1698,7 @@ let last=0,acc=0,Q=24,avg=16,hud='';
 function sim(dt){time+=dt;readInput(dt);stepHero(dt);{const z=zoneOf(h);for(const e of EN.slice())if(!e.dead&&zoneOf(e)===z)stepMon(e,dt)}EN=EN.filter(e=>!e.dead);for(const r of RAG.slice())if(stepRag(r))settle(r);stepCloak(dt);stepFx(dt);stepWorld(dt);stepRpg(dt);stepDeep(dt);stepWinter(dt);stepShots(dt);stepSkills(dt);stepWeather(dt);stepHorse(dt);stepFolk(dt);stepTown(dt);stepLife(dt);stepWood(dt);stepPlaces(dt);moveTrader();stepWaves(dt);
   const la=h.mt?14+(h.rs||0)*.26:14,lx=h.st==='dead'?h.rag.p[C][0]:h.x+Math.cos(h.a)*la,ly=(h.st==='dead'?h.rag.p[C][1]*KY:h.y*KY-14+Math.sin(h.a)*la*.64)+(vh>vw?vh*.06:0);cam[0]+=(lx-cam[0])*Math.min(1,dt*5);cam[1]+=(ly-cam[1])*Math.min(1,dt*5);
   let f=0;for(const q of FIRES)f=Math.max(f,1-Math.hypot(q.x-h.x,q.y-h.y*KY)/170);SND.fire(Math.min(1.6,f+BURN.length*.02));
-  if(h.st==='dead'&&h.t>2.2&&mode==='play'){mode='over';show('Ты пал',stat()+' Вещи и освобождённые места останутся.','Подняться')}}
+  if(h.st==='dead'&&h.t>2.2&&mode==='play'){mode='over';show('Ты пал',stat()+(COIN>4?(WLD.pur?' Монеты останутся здесь, а прежний узел пропадёт.':' Монеты останутся здесь, за ними можно вернуться.'):'')+' Вещи и освобождённые места с тобой.','Подняться')}}
 function loop(ms){requestAnimationFrame(loop);const dt=last?Math.min(.05,(ms-last)/1000):.016;last=ms;
   if(mode==='play'){avg=avg*.97+dt*1000*.03;if(avg>22&&Q>13)Q-=.06;tuneRes(dt);
     MUS.step(dt);const sl=stepCine(dt);{/* пауза на ударе отнимает ровно своё время, а не целый кадр: на медленном телефоне из-за этого бой еле шёл */acc+=dt*sl;let n=0;while(n++<5){if(hs>0){const q=Math.min(hs,acc);hs-=q;acc-=q;if(hs>1e-4)break;hs=0}if(acc<1/60||n>4)break;acc-=1/60;sim(1/60)}if(acc>.1)acc=0}
@@ -3153,8 +3153,8 @@ const emptyW=()=>({s:null,r:[0,1,2,3,4].map(()=>({cut:new Set,logs:[],lan:new Se
 let LAN=[],BELLS=[],STONES=[],DEEPS=[],FSP=[],GATH=[],REPS=[],DOGH=null,MLOG=[],TOW=null,FLY=[],GHO=[],GIFT=new Set(),gsT=6,litN=0;
 const lnum=(v,a=-1e5,b=1e5)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):0;
 function syncLogs(){WRG().logs=[...LOGS,...MLOG.map(m=>m.l),...(TOW?[TOW.l]:[])].slice(-26).map(l=>[Math.round(l.x*10)/10,Math.round(l.y*10)/10,Math.round(l.a*1e3)/1e3,Math.round(l.L*10)/10,l.h,Math.max(1,Math.round(l.hp)),l.br?1:0])}
-function packW(){if(WLD.s===LY.s)syncLogs();return{hn:Object.keys(WLD).filter(k=>WLD[k]===1&&!/^(s|bur|gw|fs|ls)$/.test(k)).join(),s:WLD.s,bur:WLD.bur,gw:WLD.gw,dog:WLD.dog,rc:WLD.rc,fs:WLD.fs,ls:WLD.ls,r:WLD.r.map(r=>({cut:[...r.cut],logs:r.logs,lan:[...r.lan],gr:r.gr,hd:r.hd,rep:r.rep,gt:r.gt}))}}
-function unpackW(o){const W=emptyW();if(!o||typeof o!=='object')return W;if(typeof o.hn==='string')for(const k of o.hn.split(','))if(/^[a-z]{2,4}$/.test(k)&&!(k in W))W[k]=1;W.bur=o.bur|0;W.gw=o.gw??-1;W.fs=o.fs|0;W.ls=o.ls??-1;if(o.dog)W.dog={t:o.dog.t?1:0,f:o.dog.f|0};for(const k in o.rc||{})W.rc[k]=1;
+function packW(){if(WLD.s===LY.s)syncLogs();return{hn:Object.keys(WLD).filter(k=>WLD[k]===1&&!/^(s|bur|gw|fs|ls)$/.test(k)).join(),pur:WLD.pur||null,s:WLD.s,bur:WLD.bur,gw:WLD.gw,dog:WLD.dog,rc:WLD.rc,fs:WLD.fs,ls:WLD.ls,r:WLD.r.map(r=>({cut:[...r.cut],logs:r.logs,lan:[...r.lan],gr:r.gr,hd:r.hd,rep:r.rep,gt:r.gt}))}}
+function unpackW(o){const W=emptyW();if(!o||typeof o!=='object')return W;if(typeof o.hn==='string')for(const k of o.hn.split(','))if(/^[a-z]{2,4}$/.test(k)&&!(k in W))W[k]=1;{const q=o.pur;if(q&&[q.r,q.x,q.y,q.c].every(Number.isFinite)&&q.c>0&&q.r>=0&&q.r<5)W.pur={r:q.r,x:q.x,y:q.y,c:q.c|0}}W.bur=o.bur|0;W.gw=o.gw??-1;W.fs=o.fs|0;W.ls=o.ls??-1;if(o.dog)W.dog={t:o.dog.t?1:0,f:o.dog.f|0};for(const k in o.rc||{})W.rc[k]=1;
   (o.r||[]).slice(0,5).forEach((q,i)=>{const r=W.r[i],A=v=>Array.isArray(v)?v:[];r.cut=new Set(A(q.cut).map(String));r.lan=new Set(A(q.lan).map(Number));r.logs=A(q.logs).filter(l=>Array.isArray(l)&&l.length>5&&l.every(v=>Number.isFinite(+v))).slice(-26);r.gr=A(q.gr).filter(g=>Array.isArray(g)&&Number.isFinite(g[0])&&Number.isFinite(g[1])).slice(-80);r.hd=A(q.hd).filter(g=>Array.isArray(g)&&K[g[2]]).slice(-20);for(const k in q.rep||{})r.rep[k]=q.rep[k]|0;for(const k in q.gt||{})r.gt[k]=q.gt[k]|0});return W}
 
 /* ───────── что добавляется к краю ───────── */
@@ -5030,6 +5030,93 @@ drawPlaces=function(vis){dp(vis);if(h.st==='dead'||h.mt||h.fm||h.bt||h.sm==null)
 {const dp=drawPlaces;drawPlaces=function(vis){dp(vis);if(zoneOf(h)||MIR!==null)return;const s=D.s;for(const e of EN){if(e.dead||e.hid||e.idle||e.boss||!e.J||e.kind==='de'||ghost(e)||!(e.mask&bH))continue;const d=Math.hypot(e.x-h.x,e.y-h.y);if(d>150||!vis(e.x,e.y*KY,30))continue;const B=Math.round((e.y*KY+5)*s);let c=1;for(const p of[e.J[H],e.J[C],e.J[P]]){const X=Math.round(p[0]*s-D.fx),Y=Math.round((p[1]*KY-p[2]*KZ)*s-D.fy);if(X<0||Y<0||X>=D.w||Y>=D.h||D.by[Y*D.w+X]<=B){c=0;break}}e.pk=(e.pk||0)+((c?1:0)-(e.pk||0))*.2;if(e.pk<.08)continue;const q=e.J[H],w=e.st==='wind'?[255,120,60]:[240,206,120],a=e.pk*(1-d/210);for(const u of[-2.4,2.4])for(let i=0;i<2;i++)for(let j=0;j<2;j++)px(q[0]+u+i*.6,q[1],q[2]+1+j*.6,w,a,a,h.y*KY+400)}}}
 
 </script><script>
+/* Где живёт нечисть. Раньше она лезла по часам прямо у ног, теперь у неё есть места.
+   Логова видно издалека, перебитое пустует несколько дней. По дорогам ходят редкие отряды.
+   Из земли встают только ночью, в темноте и не без конца. Свет держит землю, свободный край затихает.
+   Здесь же узел с монетами на месте гибели и приметы хозяев вместо стрелки. */
+'use strict';
+let NESTS=[],bandT=70,riT=14,nsT=0,wcT=0,sgT=9,sgS=0,sgF=0;const RN={d:-1,r:-1,n:0};
+const NN=[24,18,11,8,20],freeR=()=>phase==='free'||SITES.length>0&&SITES.every(s=>s.st===2),busyB=()=>SITES.some(s=>s.st===1),
+ dK=(ax,ay,bx,by)=>Math.hypot(ax-bx,(ay-by)/KY),ltNear=(x,ys,r)=>lanDark()&&LAN.some(l=>l.on&&dK(l.x,l.y,x,ys)<r)||FIRES.some(f=>dK(f.x,f.y,x,ys)<r*.8);
+const spotOk=(x,y,r=14)=>{const i=(y|0)*WW+(x|0);return inField(x,y)<.88&&!WATER[i]&&!DPW[i]&&!ICE[i]&&!obs(x,y).some(o=>Math.hypot(o.x-x,(o.y-y)/KY)<o.r+r)};
+const nKey=n=>'n'+n.i,nCold=n=>{const G=WRG().gt[nKey(n)];return G!=null&&DAYN-G<4},nOk=n=>!nCold(n)&&(!freeR()||outNight()&&h2(n.i*7+3,LY.s%83)<.4&&n.rd>70);
+
+/* ───────── места ───────── */
+function makeNests(){NESTS=[];const L=LYR(),g=rngOf(LY.s*13+REG*31+7),A=[],av=(x,y,r)=>A.push([x,y,r]);
+  if(L.in)av(L.in[0],L.in[1],300);if(!REG)av(CX,CYs,330);for(const s of SITES)av(s.x,s.y,REG===3?170:225);for(const p of PORTAL)if(p.y<FLD)av(p.x,p.y,150);
+  for(const T of TOWNS[REG]){const n=nodeOf(T.k);if(n)av(n.x,n.y,T.k==='v'?330:210)}for(const p of POIS)if(p.k===8||p.k===2||p.k===11)av(p.x,p.y,170);if(REG===4){const c=L.C;if(c)av(c.x,c.y,190)}
+  for(let t=0;t<5200&&NESTS.length<NN[REG];t++){const x=90+g()*(WW-180)|0,y=90+g()*(FLD-180)|0,far=t<3200?250:190;if(!spotOk(x,y,20)||A.some(a=>dK(a[0],a[1],x,y)<a[2])||NESTS.some(n=>dK(n.x,n.y,x,y)<far))continue;
+    let ok=0;for(let i=0;i<8;i++)ok+=spotOk(x+Math.cos(i*.785)*34,y+Math.sin(i*.785)*21,8);if(ok<(REG===3||REG===2?4:6))continue;
+    const q=g(),k=q<.3?'st':q<.5?'rg':q<.72?'dd':q<.88?'hd':'br';NESTS.push({i:NESTS.length,x,y,k,on:0,t0:null,left:0,rd:L.roads&&L.roads.length?lineD(L.roads,x,y):99})}
+  return g}
+/* земля помнит: вытоптано, кости, тёмные пятна. У хозяев следы тянутся по дорогам, чем ближе, тем гуще */
+function bakeSigns(g){const T0=T;T=S;const pt=(x,y,r,c,a)=>{for(let i=0;i<r*r*2.2;i++){const q=g()*TAU,l=Math.sqrt(g())*r;const X=x+Math.cos(q)*l*1.5,Y=y+Math.sin(q)*l;if(!DPW[(Y|0)*WW+(X|0)]&&!WATER[(Y|0)*WW+(X|0)])tint(X,Y,c[0],c[1],c[2],a*(1-l/r*.7),.04)}};
+  for(const n of NESTS){pt(n.x,n.y,n.k==='dd'?25:19,COLD?[70,76,92]:[30,24,22],.34);const m=n.k==='dd'?6:n.k==='hd'?4:2;for(let i=0;i<m;i++){const x=n.x+(g()-.5)*66|0,y=n.y+(g()-.5)*38|0;if(spotOk(x,y,3))bones(x,y,g()<.5?1:-1)}if(n.k==='hd')pt(n.x,n.y+4,9,[74,14,14],.6)}
+  for(const s of SITES)for(const r of LYR().roads||[]){let k=0;for(let i=0;i<r.length-1;i++){const[a,b]=[r[i],r[i+1]],l=dK(a[0],a[1],b[0],b[1])||1;for(let u=0;u<l;u+=15){const x=mix(a[0],b[0],u/l),y=mix(a[1],b[1],u/l),d=dK(x,y,s.x,s.y);if(d<70||d>560)continue;k++;const w=1-d/600;if(g()>w*1.1+.1)continue;
+    const D=Math.atan2(s.y-y,s.x-x),o=k%2?5:-5,X=x-Math.sin(D)*o,Y=y+Math.cos(D)*o*.62;if(DPW[(Y|0)*WW+(X|0)]||WATER[(Y|0)*WW+(X|0)])continue;
+    const c=COLD?[84,92,112]:[26,20,18];for(let q=-4;q<5;q++)for(let v=-2;v<3;v++){const f=q*Math.cos(D)+v*1.6*Math.sin(D),z=-q*Math.sin(D)+v*1.6*Math.cos(D);if(f*f/22+z*z/7<1)tint(X+q,Y+v,c[0],c[1],c[2],.6,.05)}
+    if(k%5===0&&g()<w)pt(X+(g()-.5)*16,Y+(g()-.5)*8,2+w*4,[78,12,12],.62);if(k%19===0&&g()<w*.8)bones(X+(g()-.5)*30|0,Y+(g()-.5)*14|0,g()<.5?1:-1)}}}
+  T=T0}
+{const f0=flushDung;flushDung=function(){f0();bakeSigns(makeNests())}}
+
+/* ───────── кто там стоит ───────── */
+function nestKinds(n){const p=power();return n.k==='rg'?['sb','sh','sh',...(p>4?['sb']:[])]:n.k==='hd'?['hd','hd','hd',...(p>5?['hd']:[])]:n.k==='br'?p>2?['br','sh','sh']:['sh','sb','sh']:n.k==='dd'?['sh','sh','sh',...(p>3?['sb']:[])]:['sh','sh',p>1?'fa':'sh',...(p>3?['sh']:[]),...(p>7?['sb']:[])]}
+const mem=n=>EN.filter(e=>e.nst===n&&!e.dead);
+function putMem(n,k,i,m,up){const a=i/m*TAU+n.i,r=n.k==='hd'?22:36,q=freeSpot(n.x+Math.cos(a)*r,n.y+Math.sin(a)*r*.6,16),e=spawn(k,q[0],q[1]/KY);e.nst=n;e.own=1;e.fc=1;
+  if(up){e.own=0;e.st='rise';e.z=-44;e.t=-i*.22;dust(e.x,e.y,10,50)}else{rest_(e,null);e.mar=n;e.a=R()*TAU;if(n.k==='hd')e.face=[n.x,n.y]}return e}
+function wakeNest(n){const K_=nestKinds(n);n.on=1;n.left=n.left>0?Math.min(n.left,K_.length):K_.length;n.up=0;if(n.k==='dd')return;for(let i=0;i<n.left;i++)putMem(n,K_[i],i,n.left);
+  if(n.k==='rg'){const w=[];for(let i=0;i<9;i++){const a=i/8*TAU+n.i,x=n.x+Math.cos(a)*74,y=n.y+Math.sin(a)*46;w.push(spotOk(x,y,8)?[x,y]:[n.x+Math.cos(a)*30,n.y+Math.sin(a)*18])}n.w=w}}
+function restNest(n){n.on=0;n.t0=time;EN=EN.filter(e=>e.nst!==n)}
+function nestDone(n){WRG().gt[nKey(n)]=DAYN;n.on=0;n.left=0;const y=n.y/KY;dropCoin(n.x,y,5+(R()*8|0));if(R()<.22)drop(n.x+10,y+4,{});SND.toll(.35,pan(n.x));if(!WLD.nst){WLD.nst=1;toast('Место опустело. Несколько дней тут будет тихо','#f0dfbf')}save()}
+{const s0=stepMon,k0=kill,r0=rouse,sw=spawnWild;
+stepMon=function(e,dt){const n=e.nst;if(n&&e.idle){if(e.path&&!e.path[e.pi])e.path=null;if(!e.path&&(e.rt=(e.rt??R()*4)-dt)<=0){e.rt=3+R()*6;
+      if(n.k==='rg'&&n.w){const i=mem(n).indexOf(e);e.path=n.w.slice(1);e.pi=0;e.off=[(i%2?9:-9),(i-1)*12];e.rt=.1}
+      else if(R()<.6){const a=R()*TAU,l=14+R()*(n.k==='hd'?16:34),x=n.x+Math.cos(a)*l,y=n.y+Math.sin(a)*l*.6;if(spotOk(x,y,7)){e.path=[[x,y]];e.pi=0;e.off=[0,0];e.face=null}}else e.face=[e.x+(R()-.5)*90,e.y*KY+(R()-.5)*60]}}
+  s0(e,dt)};
+rouse=function(e,l){r0(e,l);if(e.nst)for(const o of EN)if(o.nst===e.nst&&!o.idle)o.own=0};
+kill=function(e,...a){const d=e.dead,n=e.nst;k0(e,...a);if(d||!e.dead)return;if(e.kind==='wo'||e.kind==='kb')wcT=time+150;if(n&&n.on&&--n.left<=0)nestDone(n)};
+/* перебитая стая не возвращается через минуту */
+spawnWild=function(){if(time>wcT){sw();return}const s=SMOKE;SMOKE=true;try{sw()}finally{SMOKE=s}}}
+
+/* ───────── отряд на дороге ───────── */
+function band(){const s=roadPts(vw*.55+30,620);if(!s)return 0;const[r,i]=s,[x,y]=r[i];if(ltNear(x,y,150))return 0;const D=(p)=>dK(p[0],p[1],h.x,h.y*KY),dir=D(r[0])<D(r[r.length-1])?-1:1,path=dir>0?r.slice(i):r.slice(0,i+1).reverse();if(path.length<2)return 0;
+  const id={},p=power(),K_=['sh','sh',...(R()<.5?['hd']:[]),...(p>3?['sb']:[]),...(p>6?['sh']:[])],b=[path[1][0]-x,(path[1][1]-y)/KY],l=Math.hypot(...b)||1;
+  K_.forEach((k,j)=>{const e=spawn(k,x-b[0]/l*j*15+(j%2?7:-7),y/KY-b[1]/l*j*15);e.fc=1;e.own=1;e.bnd=1;rest_(e,null);e.mar=id;e.path=path;e.pi=1;e.off=[j%2?8:-8,j%2?6:-6];e.a=Math.atan2(b[1],b[0])});return 1}
+/* встают ночью, где темно, и за одну ночь не больше отмеренного */
+function riseOne(){const cap=freeR()?3:9;if(RN.d!==DAYN||RN.r!==REG){RN.d=DAYN;RN.r=REG;RN.n=0}if(RN.n>=cap||!lanDark()||ltNear(h.x,h.y*KY,150))return;
+  for(let i=0;i<30;i++){const a=R()*TAU,l=135+R()*95,x=h.x+Math.cos(a)*l,y=h.y+Math.sin(a)*l;if(!onField(x,y)||!spotOk(x,y*KY,8)||ltNear(x,y*KY,185))continue;const P=['sh','sh','hd','sb'],e=spawn(P[R()*Math.min(4,2+cleared)|0],x,y);if(e.st!=='rise'){e.st='rise';e.t=0;e.z=-44;dust(x,y,10,50)}RN.n++;SND.growl(e.kind,pan(x),.8);if(!WLD.ris){WLD.ris=1;toast('Ночью земля их отпускает. У горящего фонаря тихо','#a8cfe4')}return}}
+
+/* большие шествия и стычки реже, а по свободному краю днём никто не бродит */
+{const re=roadEvent;roadEvent=function(q){if(q==null){EVT*=1.7;if(freeR()&&!outNight())return}return re(q)}}
+/* ───────── ход ───────── */
+{const w0=stepWaves,g0=setupRegion,l0=stepLife,r0=revive,dp=drawPlaces,pl=placeLight;
+stepWaves=function(dt){roam=99;w0(dt);if(h.st==='dead'||inCrypt()||phase!=='hunt'&&phase!=='free')return;
+  if((nsT-=dt)<=0){nsT=.4;const bz=busyB(),ys=h.y*KY;for(const n of NESTS){const d=dK(n.x,n.y,h.x,ys);
+      if(!n.on){if(d<560&&!bz&&EN.length<34&&nOk(n)&&(d>vw*.5+40||n.t0==null&&d>190)&&!ltNear(n.x,n.y,120))wakeNest(n);if(d<900&&n.t0==null)n.t0=time;continue}
+      const M_=mem(n);if(d>780||n.k!=='dd'&&!M_.length||M_.length&&M_.every(e=>!e.idle&&Math.hypot(e.x-h.x,e.y-h.y)>520)){restNest(n);continue}
+      if(n.k==='dd'&&!n.up&&d<(h.spd<60&&h.st!=='dash'&&!h.mt?58:104)&&!h.fm){n.up=1;const K_=nestKinds(n);for(let i=0;i<n.left;i++)putMem(n,K_[i],i,n.left,1);SND.growl('sh',pan(n.x),1.3);shake(.35);vib([20,30,20])}else if(n.k==='dd'&&n.up&&!M_.length)restNest(n)}}
+  const quiet=busyB()||SMOKE||townNear()||mob().length>2,nt=outNight();
+  if((bandT-=dt)<=0){bandT=(nt?48:85)+R()*60;if(freeR())bandT*=2;if(!quiet&&(!freeR()||nt))band()}
+  if((riT-=dt)<=0){riT=13+R()*14;if(nt&&!quiet)riseOne()}
+  signs(dt)};
+setupRegion=function(){g0();for(const n of NESTS){n.on=0;n.t0=null;n.left=0}bandT=50+R()*40;riT=10;sgT=6;sgS=0;nsT=0};
+
+/* ───────── приметы хозяев: вороны тянут туда, оттуда несёт дымом и голосом ───────── */
+const target=()=>{const o=SITES.filter(q=>q.st===0);if(o.length)return o.reduce((a,b)=>dK(a.x,a.y,h.x,h.y*KY)<dK(b.x,b.y,h.x,h.y*KY)?a:b);return phase==='free'&&!REG?PORTAL.find(p=>p.reg&&PROG[p.reg[0]].sites.filter(Boolean).length<SITE_DEF[p.reg[0]].length):null};
+function signs(dt){for(const c of CROW)if(c.gd){c.z=c.gd+Math.sin(time*3+c.i)*3;if(!c.cw&&Math.abs(c.x-h.x)<60){c.cw=1;if(c.i%3===0)SND.caw(pan(c.x))}}
+  for(const s of SITES)if(s.st!==2&&R()<dt*9&&Math.abs(s.x-cam[0])<vw&&Math.abs(s.y-cam[1])<vh*1.6){const a=R()*TAU;PT.push({k:5,x:s.x+Math.cos(a)*46,y:s.y/KY+Math.sin(a)*40,z:6+R()*20,vx:7+R()*10,vy:0,vz:46+R()*36,l:2.2+R()*2,s:1})}
+  if(sgS===0&&sgT>1.2&&phase==='hunt'&&!sgF){sgF=1;sgT=1.2}if((sgT-=dt)>0||busyB()||inCrypt())return;const s=target();if(!s){sgT=20;return}const d=dK(s.x,s.y,h.x,h.y*KY);if(d<260||mob().length){sgT=5;return}sgS++;sgT=11+R()*7;
+  if(sgS%3===0&&s.boss){SND.growl(s.boss,cl((s.x-h.x)/260,-1,1),cl(1.1-d/1500,.22,.8));if(R()<.4)SND.thud(.3,pan(s.x))}
+  else{const a=Math.atan2(s.y/KY-h.y,s.x-h.x),n=3+(R()*4|0);for(let i=0;i<n;i++){const b=vw*.62+20+i*13+R()*14,q=(i%2?1:-1)*((i+1)>>1)*13+(R()-.5)*8+(sgS%2?26:-26);CROW.push({x:h.x-Math.cos(a)*b-Math.sin(a)*q,y:h.y-Math.sin(a)*b+Math.cos(a)*q,z:52,gd:52+i%3*6,vx:Math.cos(a)*165,vy:Math.sin(a)*165,f:Math.cos(a)>0?-1:1,i:i+R()*9|0,fly:.01})}if(!WLD.crw){WLD.crw=1;setTimeout(()=>mode==='play'&&toast('Вороны знают, где пожива','#c9ae84'),1500)}}}
+
+/* ───────── узел с монетами там, где упал ───────── */
+revive=function(){let P=null;if(mode==='over'&&COIN>4&&!HSW){let x=h.rag?h.rag.p[C]?.[0]??h.x:h.x,y=h.rag?h.rag.p[C]?.[1]??h.y:h.y;if(!isFinite(x)||!isFinite(y)){x=h.x;y=h.y}if(!zoneOf(h)&&REG>1&&deepC(x,y*KY)){const p=landNear(x,y,260);if(p)[x,y]=p}P={r:REG,x:x|0,y:y|0,c:difK==='e'?COIN>>1:COIN}}r0();if(P){COIN-=P.c;const had=WLD.pur;WLD.pur=P;save();toast(had?'Монеты лежат там, где ты упал. Прежний узел пропал':'Монеты лежат там, где ты упал','#f0cf7a')}};
+const pur=()=>WLD.pur&&WLD.pur.r===REG&&(WLD.pur.y*KY>FLD)===!!zoneOf(h)?WLD.pur:null;
+stepLife=function(dt){l0(dt);const p=pur();if(p&&h.st!=='dead'&&Math.hypot(p.x-h.x,p.y-h.y)<22){WLD.pur=null;COIN+=p.c;SND.coin(0);SND.loot(1);vib(20,.5);toast('Забрал своё: '+p.c,'#f0cf7a');save()}};
+drawPlaces=function(vis){dp(vis);const p=pur();if(p&&vis(p.x,p.y*KY,30)){const x=p.x,y=p.y;sculpt([[x,y,3,x,y,5,5.4,4.4,'leather'],[x,y,9,x,y,11,2.4,1.7,'leatherD'],[x-2.6,y,11.4,x+2.6,y,11.4,.9,.9,'cloth'],[x+5,y+2,1.2,x+6.6,y+2,1.2,1.5,1.5,'coinM'],[x-5.4,y+2.4,1.2,x-4,y+2.4,1.2,1.4,1.4,'coinM']],Math.round(y*KY)+2,.1+.08*Math.sin(time*4));glint(x,y,6,x|0,y*KY+16)}};
+placeLight=function(all){pl(all);const p=pur();if(p&&Math.hypot(p.x-h.x,p.y-h.y)<260)all.push([p.x,p.y*KY+4,14,.75,.5,.16,64])}}
+
+</script><script>
 /* Кто когда подаёт голос. Сам звук варит voice.js: в отдельном потоке, а где нельзя, понемногу в паузах. */
 'use strict';
 const CRY=(()=>{
@@ -5177,7 +5264,7 @@ const VW={z:0,x:0,y:0,k:'',m:[],sel:null};
 const zlim=(b,w,h_)=>{const f=Math.min(w/(b.b[2]-b.b[0]),h_/(b.b[3]-b.b[1]));return[f,f*5]};
 function hold(b,w,h_){const[a,c]=zlim(b,w,h_);VW.z=cl(VW.z,a,c);const fix=(v,s,lo,hi,mid)=>hi-lo<=s?(lo+hi)/2:cl(v,lo+s/2,hi-s/2),e=b.b,B=[b.x,b.y,b.x+b.W/b.s,b.y+b.H/b.s],q=Math.min(1,(VW.z/a-1)*2);VW.x=fix(VW.x,w/VW.z,mix(e[0],B[0],0),mix(e[2],B[2],0));VW.y=fix(VW.y,h_/VW.z,e[1],e[3])}
 /* ───────── всё, что на карте отмечено ───────── */
-function marks(cr){const M=[],a=(k,x,y,s,n,o={})=>M.push({k,x,y,s,n,...o}),RD='#7d1512',GR='#38561f',BR='#3a2212';
+function marks(cr){const M=[],a=(k,x,y,s,n,o={})=>M.push({k,x,y,s,n,...o}),RD='#7d1512',GR='#38561f',BR='#3a2212';{const p=WLD.pur;if(p&&p.r===REG&&(p.y*KY>FLD)===!!cr)a('purse',p.x,p.y*KY,22,'Твои монеты',{c:RD,fs:14,p:8})}
   if(cr){const s=DUN.s;a(DUN.done?'free':'skull',s.x,s.y,24,DUN.done?'Очищено':K[s.boss].mn||K[s.boss].name,{seal:DUN.done?2:1,c:DUN.done?GR:RD,fs:19,p:9});for(const p of PORTAL)if(p.y>FLD&&(!p.boss||DUN.done))a('stair',p.x,p.y-8,20,'Наверх',{c:BR,fs:14,p:5});if(DG.r===REG){for(const b of DG.bowls)a(b.on?'flame':'bowl',b.x,b.y*KY,18,b.on?'Чаша горит':'Чаша',{q:1});for(const v of DG.valves)a('valve',v.x,v.y*KY,19,'Вентиль',{q:1});for(const l of DG.levers)a('lever',l.x,l.y*KY,17,'Рычаг',{q:1});if(DG.cart)a('cart',DG.cart.x,DG.cart.y*KY,20,'Вагонетка',{q:1})}for(const p of PROP)if(p.k==='chest'&&p.y*KY>FLD&&!p.open&&fl('raven'))a('eye',p.x,p.y*KY,15,'Сундук',{q:1});return M}
   for(const f of FIRES)a('flame',f.x,f.y,15,'Костёр',{q:1});
   for(const p of PORTAL)if(p.y<FLD&&(p.dun||p.reg))a(p.dun?['chapel','gate','drop','','skull'][REG]:['mill','mount','boat','star','paw'][p.reg[0]],p.x,p.y,26,p.dun?['Склеп','Шахта','Цистерна','','Кощей'][REG]:['В поле','На перевал','К городу','К краю неба','В бор'][p.reg[0]],{c:BR,fs:16,p:7});
@@ -5367,7 +5454,7 @@ UI.aim=dt=>{const v=mode==='play'&&!TOUCH&&!lastTouch&&on&&I.mouse&&h.st!=='dead
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.20.2-12251200',NAME='0.20.2';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.21-12251324',NAME='0.21';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
