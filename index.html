@@ -681,6 +681,13 @@ function genCrypt(){
 'use strict';
 const SND={on:true,ctx:null};
 {
+let rainF=null;
+function rainLoop(sr,sec){const n=sr*sec|0,O=[new Float32Array(n),new Float32Array(n)],X=sr>>1,S=12345;let sd=S;const r=()=>(sd=(sd*16807)%2147483647)/2147483647,TA=Math.PI*2;
+  /* шорох: мягкий, без шипения, дышит порывами */for(let c=0;c<2;c++){const B=new Float32Array(n+X);let a=0,b=0,d=0;for(let i=0;i<n+X;i++){const w=r()*2-1;a+=(w-a)*.19;b+=(a-b)*.24;d+=(b-d)*.012;B[i]=b-d}for(let i=0;i<n;i++){const k=i<X?i/X:1,v=B[i]*Math.sqrt(k)+(i<X?B[n+i]*Math.sqrt(1-k):0),t=i/n*TA;O[c][i]=v*.34*(1+.2*Math.sin(t*2+c)+.13*Math.sin(t*5+1.3))}}
+  /* капли: мелкие по листьям, реже круглые в лужу */const add=(i0,pan,f)=>{const l=Math.cos(pan*TA/4),q=Math.sin(pan*TA/4);f((i,v)=>{const j=(i0+i)%n;O[0][j]+=v*l;O[1][j]+=v*q})};
+  for(let k=0,N=sec*150|0;k<N;k++){const g=Math.pow(r(),3.2)*.13+.008,len=sr*(.004+r()*.012)|0,f=900+r()*1900,ph=r()*TA,sm=.25+r()*.3;add(r()*n|0,.08+r()*.84,p=>{let z=0;for(let i=0;i<len;i++){const e=(1-i/len);z+=((r()*2-1)-z)*sm;p(i,g*e*e*Math.min(1,i/9)*(z*1.1+.55*Math.sin(ph+i*f/sr*TA)))}})}
+  for(let k=0,N=sec*9|0;k<N;k++){const g=.03+Math.pow(r(),2)*.075,len=sr*(.035+r()*.05)|0,f0=380+r()*620;add(r()*n|0,.12+r()*.76,p=>{let ph=0;for(let i=0;i<len;i++){const u=i/len;ph+=f0*(1+u*.75)/sr*TA;p(i,g*Math.sin(ph)*Math.min(1,i/26)*Math.pow(1-u,2.4))}})}
+  return O}
 let C,bus,rev,nb,fireG,rainG,PB=[],LIVE=null;const PHN=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),MAXV=PHN?18:34;
 SND.init=()=>{if(C){if(C.state!=='running')C.resume();return}try{C=new(window.AudioContext||window.webkitAudioContext)({latencyHint:PHN?'balanced':'interactive'})}catch{return}
   SND.ctx=C;const cp=C.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=5;cp.attack.value=.002;cp.release.value=.14;
@@ -693,11 +700,12 @@ SND.init=()=>{if(C){if(C.state!=='running')C.resume();return}try{C=new(window.Au
   /* ветер */const w=C.createBufferSource();w.buffer=nb;w.loop=true;const f=C.createBiquadFilter();f.type='bandpass';f.frequency.value=260;f.Q.value=.7;const g=C.createGain();g.gain.value=.05;const lf=C.createOscillator(),lg=C.createGain();lf.frequency.value=.09;lg.gain.value=120;lf.connect(lg);lg.connect(f.frequency);lf.start();w.connect(f);f.connect(g);g.connect(bus);w.start();
   /* костёр */const k=C.createBuffer(1,C.sampleRate*3,C.sampleRate),kd=k.getChannelData(0);let v=0;for(let i=0;i<kd.length;i++){if(Math.random()<.00035)v=Math.random();kd[i]=(Math.random()*2-1)*(v*.9+.02);v*=.992}
   const ks=C.createBufferSource();ks.buffer=k;ks.loop=true;const kf=C.createBiquadFilter();kf.type='bandpass';kf.frequency.value=1500;kf.Q.value=.5;fireG=C.createGain();fireG.gain.value=0;ks.connect(kf);kf.connect(fireG);fireG.connect(bus);ks.start();
-  /* дождь */const rs=C.createBufferSource();rs.buffer=nb;rs.loop=true;rs.playbackRate.value=1.1;const rf=C.createBiquadFilter(),rh=C.createBiquadFilter();rf.type='lowpass';rf.frequency.value=5200;rh.type='highpass';rh.frequency.value=700;rainG=C.createGain();rainG.gain.value=0;rs.connect(rf);rf.connect(rh);rh.connect(rainG);rainG.connect(bus);rs.start();if(window.MUS_)MUS_.init();setTimeout(cook_,300);
+  /* дождь: мягкий шорох и отдельные капли по листьям, земле и лужам; лепится заранее и ходит по кругу */rainG=C.createGain();rainG.gain.value=0;rainG.connect(bus);setTimeout(()=>{const sr=24000,[L,R_]=rainLoop(sr,14),b=C.createBuffer(2,L.length,sr);b.getChannelData(0).set(L);b.getChannelData(1).set(R_);const rs=C.createBufferSource();rs.buffer=b;rs.loop=true;rainF=C.createBiquadFilter();rainF.type='lowpass';rainF.frequency.value=3200;rainF.Q.value=.3;rs.connect(rainF);rainF.connect(rainG);rs.start()},900);if(window.MUS_)MUS_.init();setTimeout(cook_,300);
 };
 SND.set=v=>{SND.on=v;if(SND.m)SND.m.gain.value=v?.8:0};
 SND.fire=v=>{if(fireG)fireG.gain.setTargetAtTime(v*.32,C.currentTime,.2)};
-SND.rain=v=>{if(rainG)rainG.gain.setTargetAtTime(v*.16,C.currentTime,.5)};
+/* под землёй дождь глухой, на воле чуть светлее, когда расходится */
+SND.rain=v=>{if(!rainG)return;rainG.gain.setTargetAtTime(Math.pow(v,1.25)*.75,C.currentTime,.9);if(rainF)rainF.frequency.setTargetAtTime(v<.13?700:2200+v*1500,C.currentTime,1.2)};
 const out=(g,pan,wet)=>{let n=g;if(C.createStereoPanner){const p=C.createStereoPanner();p.pan.value=cl(pan,-.8,.8);g.connect(p);n=p}n.connect(bus);if(wet){const s=C.createGain();s.gain.value=wet;n.connect(s);s.connect(rev)}};
 function noise(type,f0,f1,q,dur,gain,pan=0,dl=0,wet=.2,att=.002){const t=C.currentTime+dl,s=C.createBufferSource();s.buffer=nb;s.loop=true;s.playbackRate.value=.85+Math.random()*.3;const f=C.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=C.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(gain,t+att);g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f);f.connect(g);out(g,pan,wet);s.start(t,Math.random()*1.5);s.stop(t+dur+.02)}
 function thump(f0,f1,dur,gain,pan=0,dl=0,type='sine'){const t=C.currentTime+dl,o=C.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.7);const g=C.createGain();g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);out(g,pan,.12);o.start(t);o.stop(t+dur+.02)}
@@ -5809,7 +5817,7 @@ function tickSaga(){if(zoneOf(h)||h.st==='dead')return;const g=goal();if(g.id!==
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.27.1-12251807',NAME='0.27.1';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.27.2-12251811',NAME='0.27.2';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
