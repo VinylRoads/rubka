@@ -7289,14 +7289,14 @@ $('opts').addEventListener('click',e=>{if(e.target.tagName!=='H4'||e.target.text
 /* итог под концовкой */
 function finStat(k){notch('e'+k);let e=$('fnc');if(!e){e=document.createElement('p');e.id='fnc';$('fns').after(e)}e.textContent=[pl_(DAYN+1,'день','дня','дней'),hm(stN().t),pl_(bossN(),'хозяин','хозяина','хозяев'),pl_(rollN(),'имя','имени','имён')].join(' · ')}
 /* в поле остались те, кто знает о войске: одна зацепка за раз, прямо никто не посылает */
-{const dd=deeds,LEAD=[['kn','Знамя войска видели тут, в поле. Кто-то стоит с ним и не уходит.'],['dr','На болоте по ночам воет женщина. Зовёт барабанщика.'],['ki','Под часовней кто-то считает вслух. До тридцати пяти, и сначала.']];
-deeds=function(){const A=dd();if(!REG&&WLD.nr&&!doneS()&&!/^m/.test(goal().id)){const q=LEAD.find(q=>!kinDead(q[0]));if(q)A.unshift(q[1])}return A};
+{const dd=deeds,LEAD=[['kn','Знамя войска видели тут, в поле. Кто-то стоит с ним и не уходит.'],['dr','На болоте по ночам воет женщина. Зовёт барабанщика.'],['ki','Под часовней кто-то считает вслух. До тридцати пяти, и сначала.']],LEADS={1:[['hu','По перевалу сами ходят сани, вниз и вверх. Кого-то всё возят.'],['og','В башне кто-то большой напевает. Песня солдатская.'],['mi','Из шахты стучат. Ровно, будто по буквам.'],['wi','В метели мелькает рукавица. Одна, левая.']],2:[['sl','Перевоз стоит с осени. Под городом, в цистерне, кто-то листает книгу.'],['zv','Колокол бьёт тридцать шесть раз, сбивается и начинает заново.'],['ne','По ночам кто-то тянет сети. Дыра в них в рост человека.']],3:[['mm','Мотыльки летят в одну сторону. И не на огонь.']],4:[['zm','Мост в бору раскалён. Кто-то стережёт его и спорит сам с собой.'],['so','В чаще свистят и подолгу ждут ответа.']]};LEADS[0]=LEAD;
+deeds=function(){const A=dd();if((REG===1?WLD.rk:WLD.nr)&&!doneS()&&(REG||!/^m/.test(goal().id))){/* то, что уже велит цель, не повторяем */const need=/^m/.test(goal().id)&&REG===2,q=LEADS[REG].find(q=>!kinDead(q[0])&&!(need&&q[0]==='sl'));if(q)A.unshift(q[1])}return A};
 NEWS.unshift([0,'hk',()=>WLD.nr&&!kinDead('kn'),'На перевал собрался? А знамя их не там. В поле кто-то с ним стоит, я издали видела.'],[0,'hd',()=>WLD.nr&&kinDead('kn')&&!kinDead('dr'),'С болота опять выли. Мальчика зовёт. У войска-то барабанщик совсем малой был.'])}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.41-12260336',NAME='0.41';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.42-12260341',NAME='0.42';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
