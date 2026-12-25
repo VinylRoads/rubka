@@ -1703,7 +1703,7 @@ function loop(ms){requestAnimationFrame(loop);const dt=last?Math.min(.05,(ms-las
   else if(mode==='bag')UI.tick(dt);else if(mode==='camp'){campTick(dt);MUS.step(dt)}else if(mode==='shop')UI.shopTick(dt);else if(mode==='start'){time+=dt;stepFx(dt);h.pv=IDLE;heroPose();stepCloak(dt)}
   if(mode!=='pause'&&mode!=='over'&&mode!=='bag'&&mode!=='shop'&&mode!=='fade')render(dt);UI.aim(dt)}
 let CLEAN;if(coarse)touchOn();
-if(!gl){$('go').textContent='Нужен WebGL';$('go').disabled=true}
+if(!gl){$('go').textContent='Нужен WebGL';$('go').disabled=true;$('fade').style.display='none';relayout();addEventListener('resize',relayout);{const p=document.createElement('p');p.textContent='Браузер не даёт игре видеокарту (WebGL). Включи аппаратное ускорение в настройках браузера или открой игру в другом.';$('go').after(p)}}
 else addEventListener('load',()=>setTimeout(()=>{{const s=readSave();layout(s?s.WS|0:newSeed())}genRegion(0);CLEAN=[S.alb.slice()];resize();initGL();reset();for(let i=0;i<70;i++)fireSim();relayout();addEventListener('resize',relayout);homeStick();$('go').disabled=false;{const sv=readSave();$('cont').hidden=!sv;$('go').textContent=sv?'Новая игра':'В бой';$('go').classList.toggle('go',!sv)}requestAnimationFrame(loop)},40));
 
 </script>
@@ -5363,7 +5363,7 @@ UI.aim=dt=>{const v=mode==='play'&&!TOUCH&&!lastTouch&&on&&I.mouse&&h.st!=='dead
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.20-12251116',NAME='0.20';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.20.1-12251123',NAME='0.20.1';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
