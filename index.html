@@ -202,6 +202,8 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 #fin{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;background:#050506d8;animation:finin 1.6s both}@keyframes finin{0%{opacity:0}}#fin h2{font-size:clamp(34px,8vmin,64px);margin:0}#fin p{max-width:520px;margin:0 0 8px;font:italic 500 19px/1.4 Piazzolla,Georgia,serif;color:#e4d4b0;text-wrap:balance}#fin .db{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .en #hud,.en #touch,.en #act,.en #toast,.en #bb,.en #arr,.en #aim,.en #hurt,.en #talk,.en #say{opacity:0!important;pointer-events:none!important}.en #sub{bottom:12%!important;z-index:4}#fade.ftx{padding:0 12%;transition:opacity 1.1s}
 @media (max-height:520px),(max-width:520px){#dlg b{font-size:19px}#dlg p{font-size:17px;margin-bottom:10px}#dlg .bt{font-size:18px;min-height:44px;min-width:130px}#fin p{font-size:16px}#fin .bt{font-size:18px}}
+.op .ck{width:24px;height:24px;border:2px solid #6b3d1c;background:#fff3;border-radius:2px;position:relative;flex:none}.op .ck.on:after{content:'';position:absolute;left:6px;top:0;width:7px;height:14px;border:solid #8a1d14;border-width:0 4px 4px 0;transform:rotate(42deg)}#trav p{margin:0;padding:6px 4px;font-size:17px;line-height:1.3;color:#ead9b4}@media (max-height:460px),(max-width:460px){#trav p{font-size:14.5px;padding:4px}}
+@media (max-width:460px){#w:not(.land) #nav{gap:2px;justify-content:space-between}#w:not(.land) #nav button{font-size:16.5px;padding:0 2px 3px}}
 </style>
 </head>
 <body>
@@ -231,7 +233,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 <div class="ov" id="bag" hidden><div id="book" class="book" data-tex="wood">
 <div class="top"><div id="nav"></div><button id="bx" class="x" aria-label="Закрыть"></button></div>
 <div class="pgs" style="min-height:0">
-<div class="pg" id="pg_m" hidden><div class="mp pp" data-tex="paper"><canvas id="mapc" aria-label="Карта: тяни, приближай двумя пальцами"></canvas><div id="mz"><button data-z="+" aria-label="Ближе">+</button><button data-z="-" aria-label="Дальше">−</button><button data-z="me" aria-label="Где я"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M21 12L5 4.5L8.6 12L5 19.5Z" fill="currentColor"/></svg></button></div></div><div class="td" data-tex="cloth"><div id="now"></div><h3>Куда идти</h3><div id="trav" class="scr"></div></div></div>
+<div class="pg" id="pg_m" hidden><div class="mp pp" data-tex="paper"><canvas id="mapc" aria-label="Карта: тяни, приближай двумя пальцами"></canvas><div id="mz"><button data-z="+" aria-label="Ближе">+</button><button data-z="-" aria-label="Дальше">−</button><button data-z="me" aria-label="Где я"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M21 12L5 4.5L8.6 12L5 19.5Z" fill="currentColor"/></svg></button></div></div><div class="td" data-tex="cloth"><div id="now"></div><h3 id="travh">По пути</h3><div id="trav" class="scr"></div></div></div>
 <div class="pg" id="pg_z" hidden><div class="pp scr" data-tex="paper" id="szl"></div><div class="hp scr" data-tex="cloth" id="szr"></div></div>
 <div class="pg" id="pg_i" hidden><div class="lst clo"><canvas id="clk" aria-hidden="true"></canvas><div class="ch" hidden><div id="cats"></div><h3 id="cn"></h3><span id="cw"></span></div><div id="list" class="scr"></div></div>
 <div id="card" class="card" data-tex="cloth"></div>
@@ -1742,7 +1744,7 @@ function touchOff(){if(TOUCH){TOUCH=false;document.body.classList.remove('t');he
 /* ───────── меню ───────── */
 let sayT;function say(t){const s=$('say');s.textContent=t;s.style.opacity=1;clearTimeout(sayT);sayT=setTimeout(()=>s.style.opacity=0,1700)}
 const coarse=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||iOS;
-const HELP={tel:[['Бег','Веди пальцем по левой половине'],['Удар','Серия из трёх. Держи и отпусти: тяжёлый. В миг вражеского удара: отбив'],['Рывок','Кнопка или смахни по правой половине. Удар из рывка рубит ноги'],['Пинок','В костёр, на колья, по бочке. Ползущего добивает и лечит'],['Крюк','Дёргает врага, срывает щит, подтягивает к громиле. С коня тащит и бревно'],['Руки','Подними бочку, камень или голову, удар бросает. Лежачее бревно катится от пинка']],
+const HELP={tel:[['Бег','Веди пальцем по левой половине'],['Удар','Серия из трёх. Держи и отпусти: тяжёлый. В миг вражеского удара: отбив'],['Рывок','Кнопка или смахни по правой половине. Удар из рывка рубит ноги'],['Пинок','Враг летит в стену, в костёр, на колья. Ползущего добивает и лечит'],['Крюк','Дёргает врага, срывает щит, подтягивает к громиле. С коня тащит и бревно'],['Руки','Подними бочку, камень или голову, удар бросает. Лежачее бревно катится от пинка']],
  pc:[['WASD','Бег, целишься мышью'],['Левая кнопка','Серия из трёх. Держи и отпусти: тяжёлый. В миг вражеского удара: отбив'],['Пробел','Рывок. Удар из рывка рубит ноги'],['Правая кнопка','Пинок в костёр, на колья, по бочке. Ползущего добивает и лечит'],['Q или колесо','Крюк: дёргает врага, срывает щит, с коня тащит бревно'],['I, M, C','Вещи, карта, съесть мясо'],['E, H','Поднять, взять, починить; свистнуть коню. Удар бросает то, что в руках'],['F, Esc','Полный экран, пауза']]};
 function help(k){const ic={Удар:'a',Рывок:'d',Пинок:'k',Крюк:'h'},t=k==='tel';for(const id of['help','help2']){const E=$(id);E.innerHTML=HELP[k].map(r=>`<dt>${t&&ic[r[0]]?`<canvas data-k="${ic[r[0]]}" aria-label="${r[0]}"></canvas>`:r[0]}</dt><dd>${t&&ic[r[0]]?`<b>${r[0]}.</b> `:''}${r[1]}</dd>`).join('');for(const c of E.querySelectorAll('canvas'))ICONS.draw(c,c.dataset.k,60,c.dataset.k==='a')}$('turn').hidden=k!=='tel'}
 help(coarse?'tel':'pc');
@@ -2394,7 +2396,7 @@ function stepWinter(dt){
   WARM=cl(WARM+(near?26:-(.6+STM*1.15+(1-dayL())*.25)*furs)*dt,0,100);if(WARM<=0&&h.st!=='dead'){h.hp-=dt*2.2;if(h.hp<1){h.inv=0;hurtHero(5,0)}}}
 let STM=0;
 /* быстрый переход из паузы */
-function jump(r,dun){if(mode!=='bag')return;closeBag();mode='fade';keepProg();const q=$('fade');mode='fade';q.textContent=dun?DUN_DEF[r].name+'…':RWAY[r];q.style.opacity=1;setTimeout(()=>{
+function jump(r,dun){if(mode!=='bag'||!devOn)return;closeBag();mode='fade';keepProg();const q=$('fade');mode='fade';q.textContent=dun?DUN_DEF[r].name+'…':RWAY[r];q.style.opacity=1;setTimeout(()=>{
   if(r!==REG)genRegion(r);DUN.spawned=false;DUN.s.st=0;setupRegion();const D=PORTAL.find(p=>p.dun),P=r===4?LY.b.in:r===3?LY.k.in:r===2?LY.c.in:r?LY.p.in:[CX,CYs+10],o=PORTAL.find(p=>p.out)?.out||P;let kit=false;
   if(r&&!solved()&&EQ.w.id==='old'&&!WLD.kit){kit=true;WLD.kit=1;EQ.w.up=UPM;regear(EQ.w);if(!owns('mail')){if(EQ.a)BAG.push(EQ.a);EQ.a=gear('mail')}COIN+=60;calc();$('nb').hidden=false}
   if(dun){spawnCrypt();warp(D.to[0]*16,FLD+D.to[1]*16);flowField();CAMP=[o[0],o[1],r]}else{warp(P[0],P[1]);CAMP=[P[0],P[1],r]}
@@ -5474,7 +5476,10 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.a
 $('mz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=cv.clientWidth,h_=cv.clientHeight;SND.latch(0);if(b.dataset.z==='me'){VW.x=h.x;VW.y=h.y*KY;const z0=zlim(MB,w,h_)[0];if(VW.z<z0*2)VW.z=z0*2.2;later()}else zoom(b.dataset.z==='+'?1.6:1/1.6,w/2,h_/2)});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(mode==='bag'&&!$('pg_m').hidden)later()}).observe(cv)}
 return{draw,later,VW,reset(){VW.k=''}}})();
-function drawMap(){const cr=inCrypt();$('trav').innerHTML=PLACE.map(([r,d,n,k])=>{const here=REG===r&&!!cr===!!d,P=PROG[r],c=P.sites.filter(Boolean).length,N=SITE_DEF[r].length,done=d?P.dun:c>=N;return`<button class="tr${here?' here':''}" data-r="${r}" data-d="${d||''}"><canvas data-i="${k}"></canvas><span>${n}<small>${d?(done?'Очищено':'Не очищено'):done?'Свободно':`Свободно ${c} из ${N}`}</small></span><em>${here?'Ты здесь':'Идти'}</em></button>`}).join('');icons($('trav'),80);MAP.draw()}
+/* режим разработчика: только с ним на карте есть быстрый переход */
+let devOn=false;try{devOn=localStorage.getItem('rubka.dev')==='1'}catch{}
+function setDev(v){devOn=!!v;try{localStorage.setItem('rubka.dev',devOn?'1':'0')}catch{}}
+function drawMap(){const cr=inCrypt(),hd=$('travh');if(!devOn){const D_=deeds();hd.textContent='По пути';hd.hidden=!D_.length;$('trav').innerHTML=D_.map(t=>`<p>${t}</p>`).join('');MAP.draw();return}hd.hidden=false;hd.textContent='Перейти';$('trav').innerHTML=PLACE.map(([r,d,n,k])=>{const here=REG===r&&!!cr===!!d,P=PROG[r],c=P.sites.filter(Boolean).length,N=SITE_DEF[r].length,done=d?P.dun:c>=N;return`<button class="tr${here?' here':''}" data-r="${r}" data-d="${d||''}"><canvas data-i="${k}"></canvas><span>${n}<small>${d?(done?'Очищено':'Не очищено'):done?'Свободно':`Свободно ${c} из ${N}`}</small></span><em>${here?'Ты здесь':'Идти'}</em></button>`}).join('');icons($('trav'),80);MAP.draw()}
 
 </script><script>
 /* Книга меню: пергамент, дуб, сукно и камень рисуются точками, как сама игра. Карта, вещи, навыки, настройки. */
@@ -5578,8 +5583,8 @@ function act_(a){const i=sel;if(a==='fire'){closeBag();buildFire();return}if(a==
 
 /* ───────── настройки ───────── */
 let ask=0;
-function drawOpt(){const full=!!fsEl(),row=(id,n,v)=>`<button class="op" data-o="${id}"><span>${n}</span><b>${v}</b></button>`;$('opts').innerHTML='<h4>Игра</h4>'+row('df','Сложность',DF(0))+row('fs','Полный экран',full?'есть':'нет')+(TOUCH?row('rt','Разворот по горизонтали',rotOn?'да':'нет'):row('am','Прицел',UI.aimName()))+row('cm','Камера',CAMR[camK][2])+row('rs','Чёткость',{auto:'авто',hi:'высокая',lo:'обычная'}[resMode])+row('sn','Звук',SND.on?'есть':'нет')+row('mu','Музыка',['нет','тихо','средне','громко'][MUS.vol])+row('vb','Вибрация',vibOn?'есть':'нет')+'<h4>Путь</h4>'+`<button class="op bad" data-o="new"><span>${ask?'Точно начать заново?':'Начать заново'}</span><b>${ask?'Стереть всё':''}</b></button>`}
-function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='fs')toggleFull();else if(o==='am')UI.aimNext();else if(o==='cm'){camK={n:'m',m:'f',f:'n'}[camK];try{localStorage.setItem('rubka.cam',camK)}catch{}resize();render(0)}else if(o==='rt'){rotOn=!rotOn;if(rotOn)enterFull();else{try{screen.orientation.unlock()}catch{}}relayout()}else if(o==='rs'){resMode={auto:'hi',hi:'lo',lo:'auto'}[resMode];setRes(resMode==='lo'?1:resMode==='hi'?3:2);noUp=0}
+function drawOpt(){const full=!!fsEl(),row=(id,n,v)=>`<button class="op" data-o="${id}"><span>${n}</span><b>${v}</b></button>`;$('opts').innerHTML='<h4>Игра</h4>'+row('df','Сложность',DF(0))+row('fs','Полный экран',full?'есть':'нет')+(TOUCH?row('rt','Разворот по горизонтали',rotOn?'да':'нет'):row('am','Прицел',UI.aimName()))+row('cm','Камера',CAMR[camK][2])+row('rs','Чёткость',{auto:'авто',hi:'высокая',lo:'обычная'}[resMode])+row('sn','Звук',SND.on?'есть':'нет')+row('mu','Музыка',['нет','тихо','средне','громко'][MUS.vol])+row('vb','Вибрация',vibOn?'есть':'нет')+`<button class="op" data-o="dv" role="checkbox" aria-checked="${devOn}"><span>Режим разработчика</span><i class="ck${devOn?' on':''}"></i></button>`+'<h4>Путь</h4>'+`<button class="op bad" data-o="new"><span>${ask?'Точно начать заново?':'Начать заново'}</span><b>${ask?'Стереть всё':''}</b></button>`}
+function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='dv')setDev(!devOn);else if(o==='fs')toggleFull();else if(o==='am')UI.aimNext();else if(o==='cm'){camK={n:'m',m:'f',f:'n'}[camK];try{localStorage.setItem('rubka.cam',camK)}catch{}resize();render(0)}else if(o==='rt'){rotOn=!rotOn;if(rotOn)enterFull();else{try{screen.orientation.unlock()}catch{}}relayout()}else if(o==='rs'){resMode={auto:'hi',hi:'lo',lo:'auto'}[resMode];setRes(resMode==='lo'?1:resMode==='hi'?3:2);noUp=0}
   else if(o==='sn')SND.set(!SND.on);else if(o==='df')setDif({e:'n',n:'h',h:'e'}[difK]);else if(o==='mu')MUS.setVol((MUS.vol+1)%4);else if(o==='vb'){vibOn=!vibOn;if(vibOn)try{navigator.vibrate?.(40)}catch{}}else if(!ask){ask=1;setTimeout(()=>{ask=0;if(mode==='bag'&&page==='o')drawOpt()},4000)}else{ask=0;keepH=null;$('bag').hidden=true;fresh();return}drawOpt()}
 document.addEventListener('fullscreenchange',()=>mode==='bag'&&page==='o'&&drawOpt());
 
@@ -6214,7 +6219,7 @@ findAct=function(){const a=f0();if(a&&!/^(Погладить|Поднять|Се
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.31-12252116',NAME='0.31';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.31.1-12252121',NAME='0.31.1';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
