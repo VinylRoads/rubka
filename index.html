@@ -2163,12 +2163,12 @@ const dayL=()=>{if(REG===3)return PROG[3].dry?.72:0;const v=cl((Math.sin((CLK-.2
 
 /* ───────── сохранение ───────── */
 const KEY='rubka.save.1';
-function save(){try{keepProg();localStorage.setItem(KEY,JSON.stringify({v:2,G:saveGear(),MEAT,HIDE,CLK,CAMP,REG,PROG,OPENED:[...OPENED],endless,wave,COIN,DAYN,STOCK,BOON,SMOKE,HRS:HORSE.tame,WS:LY.s,WV:4,MET:TR_.met,LIF,HNT:HUNTD,WOODN,FI:FISH,HB:HERB,MU:MUSH,SP:SOUP?[SOUP.k,SOUP.t|0]:0,WLD:packW()}))}catch{}}
+function save(){try{keepProg();localStorage.setItem(KEY,JSON.stringify({v:2,G:saveGear(),MEAT,HIDE,CLK,CAMP,REG,PROG,OPENED:[...OPENED],endless,wave,COIN,DAYN,STOCK,BOON,SMOKE,HRS:HORSE.tame,WS:LY.s,WV:5,MET:TR_.met,LIF,HNT:HUNTD,WOODN,FI:FISH,HB:HERB,MU:MUSH,SP:SOUP?[SOUP.k,SOUP.t|0]:0,WLD:packW()}))}catch{}}
 const readSave=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&(s.v===1||s.v===2)?s:null}catch{return null}};
 function loadGame(){const s=readSave();if(!s)return;
   if(s.v===1){s.REG=0;s.PROG=[{sites:s.sites||[],dun:!!s.dun,phase:s.phase==='intro'?'intro':s.won?'won':'hunt'},{sites:[],dun:false,phase:'hunt'}]}
   PROG.forEach((p,i)=>{const q=s.PROG?.[i];if(q)PROG[i]={sites:(q.sites||[]).map(Boolean),dun:!!q.dun,dry:q.dry?1:0,phase:['intro','hunt','last','won','free'].includes(q.phase)?q.phase:'hunt'}});OPENED.clear();for(const o of s.OPENED||[])OPENED.add(String(o));
-  const r=s.REG===1?1:s.REG>=2&&s.REG<=4?s.REG|0:0;/* мир стал больше: у старых сохранений вещи и победы остаются, а земля собирается новая */const old=s.WV!==4,ws=old?newSeed():s.WS|0;if(old){s.CAMP=null;OPENED.clear();s.COIN=(s.COIN|0)+Math.max(0,s.WLD?.pur?.c|0)}if(r!==REG||ws!==LY.s){layout(ws);genRegion(r)}else{DUN.done=PROG[r].dun;DUN.spawned=false}setupRegion();
+  const r=s.REG===1?1:s.REG>=2&&s.REG<=4?s.REG|0:0;/* мир стал больше: у старых сохранений вещи и победы остаются, а земля собирается новая */const old=s.WV!==5,ws=old?newSeed():s.WS|0;if(old){s.CAMP=null;OPENED.clear();s.COIN=(s.COIN|0)+Math.max(0,s.WLD?.pur?.c|0)}if(r!==REG||ws!==LY.s){layout(ws);genRegion(r)}else{DUN.done=PROG[r].dun;DUN.spawned=false}setupRegion();
   loadGear(s);MEAT=Math.min(MEATM(),s.MEAT|0);HIDE=s.HIDE|0;CLK=+s.CLK||.02;CAMP=Array.isArray(s.CAMP)?s.CAMP:null;
   endless=!!s.endless;wave=s.wave|0;nextT=5;if(phase==='intro')spawnQ=['sh','sh','sh'];COIN=Math.max(0,s.COIN|0);if(s.sold)setTimeout(()=>toast(`Старьё продано: +${s.sold}`,'#f0cf7a'),1500);DAYN=s.DAYN|0;STOCK=s.STOCK&&'tro' in s.STOCK?s.STOCK:null;BOON=s.BOON&&Array.isArray(s.BOON.af)&&s.BOON.af.every(a=>AFF[a])&&Array.isArray(s.BOON.n)?s.BOON:null;SMOKE=!!s.SMOKE;clk0=CLK;TR_.met=s.MET?1:0;WOODN=s.WOODN|0;LIF=s.LIF&&typeof s.LIF==='object'&&!old?s.LIF:{};HUNTD[0]=s.HNT?.[0]?1:0;HUNTD[1]=s.HNT?.[1]?1:0;HUNT=null;setHunt();HORSE.tame=s.HRS?1:0;if(HORSE.tame)HORSE.reg=-1;else tether();horseBtn();boonChip();if(CAMP)warp(CAMP[0],CAMP[1]);else if(r)warp(...[0,LY.p,LY.c,LY.k,LY.b][r].in);else warp(CX,CYs+10);calc()}
 function rpgReset(){BAG=[];EQ=START();MEAT=1;HIDE=0;CLK=.13;SEEN.clear();CINE=null;rainOn=0;RAIN=WET=0;rnT=70;CAMP=null;HOLE=null;DUN.done=false;DUN.spawned=false;DUN.s.st=0;saidC=0;ARC=[];RING2.length=0;TRAP=TRAP0.map(t=>({x:t[0]*16,y:FLD+t[1]*16,s:0,t:0}));C27(2);OPENED.clear();PROG[0]={sites:[],dun:false,phase:'intro'};PROG[1]={sites:[],dun:false,phase:'hunt'};PROG[2]={sites:[],dun:false,phase:'hunt'};PROG[3]={sites:[],dun:false,phase:'hunt'};PROG[4]={sites:[],dun:false,phase:'hunt'};TK={};TON=[];TRO=0;PACK=0;CHN=0;FERRY=-1;BNR=null;HANDS=[];DBL=0;RAGE=0;PET=null;WARM=100;STORM=0;STM=0;SHOT.length=FALL.length=ISPK.length=FLM.length=0;h.eat=0;horseReset();folkReset();LIF={};HUNTD[0]=HUNTD[1]=0;CORPSE=[];WOODN=0;calc()}
@@ -2701,7 +2701,7 @@ const XDEF=[
  [XV('x0','vil',300,285,195,{gx:255,gy:-12}),XV('x2','army',320,300,205,{gy:30}),XV('x1','lake',320,300,200,{gy:170}),XV('x3','quar',245,230,160,{gy:92}),XV('x4','ruin',240,225,155,{gy:54}),XV('x7','grav',215,200,140,{gy:44}),XV('x9','ring',210,195,135,{gy:60}),XFARM('x5')],
  [XV('x0','sq',250,235,160),XV('x1','raft',200,180,125),XV('x2','park',240,225,155),XV('x3','sq',230,215,150),XV('x4','cem',220,205,145),XV('x5','sq',210,195,135),XV('x6','raft',195,175,120)],
  [XV('x0','isl',230,215,150),XV('x1','isl',220,205,145),XV('x2','isl',210,195,135),XV('x3','isl',190,175,120),XV('x4','isl',200,185,130),XV('x5','isl',180,165,115)],
- [XV('x0','vil',290,275,190,{gx:245,gy:-12}),XV('x1','lake',320,300,200,{gy:170}),XV('x4','ruin',235,220,150,{gy:54}),XV('x9','kap',235,220,150,{gy:60}),XV('x7','grav',215,200,140,{gy:44}),XFARM('x5')]];
+ [XV('x0','vil',290,275,190,{gx:245,gy:-12}),XV('x1','lake',320,300,200,{gy:170}),XV('x4','ruin',235,220,150,{gy:54}),XV('x9','kap',235,220,150,{gy:60}),XV('x7','grav',215,200,140,{gy:44}),XV('x2','army',310,295,200,{gy:30}),XV('x9b','ring',210,195,135,{gy:60}),XV('x8','orch',235,220,150,{gy:0}),XFARM('x5'),XFARM('x6')]];
 const xNodes=L=>L.nodes.filter(q=>q.t),isX=(L,t)=>xNodes(L).filter(q=>q.t===t);
 /* озеро места: доля от берега, меньше единицы вода */
 const xLake=q=>({x:q.x,y:q.y-6,rx:212,ry:124});
@@ -2758,8 +2758,8 @@ const lineD=(L,x,y)=>{let m=1e9;for(const P of L)for(let i=0;i<P.length-1;i++)m=
 function layRegion(rr,defs,entry,C,reg,gap=30){defs=defs.concat(XDEF[reg]);
   const rg=(a,b)=>a+(b-a)*rr(),pm=()=>rr()<.5?-1:1;let nodes=null;
   /* места: сначала крупные, каждому своё пустое место вокруг */
-  for(let n=0;n<3000&&!nodes;n++){const L=[entry];let good=true;for(const d of defs){let hit=0;for(let i=0;i<80&&!hit;i++){const q={x:Math.round(CX+rg(-1,1)*1080*QX),y:Math.round(CYs+rg(-1,1)*790*QX),r:d.r,k:d.k,t:d.t,ex:d.ex||d.r*.9,ey:d.ey||d.r*.62},m=DD(q,C);
-        if([[q.ex,0],[-q.ex,0],[0,q.ey],[0,-q.ey]].some(([u,v])=>inField(q.x+u,q.y+v)>.8)||m<d.r+(d.c||150)||d.far&&m>d.far||L.some(o=>DD(o,q)<o.r+q.r+gap)||segD(q.x,q.y,[C.x,C.y],[entry.x,entry.y])<q.r*.5)continue;L.push(q);hit=1}if(!hit){good=false;break}}if(good)nodes=L}
+  for(let n=0;n<3000&&!nodes;n++){const L=[entry];let good=true;for(const d of defs){/* из десятка подходящих точек берём самую пустую, чтобы места расходились по всему краю, а не сбивались в кучу */let hit=0,best=null,bs=-1e9;for(let i=0;i<150&&hit<(d.far?1:12);i++){const q={x:Math.round(CX+rg(-1,1)*1080*QX),y:Math.round(CYs+rg(-1,1)*790*QX),r:d.r,k:d.k,t:d.t,ex:d.ex||d.r*.9,ey:d.ey||d.r*.62},m=DD(q,C);
+        if([[q.ex,0],[-q.ex,0],[0,q.ey],[0,-q.ey]].some(([u,v])=>inField(q.x+u,q.y+v)>.8)||m<d.r+(d.c||150)||d.far&&m>d.far||d.mid&&Math.abs(q.y-CYs)>d.mid||L.some(o=>DD(o,q)<o.r+q.r+gap)||segD(q.x,q.y,[C.x,C.y],[entry.x,entry.y])<q.r*.5)continue;hit++;let v=(m-q.r-150)*.9;for(const o of L)v=Math.min(v,(DD(o,q)-o.r-q.r)*(!o.t&&!q.t&&o.k!=='in'?.62:1));if(v>bs){bs=v;best=q}}if(best)L.push(best);else{good=false;break}}if(good)nodes=L}
   if(!nodes)return null;const by={};for(const q of nodes)by[q.k]=q;
   /* дороги: всё связано, плюс несколько лишних, чтобы ходить кругами; к месту подходят с ближней стороны */
   const all=[{...C,r:10,k:'c'},...nodes],E=[],inn=[all[0]],out=all.slice(1);while(out.length){let b=null;for(const a of inn)for(const o of out){const d=DD(a,o)*(a.k==='c'?.82:1);if(!b||d<b[0])b=[d,a,o]}E.push([b[1],b[2]]);inn.push(b[2]);out.splice(out.indexOf(b[2]),1)}
@@ -3232,7 +3232,7 @@ const lnum=(v,a=-1e5,b=1e5)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):0;
 function syncLogs(){WRG().logs=[...LOGS,...MLOG.map(m=>m.l),...(TOW?[TOW.l]:[])].slice(-26).map(l=>[Math.round(l.x*10)/10,Math.round(l.y*10)/10,Math.round(l.a*1e3)/1e3,Math.round(l.L*10)/10,l.h,Math.max(1,Math.round(l.hp)),l.br?1:0])}
 function packW(){if(WLD.s===LY.s)syncLogs();return{hn:Object.keys(WLD).filter(k=>WLD[k]===1&&!/^(s|bur|gw|fs|ls)$/.test(k)).join(),pur:WLD.pur||null,s:WLD.s,bur:WLD.bur,gw:WLD.gw,dog:WLD.dog,rc:WLD.rc,fs:WLD.fs,ls:WLD.ls,r:WLD.r.map(r=>({cut:[...r.cut],logs:r.logs,lan:[...r.lan],gr:r.gr,hd:r.hd,rep:r.rep,gt:r.gt}))}}
 /* земля сменилась: собака, рецепты и показанные подсказки остаются, монеты с места смерти возвращаются в карман */
-function carryW(s){const W=emptyW(),o=s&&s.WV!==4&&s.WLD;if(!o)return W;return unpackW({hn:o.hn,dog:o.dog,rc:o.rc})}
+function carryW(s){const W=emptyW(),o=s&&s.WV!==5&&s.WLD;if(!o)return W;return unpackW({hn:o.hn,dog:o.dog,rc:o.rc})}
 function unpackW(o){const W=emptyW();if(!o||typeof o!=='object')return W;if(typeof o.hn==='string')for(const k of o.hn.split(','))if(/^[a-z]{2,4}$/.test(k)&&!(k in W))W[k]=1;{const q=o.pur;if(q&&[q.r,q.x,q.y,q.c].every(Number.isFinite)&&q.c>0&&q.r>=0&&q.r<5)W.pur={r:q.r,x:q.x,y:q.y,c:q.c|0}}W.bur=o.bur|0;W.gw=o.gw??-1;W.fs=o.fs|0;W.ls=o.ls??-1;if(o.dog)W.dog={t:o.dog.t?1:0,f:o.dog.f|0};for(const k in o.rc||{})W.rc[k]=1;
   (o.r||[]).slice(0,5).forEach((q,i)=>{const r=W.r[i],A=v=>Array.isArray(v)?v:[];r.cut=new Set(A(q.cut).map(String));r.lan=new Set(A(q.lan).map(Number));r.logs=A(q.logs).filter(l=>Array.isArray(l)&&l.length>5&&l.every(v=>Number.isFinite(+v))).slice(-26);r.gr=A(q.gr).filter(g=>Array.isArray(g)&&Number.isFinite(g[0])&&Number.isFinite(g[1])).slice(-80);r.hd=A(q.hd).filter(g=>Array.isArray(g)&&K[g[2]]).slice(-20);for(const k in q.rep||{})r.rep[k]=q.rep[k]|0;for(const k in q.gt||{})r.gt[k]=q.gt[k]|0});return W}
 
@@ -3292,7 +3292,7 @@ function holes(g){for(let n=0;n<2;n++)for(let i=0;i<40;i++){const a=(n?PI:0)+(g(
     for(let v=-9;v<=9;v++)for(let u=-15;u<=15;u++){const r=Math.hypot(u/11,v/6.4)+(vn((x+u)*.3,(y+v)*.4)-.5)*.3,X=x+u,Y=y+v,j=(Y*WW+X)*4;if(r<1){ICE[Y*WW+X]=0;WATER[Y*WW+X]=1;S.alb[j]=10;S.alb[j+1]=20;S.alb[j+2]=28;S.nrm[j]=128;S.nrm[j+1]=39;S.nrm[j+3]=255}else if(r<1.35)tint(X,Y,190,206,220,.8,.5)}ob(x,y,8);OB[OB.length-1].w=1;const s=g()<.5?1:-1;sc2([[0,0,0,6,3.8,3.6,'bark'],[0,6.6,0,7,2.8,2.7,'straw']],x+s*30,y+5);ob(x+s*30,y+5,3);FSP.push({x:x+s*21,y:y+1,fx:x,fy:y,a:s>0?PI:0,ice:1});break}}
 function signalFire(r){if(FIRES.some(f=>f.sig))return;const f={x:r.x,y:r.y,s:1.15,sig:1};FIRES.push(f);const T0=T;T=S;hearth(f,true);T=T0;markBox([f.x-40,f.y-28,f.x+40,f.y+26]);occMark(f.x-24,f.y-18,f.x+24,f.y+14)}
 {const g0=genRegion,n0=newWorld,s0=setupRegion;
-genRegion=function(r){if(WLD.s!==LY.s){const s=readSave();WLD=s&&(s.WS|0)===LY.s&&s.WV===4?unpackW(s.WLD):carryW(s);WLD.s=LY.s}else syncLogs();LOGS=[];MLOG=[];TOW=null;g0(r);dressRegion();if(!r)borSpur();if(r===4)borDeep();flushDung();dirty.clear();OCCD.clear();GENR=0;BKP.clear();if(CLEAN)uploadStatic()};
+genRegion=function(r){if(WLD.s!==LY.s){const s=readSave();WLD=s&&(s.WS|0)===LY.s&&s.WV===5?unpackW(s.WLD):carryW(s);WLD.s=LY.s}else syncLogs();LOGS=[];MLOG=[];TOW=null;g0(r);dressRegion();if(!r)borSpur();if(r===4)borDeep();flushDung();dirty.clear();OCCD.clear();GENR=0;BKP.clear();if(CLEAN)uploadStatic()};
 newWorld=function(){layout(newSeed());WLD=emptyW();WLD.s=LY.s;LOGS=[];MLOG=[];TOW=null;WRG().logs=[];genRegion(0)};
 setupRegion=function(){if(h&&h.car&&h.car.p)h.car=null;for(const m of MLOG.splice(0))bakeLog(m.l);if(TOW){bakeLog(TOW.l);TOW=null}FLY=[];GHO=[];if(h)h.dig=null;s0();dawnGifts(1)}}
 
@@ -4274,7 +4274,7 @@ function layBor(sd_){
       F.b=p;const w=(g()-.5)*50,dx=t[0]-x,dy=t[1]-y,l=Math.hypot(dx,dy)||1;F.bs=[];for(let j=0;j<=6;j++){const u=j/6,o=Math.sin(u*PI)*w;F.bs.push([Math.round(x+dx*u-dy/l*o),Math.round(y+dy*u+dx/l*o*.7)])}}
     if(!F.b){F.b={x:CX-900,y:CYs+40};F.bs=[[CX-900,CYs+40],[CX-600,CYs+30],[CX-60,CYs+10]]}const s=F.bs,l=Math.hypot(s[2][0]-s[0][0],s[2][1]-s[0][1])||1;F.bin=[Math.round(s[0][0]+(s[2][0]-s[0][0])/l*40),Math.round(s[0][1]+(s[2][1]-s[0][1])/l*30)]}
   const rr=rngOf(sd_+15001),e={x:Math.round(CX+(rr()*2-1)*540*QX),y:CYs+EDY+840,r:112,k:'in',gy:0},C={x:CX,y:CYs+90};let L=null,n=0;
-  while(!L)L=layRegion(rngOf(sd_+15077+n++*991),[{k:'k',r:262,ex:245,ey:176,c:210,gx:0,gy:76},{k:'i',r:262,ex:245,ey:178},{k:'o',r:258,ex:240,ey:176},{k:'h0',r:182,ex:165,ey:118},{k:'b',r:160,ex:150,ey:104}],e,C,4,150);
+  while(!L)L=layRegion(rngOf(sd_+15077+n++*991),[{k:'k',mid:FLD*.2,r:262,ex:245,ey:176,c:210,gx:0,gy:76},{k:'i',r:262,ex:245,ey:178},{k:'o',r:258,ex:240,ey:176},{k:'h0',r:182,ex:165,ey:118},{k:'b',r:160,ex:150,ey:104}],e,C,4,150);
   const B=L.by,g=rngOf(sd_+15555);
   /* Смородина течёт через весь край и огибает поляны */
   {const N=[];for(let x=-40;x<=WW+40;x+=44)N.push([x,B.k.y+Math.sin(x*.0043+g()*.02+sd_%7)*74*Math.min(1,Math.max(0,Math.abs(x-B.k.x)-170)/260)]);const Z=[{...C,r:178},...L.nodes.filter(z=>z.k!=='k')].map(z=>{const p=N.reduce((a,b)=>Math.abs(b[0]-z.x)<Math.abs(a[0]-z.x)?b:a);return{...z,s:p[1]>=z.y?1:-1}});
@@ -5356,14 +5356,14 @@ function marks(cr){const M=[],a=(k,x,y,s,n,o={})=>M.push({k,x,y,s,n,...o}),RD='#
   if(!REG){a('mill',MILL.x,MILL.y-10,28,'Мельница',{c:BR,fs:13,p:3});for(const[p,n,k]of[[LY.f.dark,'Чёрный лес','dark'],[LY.f.mir,'Зеркальное озеро','mirror'],[LY.f.gal,'Виселичный холм','noose']])if(p)a(k,p.x,p.y-10,24,n,{c:'#3b2a50',fs:14,p:5})}
   if(fl('raven'))for(const p of POIS)if(LIF[poiKey(p)]==null&&p.k!==7&&p.k!==12&&p.k!==9)a('eye',p.x,p.y,17,'Нетронутое место',{q:1});
   for(const l of LAN)if(l.on)a('lamp',l.x,l.y,7,'Фонарь горит',{q:1});for(const b of BELLS)a('bell',b.x,b.y-14,16,'Колокол',{q:1});for(const s of FSP)a('fish',s.fx,s.fy,18,'Тут клюёт',{q:1});for(const r of REPS)if(!WRG().rep[r.id])a('hammer',r.x,r.y-34,16,r.id==='fr'?'Сигнальный огонь':'Починить '+r.n,{q:1});for(const b of BOATS)a('boat',b.x,b.y*KY-6,18,'Лодка',{q:1});for(const g of GLASS)a('lens',g.x,g.y*KY-6,16,'Стекло',{q:1});
-  for(const q of xNodes(LYR()))if(WRG().gt['v'+q.k])a(XICO[q.t]||'hut',q.x,q.y-10,24,xName(q),{c:BR,fs:14,p:5});
+  for(const q of xNodes(LYR()))if(WRG().gt['v'+q.k])a(XICO[q.t]||'hut',q.x,q.y-10,24,xName(q),{c:BR,fs:14,p:5});else a('unk',q.x,q.y-10,20,'Там что-то есть',{q:1});
   if(REG===3){const c=LY.k.C;a('tower',c.x,c.y-30,30,'Маяк',{c:BR,fs:16,p:7})}
   if(REG===4){for(const p of KNF)a('paw',p.x,p.y*KY,16,'Пень с ножом',{q:1});const c=LY.b.C,b=LY.b.by.b;a('oak',c.x,c.y-40,34,'Дуб и кот',{c:'#33461a',fs:15,p:6});a('hut',b.x+20,b.y-30,22,'Баня',{c:BR,fs:14,p:4});if(typeof STN!=='undefined'&&STN&&WLD.xx?.stn!==0)a('stone',STN.x,STN.y*KY,15,'Камень на распутье',{q:1})}
   for(const s of SITES){const ok=s.st===2;a(ok?'free':'skull',s.x,s.y,23,ok?s.free:K[s.boss].mn||K[s.boss].name,{seal:ok?2:1,c:ok?GR:RD,fs:18,p:9})}
   if(TR_.met)a('purse',tHere().x,tHere().y,18,'Торговец',{c:BR,fs:13,p:3});
   if(hOn()&&!keepH?.mt)a('horse',HORSE.x,HORSE.y*KY,20,'Конь',{ring:1,c:BR,fs:14,p:4});return M}
 GL.bowl=[['#8a8478',1,P_('M-9-3H9C8 4 3 5 0 5C-3 5-8 4-9-3Z')],[0,1.3,P_('M-3 5L-6 11M3 5L6 11M0 5V10')]];GL.valve=[['#c99a4a',1.2,P_('M-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z')],[0,1.2,P_('M-8 0H8M0-8V8')]];GL.lever=[['#8a8478',1,P_('M-7 9V5H7V9Z')],[0,2,P_('M0 5L6-7')],['#c99a4a',1,P_('M3.4-8a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0Z')]];GL.cart=[['#9a6a3a',1,P_('M-10-5H10L7 5H-7Z')],['#6a645a',1,P_('M-8 7.4a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0ZM2.8 7.4a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0Z')]];
-GL.stair=[['#d8cba8',1,P_('M-9 9V4H-4V0H1V-4H6V-8H10V9Z')],[0,1,P_('M-4 4V9M1 0V9M6-4V9')]];GL.stone=[['#9c968a',1,P_('M-6 10C-7 0-5-9 0-10C5-9 7 0 6 10Z')],[0,.8,P_('M-3-3H3M-3 0H3M-3 3H2')]];
+GL.stair=[['#d8cba8',1,P_('M-9 9V4H-4V0H1V-4H6V-8H10V9Z')],[0,1,P_('M-4 4V9M1 0V9M6-4V9')]];GL.unk=[[0,2.1,P_('M-5-4.5C-5-10 5-10.500 5-4.500C5-1 0-1 0 3.500')],[INK,.6,P_('M-1.300 8a1.300 1.300 0 1 0 2.600 0a1.300 1.300 0 1 0-2.600 0Z')]];GL.stone=[['#9c968a',1,P_('M-6 10C-7 0-5-9 0-10C5-9 7 0 6 10Z')],[0,.8,P_('M-3-3H3M-3 0H3M-3 3H2')]];
 /* ───────── рисуем ───────── */
 function draw(){const cv=$('mapc'),cr=!!inCrypt(),dp=Math.min(2,Math.max(1,devicePixelRatio||1)),w=cv.clientWidth,h_=cv.clientHeight;if(!w||!h_||mode!=='bag'&&mode!=='pause')return;const key=[REG,cr,LY.s,cr?DUN.s.boss+PROP.filter(p=>p.k==='wall').length+DG.gates?.map(e=>e.open).join('')+DG.sar?.filter(q=>q.op).length+(DG.fA?.sv?1:0)+(DG.fB?.sv?1:0):PROG[2].dry+','+WRG().cut.size].join();if(!MB||MB.key!==key){MB=cr?buildD():build();MB.key=key}const b=MB;
   if(VW.k!==key){VW.k=key;VW.z=0;VW.x=(b.b[0]+b.b[2])/2;VW.y=(b.b[1]+b.b[3])/2;VW.sel=null}hold(b,w,h_);
@@ -5540,7 +5540,7 @@ UI.aim=dt=>{const v=mode==='play'&&!TOUCH&&!lastTouch&&on&&I.mouse&&h.st!=='dead
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.22-12251454',NAME='0.22';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.22.1-12251520',NAME='0.22.1';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
