@@ -6873,7 +6873,7 @@ armorCaps=function(c,J,at,ha){ac(c,J,at,ha);const one=(i,p,s)=>{if(!i)return;con
   one(EQ.c,at(J[C],6.2,0,-.6),0);one(EQ.e,at(J[P],3,5,.6),2)}}
 
 </script><script>
-/* Пасхалка: больше трёх пинков подряд, когда рядом никого. Топор хорош не только в драке. Рифф свой. */
+/* Пасхалка: пять пинков подряд, когда рядом никого. Топор хорош не только в драке. Рифф свой. */
 'use strict';
 const RK_={n:0,l:-9,b:null,src:null};
 {const BPM=126,Q8=60/BPM/2,BARS=6;
@@ -6894,7 +6894,7 @@ function rockOn(){const C=SND.ctx;h.rock={t:0,x0:h.x,d:Math.cos(h.a)<0?-1:1,f:0}
 function rockOff(){const q=h.rock;if(!q)return;h.rock=null;h.z=0;const C=SND.ctx,s=RK_.src;RK_.src=null;if(s&&q.t<LEN+1.6)try{s[1].gain.setTargetAtTime(0,C.currentTime,.05);s[0].stop(C.currentTime+.3)}catch{}
   if(q.t>LEN*.5&&mode==='play'){const N=FOLK.filter(n=>!n.in&&n.st!=='down'&&Math.hypot(n.x-h.x,n.y-h.y)<190);if(N.length&&!zoneOf(h)){const n=N[R()*N.length|0],L=['Ишь, разошёлся покойничек.','Это что за бесовщина?.. Ещё давай!','Молоко скиснет от такого.','Топором-то! Топором!'];speak(n,n.role==='kid'?'Ещё! Ещё!':L[(RK_.i=(RK_.i??-1)+1)%L.length])}else{hush();tell(WLD.ang?['Ворон на суку покачал головой.','Где-то в лесу похлопали.','Топор ещё гудит.'][R()*3|0]:'Руки помнят. Откуда, не спрашивай.')}WLD.ang=1;save()}}
 const sa=startAtk,sh=stepHero,hp0=heroPose,sr=setupRegion,hu=hurtHero;
-startAtk=function(n){if(n==='ki'&&!h.mt&&!h.car){RK_.n=time-RK_.l<1.15?RK_.n+1:1;RK_.l=time;if(RK_.n===2&&alone())setTimeout(bufR,60);if(RK_.n>3&&alone()&&!h.dv&&!h.bt&&!h.fm&&!CINE){RK_.n=0;rockOn();return}}sa(n)};
+startAtk=function(n){if(n==='ki'&&!h.mt&&!h.car){RK_.n=time-RK_.l<1.15?RK_.n+1:1;RK_.l=time;if(RK_.n===3&&alone())setTimeout(bufR,60);if(RK_.n>4&&alone()&&!h.dv&&!h.bt&&!h.fm&&!CINE){RK_.n=0;rockOn();return}}sa(n)};
 hurtHero=function(...a){if(h.rock)rockOff();return hu(...a)};
 setupRegion=function(){if(h)rockOff();sr()};
 stepHero=function(dt){const q=h.rock;if(!q){sh(dt);return}q.t+=dt;const P=I.press;
@@ -6961,7 +6961,7 @@ if(/^http/.test(location.protocol)||location.protocol==='file:'){let on=0;const 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.35-12252352',NAME='0.35';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.35.1-12252358',NAME='0.35.1';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
