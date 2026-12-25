@@ -5800,8 +5800,8 @@ settleTown=function(T,arrive){st(T,arrive);if(REG||T.k!=='v')return;const c=node
   const p=freeSpot(c.x+40,c.y+44,50),o=person('folk',p[0],p[1],T,{w:false,beard:true,hair:'hairG',hat:.9,dress:'dr5',who:'old',k:.9});o.door=T.doors[1];const q=freeSpot(c.x-90,c.y+50,60),v=person('folk',q[0],q[1],T,{w:true,dress:'dr4',hat:.7,who:'wid'});v.door=T.doors[2]};
 planFolk=function(n){if(n.who==='wife'){if(night()&&n.door)goTo(n,n.door.x+7,n.door.y+8,'in',0);else goTo(n,n.home[0],n.home[1],'idle',12);return}pf(n)};
 const old=n=>{if(!WLD.pg&&!WLD.gy){n.e1=(n.e1||0)+1;if(n.e1===1)return OLD1;WLD.pg=1;save();setTimeout(newPage,600);return OLD2}if(WLD.gy&&!WLD.nr){WLD.nr=1;save();n.e4=1;setTimeout(newPage,600);return OLD3}if(n.e4||WLD.nr&&!WLD.rk){n.e4=0;return OLD4}return WLD.gy?'Сиди, сиди. Место не куплено.':'Днём сходи. Вечером там людно.'};
-speak=function(n,t){if(!t&&n?.who&&!zoneOf(h)&&Math.hypot(n.x-h.x,n.y-h.y)<100){if(n.who==='wife'){if(!WLD.wm){WLD.wm=1;t=WIFE1;setTimeout(()=>{if(n.door&&!n.in)goTo(n,n.door.x+7,n.door.y+8,'in',0)},2600);setTimeout(newPage,900);save()}else{const L=WIFL();n.li=((n.li??-1)+1)%L.length;t=L[n.li]}}
-    else if(n.who==='old')t=old(n);else{const L=WIDL();if(!L){WLD.wc=1;WLD.wb=1;t='В первом ряду, значит. Он всегда вперёд лез. Возьми, это его.';dropCoin(h.x+14,h.y+6,70);dropTro(h.x+6,h.y+10,1);save()}else{if(!WLD.wa){WLD.wa=1;save();setTimeout(newPage,900)}n.li=((n.li??-1)+1)%L.length;t=L[n.li]}}}else if(!t&&n?.who)return;sp(n,t);if(TALK&&n?.who)TALK.l+=1.4};
+speak=function(n,t){/* важное не перебивают */if(TALK?.key&&TALK.l>.5&&TALK.n!==n&&!n?.who)return;if(!t&&n?.who&&!zoneOf(h)&&Math.hypot(n.x-h.x,n.y-h.y)<100){if(n.who==='wife'){if(!WLD.wm){WLD.wm=1;t=WIFE1;setTimeout(()=>{if(n.door&&!n.in)goTo(n,n.door.x+7,n.door.y+8,'in',0)},2600);setTimeout(newPage,900);save()}else{const L=WIFL();n.li=((n.li??-1)+1)%L.length;t=L[n.li]}}
+    else if(n.who==='old')t=old(n);else{const L=WIDL();if(!L){WLD.wc=1;WLD.wb=1;t='В первом ряду, значит. Он всегда вперёд лез. Возьми, это его.';dropCoin(h.x+14,h.y+6,70);dropTro(h.x+6,h.y+10,1);save()}else{if(!WLD.wa){WLD.wa=1;save();setTimeout(newPage,900)}n.li=((n.li??-1)+1)%L.length;t=L[n.li]}}}else if(!t&&n?.who)return;sp(n,t);if(TALK&&n?.who){TALK.l+=1.4;TALK.key=1}};
 /* старик сам выходит навстречу, когда ему есть что сказать */
 stepLife=function(dt){ts(dt);if((SG.t-=dt)<=0){SG.t=.5;tickSaga()}};
 findAct=function(){const a=fa();if(a&&!/^(Сесть в седло|Поднять)/.test(a.t)||h.car||h.mt||zoneOf(h)||h.fm)return a;if(FOX&&REG===1&&WLD.wa&&!WLD.wb&&Math.hypot(FOX.x-h.x,FOX.y+8-h.y*KY)<26&&calm())return{t:'Снять лисью шапку',f:()=>{WLD.wb=1;SND.ice(0);hush();tell('Примёрзла. Голова под ней чуть повернулась.');save();setTimeout(newPage,1200);const T0=T;T=S;sc2([[-2.6,42,2.6,42,3.4,3.4,'snow',3]],FOX.x,FOX.y);T=T0;pTile(FOX.x-20,FOX.y-60,FOX.x+20,FOX.y+8)}};
@@ -5817,7 +5817,7 @@ function tickSaga(){if(zoneOf(h)||h.st==='dead')return;const g=goal();if(g.id!==
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.27.3-12251813',NAME='0.27.3';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.27.4-12251815',NAME='0.27.4';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
