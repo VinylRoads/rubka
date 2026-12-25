@@ -5866,9 +5866,10 @@ drawCamp=function(){dc();if(cfT==='f'&&WLD.ka&&!WLD.kw){const L=$('crf');L.inser
 burnIt=function(k){if(k!=='wh')return bi(k);if(!WOODN||WLD.kw)return;WOODN--;WLD.kw=1;SND.cut(0);SND.wood(0);cfMsg='Нож сам знал, где резать.';save();drawCamp()}}
 
 /* ───────── письмо на весь экран ───────── */
-function openMail(i){LTI=i;pressA(0);h.vx=h.vy=0;I.key={};mode='read';ACT=null;$('act').hidden=true;const e=$('let');e.hidden=false;SND.latch(0);showLtr()}
-function showLtr(){const q=LTR[LTI],L=LTI===LTR.length-1,p=$('ltp');p.className='ltp'+(q.o?' off':'')+(q.k?' kid':'')+(L?' last':'');p.style.setProperty('--a',q.r+'deg');p.style.animation='none';void p.offsetWidth;p.style.animation='';p.innerHTML=`<p>${q.t}</p>${q.s?`<i>${q.s}</i>`:''}${q.p?`<em>${q.p}</em>`:''}`;$('ltn').textContent=L?'Убрать':'Дальше'}
-function nextLtr(){if(LTI<LTR.length-1){LTI++;SND.cut(0);showLtr();return}$('let').hidden=true;mode='play';last=0;if(!WLD.lt){WLD.lt=1;save();hush();tell('В левом кармане засохшая горбушка. Конь её и искал.');setTimeout(newPage,2500)}}
+let LTA=LTR,LTE=null;
+function openMail(i,A,end){LTA=A||LTR;LTE=end||null;LTI=i;pressA(0);h.vx=h.vy=0;I.key={};mode='read';ACT=null;$('act').hidden=true;const e=$('let');e.hidden=false;SND.latch(0);showLtr()}
+function showLtr(){const q=LTA[LTI],L=LTI===LTA.length-1,p=$('ltp');p.className='ltp'+(q.o?' off':'')+(q.k?' kid':'')+(L?' last':'');p.style.setProperty('--a',q.r+'deg');p.style.animation='none';void p.offsetWidth;p.style.animation='';p.innerHTML=`<p>${q.t}</p>${q.s?`<i>${q.s}</i>`:''}${q.p?`<em>${q.p}</em>`:''}`;$('ltn').textContent=L?'Убрать':'Дальше'}
+function nextLtr(){if(LTI<LTA.length-1){LTI++;SND.cut(0);showLtr();return}$('let').hidden=true;mode='play';last=0;if(LTA!==LTR){LTE&&LTE();return}if(!WLD.lt){WLD.lt=1;save();hush();tell('В левом кармане засохшая горбушка. Конь её и искал.');setTimeout(newPage,2500)}}
 {const e=document.createElement('div');e.className='ov';e.id='let';e.hidden=true;e.innerHTML='<div class="ltw"><div id="ltp" class="ltp"></div><button class="bt go" id="ltn">Дальше</button></div>';$('shop').after(e);tap(e,b=>{if(b.id==='ltn')nextLtr()});tap($('pg_z'),b=>{if(b.id==='relt'){closeBag();openMail(0)}});
 addEventListener('keydown',ev=>{if(mode==='read'&&['KeyE','Enter','Space','Escape'].includes(ev.code)&&!ev.repeat){ev.preventDefault();ev.stopImmediatePropagation();nextLtr()}},true)}
 
@@ -5894,6 +5895,7 @@ stepTown=function(dt){AMB=1;try{st(dt)}finally{AMB=0}};
 
 /* ───────── кто что говорит ───────── */
 function mine(n){if(REG||!n.npc||zoneOf(h)||Math.hypot(n.x-h.x,n.y-h.y)>100)return;const say_=t=>{n.lin=1;return t};
+  if(n.who==='wife'&&WLD.sr&&WLD.nm&&!WLD.wl){WLD.wl=1;save();setTimeout(newPage,7000);return say_('Лампу видел, значит. Каждый вечер ставила. Думала, увидишь и дойдёшь.')}
   if(n.who==='wife'&&WLD.wm&&!(WLD.lt&&!WLD.nm)&&WLD.dog.t&&!WLD.wd&&DOG&&Math.hypot(DOG.x-n.x,DOG.y-n.y)<170){WLD.wd=1;save();DOG.sit=9;return say_('Нашёлся. С осени дома не был.')}
   if(n.who==='old'){if(oldBusy()||n.e4)return;if(n.wat){const L=WLD.nm?['Тут вы и познакомились. Она ведро упустила, ты в сапогах полез.','Большую щуку отпускай. Она здесь старше меня.','Сиди. Мне не мешаешь.']:['Садись, раз пришёл. Место твоё.','Большую щуку отпускай. Она здесь старше меня.','По утрам за водой барабан чудится. Далеко.'];if(!WLD.rd)return'Удочка вон стоит. Осенью хозяин оставил. Я не трогаю.';n.li=((n.li??-1)+1)%L.length;return L[n.li]}
     if(!WLD.rd&&!WLD.ro){WLD.ro=1;return say_('На мостках удочка стоит с осени. Бери, не чужая.')}return}
@@ -5932,10 +5934,55 @@ luteTick=function(dt){const w=REG?null:whoF('wife'),f=CF,on=w&&f&&HOM&&Math.hypo
 function first(){if(LUT.n>=5&&!WLD.lp){WLD.lp=1;cfMsg='Пальцы помнят, а откуда, не знаю.';$('cs').textContent=cfMsg}}
 pages=function(){const A=pg();if(WLD.dog.t)A.push('У пустой могилы лежал пёс. Когти стёрты. На меня не лает.');if(WLD.rd)A.push('Удочка у воды стояла с осени. Рукоять стёрта под мою ладонь.');if(WLD.lu)A.push('В крайнем доме висела лютня. Одна струна новая.');return A}}
 
+</script><script>
+/* Небо: книга Звездочёта, тридцать шесть упавших звёзд и лампа на её пороге. */
+'use strict';
+let BOOK=null,STARS=null;
+const SKB=[
+ {t:'Осень, ночь первая. На перевале тридцать шесть костров. Над ними тридцать шесть звёзд. Сошлось.',s:'',r:-.8,o:1},
+ {t:'Ночь третья. К кострам приходил высокий, худой. Говорил со старшим. Обещал, что никто из них не умрёт. Старший пожал ему руку за всех.',s:'',r:.6,o:1},
+ {t:'Считали по головам. Один в это время стоял у фонаря. Его не посчитали.',s:'',r:-.4,o:1},
+ {t:'К утру упали все. Тридцать пять пустые, огонь из них вынули раньше и унесли в бор. Последняя упала сама и просто остыла.',s:'',r:.9,o:1},
+ {t:'Зима. Последняя опять горит. Огонь не мой. Кто-то носит его снизу, из деревни, где на крайнем пороге третий месяц не гасят лампу.',s:'',r:-.6,o:1}];
+const skI=b=>SITE_DEF[3].findIndex(s=>s.boss===b),skDead=b=>!!(PROG[3].sites[skI(b)]||REG===3&&SITES[skI(b)]?.st===2);
+SAY.kfolk.push('Он книгу вёл, пока человеком был. Каждую звезду по имени.','Тот, с фонарём, огонёк снизу носит. Донесёт, поставит и назад. Кому, не говорит.');
+{const f0=flushDung,fa=findAct,gl=goal,pg=pages,dp=drawPlaces,pl=placeLight;
+const land=(x,y)=>DPW[(y|0)*WW+(x|0)]===0;
+flushDung=function(){f0();BOOK=STARS=null;if(REG!==3)return;const g=rngOf(LY.s+6421),O=LY.k.by.o,B=LY.k.by.b,T0=T;T=S;
+  /* книга на каменной подставке у приборов */
+  let p=null;for(let i=0;i<900&&!p;i++){const a=g()*TAU,l=70+g()*70,x=O.x+Math.cos(a)*l|0,y=O.y+8+Math.sin(a)*l*.6|0;if([[0,0],[-16,0],[16,0],[0,12],[0,22]].every(([u,v])=>land(x+u,y+v)&&!obs(x+u,y+v).some(o=>Math.hypot(o.x-x-u,o.y-y-v)<o.r+11))&&!FIRES.some(f=>Math.hypot(f.x-x,f.y-y)<46)&&!PROP0.some(q=>Math.hypot(q.x-x,q.y-y)<22))p=[x,y]}if(!p)p=[O.x+90,O.y+40];
+  {const[x,y]=p;sc2([[-5,1,5,1,3,3,'slateD'],[0,2,0,14,3.4,3,'slate'],[-6,15,6,15,2.6,2.6,'slate',2],[-6,18.4,-1,17.4,2.2,1.7,'linen',4],[6,18.4,1,17.4,2.2,1.7,'linen',4],[-8,16.8,8,16.8,1.1,1.1,'leatherD',3],[0,17.4,0,13,.6,.5,'rag',7]],x,y);ob(x,y-1,6);occDisc(S,x,y-1,6,2,18);BOOK={x,y}}
+  /* звёзды лежат тем же строем: четыре ряда по девять */
+  let b=null,bv=1e9;for(let i=0;i<500;i++){const x=B.x+(g()-.5)*230|0,y=B.y+(g()-.5)*150|0;let v=Math.hypot(x-B.x,y-B.y)*.004;for(let j=0;j<4;j++)for(let k=0;k<9;k++){const X=x-88+k*22,Y=y-24+j*16;if(!land(X,Y)||!land(X,Y+7))v+=60;if(S.nrm[((Y|0)*WW+(X|0))*4+2]>0)v+=1;if(obs(X,Y).some(o=>Math.hypot(o.x-X,o.y-Y)<o.r+7))v+=j===3&&k===5?80:2.5}if(v<bv){bv=v;b=[x,y]}}
+  {const[x,y]=b,L=[];for(let j=0;j<4;j++)for(let k=0;k<9;k++){const X=x-88+k*22+((g()-.5)*4|0),Y=y-24+j*16+((g()-.5)*3|0),me=j===3&&k===5;if(!land(X,Y))continue;for(let v=-6;v<=6;v++)for(let u=-10;u<=10;u++){const d=Math.hypot(u/10,v/6);if(d<1&&land(X+u,Y+v))tint(X+u,Y+v,d>.72?74:16,d>.72?70:15,d>.72?84:22,(1.15-d)*.85,.1)}
+      if(me){L.me={x:X,y:Y};continue}const q=(g()-.5)*2;sc2([[-1.6,2,1.6+q,2.6,3.2,2.8,'slateD'],[q,3.6,q*1.4,5.4,2.2,1.4,'slate']],X,Y,Y+2);L.push([X,Y])}
+    STARS={x,y,L,me:L.me||{x:x+22,y:y+24}}}T=T0};
+const near=(p,r)=>p&&Math.hypot(p.x-h.x,p.y/KY-h.y)<r;
+findAct=function(){const a=fa();if(REG!==3||h.mt||h.car||h.fm||h.fish||zoneOf(h)||!calm())return a;if(a&&!/^(Сесть в|Поднять|Погладить)/.test(a.t)&&!(STARS&&!WLD.sr&&near(STARS.me,15))&&!near({x:BOOK.x,y:BOOK.y+8},15))return a;
+  if(near(BOOK&&{x:BOOK.x,y:BOOK.y+8},26))return{t:WLD.bk?'Перечитать книгу':'Открыть книгу',f:()=>{hush();openMail(0,SKB,()=>{if(WLD.bk)return;WLD.bk=1;save();hush();tell('Писал он ровно. На последней странице чернила ещё пахнут.');setTimeout(newPage,2500)})}};
+  if(STARS&&!WLD.sr&&near(STARS.me,20))return{t:'Коснуться звезды',f:touch};
+  if(STARS&&!WLD.pu&&STARS.L.some(q=>Math.hypot(q[0]-h.x,q[1]/KY-h.y)<11))return{t:'Коснуться камня',f:()=>{WLD.pu=1;hush();SND.thud(.2,0);tell('Холодный. Внутри пусто, как в ореховой скорлупе.');save()}};return a};
+/* что она помнит, помнит и огонь */
+function touch(){WLD.sr=1;h.vx=h.vy=0;I.key={};pressA(0);const f=$('fade'),L=['Вечер. Крайний дом. Она ставит лампу на порог.','Говорит в темноту: иди на свет, я не лягу.','И так каждый вечер.'];mode='fade';f.textContent=L[0];f.style.opacity=1;SND.toll(.6,0);L.slice(1).forEach((t,i)=>setTimeout(()=>{f.textContent=t},3300*(i+1)));
+  setTimeout(()=>{mode='play';last=0;save();f.style.opacity=0;setTimeout(()=>f.textContent='',500);h.hp=ST.hpm;hush();tell('Звезда легла в ладонь и не погасла.');setTimeout(newPage,5000)},9900)}
+const lampOn=()=>!REG&&HOM&&vFree()&&!zoneOf(h),lx=()=>HOM.x-7,ly=()=>HOM.y+5;
+drawPlaces=function(vis){dp(vis);if(lampOn()&&vis(lx(),ly(),30)){const x=lx(),y=ly()/KY,b=.85+.15*Math.sin(time*7);sculpt([[x-2,y,1,x+2,y,1,1.8,1.8,'iron'],[x,y,3.4,x,y,6,2.2,1.9,'lamp',b],[x-1,y,8,x+1,y,8,2,1.4,'iron'],[x-2,y,10,x+2,y,10,.6,.6,'iron']],Math.round(ly())+3)}
+  if(REG!==3||!STARS||WLD.sr||zoneOf(h))return;const q=STARS.me,x=q.x,y=q.y/KY;if(!vis(x,q.y,40))return;const d=Math.hypot(h.x-x,h.y-y),k=.6+.4*Math.pow(.5+.5*Math.sin(time*(d<120?3.4:1.7)),2);sculpt([[x-1.4,y,2.4,x+1.4,y,2.8,3.1,2.8,'starM',k],[x,y,4.4,x+.4,y,6,2,1.2,'starM',1]],q.y+3);
+  for(let i=0;i<4;i++){const a=i*PI/2;for(let u=4;u<11;u++)px(x+Math.cos(a)*u,y,5+Math.sin(a)*u*.8,[255,232,170],(1-u/11)*k,(1-u/11)*k,q.y+4)}if(R()<.05)PT.push({k:4,x:x+(R()-.5)*8,y,z:6,vx:0,vy:0,vz:12+R()*12,l:1,s:1})};
+placeLight=function(all){pl(all);const see=(x,y)=>Math.abs(x-cam[0])<vw*.62+90&&Math.abs(y-cam[1])<vh*.6+90;if(lampOn()&&see(lx(),ly())){const f=flick(31);all.splice(1,0,[lx(),ly()+5,9,1.7*f,1.02*f,.44*f,120])}
+  if(REG===3&&STARS&&!WLD.sr&&!zoneOf(h)&&see(STARS.me.x,STARS.me.y)){const k=.8+.2*Math.sin(time*1.7);all.splice(1,0,[STARS.me.x,STARS.me.y+6,12,1.5*k,1.25*k,.75*k,130])}};
+goal=function(){const g=gl();if(g.id!=='k')return g;const S_=b=>{const s=SITE_DEF[3][skI(b)];return{x:s.x,y:s.y}};
+  if(!WLD.bk&&!WLD.sr)return skDead('as')?{...g,s:'Звездочёт вёл книгу. Она осталась у него, среди приборов.',at:()=>BOOK}:{...g,s:'Старик насчитал тридцать шесть. Все упали за перевалом. Там их кто-то считает.',at:()=>S_('as')};
+  if(!WLD.sr)return{id:'l',r:3,q:'Кто носит огонь?',s:'Одна звезда горит чужим огнём. Его приносил тот, с фонарём.',at:()=>skDead('fn')&&STARS?STARS.me:S_('fn')};
+  if(!WLD.wl)return{id:'d',r:0,q:'Кто не гасит лампу?',s:'Крайний дом, порог. Она говорила в темноту.',at:()=>HOM||LYR0().by.v};
+  return{id:'e',r:4,q:'Где остальные огни?',s:'Из тридцати пяти звёзд вынули огонь и унесли в бор. Тот, высокий, обещал, что никто не умрёт.',at:()=>null}};
+pages=function(){const A=pg();if(WLD.bk)A.push('Книга Звездочёта. К войску приходил высокий, худой. Обещал, что никто не умрёт. Старший согласился за всех.','Меня не посчитали. Я стоял у фонаря.');if(WLD.sr)A.push('Моя звезда у меня. Огонь в ней не мой.');if(WLD.wl)A.push('Лампу на пороге она не гасила с осени. На неё я и шёл.');return A};
+}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.29-12251950',NAME='0.29';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.30-12252001',NAME='0.30';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
