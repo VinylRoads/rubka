@@ -175,6 +175,11 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 @media(max-width:400px){#w:not(.land) #nav button{font-size:16px;padding:0 5px 3px}#w:not(.land) .eqw #bst dt{font-size:12px}#w:not(.land) #bst dd{font-size:14px}}
 @media(max-width:460px){#w:not(.land) .two .bt{font-size:17px;padding:4px 4px 6px}}
 @media(max-height:350px),(max-width:350px){.land #camp .cp{width:58%;padding:8px 12px 10px;gap:4px}.land #camp h2{font-size:28px;padding:.5em 0 0}.land #cs{font-size:14.5px;line-height:1.15;min-height:0}.land .two .bt{min-height:42px;font-size:16px}.land #cftabs button{font-size:18px}.land .pot{grid-template-columns:repeat(3,44px) minmax(0,1fr)}.land .pot>i,.land .pot>button:not(.bt){width:44px;height:44px}.land .pot canvas{width:34px;height:34px}.land .pot .bt{font-size:16px;min-height:0;padding:2px 6px 4px}.land #bst dt{font-size:11.5px}.land #bst dd{font-size:13px}.land .tr em{font-size:14px}.land .tr small{white-space:nowrap}}
+/* письмо */
+#let{background:radial-gradient(ellipse at center,#0a0708d8,#030203f6)}.ltw{display:grid;gap:14px;justify-items:center;width:min(620px,92%);max-height:100%}#ltn{min-width:190px}
+.ltp{width:100%;padding:34px 44px 30px;transform:rotate(var(--a));color:#2c1a10;background:radial-gradient(circle at 82% 18%,#6b43201f 0 26px,#6b432038 27px 29px,#0000 30px),radial-gradient(ellipse at 12% 92%,#4a2a1055,#0000 38%),linear-gradient(97deg,#0000 49.6%,#5a381840 50%,#0000 50.6%),linear-gradient(3deg,#0000 48.8%,#5a381833 49.3%,#fff3d022 49.8%,#0000 50.4%),radial-gradient(ellipse at 50% 40%,#e2cda0,#cdb27c 70%,#a98952);clip-path:polygon(0 2%,7% 0,21% 1.4%,40% 0,62% 1%,83% 0,100% 1.6%,99.2% 24%,100% 48%,98.8% 71%,100% 98%,86% 100%,64% 98.6%,45% 100%,22% 98.8%,5% 100%,.8% 82%,0 57%,1% 31%);animation:ltin .5s both}@keyframes ltin{0%{opacity:0;transform:rotate(calc(var(--a) - 2.4deg)) translateY(18px)}}
+.ltp p{font:italic 500 25px/1.44 Piazzolla,Georgia,serif}.ltp i{display:block;text-align:right;font:italic 500 21px/1.2 Piazzolla,Georgia,serif;margin-top:12px;opacity:.8}.ltp.kid p{font-size:29px;letter-spacing:.035em;word-spacing:.12em;line-height:1.5}.ltp.off p{font-style:normal;font-size:23px;letter-spacing:.01em}.ltp em{display:block;margin-top:22px;padding-top:12px;border-top:1px dashed #2c1a1055;font:italic 700 26px/1.35 Piazzolla,Georgia,serif;color:#100b0a;transform:rotate(-1.4deg);filter:blur(.25px)}.ltp.last em{opacity:0;animation:ltem 1.6s 1.7s forwards}@keyframes ltem{to{opacity:1}}#relt{margin-top:14px;font-size:18px;padding:6px 16px 8px}
+@media (max-height:460px),(max-width:460px){.ltp{padding:20px 30px 18px}.ltp p{font-size:19px;line-height:1.36}.ltp.kid p{font-size:21px}.ltp.off p{font-size:18px}.ltp i{font-size:16px;margin-top:6px}.ltp em{font-size:19px;margin-top:10px;padding-top:7px}.ltw{gap:8px}}
 /* записи */
 #pg_z{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}#szl{padding:18px 26px}#szl h3{padding-bottom:6px;border-bottom:2px solid #7a552f88;margin-bottom:8px}#szl p{font:italic 500 19px/1.36 Piazzolla,Georgia,serif;color:var(--pen);padding:5px 0}#szr{padding:20px 20px}#szr p{font-size:18px;line-height:1.32;color:#ead9b4;padding:3px 0}#szr .d{margin-top:18px}
 #now{padding:0 4px 9px;margin-bottom:6px;border-bottom:1px solid #be9448;display:grid;gap:3px}#now b{font:400 21px/1.1 'Gotika',Piazzolla,serif;color:#f4c165}#now span{font-size:16px;line-height:1.22;color:#ead9b4}.td{grid-template-rows:auto auto minmax(0,1fr)!important}
@@ -5814,10 +5819,50 @@ function newPage(){if(mode!=='play')return;const n=pages().length+deeds().length
 function tickSaga(){if(zoneOf(h)||h.st==='dead')return;const g=goal();if(g.id!==SG.g){const first=!SG.g;SG.g=g.id;if(!first||g.id!=='v'){const n=leadLamps({x:h.x,y:h.y*KY});if(n&&!first){SND.toll(.5,0);setTimeout(()=>{if(mode==='play')toast('На дороге загорелись фонари','#f0cf7a')},900)}}}
   newPage();if(REG||!vFree()||mob().length||h.mt&&h.rs>40)return;const n=FOLK.find(n=>n.who==='old');if(!n||n.in||n.st==='down')return;const want=!WLD.pg&&!WLD.gy||WLD.gy&&!WLD.nr;if(!want)return;const d=Math.hypot(n.x-h.x,n.y-h.y);if(d<52){n.act='idle';n.at=4;n.to=null;n.a=Math.atan2(h.y-n.y,h.x-n.x);if((SG.cd-=.5)<=0&&(!TALK||TALK.l<.6)){SG.cd=6;speak(n)}}else if(d<620&&!(n.scare>0)){goTo(n,h.x+(n.x>h.x?26:-26),h.y*KY+4,'idle',3);n.run=d>150?1:0;SG.cd=Math.min(SG.cd,.5)}}
 
+</script><script>
+/* Город: почтовый сундук, письма войска, её дверь. И свистулька, которую ты обещал. */
+'use strict';
+let MAIL=null,LTI=0;
+const LTR=[
+ {t:'Хвост твой держится, не оторвался. Рыжий, за версту видно, сотник ругается. Дрова сама не руби, дождись.',s:'Твой, сама знаешь кто',r:-1.1},
+ {t:'Матушка, барабан тяжелее меня. Зато меня все слышат. Мёду пришли, если остался. А если не остался, просто напиши.',s:'',r:.8,k:1},
+ {t:'Тут так тихо, что слышно, как снег ложится. Вторую ночь всем снится одно и то же. Утром никто не говорит что.',s:'',r:-.5},
+ {t:'Выдано сухарей на тридцать шесть душ. Принято на тридцать пять. Один отправлен домой.',s:'Писарь',r:0,o:1},
+ {t:'Варваре, крайний дом. Тихон ваш ночью вышел к фонарю, один, без приказа. Утром нашли его у самого спуска. Лицом к дому.',s:'Писарь',r:.7,o:1,p:'Не везите мне это больше. Дверь я не запираю.'}];
+const boI=()=>SITE_DEF[2].findIndex(s=>s.boss==='bo'),boDead=()=>!!(PROG[2].sites[boI()]||REG===2&&SITES[boI()]?.st===2);
+{const f0=flushDung,fa=findAct,gl=goal,pg=pages,dd=deeds,sp=speak,ts=stepLife,dz=drawSaga,dc=drawCamp,bi=burnIt;
+flushDung=function(){f0();MAIL=null;if(REG!==2)return;const s=SITE_DEF[2][boI()],g=rngOf(LY.s+8123);let p=null;for(let i=0;i<1400&&!p;i++){const a=g()*TAU,l=90+g()*(i<500?90:200),x=s.x+Math.cos(a)*l|0,y=s.y+Math.sin(a)*l*.62|0;if([[0,0],[-18,0],[18,0],[0,12],[0,-10],[0,24]].some(([u,v])=>deepC(x+u,y+v)||obs(x+u,y+v).some(o=>Math.hypot(o.x-x-u,o.y-y-v)<o.r+15))||FIRES.some(f=>Math.hypot(f.x-x,f.y-y)<50)||PROP0.some(q=>Math.hypot(q.x-x,q.y-y)<26))continue;p=[x,y]}if(!p)p=[s.x+90,s.y+30];const[x,y]=p,T0=T;T=S;
+  {const B=[];/* короб из досок, скруглённая крышка, полосы и якорь на передней стенке */for(let k=0;k<4;k++)B.push([-13,2.4+k*2.6,13,2.4+k*2.6,1.7,1.7,k%2?'wood':'woodD',7]);for(let k=0;k<5;k++)B.push([-13,11.6+Math.sin(k*.78)*4.4,13,11.6+Math.sin(k*.78)*4.4,1.9,1.9,k%2?'woodD':'wood',6-k*3]);for(const u of[-9,9]){B.push([u,1,u,11,1.1,1.1,'iron',8.6],[u,11,u,16.4,1.1,1.1,'iron',6.4],[u,16.4,u,16,1.1,1.1,'iron',-2])}B.push([0,4,0,11,.9,.9,'brass',9.4],[-3.4,6.4,0,3.6,.9,.7,'brass',9.4],[3.4,6.4,0,3.6,.9,.7,'brass',9.4],[-1.8,10,1.8,10,.8,.8,'brass',9.4]);sc2(B,x,y)}ob(x-7,y-1,8);ob(x+7,y-1,8);occDisc(S,x,y-2,14,4,16);T=T0;MAIL={x,y}};
+findAct=function(){const a=fa();if(a&&!/^(Сесть в|Поднять)/.test(a.t)||h.mt||h.car||zoneOf(h)||h.fm||!MAIL)return a;if(Math.hypot(MAIL.x-h.x,MAIL.y+8-h.y*KY)<26&&calm())return{t:boDead()?'Открыть почтовый сундук':'Почтовый сундук',f:()=>{if(!boDead()){hush();SND.latch(0);tell('Заперт. Ключ у того, кто возил.');return}openMail(0)}};return a};
+goal=function(){const g=gl();if(g.id!=='c')return g;if(!WLD.lt)return boDead()?{...g,id:'cm',s:'У Боцмана был почтовый сундук. Он где-то рядом с его местом.',at:()=>MAIL}:{...g,at:()=>{const s=SITE_DEF[2][boI()];return{x:s.x,y:s.y}}};
+  if(!WLD.nm)return{id:'w',r:0,q:'Кто не запирает дверь?',s:'Письмо в крайний дом. Приписка не чернилами, сажей.',at:()=>HOM||LYR0().by.v};
+  if(!WLD.st)return{id:'s',r:0,q:'Почему я здесь?',s:'Она назвала меня по имени, и я не ушёл. Старик должен об этом узнать.',at:()=>LYR0().by.v};
+  return{id:'k',r:3,q:'Куда упали звёзды?',s:'Старик насчитал тридцать шесть. Все упали за перевалом.',at:()=>null}};
+pages=function(){const A=pg();if(WLD.lt)A.push('Письма войска. Последнее вскрыто и отослано назад.','Нашли у самого спуска. Лицом к дому.','В левом кармане засохшая горбушка. Вот что искал конь.');if(WLD.nm)A.push('Тихон.');if(WLD.st)A.push('В ту ночь, когда всё случилось, упали звёзды. Тридцать шесть.');return A};
+deeds=function(){const A=dd();if(WLD.ka)A.push(WLD.kg?'Свистулька свистит на всю деревню.':WLD.kw?'Вырезал свистульку. Отдать ребёнку в деревне.':'Ребёнок ждёт свистульку. Вырезать бы у костра, из полена.');return A};
+drawSaga=function(){dz();if(WLD.lt)$('szr').insertAdjacentHTML('beforeend','<button class="bt" id="relt">Перечитать письма</button>')};
+/* она и старик */
+speak=function(n,t){if(!t&&n&&!zoneOf(h)&&Math.hypot(n.x-h.x,n.y-h.y)<100){
+  if(n.who==='wife'&&WLD.lt){if(!WLD.nm){WLD.nm=1;t='Плащ сними, зашью… Тихон.';save();SND.toll(.5,0);setTimeout(()=>{if(mode==='play'){hush();tell('Тебя давно так не звали.')}},3600);setTimeout(newPage,5200)}else{const L=['Ты ложись. Я посижу.','Не говори ничего. Потом.','Каждый вечер на две миски ставила. Привыкла.'];n.li=((n.li??-1)+1)%L.length;t=L[n.li]}}
+  else if(n.who==='old'&&WLD.nm&&!WLD.st){WLD.st=1;save();t='Назвала, значит… И ты не ушёл. Тогда слушай. В ту ночь звёзды падали, я считал: тридцать шесть. И все за перевал.';setTimeout(newPage,900)}
+  else if(n.role==='kid'&&WLD.kw&&!WLD.kg){WLD.kg=1;save();t='Она! Мам, она свистит! Я же говорил, он вспомнит!';for(let i=0;i<3;i++)setTimeout(()=>SND.whistle?.(0),500+i*420);dropTro(h.x+8,h.y+10,1);setTimeout(newPage,1200)}}
+  const k=t&&n&&(n.who||WLD.kg&&n.role==='kid');sp(n,t);if(k&&TALK&&TALK.n===n){TALK.key=1;TALK.l=Math.max(TALK.l,2.6+t.length*.07)}};
+let ot=0;stepLife=function(dt){ts(dt);if((ot-=dt)>0)return;ot=.5;if(REG||!WLD.nm||WLD.st||mob().length||zoneOf(h)||h.st==='dead')return;const n=FOLK.find(n=>n.who==='old');if(!n||n.in||n.st==='down')return;const d=Math.hypot(n.x-h.x,n.y-h.y);if(d<52){n.act='idle';n.at=4;n.to=null;n.a=Math.atan2(h.y-n.y,h.x-n.x);if((SG.cd-=.5)<=0&&(!TALK||TALK.l<.6)){SG.cd=6;speak(n)}}else if(d<620){goTo(n,h.x+(n.x>h.x?26:-26),h.y*KY+4,'idle',3);n.run=d>150?1:0}};
+/* свистулька из полена */
+drawCamp=function(){dc();if(cfT==='f'&&WLD.ka&&!WLD.kw){const L=$('crf');L.insertAdjacentHTML('beforeend',`<button class="rw" data-f="wh"${WOODN?'':' disabled'}><canvas data-i="whis"></canvas><span>Вырезать свистульку<small class="q">${WOODN?'нужно одно полено':'нет дров'}</small></span><b>1</b><i><canvas data-i="logs"></canvas></i></button>`);icons(L)}};
+burnIt=function(k){if(k!=='wh')return bi(k);if(!WOODN||WLD.kw)return;WOODN--;WLD.kw=1;SND.cut(0);SND.wood(0);cfMsg='Нож сам знал, где резать.';save();drawCamp()}}
+
+/* ───────── письмо на весь экран ───────── */
+function openMail(i){LTI=i;pressA(0);h.vx=h.vy=0;I.key={};mode='read';ACT=null;$('act').hidden=true;const e=$('let');e.hidden=false;SND.latch(0);showLtr()}
+function showLtr(){const q=LTR[LTI],L=LTI===LTR.length-1,p=$('ltp');p.className='ltp'+(q.o?' off':'')+(q.k?' kid':'')+(L?' last':'');p.style.setProperty('--a',q.r+'deg');p.style.animation='none';void p.offsetWidth;p.style.animation='';p.innerHTML=`<p>${q.t}</p>${q.s?`<i>${q.s}</i>`:''}${q.p?`<em>${q.p}</em>`:''}`;$('ltn').textContent=L?'Убрать':'Дальше'}
+function nextLtr(){if(LTI<LTR.length-1){LTI++;SND.cut(0);showLtr();return}$('let').hidden=true;mode='play';last=0;if(!WLD.lt){WLD.lt=1;save();hush();tell('В левом кармане засохшая горбушка. Конь её и искал.');setTimeout(newPage,2500)}}
+{const e=document.createElement('div');e.className='ov';e.id='let';e.hidden=true;e.innerHTML='<div class="ltw"><div id="ltp" class="ltp"></div><button class="bt go" id="ltn">Дальше</button></div>';$('shop').after(e);tap(e,b=>{if(b.id==='ltn')nextLtr()});tap($('pg_z'),b=>{if(b.id==='relt'){closeBag();openMail(0)}});
+addEventListener('keydown',ev=>{if(mode==='read'&&['KeyE','Enter','Space','Escape'].includes(ev.code)&&!ev.repeat){ev.preventDefault();ev.stopImmediatePropagation();nextLtr()}},true)}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.27.5-12251819',NAME='0.27.5';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.28-12251829',NAME='0.28';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
