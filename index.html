@@ -2252,7 +2252,9 @@ function fade(f){mode='fade';const q=$('fade');q.style.opacity=1;setTimeout(()=>
 function warp(x,ys){h.x=x;h.y=ys/KY;h.vx=h.vy=0;h.st='free';h.atk=null;h.hk=null;h.spin=0;heroPose();for(const s of h.ck)for(const q of s){q.p=[h.x-5,h.y,20];q.o=q.p.slice()}cam=[h.x,ys-14];TR=[];ACT=null}
 function enterCrypt(x,y){fade(()=>{for(const s of SITES)if(s.st===1){s.st=0;const e=s.e;Object.assign(e,{x:s.x,y:s.y/KY,st:'idle',hid:false,z:0,hk:null,hp:e.mh})}EN=EN.filter(e=>e.boss||e.wild);spawnQ=[];spawnCrypt();warp(x*16,FLD+y*16);flowField();SND.wood(0);if(saidC!==REG+1){saidC=REG+1;say(DUN_DEF[REG].name)}})}
 function leaveCrypt(p){fade(()=>{const s=DUN.s;if(s.st===1){s.st=0;Object.assign(s.e,{x:s.x,y:s.y/KY,st:'idle',hid:false,z:0,hk:null,hp:s.e.mh})}warp(p[0],p[1])})}
-const calm=()=>!EN.some(e=>!e.dead&&!e.sleep&&!(e.kind==='de')&&zoneOf(e)===zoneOf(h)&&(!e.boss||e.s.st===1)&&Math.hypot(e.x-h.x,e.y-h.y)<(e.wild?120:230));
+/* тихо вокруг: для рассказа */const hushed=()=>!EN.some(e=>!e.dead&&!e.sleep&&e.kind!=='de'&&zoneOf(e)===zoneOf(h)&&(!e.boss||e.s.st===1)&&Math.hypot(e.x-h.x,e.y-h.y)<(e.wild?120:230));
+/* мешает заняться делом только тот, кто уже на тебя идёт и близко. Дальний, занятой своим, испуганный и лежачий не в счёт */
+let hrtT=-9,lhp=100;const calm=()=>{if(h.hp<lhp-.4)hrtT=time;lhp=h.hp;if(time-hrtT<1.4&&time>=hrtT)return false;return!EN.some(e=>{if(e.dead||e.sleep||e.hid&&!e.boss||e.ally||e.pet||e.kind==='de'||zoneOf(e)!==zoneOf(h))return false;const d=Math.hypot(e.x-h.x,e.y-h.y);if(e.boss)return e.s.st===1&&d<330;if(e.fear>0||e.lost>0||e.held>0||e.frz>0||e.crawl)return false;if(e.st==='wind'||e.st==='strike'||e.st==='leap')return d<150&&!(e.tg&&!e.tg.dead);if(e.idle||e.wild&&!e.mad&&e.st!=='mad'&&e.st!=='chase')return d<34;return d<(K_HEAVY(e)?110:84)})};
 function findAct(){const ys=h.y*KY,nr=(x,y,r)=>Math.hypot(x-h.x,(y-ys)*1.4)<r;for(const p of PORTAL)if(nr(p.x,p.y,p.reg?46:24)&&(!p.boss||DUN.done))if(!p.reg||calm())return{t:p.t,f:()=>p.reg?travel(...p.reg):p.dun?enterCrypt(...p.to):leaveCrypt(p.out)};
   if(HOLE&&nr(HOLE.x,HOLE.y,20))return{t:'Спрыгнуть в лаз',f:()=>enterCrypt(...HOLX)};for(const p of PROP)if(p.k==='chest'&&!p.open&&nr(p.x,p.y*KY,24))return{t:'Открыть сундук',f:()=>openChest(p)};
   if(!inCrypt())for(const f of FIRES)if(nr(f.x,f.y,40)&&calm())return{t:'Сесть у костра',f:()=>openCamp(f)};return null}
@@ -5740,9 +5742,9 @@ function tell(t,who,l){SUBQ.push([t,who||'',l||2.6+t.length*.055,0,0])}
 /* ответ на твоё действие появляется сразу */
 const hush=()=>{SUBQ.length=0;if(subT>.1){subT=.01;subQ=null}subNow=1};
 const subBusy=()=>subT>0||SUBQ.length>0;
-function subFree(){return mode==='play'&&h.st!=='dead'&&!CINE&&performance.now()>SAYT&&!(TALK&&(TALK.key||Math.hypot(TALK.n.x-h.x,TALK.n.y-h.y)<200))&&calm()&&h.st!=='atk'&&h.st!=='chg'&&h.st!=='hurt'}
+function subFree(){return mode==='play'&&h.st!=='dead'&&!CINE&&performance.now()>SAYT&&!(TALK&&(TALK.key||Math.hypot(TALK.n.x-h.x,TALK.n.y-h.y)<200))&&hushed()&&h.st!=='atk'&&h.st!=='chg'&&h.st!=='hurt'}
 function stepSub(dt){if(!subEl){subEl=document.createElement('div');subEl.id='sub';$('act').parentNode.insertBefore(subEl,$('act'))}
-  if(subT>0){subT-=dt;/* началась драка: убрать, а недочитанное сказать потом */if(subQ&&subD-subT>.25&&!calm()){if(subT>subD*.4&&subQ[4]<2){subQ[4]++;SUBQ.unshift(subQ)}subT=0}if(subT<=0){subEl.className='';subQ=null;subT=-.9}return}
+  if(subT>0){subT-=dt;/* началась драка: убрать, а недочитанное сказать потом */if(subQ&&subD-subT>.25&&!hushed()){if(subT>subD*.4&&subQ[4]<2){subQ[4]++;SUBQ.unshift(subQ)}subT=0}if(subT<=0){subEl.className='';subQ=null;subT=-.9}return}
   if(subT<0){subT=Math.min(0,subT+dt);if(!subNow)return;subT=0}
   if(!SUBQ.length){subW=0;return}for(const q of SUBQ)q[3]+=dt;if(SUBQ[0][3]>60){SUBQ.shift();return}
   if(!subFree()){subW=0;return}if((subW+=dt)<.6&&!subNow)return;subNow=0;const q=subQ=SUBQ.shift();subEl.innerHTML=(q[1]?`<b>${q[1]}</b>`:'')+`<span>${q[0]}</span>`;void subEl.offsetWidth;subEl.className='on';subD=subT=q[2]}
@@ -6690,10 +6692,13 @@ setupRegion=function(){BITE=[];sr()};
 /* кнопка мяса: на телефоне рядом с большим пальцем левой руки */
 hudRpg=function(){hr_();const e=$('eat'),p=TOUCH?$('touch'):$('hud');if(e.parentNode!==p)TOUCH?p.append(e):$('hud').insertBefore(e,$('hrs'))}}
 
+/* огонь отгоняет: сел, и ближние расходятся */
+{const oc=openCamp;openCamp=function(f){for(const e of EN)if(!e.dead&&!e.boss&&!e.hid&&!K[e.kind].wild&&zoneOf(e)===zoneOf(h)&&Math.hypot(e.x-h.x,e.y-h.y)<300){if(e.idle)continue;e.fear=Math.max(e.fear||0,7);e.st=e.st==='rise'?e.st:'walk';e.cd=2}oc(f)}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.34-12252237',NAME='0.34';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.34.1-12252240',NAME='0.34.1';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
