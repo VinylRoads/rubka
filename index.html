@@ -210,7 +210,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 .t #act{left:auto;right:calc(var(--sr) + 14px);bottom:calc(var(--sb,0px) + 200px);transform:none;max-width:52vw}.t #act:active{transform:translateY(1px)}
 #start{place-items:stretch;background:#04060c;padding:0;overflow:hidden}
 #tart{position:absolute;inset:0 -7% 0 15%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 22%);mask-image:linear-gradient(90deg,#0000,#000 22%);background-size:cover;background-position:86% 42%;image-rendering:pixelated;filter:brightness(.8) saturate(.9)}
-#start:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#03050bf2 0%,#03050be8 20%,#03050b70 38%,#03050b00 56%),linear-gradient(#03050b88,#0000 26%,#0000 70%,#03050ba6)}
+#tsn{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}#start:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#03050bf2 0%,#03050be8 20%,#03050b70 38%,#03050b00 56%),linear-gradient(#03050b88,#0000 26%,#0000 70%,#03050ba6)}
 #start .st{position:relative;z-index:2;display:block;width:auto;max-width:none;height:100%;padding:max(14px,env(safe-area-inset-top)) var(--sr) max(14px,env(safe-area-inset-bottom)) calc(var(--sl) + 22px)}
 #start .l{position:absolute;left:calc(var(--sl) + 24px);top:50%;transform:translateY(-50%);width:min(420px,46%);gap:10px;justify-items:start}
 #start h1{font-size:clamp(40px,min(8vmax,17.5vh),104px);line-height:.98;white-space:nowrap;margin-bottom:4px}#start .l p{max-width:340px;color:#d5cfc0}#start .l .bt{min-width:230px}#start #hb{min-width:0;font-size:17px;opacity:.9}
@@ -7162,6 +7162,15 @@ const TART={35:'data:image/webp;base64,UklGRjS0AABXRUJQVlA4ICi0AACw5gGdASoHAiMBP
 {const full=()=>{try{return localStorage.getItem('rubka.all')==='1'}catch{return false}},st=$('start'),tb=document.createElement('i');tb.id='tart';st.prepend(tb);
 const setT=()=>{const f=full();tb.style.backgroundImage=`url(${TART[f?36:35]})`;st.querySelector('h1').innerHTML='Тридцать<br>'+(f?'шесть':'пять')+'&nbsp;душ'};setT();window.setTitle_=setT;
 const b=document.createElement('button');b.className='bt';b.id='hb';b.textContent='Управление';{const m=document.createElement('div');m.id='smb';m.append(b);st.querySelector('.l').append(m)}const p=st.querySelector('.pp');p.classList.add('off');b.addEventListener('click',()=>{p.classList.toggle('off');st.classList.toggle('hlp',!p.classList.contains('off'))});p.addEventListener('click',()=>{p.classList.add('off');st.classList.remove('hlp')})}
+/* на заставке идёт снег: три глубины, порывы ветра, позёмка, и фонарь дышит. Точка снега равна точке картинки */
+{const st=$('start'),tb=$('tart'),c=document.createElement('canvas');c.id='tsn';tb.after(c);const x=c.getContext('2d');let W=0,H=0,sc=1,ox=0,oy=0,F=[],G=[],t0=0,t=0,wind=.4;
+const rnd=Math.random,fit=()=>{const w=GW(),h=GH(),L=w>h,bw=L?w*.92:w,bl=L?w*.15:0;sc=L?Math.max(bw/519,h/291):h*.62/291;ox=bl+(bw-519*sc)*(L?.86:.62);oy=L?(h-291*sc)*.42:0;W=Math.ceil(w/sc);H=Math.ceil(h/sc);c.width=W;c.height=H;const n=Math.min(330,W*H/440|0);F=Array.from({length:n},(_,i)=>{const d=i%6?i%6<3?1:0:2;return{x:rnd()*W,y:rnd()*H,d,p:rnd()*7,v:[13,21,34][d]*(.8+rnd()*.4)}});G=Array.from({length:7},()=>({x:rnd()*W,y:H*(.3+rnd()*.7),l:14+rnd()*30}))};
+const draw=dt=>{t+=dt;/* ветер то стихнет, то налетит */const g=Math.max(0,Math.sin(t*.31)+Math.sin(t*.83+2)*.5-.25);wind+=((.25+g*1.5)-wind)*Math.min(1,dt*.9);x.clearRect(0,0,W,H);
+ const lx=(ox/sc+468)|0,ly=(oy/sc+145)|0,f=.8+.12*Math.sin(t*5.1)+.08*Math.sin(t*12.7+1);for(const[r,a]of[[46,.05],[30,.07],[17,.1],[8,.16]]){x.fillStyle=`rgba(255,190,96,${a*f})`;x.beginPath();x.arc(lx,ly,r*(.94+.06*f),0,7);x.fill()}
+ if(wind>.7)for(const q of G){q.x-=dt*(70+wind*60);if(q.x<-q.l){q.x=W+rnd()*60;q.y=H*(.3+rnd()*.7);q.l=14+rnd()*30}for(let i=0;i<q.l;i+=2){x.fillStyle=`rgba(214,226,246,${.2*Math.min(1,(wind-.7)*2)*Math.sin(i/q.l*3.14)})`;x.fillRect(q.x+i|0,q.y+Math.sin(i*.13+t*2+q.l)*1.6|0,2,1)}}
+ for(const s of F){s.y+=s.v*dt*(1+wind*.25);s.x-=dt*(wind*[16,30,52][s.d]+Math.sin(t*1.2+s.p)*5);if(s.y>H){s.y=-2;s.x=rnd()*(W+40)}if(s.x<-2)s.x+=W+3;else if(s.x>W+2)s.x-=W+3;const n=Math.max(0,1-Math.hypot(s.x-lx,s.y-ly)/48);x.fillStyle=n>.05?`rgba(255,${232-n*26|0},${230-n*90|0},${.6+n*.4})`:['rgba(158,178,214,.5)','rgba(206,220,244,.75)','rgba(240,246,255,.92)'][s.d];x.fillRect(s.x|0,s.y|0,s.d>1?2:1,s.d>1?2:1)}};
+const tick=ms=>{if(st.hidden||document.hidden){t0=0;setTimeout(()=>requestAnimationFrame(tick),400);return}requestAnimationFrame(tick);if(!W||Math.abs(W-Math.ceil(GW()/sc))>1||Math.abs(H-Math.ceil(GH()/sc))>1)fit();if(!t0)t0=ms;const d=(ms-t0)/1000;if(d<.03)return;t0=ms;draw(Math.min(.08,d))};
+window.tsn_=()=>[W,H,F.length,wind];fit();if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(.01);else requestAnimationFrame(tick)}
 
 </script><script>
 /* Дневник, полный экран и защита сохранения. */
@@ -7555,7 +7564,7 @@ sleep_=function(){nxF=1;sl()}}
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.50-12261825',NAME='0.50';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.50-12261834',NAME='0.50';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
