@@ -574,7 +574,7 @@ let vw=8,vh=8,css=1,ROT=false;
 const GW=()=>ROT?innerHeight:innerWidth,GH=()=>ROT?innerWidth:innerHeight;
 /* сколько точек мира помещается по короткой стороне: лёжа и стоя */
 const CAMR={n:[182,168,'близко'],m:[236,206,'средне'],f:[292,250,'далеко']};/* на компьютере по умолчанию далеко, на телефоне средне; выбор в настройках важнее */let camK=matchMedia('(pointer:coarse)').matches?'m':'f',OUTK=1;try{const v=localStorage.getItem('rubka.cam');if(CAMR[v])camK=v}catch{}
-function resize(){const W=GW(),H=GH();let r=Math.min(devicePixelRatio||1,3);r*=Math.min(1,Math.sqrt(3.4e6/(W*H*r*r)));cv.width=Math.round(W*r);cv.height=Math.round(H*r);cv.style.width=W+'px';cv.style.height=H+'px';
+function resize(){const W=GW(),H=GH();let r=Math.min(devicePixelRatio||1,3);r*=Math.min(1,Math.sqrt([3.4e6,1.7e6,.95e6][typeof gfx==='function'?gfx():0]/(W*H*r*r)));cv.width=Math.round(W*r);cv.height=Math.round(H*r);cv.style.width=W+'px';cv.style.height=H+'px';
   const w=cv.width,h=cv.height,sc=Math.max(Math.min(w,h)/CAMR[camK][w<h?1:0],w/WW,h/WH);OUTK=sc/SC;vw=Math.min(WW,Math.ceil(w/sc));vh=Math.min(WH,Math.ceil(h/sc));css=sc/r;D=liveLayer(vw,vh)}
 function beginFrame(cx,cy){D.ox=cx;D.oy=cy;D.fx=Math.round(cx*D.s);D.fy=Math.round(cy*D.s);D.oc.ox=Math.floor(cx);D.oc.oy=Math.floor(cy);D.alb.fill(0);D.nrm.fill(0);D.oc.occ.fill(0);D.by.fill(-9999);D.tag=0;FRN++;T=D}
 let shW=0,shH=0;
@@ -1332,10 +1332,10 @@ function stepFire(dt){
   for(const e of EN)if(e.burn>0&&!e.boss&&R()<dt*9)ignite(e.x,e.y*KY,9,.7)}
 function fireGlow(){let n=0,x=0,y=0;for(const g of BURN){if(g.f<0||Math.abs(g.x-cam[0])>vw*.6||Math.abs(g.y-cam[1])>vh*.6)continue;n++;x+=g.x;y+=g.y}if(!n)return null;const p=Math.min(1,n/14)*(.9+.1*Math.sin(time*11));return[x/n,y/n+3,24,2.3*p,.95*p,.28*p,120+Math.min(90,n*2)]}
 const GCOL=[[122,98,62],[88,86,56],[70,80,58],[34,29,27]];
-function drawGrass(ox,oy){const who=[h,...(hOn()?[HORSE]:[]),...EN].filter(e=>Math.abs(e.x-ox-vw/2)<vw/2+20),F=D.s,A=D.a32,NR=D.n32,BY=D.by,W=D.w,H1=D.h,fx=D.fx,fy=D.fy,BL=avg>27?2:3,wk=1+WIND*.9,wg=.35+WIND*.8;
+function drawGrass(ox,oy){const who=[h,...(hOn()?[HORSE]:[]),...EN].filter(e=>Math.abs(e.x-ox-vw/2)<vw/2+20),F=D.s,A=D.a32,NR=D.n32,BY=D.by,W=D.w,H1=D.h,fx=D.fx,fy=D.fy,GX_=gfx(),BL=avg>27||GX_?2:3,wk=1+WIND*.9,wg=.35+WIND*.8;
   /* травинок тысячи, поэтому точка пишется прямо в кадр одним числом */
   for(let cj=Math.max(0,(oy-4)>>5);cj<=Math.min(TY_-1,(oy+vh+20)>>5);cj++)for(let ci=Math.max(0,(ox-8)>>5);ci<=Math.min(TX_-1,(ox+vw+8)>>5);ci++){const ch=TC[cj*TX_+ci];if(!ch.length)continue;const nr=who.filter(e=>e.x>ci*32-12&&e.x<ci*32+44&&e.y*KY>cj*32-9&&e.y*KY<cj*32+41);
-   for(const g of ch){if(g.x<ox-9||g.x>ox+vw+9||g.y<oy-3||g.y>oy+vh+20)continue;
+   for(const g of ch){if(GX_>1&&(g.x+g.y*3|0)&1||g.x<ox-9||g.x>ox+vw+9||g.y<oy-3||g.y>oy+vh+20)continue;
     let pu=0;for(const e of nr){const dx=g.x-e.x,dy=g.y-e.y*KY;if(dx<11&&dx>-11&&dy<8&&dy>-8)pu+=Math.sign(dx||1)*(1-Math.abs(dx)/11)*1.3}g.b=mix(g.b,pu,.2);if(!g.q)g.q=[h2(g.s*9,0),h2(g.s*9,1),h2(g.s*9,2)];
     const fr=g.f>0&&!g.cut?g.f:0,sn=Math.sin(g.x*.017+g.y*.012-time*wk+vq(g.x*.01,g.y*.013)*3),gu=sn>0?sn*sn*sn*wg:0,wd=Math.sin(time*1.5+g.x*.03+g.y*.02)*.18+.1+gu*.5,H0=g.cut?2.5:g.h*(fr?cl(1.3-fr*.5,.4,1):1),C0=g.ch||fr>.5?GCOL[3]:GCOL[g.g],c0=C0[0],c1=C0[1],c2=C0[2],pr=1-Math.abs(g.b)*.28,er=!g.cut&&g.g===0;
     for(let b=0;b<BL;b++){const q=g.q[b],l=(q-.5)*.55+wd+g.b*.6,hh=H0*(.75+q*.5),by=Math.round((g.y+b*.7-.7)*F),m=hh*F|0,x0=(g.x+(b-1)*1.6)*F-fx,nx=((l*.6*127+128)&255)|90<<8|8<<24,n3=((.3*127+128)&255)|90<<8|8<<24;for(let i=0;i<m;i++){const y=by-(i*pr|0)-fy;if(y<0||y>=H1)continue;const u=i/m,k=.42+u*(.75+gu*.6),ear=er&&u>.72,t=ear?24:0,x=Math.floor(x0+l*i*u*1.4);let z=(i*pr|0)+1;if(z>255)z=255;z<<=16;const o=y*W+x;
@@ -1749,7 +1749,7 @@ function render(dt){
   const cx=cl(cam[0]-vw/2,0,Math.max(0,WW-vw)),z0=zoneOf(h)?FLD:0,z1=zoneOf(h)?WH:FLD,cy=cl(cam[1]-vh/2,z0,Math.max(z0,z1-vh));
   const fx_=cl(cx+o[0],0,WW-vw)*SC,fy_=cl(cy+o[1],z0,Math.max(z0,z1-vh))*SC;beginFrame(Math.round(fx_)/SC,Math.round(fy_)/SC);D.sx=fx_-Math.round(fx_);D.sy=fy_-Math.round(fy_);
   const ox=D.ox,oy=D.oy,vis=(x,y,m)=>x>ox-m&&x<ox+vw+m&&y>oy-m&&y<oy+vh+m*1.5;
-  /* чем гуще толпа, тем реже перелепливаются те, кто не бьёт */{let n=0;for(const e of EN)if(e.J&&!e.hid&&vis(e.x,e.y*KY,60))n++;n+=RAG.length*.5;CROWD=n>13?2:n>5?1:0;if(avg>23&&n>3)CROWD++}
+  /* чем гуще толпа, тем реже перелепливаются те, кто не бьёт */{let n=0;for(const e of EN)if(e.J&&!e.hid&&vis(e.x,e.y*KY,60))n++;n+=RAG.length*.5;CROWD=n>13?2:n>5?1:0;if((avg>23||gfx())&&n>3)CROWD++}if(gfx()&&PT.length>(gfx()>1?130:230))PT.splice(0,PT.length-(gfx()>1?130:230));
   drawGrass(ox,oy);drawProps(vis);
   for(const r of RAG){const c0=r.p[r.u[0]];if(!vis(c0[0],c0[1]*KY,50))continue;let m=0;for(const i of r.u)m=Math.max(m,r.p[i][1]);const by=Math.round(r.pin?r.pin[1]*KY+8:m*KY+3);if(r.hero)sculpt(capsHero(r.p,1),by,0,r.char,.08);else figure(r,()=>capsMon(r.kind,r.k,r.p,r.mask,r.w,{dead:1}),c0[0],c0[1],c0[2],by,0,r.char,.08)}
   for(const e of EN){if(!vis(e.x,e.y*KY,60)||!e.J)continue;D.tag=e.st==='wind'?2:1;if(e.hid||ghost(e))continue;const g=e.st==='wind'?1:.8,jaw=e.st==='wind'||e.st==='strike'||e.st==='leap'||e.st==='stag'?1:0;figure(e,()=>capsMon(e.kind,e.k,e.J,e.mask,e.w,{glow:g,jaw,p2:e.p2,p2l:e.p2l,banner:e.banner,shield:e.sh>0,shw:.3-(e.sh||0)*.07,ho:e.ho,rest:!!e.idle&&e.act!=='talk',sw:KND(e)==='fa'?(e.st==='wind'?e.t/K.fa.wind+.25*Math.sin(e.t*30):Math.sin(time*3+e.ph)*.12):0}),e.x,e.y,e.z||0,Math.round(e.y*KY)+4,e.fl*(KND(e)==='br'?.35:.65),e.burn>0?cl(1-e.hp/K[e.kind].hp,.2,.8):e.frz>0?-.62:e.slow>0?-.25:0,0,e.boss||e.st==='wind'||e.st==='strike'||e.st==='leap'||e.mask!==e.mk0);e.mk0=e.mask;
@@ -1768,7 +1768,7 @@ function render(dt){
   const cz=zoneOf(h),dl=cz?0:dayL()*(1-WDK),all=[...(cz?torchL().slice(0,2).map(l=>[...l,1]):Lt).map(l=>[l[0],l[1],l[2],l[3]*l[7],l[4]*l[7],l[5]*l[7],l[6]]),[lx,ly,26,1.1*fl(6)*LK(),.9*fl(6)*LK(),.6*LK(),h.st==='dead'?1:128*LR_()]];
   if(flashL>0.02)all.push([flashP[0],flashP[1]*KY,flashP[2],2.4*flashL,2*flashL,1.6*flashL,70]);const gl_=fireGlow();if(gl_)all.push(gl_);moodLights(all);folkLight(all);townLight(all);placeLight(all);
   if(cz)all.push(...torchL().slice(2));else for(const l of all)for(let i=3;i<6;i++)l[i]*=1-dl*.62;
-  endFrame(time,all,h.st==='dead'?1:h.hp<30?.5+.2*Math.sin(time*5):0,Q,frameMood(vis));
+  endFrame(time,all,h.st==='dead'?1:h.hp<30?.5+.2*Math.sin(time*5):0,Math.min(Q,[26,14,9][gfx()]),frameMood(vis));
 }
 
 /* ───────── ввод ───────── */
@@ -1821,6 +1821,7 @@ function relayout(){const r=TOUCH&&rotOn&&mode!=='start'&&innerHeight>innerWidth
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>relayout());addEventListener('orientationchange',()=>setTimeout(relayout,250));
 /* чёткость: авто сама понижает, если кадр не успевает */
 let slow=0;function setRes(n){if(SC===n)return;SC=n;resize();avg=16;slow=0}
+/* 0 красиво, 1 проще, 2 совсем просто: меньше точек, искр и травы */const gfx=()=>resMode==='md'?1:resMode==='lo'?2:resMode==='auto'&&SC===1?1:0;try{const v=localStorage.getItem('rubka.gfx');if(['hi','md','lo'].includes(v)){resMode=v;SC=v==='lo'?1:v==='hi'?3:2}}catch{}
 let rC=9,upT=0,noUp=0;/* запас есть, значит лепим втрое чётче; не тянет, возвращаемся и больше не пробуем */
 function tuneRes(dt){if(resMode!=='auto')return;if(SC===2&&!noUp){upT=rC<5.2&&avg<19?upT+dt:0;if(upT>2.5){upT=0;setRes(3);return}}if(SC===3){slow=avg>20.5||rC>13?slow+dt:Math.max(0,slow-dt*.5);if(slow>1.4){noUp=1;setRes(2)}return}if(SC===1)return;slow=avg>25?slow+dt:Math.max(0,slow-dt);if(slow>2.5)setRes(1)}
 function show(t,s,b){$('mt').textContent=t;$('ms').textContent=s;$('mgo').textContent=b;$('menu').hidden=false}
@@ -5674,8 +5675,8 @@ function act_(a){const i=sel;if(a==='fire'){closeBag();buildFire();return}if(a==
 
 /* ───────── настройки ───────── */
 let ask=0;
-function drawOpt(){const full=!!fsEl(),row=(id,n,v)=>`<button class="op" data-o="${id}"><span>${n}</span><b>${v}</b></button>`;$('opts').innerHTML='<h4>Игра</h4>'+row('df','Сложность',DF(0))+row('fs','Полный экран',full?'есть':'нет')+(TOUCH?row('rt','Разворот по горизонтали',rotOn?'да':'нет'):row('am','Прицел',UI.aimName()))+row('cm','Камера',CAMR[camK][2])+row('rs','Чёткость',{auto:'авто',hi:'высокая',lo:'обычная'}[resMode])+row('sn','Звук',SND.on?'есть':'нет')+row('mu','Музыка',['нет','тихо','средне','громко'][MUS.vol])+row('vb','Вибрация',vibOn?'есть':'нет')+`<button class="op" data-o="dv" role="checkbox" aria-checked="${devOn}"><span>Режим разработчика</span><i class="ck${devOn?' on':''}"></i></button>`+'<h4>Путь</h4>'+`<button class="op bad" data-o="new"><span>${ask?'Точно начать заново?':'Начать заново'}</span><b>${ask?'Стереть всё':''}</b></button>`}
-function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='dv')setDev(!devOn);else if(o==='fs')toggleFull();else if(o==='am')UI.aimNext();else if(o==='cm'){camK={n:'m',m:'f',f:'n'}[camK];try{localStorage.setItem('rubka.cam',camK)}catch{}resize();render(0)}else if(o==='rt'){rotOn=!rotOn;if(rotOn)enterFull();else{try{screen.orientation.unlock()}catch{}}relayout()}else if(o==='rs'){resMode={auto:'hi',hi:'lo',lo:'auto'}[resMode];setRes(resMode==='lo'?1:resMode==='hi'?3:2);noUp=0}
+function drawOpt(){const full=!!fsEl(),row=(id,n,v)=>`<button class="op" data-o="${id}"><span>${n}</span><b>${v}</b></button>`;$('opts').innerHTML='<h4>Игра</h4>'+row('df','Сложность',DF(0))+row('fs','Полный экран',full?'есть':'нет')+(TOUCH?row('rt','Разворот по горизонтали',rotOn?'да':'нет'):row('am','Прицел',UI.aimName()))+row('cm','Камера',CAMR[camK][2])+row('rs','Графика',{auto:'авто',hi:'красивая',md:'проще',lo:'самая простая'}[resMode])+row('sn','Звук',SND.on?'есть':'нет')+row('mu','Музыка',['нет','тихо','средне','громко'][MUS.vol])+row('vb','Вибрация',vibOn?'есть':'нет')+`<button class="op" data-o="dv" role="checkbox" aria-checked="${devOn}"><span>Режим разработчика</span><i class="ck${devOn?' on':''}"></i></button>`+'<h4>Путь</h4>'+`<button class="op bad" data-o="new"><span>${ask?'Точно начать заново?':'Начать заново'}</span><b>${ask?'Стереть всё':''}</b></button>`}
+function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='dv')setDev(!devOn);else if(o==='fs')toggleFull();else if(o==='am')UI.aimNext();else if(o==='cm'){camK={n:'m',m:'f',f:'n'}[camK];try{localStorage.setItem('rubka.cam',camK)}catch{}resize();render(0)}else if(o==='rt'){rotOn=!rotOn;if(rotOn)enterFull();else{try{screen.orientation.unlock()}catch{}}relayout()}else if(o==='rs'){resMode={auto:'hi',hi:'md',md:'lo',lo:'auto'}[resMode];try{localStorage.setItem('rubka.gfx',resMode)}catch{}noUp=0;SC=0;setRes(resMode==='lo'?1:resMode==='hi'?3:2);render(0)}
   else if(o==='sn')SND.set(!SND.on);else if(o==='df')setDif({e:'n',n:'h',h:'e'}[difK]);else if(o==='mu')MUS.setVol((MUS.vol+1)%4);else if(o==='vb'){vibOn=!vibOn;if(vibOn)try{navigator.vibrate?.(40)}catch{}}else if(o==='new'){newGameAsk(()=>{keepH=null;$('bag').hidden=true});return}drawOpt()}
 document.addEventListener('fullscreenchange',()=>mode==='bag'&&page==='o'&&drawOpt());
 
@@ -7385,7 +7386,7 @@ const VST=[['bak','Савва','Савве','Савва мне за три ме�
  ['ag','Касьян','Касьяну','Касьяну скажи, пирог за мной. Семь лет мальчику скоро.','Агафья просила сказать Касьяну: пирог за ней.','У Касьяна дрогнул угол рта.']];
 const soG=()=>ECO.so||(ECO.so=[]),vsG=()=>ECO.vs||(ECO.vs={}),dmG=()=>ECO.dm||(ECO.dm={b:-1,n:0,s:0,d:-1}),souN=()=>soG().length;
 let BNC=null,SITV=null;
-NC.push(['soul','По душам','Постоял рядом с каждым из тридцати пяти','candle',()=>souN()>=35]);
+NC.push(['soul','По душам','Постоял рядом с двенадцатью из строя','candle',()=>souN()>=12]);
 const vstOf=nm=>VST.find(v=>v[1]===nm),vstUp=v=>v&&vsG()[v[0]]===1;
 /* кто сейчас стоит рядом и чего ты ему ещё не сказал */
 function soulBy(){if(REG!==1||zoneOf(h)||!RKS.length)return null;let b=null,m=23;for(const o of RKS){const q=SEAT[o.i];if(!q||!calledN(q))continue;const v=vstOf(q.n);if(soG().includes(o.i)&&!vstUp(v))continue;const d=Math.hypot(o.x-h.x,(o.y+8)/KY-h.y);if(d<m){m=d;b={o,q,v}}}return b}
@@ -7437,24 +7438,124 @@ const ASKW={h:'травы',s:'шкуры',d:'дрова',f:'рыбу',m:'мяс�
   bak:'Фома печёт пироги с грибами.',her:'Ульяне хватит трав до весны.',car:'В избах тепло. Мирон разнёс дрова.',lau:'Дуня сшила детям тулупы.',wid:'Марья налила свечей для строя.',old:'Дед Ефим поел рыбы.',ego:'Егорка накормил пса.',smith:'У кузнеца под прессом стоят черепа.'},
  FINL=/^(Вдова взяла|Марья взяла|Егорка свистит|Свистулька свистит)/,MINR=/^(В деревне|Стража|За кого-то|У торговца|Свечи с собой)/;
 let dnV=0;
-function askL(){const A=[];for(const q of LUD)if(q.r===REG&&LUDQ.able(q)&&!LUDQ.ask(q))A.push([q.n.split(',')[0],ASKW[q.k],LUDQ.have(q)]);const q=rqNow();if(q&&(ECO.ra|0)===(ECO.rq|0)+1)A.push([RQWHO[q.w],ASKW[q.k],rqOk(q)]);return A}
+function askL(){const A=[];for(const q of LUD)if(q.r===REG&&!q.lv&&LUDQ.able(q)&&!LUDQ.ask(q))A.push([q.n.split(',')[0],ASKW[q.k],LUDQ.have(q)]);const q=rqNow();if(q&&(ECO.ra|0)===(ECO.rq|0)+1)A.push([RQWHO[q.w],ASKW[q.k],rqOk(q)]);return A}
+const livL=()=>typeof LIVQ==='undefined'?[]:Object.keys(LIVQ).filter(livOn).map(id=>id==='ny'&&WLD.lnyc?'Рассказать Нюше про кота.':LIVQ[id].s);
 const vstL=()=>postE()?[]:VST.filter(vstUp);
-function doneL(){const A=RQ.filter((q,i)=>rqGot(i)).map(q=>DOLW[q.w]);for(const q of LUD)if(LUDQ.done(q))A.push(DOLW[q.id]);if(WLD.wc)A.push('Марья взяла две свечки.');if(WLD.kg)A.push('Егорка свистит на всю деревню.');
+function doneL(){const A=RQ.filter((q,i)=>rqGot(i)).map(q=>DOLW[q.w]);for(const q of LUD)if(LUDQ.done(q))A.push(q.lv&&WLD[lf_(q,'n')]?LIVQ[q.id].o:DOLW[q.id]);if(WLD.wc)A.push('Марья взяла две свечки.');if(WLD.kg)A.push('Егорка свистит на всю деревню.');
   const v=VST.filter(v=>vsG()[v[0]]===2);if(v.length)A.push(`Вести донёс: ${v.map(v=>v[2]).join(', ')}.`);const b=PLT.filter(p=>ECO.b[p.k]);if(b.length)A.push(`В деревне отстроено: ${b.map(p=>p.n.toLowerCase()).join(', ')}.`);return A.reverse()}
 {const dd=deeds,ds=drawSaga,sg=setPage,main=()=>{const A=dd().filter(t=>!FINL.test(t));return[...A.filter(t=>!MINR.test(t)),...A.filter(t=>MINR.test(t))].slice(0,5)};
 deeds=function(){const A=main(),K=askL(),V=vstL(),r=K.filter(q=>q[2]),w=K.filter(q=>!q[2]),L=a=>a.map(q=>`${q[0]} ${q[1]}`).join(', ');
-  if(r.length)A.push(`<b>Можно отдать:</b> ${r.map(q=>`${q[1]} ${ASKD[q[0]]||q[0]}`).join(', ')}.`);if(w.length)A.push(`<span class="ask">${w.length>1?'Ждут: '+L(w):w[0][0][0].toUpperCase()+w[0][0].slice(1)+' ждёт '+w[0][1]}.</span>`);if(V.length)A.push(`<span class="ask">Передать весть: ${V.map(v=>v[2]).join(', ')}.</span>`);return A};
-noteN=()=>pages().length+main().length+askL().length+vstL().length+doneL().length;
+  for(const t of livL())A.push(`<span class="ask">${t}</span>`);if(r.length)A.push(`<b>Можно отдать:</b> ${r.map(q=>`${q[1]} ${ASKD[q[0]]||q[0]}`).join(', ')}.`);if(w.length)A.push(`<span class="ask">${w.length>1?'Ждут: '+L(w):w[0][0][0].toUpperCase()+w[0][0].slice(1)+' ждёт '+w[0][1]}.</span>`);if(V.length)A.push(`<span class="ask">Передать весть: ${V.map(v=>v[2]).join(', ')}.</span>`);return A};
+noteN=()=>pages().length+main().length+askL().length+livL().length+vstL().length+doneL().length;
 drawSaga=function(){ds();const E=$('szr').querySelector('.in_');if(!E)return;const D_=doneL();if(!D_.length){dnV=0;return}
   let H=[...E.querySelectorAll('h3.d')].find(e=>/По пути/.test(e.textContent));if(!H){H=document.createElement('h3');H.className='d';const f=E.querySelector('h3.d');f?f.before(H):E.append(H)}
   H.classList.add('tabs');H.innerHTML=`<button class="${dnV?'':'on'}">По пути</button><button class="${dnV?'on':''}">Сделано</button>`;[...H.children].forEach((b,i)=>b.onclick=()=>{if(dnV===i)return;const y=E.scrollTop;dnV=i;SND.latch(0);drawSaga();const e=$('szr').querySelector('.in_');if(e)e.scrollTop=y});
   const drop=()=>{while(H.nextElementSibling?.tagName==='P')H.nextElementSibling.remove()};if(dnV){drop();H.insertAdjacentHTML('afterend',D_.map(t=>`<p class="dn">${t}</p>`).join(''))}else if(H.nextElementSibling?.tagName!=='P')H.insertAdjacentHTML('afterend','<p class="dn">Пока ничего.</p>')};
 setPage=function(p){if(p!=='z')dnV=0;sg(p)}}
 
+</script><script>
+/* Живые просьбы: не «принеси», а маленькая история. И то, что ночь делает с телами, и как пёс держит. */
+'use strict';
+RQI.z=['дело','дела',()=>0,()=>{}];
+const LIVQ={
+ pr:{a:'По ночам стучат. Трижды. Постой со мной, как стемнеет, а?',y:'Теперь усну. Возьми вот, за то, что постоял.',s:'Прокоп просил постоять с ним ночью у двери.',o:'К Прокопу больше никто не стучит.'},
+ ti:{a:'Давай снеговика слепим! Большого! Сысой говорит, некогда ему.',y:'Ух, здоровый! Без шапки только. На, это тебе. Сам добыл. Почти сам.',s:'Тимка зовёт лепить снеговика.',o:'У стоянки стоит снеговик.'},
+ zo:{a:'Пройдись со мной по фонарям, как стемнеет. Одному неохота.',y:'Вот и дошли. Дальше я сам. Как стемнеет, выйду.',s:'Зосима звал пройтись по фонарям, как стемнеет.',o:'Зосима по ночам зажигает фонари.'},
+ pk:{a:'Посиди со мной у окна, как стемнеет. Одной смотреть тяжело.',y:'Спасибо, что посидел. А эту ему снеси, ладно?',s:'Параскева просила посидеть с ней, как стемнеет.',o:'В окне у Параскевы горит свеча.'},
+ ny:{a:'Кот у дуба на цепи сидит, а ночью холодно. Отнесёшь ему мой шарф? Меня туда не пускают.',y:'Сказал, не холодно? А шарф оставил? Значит, холодно.',s:'Нюша просила отнести коту шарф. Он у дуба.',o:'Кот ходит в шарфе Нюши.'}};
+for(const id in LIVQ){const q=LID[id];q.k0=q.k;q.k='z';q.m=1;q.a=LIVQ[id].a;q.y=LIVQ[id].y;q.lv=1}
+const livOn=id=>{const q=LID[id];return q.r===REG&&LUDQ.able(q)&&!LUDQ.ask(q)},livN=id=>FOLK.find(n=>n.lid===id&&n.st!=='down'),livDk=()=>REG===3?!PROG[3].dry||CLK>.62||CLK<.24:night();
+const dlG=()=>ECO.dl||(ECO.dl={s:0,d:-1});
+let SCN=null,ZWK=null,SNM=null,BDY=[];
+function livDone(id,n){const q=LID[id];WLD[lf_(q,'d')]=1;q.f();SND.loot(2);calc();save();setTimeout(()=>{if(mode==='play'&&q.d)toast(q.d,'#f0dfbf')},1500);setTimeout(newPage,5000);if(n){n.act='idle';n.at=6;n.to=null;n.lin=1;TALK=null;if(Math.hypot(n.x-h.x,n.y-h.y)<105)speak(n,q.y)}}
+/* сцена на двоих: стоят или сидят, строки идут сами; шагнул, значит, ушёл */
+function scene(o){hush();TALK=null;SCN={t:0,i:0,rel:0,...o};h.vx=h.vy=0;I.press.a=I.press.d=I.press.k=I.press.h=0;$('w').classList.add('en');/* соседи расходятся по домам */for(const m of FOLK)if(m!==o.n&&!m.in&&Math.hypot(m.x-o.hx,m.y-o.hy/KY)<80){m.in=1;m.wake=99;m.to=null;(SCN.hid||(SCN.hid=[])).push(m)}}
+const DOORL=[['Прокоп задул лучину. Стоите, слушаете.'],['Три стука. Изнутри.'],['Слышал? А я ведь один живу.','Прокоп'],['Дверь подалась сама. В избе никого. На пороге огниво.'],['Моё… Я его осенью солдату отдал, чтоб не мёрз.','Прокоп'],['Вернул, значит. Вот и стучал.','Прокоп']],
+ WINDL=[['Она поставила свечу на подоконник и села рядом.'],['Вон там перевал. Где темнее всего.','Параскева'],['Внизу мигнул огонёк. Погас. Мигнул опять.'],['Глеб мой. Маленький так лампой баловался, спать не давал.','Параскева'],['Больше она ничего не говорила. Мотылёк сидел у неё на рукаве, пока свеча не догорела.']],
+ LAMPL=['Мы тут вдвоём ходили. Он левую сторону брал, я правую.','Он говорил: фонарь не затем, чтоб видеть. Чтоб знали, что ждут.','А осенью понёс огонь за кем-то наверх. И не вернулся. С тех пор один хожу.'];
+const livAt=n=>n.door?[n.door.x,n.door.y]:[n.x-10,n.y*KY-12];
+function doorScene(n){const[x,y]=livAt(n);scene({L:DOORL,id:'pr',n,hx:x-6,hy:y+15,nx:x+17,ny:y+14,a:-PI/2+.2,na:-PI/2-.3,st:4.7,ev:[[6.1,()=>SND.wood(0)],[6.7,()=>SND.wood(0)],[7.3,()=>{SND.wood(0);vib(20,.4)}],[15.4,()=>SND.latch(0)]]})}
+function windScene(n){const[x,y]=livAt(n);scene({L:WINDL,id:'pk',n,hx:x+30,hy:y+20,nx:x-4,ny:y+20,a:PI/2+.25,na:PI/2-.35,sit:1,st:5.2,ev:[[11.6,()=>SND.loot(0)]]})}
+function waitDark(){mode='fade';hush();const f=$('fade');f.textContent='Ждали темноты. Говорили мало.';f.style.opacity=1;SND.fire(.3);setTimeout(()=>{if(CLK<.79&&CLK>.2)CLK=.79;dawnCheck();save();render(0)},800);setTimeout(()=>{mode='play';last=0;f.style.opacity=0;setTimeout(()=>f.textContent='',400)},2600)}
+/* ───────── снеговик ───────── */
+function snowSpot(){SNM=null;if(REG!==1)return;const c=nodeOf('c');if(!c)return;for(const r of[70,95,120,150,185])for(let i=0;i<14;i++){const a=.35+i*.45,x=c.x+Math.cos(a)*r|0,y=c.y+Math.sin(a)*r*.6|0;if(x<40||y<60||x>WW-40||y>FLD-40||WATER[y*WW+x]||ICE[y*WW+x]||obs(x,y).some(o=>Math.hypot(o.x-x,o.y-y)<o.r+16)||FIRES.some(f=>Math.hypot(f.x-x,f.y-y)<52)||DOORS.some(d=>Math.hypot(d.x-x,d.y-y)<40)||PROP0.some(q=>Math.hypot(q.x-x,(q.ys??q.y)-y)<(q.k==='chest'?70:22)||q.k==='chest'&&Math.hypot(q.x-x,q.y*KY-y)<70)||POIS.some(q=>Math.hypot(q.x-x,q.y-y)<80)||blockedAt(x,y/KY)||blockedAt(x,(y+16)/KY))continue;SNM={x,y};if(dlG().s>2)ob(x,y,7);return}}
+const hatOn=()=>dlG().s>2&&DAYN>dlG().d;
+function snowRoll(){const D_=dlG();h.a=Math.atan2(SNM.y/KY-h.y,SNM.x-h.x);digFor(1.5,()=>{D_.s++;SND.step(1,0);SND.thud(.5,0);vib(18,.4);dust(SNM.x,SNM.y/KY,14,50);for(let i=0;i<14;i++)PT.push({k:1,m:'snow',x:SNM.x+(R()-.5)*16,y:SNM.y/KY+2,z:4+R()*16,vx:(R()-.5)*40,vy:(R()-.5)*20,vz:20+R()*40,l:.7,s:1});if(D_.s>2){D_.d=DAYN;ob(SNM.x,SNM.y,7);const d=Math.hypot(h.x-SNM.x,h.y-SNM.y/KY);if(d<13){h.y=SNM.y/KY+16}livDone('ti',livN('ti'))}else save()},'dig')}
+function snowCaps(){const{x,y}=SNM,g=y/KY,s=dlG().s,P=[],c=(a,b,z,d,e,f,r,q,m,k=0)=>P.push([x+a,g+b,z,x+d,g+e,f,r,q,m,k]);if(s>0)c(0,0,6,0,0,7,8.4,8,'snow');if(s>1)c(0,0,17,0,0,18,6.2,5.8,'snow');if(s>2){c(0,0,26.4,0,0,27,4.5,4.2,'snow');for(const u of[-1.7,1.7])c(u,4.1,28,u,4.3,28,.7,.7,'coal');c(0,4,26.6,.6,8.4,26,.9,.3,'rust2');for(const z of[15,19])c(0,6,z,0,6.2,z,.7,.7,'coal');c(-5,0,19,-13,1,24,.8,.5,'wood');c(5,0,19,13,1,22,.8,.5,'wood');c(-12,1,23.4,-14,1,27,.5,.3,'wood');
+  if(hatOn()){c(0,-.4,30,0,-.4,33,4.4,3.2,'leather');for(let i=0;i<8;i++){const a=i*.785;c(Math.cos(a)*4.2,Math.sin(a)*4.2-.4,30,Math.cos(a+.7)*4.2,Math.sin(a+.7)*4.2-.4,30,1.5,1.5,'fur')}}}return P}
+/* ───────── по фонарям вдвоём ───────── */
+function lampWalk(n){let x=n.x,y=n.y*KY;const A=[],free=(a,b,c,d)=>{for(let i=1;i<12;i++)if(deepC(mix(a,c,i/12),mix(b,d,i/12)))return false;return true};while(A.length<3){const q=LAN.filter(l=>!A.includes(l)&&Math.hypot(l.x-x,(l.y-y)/KY)<420).sort((a,b)=>(free(x,y,a.x,a.y)?0:600)+Math.hypot(a.x-x,a.y-y)-(free(x,y,b.x,b.y)?0:600)-Math.hypot(b.x-x,b.y-y))[0];if(!q)break;A.push(q);x=q.x;y=q.y}
+  hush();TALK=null;ZWK={n,A,i:0,t:0,w:0,s:0};n.in=0;n.lgt=null;speak(n,'Пойдём. Недалеко.')}
+function lampStep(dt){const z=ZWK,n=z.n;if(REG!==2||!FOLK.includes(n)||h.st==='dead'||zoneOf(h)||n.st==='down'){ZWK=null;return}const d=Math.hypot(n.x-h.x,n.y-h.y);if(d>620){ZWK=null;n.act='idle';n.at=2;n.to=null;toast('Зосима пошёл дальше один','#c9ae84');return}n.in=0;roam=Math.max(roam,4);
+  if(z.w>0){z.w-=dt;n.act='idle';n.at=2;n.to=null;if(z.w<=0){z.i++;z.t=0;if(z.i>=Math.max(z.A.length,1)){if(d>104){z.i--;z.w=.6;return}ZWK=null;livDone('zo',n)}}return}
+  const l=z.A[z.i];z.t+=dt;if(d>190){n.act='idle';n.at=1;n.to=null;z.t-=dt;return}
+  const lit=()=>{if(l){if(!l.on)lightLan(l,1);else{flash([l.x+l.f*9,l.y/KY,32],.6);SND.sizzle(pan(l.x))}save()}for(const t of z.i===Math.max(z.A.length,1)-1?LAMPL.slice(z.i):[LAMPL[z.i]])tell(t,'Зосима',4.6);z.w=z.i===Math.max(z.A.length,1)-1?3+4.8*(LAMPL.length-z.i):5.6;n.a=Math.atan2(h.y-n.y,h.x-n.x)};
+  if(!l||Math.hypot(l.x-n.x,l.y/KY-n.y)<30||z.t>22){if(l&&z.t>22&&offS(n.x,n.y)){n.x=l.x+l.f*8;n.y=(l.y+8)/KY}lit();return}if(!n.to||n.act!=='walk')goTo(n,l.x+l.f*8,l.y+8,'idle',3)}
+/* ───────── ночь прибирает: тела под снег и в землю, кровь уходит ───────── */
+const dayA=()=>DAYN+CLK-.25;
+function bodyKeep(r,f){if(r.pin||r.hero||GENR||zoneOf({x:r.p[r.u[0]][0],y:r.p[r.u[0]][1]})){f();return}let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const i of r.u){const p=r.p[i],Y=p[1]*KY-p[2]*KZ;a=Math.min(a,p[0]);c=Math.max(c,p[0]);b=Math.min(b,Y);d=Math.max(d,Y)}
+  a=Math.max(0,a-24|0);b=Math.max(0,b-24|0);c=Math.min(WW-1,c+24|0);d=Math.min(FLD-1,d+24|0);const w=c-a+1,h_=d-b+1;if(w<2||h_<2||w>260||h_>260){f();return}
+  const A=new Uint32Array(S.alb.buffer,S.alb.byteOffset,S.alb.length>>2),N=new Uint32Array(S.nrm.buffer,S.nrm.byteOffset,S.nrm.length>>2),a0=new Uint32Array(w*h_),n0=new Uint32Array(w*h_);for(let y=0;y<h_;y++){const o=(b+y)*WW+a;a0.set(A.subarray(o,o+w),y*w);n0.set(N.subarray(o,o+w),y*w)}
+  f();const U=[];for(let y=0;y<h_;y++)for(let x=0;x<w;x++){const i=(b+y)*WW+a+x,k=y*w+x;if(N[i]!==n0[k]||A[i]!==a0[k])U.push(i,a0[k],n0[k],A[i],N[i])}if(U.length)BDY.push({x:(a+c)/2,y:(b+d)/2,b:[a,b,c,d],t:dayA(),u:Uint32Array.from(U)});if(BDY.length>170)BDY.shift()}
+const hitB=(p,q)=>p[0]<=q[2]&&q[0]<=p[2]&&p[1]<=q[3]&&q[1]<=p[3];
+function bodyDrop(B){const A=new Uint32Array(S.alb.buffer,S.alb.byteOffset,S.alb.length>>2),N=new Uint32Array(S.nrm.buffer,S.nrm.byteOffset,S.nrm.length>>2),u=B.u,G=WRG().gr,over=BDY.filter(o=>o!==B&&hitB(o.b,B.b)).map(o=>{const m=new Map();for(let q=0;q<o.u.length;q+=5)m.set(o.u[q],q);return[o,m]}),k_=COLD?1.05:.93;
+  const soft=v=>{const r=Math.min(255,(v&255)*k_|0),g=Math.min(255,(v>>8&255)*k_|0),b=Math.min(255,(v>>16&255)*k_|0);return(r|g<<8|b<<16|v&0xff000000)>>>0};
+  for(let q=0;q<u.length;q+=5){const i=u[q],X=i%WW,Y=i/WW|0;let own=0;for(const[o,m]of over){const z=m.get(i);if(z!=null&&o.u[z+2]===u[q+4]){o.u[z+1]=u[q+1];o.u[z+2]=u[q+2];own=1}}
+    /* могила, бревно или другое тело поверх: не трогаем */if(own||((N[i]^u[q+4])&0xffffff)!==0||G.some(g=>Math.abs(g[0]-X)<17&&Y>g[1]-27&&Y<g[1]+11))continue;
+    const kk=(Y>>5)*TX_+(X>>5),bk=BKP.get(kk);if(bk){const j=((Y&31)*32+(X&31))*4,v=(bk[j]|bk[j+1]<<8|bk[j+2]<<16)>>>0;if(v===(u[q+3]&0xffffff)){bk[j]=u[q+1]&255;bk[j+1]=u[q+1]>>8&255;bk[j+2]=u[q+1]>>16&255}}A[i]=soft(u[q+1]);N[i]=u[q+2];dirty.add(kk)}}
+function bloodGo(k){const B=BKP.get(k);if(!B)return;const A=S.alb,N=S.nrm,X=(k%TX_)*32,Y=(k/TX_|0)*32;if(Y>=FLD)return;let n=0;for(let v=0;v<32;v++)for(let u=0;u<32;u++){const j=((Y+v)*WW+X+u)*4,b=(v*32+u)*4,r=A[j];if(r<=22||A[j+1]>=r*.62||B[b+1]<=B[b]*.62)continue;n++;for(let c=0;c<3;c++)A[j+c]+=(B[b+c]-A[j+c])*.86;N[j+3]*=.2}if(n)dirty.add(k)}
+let nxD=null,bdT=0,blQ=[];
+function nightClean(dt){const a=dayA();if(nxD===null||a<nxD-1.5)nxD=Math.floor(a)+1;if(a>=nxD){nxD=Math.floor(a)+1;blQ=[...stained]}
+  if((bdT-=dt)>0)return;bdT=.12;const seen=(x,y,m)=>Math.abs(x-cam[0])<vw*.5+m&&Math.abs(y-cam[1])<vh*.5+m,due=t=>Math.floor(a)>Math.floor(t);
+  for(let k=0;k<(nxF?400:5);k++){let b=-1;for(let i=BDY.length-1;i>=0;i--)if(due(BDY[i].t)&&(nxF||!seen(BDY[i].x,BDY[i].y,40))){b=i;break}if(b<0)break;const B=BDY[b];BDY.splice(b,1);bodyDrop(B);CORPSE=CORPSE.filter(c=>Math.hypot(c.x-B.x,c.y*KY-B.y)>30);for(const p of PROP)if(p.k==='head'&&!p.dead&&p.rt!=null&&due(p.rt)&&(nxF||!seen(p.x,p.y*KY,20)))p.gone=1;if(PROP.some(p=>p.gone))PROP=PROP.filter(p=>!p.gone)}
+  for(let k=0;k<(nxF?1e4:10)&&blQ.length;k++){const q=blQ.pop();if(!nxF&&seen((q%TX_)*32+16,(q/TX_|0)*32+16,30)){blQ.unshift(q);continue}bloodGo(q)}nxF=0}
+let nxF=0;
+/* ───────── всё вместе ───────── */
+{const fa=findAct,sp=speak,pf=planFolk,sh=stepHero,ts=stepLife,sr=setupRegion,fd=flushDung,dp=drawPlaces,pl=placeLight,cc=catCaps,sd=stepDog,st_=settle,pe=packE,le=loadEco,sl=sleep_;
+packE=()=>{const o=pe();if(ECO.dl&&ECO.dl.s)o.dl=ECO.dl;return o};
+loadEco=function(o){le(o);ECO.dl=null;const d=o&&o.dl;if(d&&typeof d==='object'&&Number.isFinite(d.s))ECO.dl={s:cl(d.s|0,0,3),d:d.d|0}};
+flushDung=function(){BDY=[];blQ=[];fd();snowSpot()};
+setupRegion=function(){if(SCN){SCN=null;h.sit=0;hush();$('w').classList.remove('en')}sr();ZWK=null;nxD=null;/* кто просил по-старому, попросит заново */for(const id in LIVQ){const q=LID[id];if(WLD[lf_(q,'a')]&&!LUDQ.done(q)&&!WLD[lf_(q,'n')])delete WLD[lf_(q,'a')]}};
+speak=function(n,t){const id=n?.lid,q=id&&LIVQ[id]?LID[id]:null,w=q&&LUDQ.ask(q);
+  if(q&&!t&&id==='ti'&&hatOn()&&!WLD.ltih&&Math.hypot(n.x-h.x,n.y-h.y)<110){WLD.ltih=1;save();n.lin=1;sp(n,'Шапку видел? Это не я! Честно. И не Сысой, он спал.');return}
+  if(q&&!t&&id==='ny'&&livOn('ny')&&WLD.lnyc&&Math.hypot(n.x-h.x,n.y-h.y)<105){livDone('ny',n);return}
+  sp(n,t);if(w&&!LUDQ.ask(q)){WLD[lf_(q,'n')]=1;save()}};
+planFolk=function(n){if(n.lid&&LIVQ[n.lid]){if(ZWK?.n===n){n.act='idle';n.at=1;return}if(n.lid==='ti'&&livOn('ti')&&SNM){goTo(n,SNM.x+24,SNM.y+8,'idle',12);n.run=1;return}if((n.lid==='pr'||n.lid==='pk'||n.lid==='zo')&&livOn(n.lid)&&livDk()){const[x,y]=livAt(n);goTo(n,x+20,y+16,'idle',9);return}}pf(n)};
+findAct=function(){if(SCN)return null;const a=fa();if(h.mt||h.car||h.fm||h.fish||h.dig||h.st!=='free'||zoneOf(h)||!calm()||ZWK||a&&!/^(Погладить|Поднять|Сесть в седло|Поговорить|Войти в дом|Послушать кота)/.test(a.t))return a;
+  if(REG===1&&SNM&&livOn('ti')&&Math.hypot(SNM.x-h.x,SNM.y/KY-h.y)<48)return{t:['Скатать шар','Ещё один шар','Скатать голову'][dlG().s]||'Скатать шар',f:snowRoll};
+  if(REG===4&&CAT&&livOn('ny')&&!WLD.lnyc&&Math.hypot(CAT.x-h.x,CAT.y-h.y)<40)return{t:'Повязать коту шарф',f:()=>{WLD.lnyc=1;hush();SND.latch(0);tell('Кот долго смотрел на шарф. Потом на тебя.');tell('Скажи ей, не холодно.','Кот');tell('Шарф он не отдал.');save();setTimeout(newPage,11000)}};
+  for(const id of['pr','zo','pk','ny']){if(LID[id].r!==REG||!livOn(id))continue;const n=livN(id);if(!n||n.in||Math.hypot(n.x-h.x,n.y-h.y)>38)continue;if(id==='ny'){if(WLD.lnyc)return{t:'Рассказать про кота',f:()=>speak(n)};continue}if(!livDk())return{t:'Подождать темноты',f:waitDark};return id==='pr'?{t:'Постоять у двери',f:()=>doorScene(n)}:id==='pk'?{t:'Посидеть с ней',f:()=>windScene(n)}:{t:'Пройтись с ним',f:()=>lampWalk(n)}}
+  return a};
+const endC=ok=>{const s=SCN;SCN=null;h.sit=0;$('w').classList.remove('en');h.y+=3;s.n.at=2;for(const m of s.hid||[]){m.in=0;m.wake=0;m.act='idle';m.at=3+R()*4;m.to=null}if(ok)livDone(s.id,s.n);else hush()};
+stepHero=function(dt){const s=SCN;if(!s){sh(dt);return}s.t+=dt;h.inv=.5;h.vx=h.vy=0;h.spd=0;h.st='free';h.atk=null;const k=Math.min(1,dt*7);h.x+=(s.hx-h.x)*k;h.y+=(s.hy/KY-h.y)*k;h.a+=wrap(s.a-h.a)*k;h.sit=s.sit?1:0;const po=s.sit?[9,1,11,1.2,.9,0,.1,.34,6.2]:IDLE;h.pv=h.pv.map((v,i)=>mix(v,po[i]??v,Math.min(1,dt*6)));heroPose();
+  const n=s.n;n.act=s.sit?'sit':'idle';n.at=9;n.in=0;n.to=null;n.scare=0;n.face=[s.nx+Math.cos(s.na)*60,s.ny+Math.sin(s.na)*60*KY];for(const m of FOLK)if(m!==n&&!m.in&&Math.hypot(m.x-h.x,m.y-h.y)<95){m.act='idle';m.to=null;m.at=2}n.x+=(s.nx-n.x)*k;n.y+=(s.ny/KY-n.y)*k;ZM.x=(s.hx+s.nx)/2;ZM.y=s.hy-16;ZM.z+=(1.34-ZM.z)*Math.min(1,dt*9);roam=Math.max(roam,5);
+  while(s.ev.length&&s.t>s.ev[0][0])s.ev.shift()[1]();if(s.i<s.L.length&&s.t>1.2+s.i*s.st){const[t,who]=s.L[s.i++];tell(who?`«${t}»`:t,who||'',s.st-.7)}
+  /* палец мог ещё лежать на стике: уходит только новый шаг */const mv=Math.hypot(I.x,I.y)>.5;if(!mv)s.rel=1;const out=s.t>1.2&&(mv&&(s.rel||s.t>4)||I.press.d);I.press.a=I.press.d=I.press.k=I.press.h=0;if(s.t>1.6+s.L.length*s.st)endC(1);else if(out||mob().length)endC(0)};
+const LOWZ=/^(rise|dive|under|boil|burst)$/;
+stepLife=function(dt){ts(dt);/* сбили, пока вылезал: всё равно вылезет, а не застрянет по пояс в земле */for(const e of EN)if(e.z<0&&!e.boss&&!e.hid&&!LOWZ.test(e.st)&&!(e.frz>0))e.z=Math.min(0,e.z+150*dt);nightClean(dt);if(ZWK)lampStep(dt);if(zoneOf(h)||mode!=='play')return;
+  if((lvT-=dt)>0)return;lvT=.4;for(const id of['pr','pk','zo'])if(LID[id].r===REG&&livOn(id)&&livDk()&&!SCN){const n=livN(id);if(n&&n.in){n.in=0;const[x,y]=livAt(n);n.x=x+18;n.y=(y+15)/KY;n.act='idle';n.at=6;n.to=null}}
+  if(REG===1&&SNM&&hatOn()&&!WLD.ltis&&Math.hypot(SNM.x-h.x,SNM.y/KY-h.y)<62&&!subBusy()&&calm()){WLD.ltis=1;save();tell('На снеговике солдатская шапка. Следов вокруг нет.')}};
+let lvT=0;
+drawPlaces=function(vis){dp(vis);if(zoneOf(h))return;if(SNM&&dlG().s&&vis(SNM.x,SNM.y,50)){sculpt(snowCaps(),SNM.y+3);occDisc(D.oc,SNM.x,SNM.y,7,4,dlG().s*9)}
+  if(SCN?.id==='pk'){const x=(SCN.nx+SCN.hx)/2,y=SCN.ny+5,g=y/KY,b=.85+.15*Math.sin(time*9);sculpt([[x,g,.5,x,g,4.4,1.1,1,'linen',0],[x,g,5.4,x+Math.sin(time*7)*.3,g,7.4,.9,.3,'lamp',b]],y+3)}
+  if(SCN?.id==='pr'&&SCN.t>15.4){const x=SCN.hx+10,y=SCN.hy-8,g=y/KY;sculpt([[x-2,g,1,x+2,g,1,1.1,1.1,'steel'],[x-2,g,1,x-2.6,g+1.4,1.4,.8,.6,'steelD'],[x+2.4,g+1,.9,x+4,g+1.6,1,1.4,1.1,'stoneD']],y+2)}};
+placeLight=function(all){pl(all);if(SCN?.id==='pk')all.push([(SCN.nx+SCN.hx)/2-6,SCN.ny+9,14,2,1.3,.6,110])};
+catCaps=function(e){const L=cc(e);if(!WLD.lnyc)return L;const J=e.J,k=e.k,n=lp(J[C],J[H],.62);for(let i=0;i<7;i++){const g=i*.9,g2=g+.9;L.push([n[0]+Math.cos(g)*3.4*k,n[1]+Math.sin(g)*3.4*k,n[2]-.6,n[0]+Math.cos(g2)*3.4*k,n[1]+Math.sin(g2)*3.4*k,n[2]-.6,1.3*k,1.3*k,'flag',0,0])}L.push([n[0]+2*k,n[1]+3.2*k,n[2]-1,n[0]+2.6*k,n[1]+3.8*k,Math.max(1.4,n[2]-7*k),1.2*k,.9*k,'flag',0,0]);return L};
+/* пёс: прыгнул, вцепился и держит, пока ты подходишь */
+stepDog=function(dt){const e=DOG,g=e?.hold;if(!e||!g){const o=e?.tg,wh=e?.hitd;sd(dt);if(e&&DOG===e&&e.st==='leap'&&e.hitd&&!wh){const q=e.tg;if(q&&!q.dead&&q.hp>0&&!K_HEAVY(q)&&!q.boss&&!(q.sh>0)&&!(q.kf>0)&&time>(e.hdT||0)&&R()<.6){e.hold={o:q,t:1.7+R()*.9,s:0};e.st='walk';e.t=0;e.z=0;e.zv=0;e.hdT=time+6;SND.growl('dg',pan(e.x),1.1);if(!WLD.dhd){WLD.dhd=1;toast('Пёс держит. Бей','#e8c98a')}}}return}
+  const o=g.o;g.t-=dt;if(g.t<=0||o.dead||!EN.includes(o)||h.mt||o.kf>0||o.boss||zoneOf(h)||Math.hypot(o.x-e.x,o.y-e.y)>46||Math.hypot(e.x-h.x,e.y-h.y)>330){e.hold=null;e.cd=1.8+R();e.st='walk';return}
+  e.t+=dt;const a=Math.atan2(o.y-e.y,o.x-e.x),r=9+ENEMY_R(o)*.6,u=Math.sin(time*15)*1.6;e.a+=wrap(a-e.a)*Math.min(1,dt*12);const tx=o.x-Math.cos(a)*(r+u),ty=o.y-Math.sin(a)*(r+u);if(goodD(tx,ty)){e.x+=(tx-e.x)*Math.min(1,dt*14);e.y+=(ty-e.y)*Math.min(1,dt*14)}
+  if(o.idle)rouse(o);if(o.st!=='stag'){o.st='stag';o.t=.18;o.sa=a+PI;o.at=0}else o.t=Math.max(o.t,.18);o.vx*=.5;o.vy*=.5;o.x-=Math.cos(a)*dt*7;o.y-=Math.sin(a)*dt*7;if(blockedAt(o.x,o.y)){o.x+=Math.cos(a)*dt*7;o.y+=Math.sin(a)*dt*7}
+  if((g.s-=dt)<=0){g.s=.45+R()*.25;o.hp=Math.max(1,o.hp-2*dmgMul());o.fl=.35;bloodAt([o.x,o.y,8],a+PI,2,50);SND.growl('dg',pan(e.x),.7);if(R()<.5)dust(e.x,e.y,3,26)}
+  e.vx=e.vy=0;e.sp=26;e.wp+=dt*9;e.lay=0;e.ly=0;e.sit=0;poseMon(e,dt)};
+settle=function(r){const n=PROP.length?PROP[PROP.length-1]:null;bodyKeep(r,()=>st_(r));const p=PROP[PROP.length-1];if(p&&p!==n&&p.k==='head')p.rt=dayA()};
+sleep_=function(){nxF=1;sl()}}
+/* ───────── просьбы в «По пути» ───────── */
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.49-12261636',NAME='0.49';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.50-12261825',NAME='0.50';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
