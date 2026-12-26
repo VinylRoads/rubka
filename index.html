@@ -4943,7 +4943,7 @@ findAct=function(){if(h.st==='dead')return null;const z=zoneOf(h),G=GB();
   if(inF())return !z&&nearKnf()?{t:'Обернуться человеком',f:()=>unshift()}:{t:'Приземлиться',f:()=>unshift()};
   if(h.fm==='b'&&!z&&G.pf&&nearKnf())return{t:'Обернуться соколом',f:()=>shift('f')};
   if(REG!==4)return f0();
-  if(z){const e=kzE();if(e&&!e.dead){const d=Math.hypot(e.x-h.x,e.y-h.y);if(nz()===5&&G.kf&&d<130)return{t:'Сломать иглу',f:()=>breakNeedle(e)};if(!G.kf&&d<66&&!h.fm)return{t:G.kw?'Дать ещё воды':'Дать воды',f:()=>{G.kw=(G.kw|0)+1;SND.eat();if(G.kw<3)toast(['','Мало. Дай ещё','Слаще мёда. Последнюю'][G.kw],'#d8d0a8');else{G.lv=Math.min(3,(G.lv|0)+1);toast('Прощу тебе одну смерть. За воду','#d8d0a8');e.mh*=1.25;e.hp=e.mh;setTimeout(()=>mode==='play'&&!e.dead&&e.s.st===0&&wakeB(e),1500)}save()}}}
+  if(z){const e=kzE();if(e&&!e.dead){const d=Math.hypot(e.x-h.x,e.y-h.y);if(nz()===5&&G.kf&&d<130)return{t:'Сломать иглу',f:()=>breakNeedle(e)};if(!G.kf&&!WLD.kd&&d<66&&!h.fm)return{t:G.kw>1?'Дать последний глоток':G.kw?'Дать ещё воды':'Дать воды',f:()=>{G.kw=(G.kw|0)+1;SND.eat();if(G.kw<3){toast(['','Мало. Дай ещё','Слаще мёда. Последнюю'][G.kw],'#d8d0a8');if(G.kw===2){SND.chain();shake(.35);vib([40,60,40]);hush();tell('Цепи трещат. Ещё глоток, и они его не удержат.');if(!WLD.bk&&!WLD.sr)tell('Поднимется, и говорить с ним будет уже поздно.')}}else{G.lv=Math.min(3,(G.lv|0)+1);toast('Прощу тебе одну смерть. За воду','#d8d0a8');e.mh*=1.25;e.hp=e.mh;setTimeout(()=>mode==='play'&&!e.dead&&e.s.st===0&&wakeB(e),1500)}save()}}}
     if(!h.fm&&!h.car){const p=GOLDP.find(p=>(G['g'+p.i]|0)<3&&Math.hypot(p.x-h.x,p.y-h.y)<32);if(p){const a=f0();if(!weakA(a))return a;return{t:'Взять горсть',f:()=>{G['g'+p.i]=(G['g'+p.i]|0)+1;G.gs=(G.gs|0)+1;dropCoin(h.x,h.y+4,16+(R()*16|0));SND.loot(1);if(G.gs>2&&!DUN.done){const n=G.gs%4===0?2:1;for(let i=0;i<n;i++)for(let j=0;j<20;j++){const q=R()*TAU,x=h.x+Math.cos(q)*56,y=h.y+Math.sin(q)*46;if(blockedAt(x,y))continue;const e=spawn('sk',x,y);e.st='rise';e.t=0;e.z=-44;dust(x,y,10,50);break}if(G.gs===3)toast('Золото тут считанное','#ffd080')}save()}}}}return f0()}
   if(!h.fm&&!h.mt&&!h.car||h.fm==='b'){const n=nz(),c=chG();if(n===1&&Math.hypot(c.x-h.x,c.y-h.y)<34)return{t:h.fm?'Разломать сундук':'Сбить замок',f:()=>{SND.wood(0);SND.bone(0);bits([c.x,c.y,8],R()*TAU,16,140,'wood');shake(.5);vib([30,20,50],1);setNz(2);mkCrt('hare',c.x+14,c.y+8);CRT_k.fl=2;CRT_k.tr=0;say('Заяц!');setTimeout(()=>mode==='play'&&toast('Человеку не догнать. А вот на четырёх…','#ffd080'),1700)}};
     const P=pondC();if(n===4&&!h.fm&&Math.hypot((P.x-h.x)/(P.rx+34),(P.y-h.y*KY)/(P.ry+26))<1&&calm()){if(PIKE)return{t:'Отпустить щуку',f:()=>{PIKE=null;G.sh=1;SND.splash(0);for(let i=0;i<4;i++)ringF(P.x+(R()-.5)*20,P.y/KY);setNz(5);flash([h.x,h.y,20],1.2);SND.loot(2);say('Щука вынесла яйцо');setTimeout(()=>mode==='play'&&toast('В яйце игла. Её место под костяным холмом','#ffd080'),1800)}};if(!h.dig)return{t:'Пошарить в воде',f:()=>{h.dig={k:'dig',t:0,T:1.7,hp:h.hp,f:()=>{PIKE={x:h.x+Math.cos(h.a)*20,y:h.y+Math.sin(h.a)*20+6,t:0};SND.splash(0);toast('Щука. Человечьим голосом: отпусти, пригожусь','#a8e0c8')}}}}}}
@@ -5991,6 +5991,7 @@ addEventListener('keydown',ev=>{if(mode==='read'&&['KeyE','Enter','Space','Escap
 </script><script>
 /* Связи: у удочки, лютни и пса есть люди и место. Появляются тогда, когда ты до них дошёл, и ничего о себе не объявляют. */
 'use strict';
+let LMPW=0;
 let ROD=null,AMB=0,tiT=0,dbT=9;
 const whoF=w=>FOLK.find(n=>n.who===w),nameV=()=>WLD.lt||WLD.nm?'Варвара':'Женщина из крайнего дома',offS=(x,y)=>Math.hypot(x-h.x,y-h.y)>vw*.62+70;
 /* мелкие строки ждут, пока уйдёт крупная надпись */
@@ -6037,12 +6038,14 @@ stepLife=function(dt){sl(dt);if((tiT-=dt)<=0){tiT=.5;if(!REG&&!zoneOf(h))tickOld
 drawPlaces=function(vis){dp(vis);if(!ROD||WLD.rd||zoneOf(h)||!vis(ROD.x,ROD.y*KY,60))return;const{x,y}=ROD,q=Math.cos(ROD.s.a)<0?-1:1;sculpt([[x,y,0,x,y,15,1.8,1.5,'woodD'],[x-q*3,y+1,0,x+q*1,y+1,16,1.2,1,'wood'],[x+q*1,y+1,16,x+q*8,y+1,38,1,.6,'wood'],[x-q*2.7,y+1.4,2,x-q*1.4,y+1.4,7,1.6,1.5,'leather'],[x+q*8,y+1,38,x+q*4,y+1.6,14,.35,.35,'rope'],[x+q*4,y+1.6,13,x+q*4,y+1.6,11,1.2,1,'flag']],Math.round(y*KY)+3)};
 
 /* ───────── лютня ───────── */
+/* окно крайнего дома светится, пока слушает */
 /* лютня всегда при тебе, а в крайнем доме от неё остался след на стене */
 night2=function(){n2();if(WLD.lu)return;WLD.lu=1;$('fade').textContent='На стене гвоздь и светлый след. Как раз под лютню.';setTimeout(()=>{if(mode!=='play')return;const w=whoF('wife');if(w&&!night()){Object.assign(w,{in:0,x:HOM.x+24,y:(HOM.y+17)/KY,to:null,act:'idle',at:9});w.lin=1;speak(w,'Струну я тогда новую поставила. Слышу, держит.')}else tell('След на стене по форме моей лютни.');save();setTimeout(newPage,4500)},4300)};
 /* заиграешь в деревне, и она выйдет послушать */
-luteTick=function(dt){const w=REG?null:whoF('wife'),f=CF,on=w&&f&&HOM&&Math.hypot(HOM.x-f.x,(HOM.y-f.y)/KY)<760;if(!on){lt(dt);first();return}const i=w.in;w.in=1;try{lt(dt)}finally{w.in=i}first();const say_=t=>{cfMsg=t;$('cs').textContent=t};
+luteTick=function(dt){const w=REG?null:whoF('wife'),f=CF,on=w&&f&&HOM&&Math.hypot(HOM.x-f.x,(HOM.y-f.y)/KY)<760;if(!on){lt(dt);first();/* играешь ей, да не там */if(!WLD.sng&&(WLD.kya||WLD.wl)&&LUT.n>=12&&!LUT.f){LUT.f=1;cfMsg='Хорошо звучит. Только отсюда она не услышит.';$('cs').textContent=cfMsg}return}/* в первый раз к огню выходит она, а не тот, из темноты */if(!WLD.sng&&night()&&LUT.n>=24&&LUT.s<2)LUT.s=2;const i=w.in;w.in=1;try{lt(dt)}finally{w.in=i}first();const say_=t=>{cfMsg=t;$('cs').textContent=t};
   if(!LUT.n){if(LUT.v){LUT.v=0;w.at=Math.min(w.at,3)}return}
-  if(!LUT.v&&LUT.n>=36&&!night()){LUT.v=1;WLD.sng=1;if(w.in||Math.hypot(w.x-HOM.x,w.y-HOM.y/KY)>60)Object.assign(w,{in:0,x:HOM.x+8,y:(HOM.y+9)/KY});w.wt=-90;goTo(w,HOM.x+24,HOM.y+18,'talk',90);w.face=[f.x,f.y];say_(nameV()+' стоит на пороге. Дальше не идёт.')}
+  if(!LUT.v&&!LUT.m&&LUT.n>=16){LUT.m=1;say_('В крайнем доме скрипнула половица. Окно посветлело.');SND.latch(pan(HOM.x));LMPW=60}
+  if(!LUT.v&&LUT.n>=36){LUT.v=1;w.lmp=1;WLD.sng=1;if(w.in||Math.hypot(w.x-HOM.x,w.y-HOM.y/KY)>60)Object.assign(w,{in:0,x:HOM.x+8,y:(HOM.y+9)/KY});w.wt=-90;goTo(w,HOM.x+24,HOM.y+18,'talk',90);w.face=[f.x,f.y];say_(nameV()+(night()?' стоит на пороге с лампой. Дальше не идёт.':' стоит на пороге. Дальше не идёт.'));SND.wood(pan(HOM.x));save()}
   else if(LUT.v===1&&LUT.n>=84){LUT.v=2;if(WLD.nm){goTo(w,f.x+40,f.y+8,'sit',90);w.wt=-90;w.face=[f.x,f.y]}else{goTo(w,HOM.x+7,HOM.y+8,'in',0);say_('Ты поднял голову, а дверь уже закрыта.')}}
   else if(LUT.v===2&&WLD.nm&&Math.hypot(w.x-f.x,w.y-f.y/KY)<70){LUT.v=3;say_('Она подошла и села рядом. Подпевает, но без слов.')}
   if(!w.in)stepPerson(w,dt)};
@@ -6359,7 +6362,7 @@ function kinCaps(k,x,y){const L=[],c=(a,b,z,d,e,f,r,q,m,g=0)=>L.push([x+a,y+b,z,
 /* палочка, знамя, рукавица, огонь: у кого что болит */
 const kidW=()=>WLD.kdr&&!WLD.kvn,seen=()=>Object.keys(KIN).filter(k=>WLD[kf_(k)]);
 /* чего не хватает, чтобы за тобой пришли */
-const owed=()=>[!WLD.dog.t&&'найти пса',!WLD.kg&&'Егорке свистульку',!WLD.sng&&'Варваре сыграть'].filter(Boolean);
+const owed=()=>[!WLD.dog.t&&'найти пса',!WLD.kg&&'Егорке свистульку',!WLD.sng&&'сыграть Варваре у костра возле её дома'].filter(Boolean);
 {const f0=flushDung,fa=findAct,dp=drawPlaces,pg=pages,dd=deeds,dz=drawSaga,sp=speak,os=openSmith,s0=stepMon,sr=setupRegion;
 const free=(x,y,r,z)=>z?!solidT(x,y)&&!blockedAt(x,y/KY)&&!solidT(x+14,y)&&!solidT(x-14,y)&&!solidT(x,y+12):!WATER[(y|0)*WW+(x|0)]&&(REG<2||DPW[(y|0)*WW+(x|0)]===0&&DPW[(y+9|0)*WW+(x|0)]===0)&&!obs(x,y).some(o=>Math.hypot(o.x-x,(o.y-y)/KY)<o.r+r)&&!FIRES.some(f=>Math.hypot(f.x-x,f.y-y)<44);
 const spot=(X,Y,z,g,r=15,n=26)=>{let b=null,bv=1e9;for(let i=0;i<420;i++){const l=n+i*.42,a=g()*TAU,x=X+Math.cos(a)*l|0,y=Y+Math.sin(a)*l*.62|0;if(l>=bv||!free(x,y,i<300?r:7,z))continue;bv=l;b=[x,y]}return b||[X+n,Y+14]};
@@ -7349,11 +7352,17 @@ drawPlaces=function(vis){dp(vis);if(REG!==1||zoneOf(h)||!RKS.length)return;
   if(FBT&&(WLD.wsl||CER?.k==='ksl')&&vis(FBT.x,FBT.y,60)){const k=CER?.k==='ksl'?eas(cl((CER.t-.2)/1.4,0,1)):1,x=FBT.x,y=FBT.y/KY,z=Math.sin(time*1.1)*.7-(1-k)*9,b=k*(.85+.15*Math.sin(time*7)),c=(a,r1,r2,m,e=0)=>[x+a[0],y+a[1],Math.max(.2,a[2]+z),x+a[3],y+a[4],Math.max(.2,a[5]+z),r1,r2,m,e];
     sculpt([c([-15,0,3,15,0,3],4.4,4.4,'woodD'),c([-14,3,7,14,3,7],1.3,1.3,'wood'),c([15,0,4,22,0,12],3,1.2,'woodD'),c([-15,0,4,-20,0,9],3,1.4,'woodD'),c([19,0,10,19,0,27],1,.8,'wood'),c([19,0,27,24,1,28],.8,.7,'steelD'),c([24,1,24,24,1,21],1.9,1.7,'lamp',b),c([-10,2,8,6,3,19],.8,.9,'wood')],FBT.y+7)}};
 placeLight=function(all){pl(all);if(REG===1&&!zoneOf(h)&&FBT&&!armyGone()&&(WLD.wsl||CER?.k==='ksl')&&Math.abs(FBT.x-cam[0])<vw*.6+90&&Math.abs(FBT.y-cam[1])<vh*.6+90){const f=flick(5)*(CER?.k==='ksl'?cl(CER.t/1.6,0,1):1);all.push([FBT.x+24,FBT.y+5,24,1.7*f,1.05*f,.45*f,150])}}}
+/* окно крайнего дома и лампа в её руке, пока ты играешь */
+{const ts=stepLife,dp=drawPlaces,pl=placeLight,lk=luteTick;const wl_=()=>{if(REG||zoneOf(h)||!HOM)return null;const w=whoF('wife');return w&&w.lmp&&!w.in&&w.act!=='walk'?w:w&&w.lmp&&!w.in?w:null};
+luteTick=function(dt){lk(dt);if(LMPW>0)LMPW-=dt};
+stepLife=function(dt){ts(dt);if(LMPW>0)LMPW-=dt;const w=REG?null:whoF('wife');if(w?.lmp&&w.in)w.lmp=0};
+drawPlaces=function(vis){dp(vis);const w=wl_();if(!w||!night()||!vis(w.x,w.y*KY,40))return;const X=w.x+8,Y=w.y+3,b=.85+.15*Math.sin(time*7);sculpt([[X-2,Y,10,X+2,Y,10,1.6,1.6,'iron'],[X,Y,12,X,Y,14.5,2,1.8,'lamp',b],[X-1,Y,17,X+1,Y,17,1.8,1.2,'iron'],[X,Y,18,X-4,Y-1,20,.5,.5,'iron']],Math.round(w.y*KY)+7)};
+placeLight=function(all){pl(all);if(REG||zoneOf(h)||!HOM)return;const f=flick(9);if(LMPW>0&&Math.abs(HOM.x-cam[0])<vw&&Math.abs(HOM.y-cam[1])<vh)all.splice(1,0,[HOM.x+13,HOM.y+8,15,1.5*f,.95*f,.4*f,95]);const w=wl_();if(w&&night())all.splice(1,0,[w.x+8,w.y*KY+6,14,1.9*f,1.2*f,.5*f,130])}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.46-12261449',NAME='0.46';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.47-12261502',NAME='0.47';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
