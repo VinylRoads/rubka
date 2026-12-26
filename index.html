@@ -3605,16 +3605,16 @@ function luteTick(dt){loopTick();if(!LUT.n)return;LUT.l+=dt;const f=CF,nt=night(
   if(LUT.s===2&&!nt&&LUT.n>=70){LUT.s=3;const c=FOLK.filter(n=>n.act==='sit'&&Math.hypot(n.x-f.x,n.y-f.y/KY)<60);if(c.length){dropCoin(f.x-30,(f.y+26)/KY,c.length*6+4);say_('Бросили монет и попросили ещё.')}}
   for(const n of FOLK)if(!n.in&&Math.hypot(n.x-f.x,n.y-f.y/KY)<460)stepPerson(n,dt)}
 /* ───────── рыбалка ───────── */
-function startFish(s){if(HVY())putDown();h.car=null;h.x=s.x;h.y=s.y/KY;h.a=s.a;h.vx=h.vy=0;h.spd=0;const r=R();h.fish={s,ph:0,t:0,w:2+R()*5.5,nib:1+R()*2,te:0,pr:0,run:0,rt:0,dx:0,big:r<.2?1:0,out:0};SND.whoosh(0,0);setTimeout(()=>mode==='play'&&h.fish&&(SND.splash(0),ringF(s.fx,s.fy/KY)),350);I.press.a=0;I.a=0;if(!WLD.fz){WLD.fz=1;toast('Поплавок уйдёт под воду: подсекай ударом','#a8cfe4')}}
+function startFish(s){if(HVY())putDown();h.car=null;h.x=s.x;h.y=s.y/KY;h.a=s.a;h.vx=h.vy=0;h.spd=0;const r=R();h.fish={s,ph:0,t:0,w:2+R()*5.5,nib:1+R()*2,te:0,pr:0,run:0,rt:0,dx:0,big:r<.2?1:0,out:0};SND.whoosh(0,0);setTimeout(()=>mode==='play'&&h.fish&&(SND.splash(0),ringF(s.fx,s.fy/KY)),350);I.press.a=0;I.a=0;if(!WLD.fz){WLD.fz=1;toast('Жди. Поплавок уйдёт под воду, тогда подсекай','#a8cfe4')}}
 const endFish=()=>{h.fish=null;h.st='free';I.a=0;I.press.a=0};
 function stepFish(dt){const q=h.fish,s=q.s,fx=()=>s.fx+q.dx,fy=s.fy/KY;h.inv-=dt;h.t+=dt;h.cbT=0;h.vx=h.vy=0;h.spd=0;h.st='free';
   if(Math.hypot(I.x,I.y)>.5?(q.out+=dt)>.18:(q.out=0)){endFish();return}if(I.press.d||I.press.k||I.press.h){I.press.d=I.press.k=I.press.h=0;endFish();return}
   if(EN.some(e=>!e.dead&&!e.hid&&!e.idle&&plain(e)&&!zoneOf(e)&&Math.hypot(e.x-h.x,e.y-h.y)<60)){endFish();return}
   const hit=I.press.a;I.press.a=0;q.t+=dt;
   if(q.ph===0){if(hit&&q.t>.5){q.t=0;q.w=2+R()*5;q.nib=1+R()*2;SND.splash(0);ringF(fx(),fy);toast('Рано','#c9ae84')}if((q.nib-=dt)<=0&&q.w-q.t>.9){q.nib=1.1+R()*2.4;q.dip=.22;ringF(fx(),fy);SND.splash(.3);vib(8,.3)}q.dip=Math.max(0,(q.dip||0)-dt);if(q.t>q.w){q.ph=1;q.t=0;SND.splash(0);ringF(fx(),fy);ringF(fx()+3,fy);vib([40,30,60],1);shake(.12)}}
-  else if(q.ph===1){if(R()<dt*8)ringF(fx()+(R()-.5)*6,fy);if(hit||I.a){q.ph=2;q.t=0;q.te=.3;q.pr=.12;q.run=0;q.rt=.7;SND.latch(0);vib(30);if(q.big)shake(.25)}else if(q.t>(TOUCH?1.05:.85)){q.ph=0;q.t=0;q.w=2+R()*5;q.nib=1;toast('Сорвалась','#d08a6a')}}
+  else if(q.ph===1){if(R()<dt*8)ringF(fx()+(R()-.5)*6,fy);if(hit||I.a){q.ph=2;q.t=0;q.te=.3;q.pr=.12;q.run=0;q.rt=.7;SND.latch(0);vib(30);if(q.big)shake(.25);if(WLD.fs<2)toast('Держи, чтобы тянуть. Рванёт, сразу отпусти','#a8cfe4')}else if(q.t>(TOUCH?1.05:.85)){q.ph=0;q.t=0;q.w=2+R()*5;q.nib=1;toast('Сорвалась','#d08a6a')}}
   else{q.rt-=dt;if(q.rt<=0){q.run=q.run?0:1;q.rt=q.run?(.55+R()*(q.big?.9:.5)):(.9+R()*1.3);if(q.run){q.sd=R()<.5?-1:1;SND.splash(0);vib(26);for(let i=0;i<3;i++)ringF(fx()+(R()-.5)*8,fy)}}
-    if(q.run)q.dx=cl(q.dx+q.sd*dt*26,-14,14);else q.dx*=1-dt*2;const p=I.a?1:0;q.pr+=p*dt*(q.run?.05:q.big?.21:.3)-(p?0:dt*.03);q.te=cl(q.te+(p?(q.run?1.35:.34):-.95)*dt,0,1.2);if(p&&R()<dt*9)SND.tick(0);if(q.te>.75&&R()<dt*14){vib(10,.4);SND.wood(.2)}
+    if(q.run)q.dx=cl(q.dx+q.sd*dt*26,-14,14);else q.dx*=1-dt*2;const p=I.a?1:0;q.pr+=p*dt*(q.run?.05:q.big?.21:.3)-(p?0:dt*.03);q.te=cl(q.te+(p?(q.run?(WLD.fs<2?.85:1.2):.34):-.95)*dt,0,1.2);if(p&&R()<dt*9)SND.tick(0);if(q.te>.75&&R()<dt*14){vib(10,.4);SND.wood(.2)}
     if(q.te>=1){SND.clang(0);vib([60,20,30]);toast('Леса лопнула','#d08a6a');endFish();return}if(q.pr<=-.05){toast('Ушла','#c9ae84');endFish();return}if(q.pr>=1){catchFish(q);return}}
   heroPose()}
 function catchFish(q){const s=q.s,x=s.fx,y=s.fy/KY,r=R(),nt=night();WLD.fs++;for(let i=0;i<26;i++)PT.push({k:2,x,y,z:2,vx:(R()-.5)*90+(h.x-x),vy:(R()-.5)*60+(h.y-y),vz:90+R()*90,l:.6,s:2});SND.splash(0);SND.loot(1);vib([30,20,50]);endFish();
@@ -3686,7 +3686,7 @@ stepHero=function(dt){if(h.st==='dead'){h.fish=h.dig=null;h0(dt);return}
   if(HVY()&&!h.mt){const P_=I.press;if(P_.a){P_.a=0;I.a=0;throwCar()}else{I.a=0;if(P_.k||P_.h){P_.k=P_.h=0;putDown()}else if(P_.d||h.st==='hurt')putDown()}}
   const sl=ST.slow,w=HVY()?(h.car.p.k==='pot'||h.car.p.k==='head'?.94:.76):1;if(ST.slow)ST.slow=sl*w*(SOUPF.has('light')?1.14:1);const wet=fl('swim')&&!zoneOf(h);let ws=null;if(wet){const i=(h.y*KY|0)*WW+(h.x|0);if(WATER[i]){ws=i;ST.slow/=.66}}h0(dt);ST.slow=sl};
 hurtHero=function(d,a,heavy,src){const p=h.hp;b0(d,a,heavy,src);if(HSW||h.hp>=p||h.st==='dead')return;if(h.hp<34&&WLD.bur>=4&&WLD.gw!==DAYN&&!zoneOf(h)&&!GHO.length&&src)ghosts()};
-findAct=function(){if(h.fish){const q=h.fish;return q.ph===1?{t:'Подсекай!',f:()=>{I.press.a=1}}:q.ph===0?{t:'Смотать',f:endFish}:{t:q.run?'Отпусти!':'Держи удар, тяни',f:()=>{}}}if(h.dig)return null;
+findAct=function(){if(h.fish){const q=h.fish;return q.ph===1?{t:'Подсекай!',f:()=>{I.press.a=1}}:q.ph===0?{t:'Жди…',f:()=>toast('Чтобы уйти, просто шагни','#c9ae84')}:{t:q.run?'Отпусти!':'Держи, тяни',f:()=>{}}}if(h.dig)return null;
   if(HVY()&&!h.mt){const p=h.car.p;if(p.k==='head'&&!zoneOf(h)){const s=STAKES.find(s=>Math.hypot(s.x-h.x,s.y/KY-h.y)<30);if(s)return{t:'Насадить на кол',f:()=>{const W=WRG();h.car=null;headOn(p.g.kind,p.g.k,s.x,s.y/KY+1);W.hd.push([s.x|0,Math.round(s.y/KY),p.g.kind,Math.round(p.g.k*100)/100]);if(W.hd.length>20)W.hd.shift();SND.bone(0);SND.wet(0);vib([20,20,30]);say(W.hd.length===1?'Пусть смотрят':'Ещё один смотрит');save()}}}return{t:'Поставить',f:putDown}}
   const a=f0();if(h.mt)return a;const ys=h.y*KY,ca=calm(),z=zoneOf(h);if(a&&!(TOR()&&a.t==='Сесть у костра'))return a;
   if(h.st==='dead')return a;if(!z){if(!ca&&!h.car&&FIRES.some(f=>Math.hypot(f.x-h.x,f.y/KY-h.y)<44))return{t:'Взять головню',f:takeTorch};
@@ -6359,7 +6359,7 @@ function kinCaps(k,x,y){const L=[],c=(a,b,z,d,e,f,r,q,m,g=0)=>L.push([x+a,y+b,z,
 /* палочка, знамя, рукавица, огонь: у кого что болит */
 const kidW=()=>WLD.kdr&&!WLD.kvn,seen=()=>Object.keys(KIN).filter(k=>WLD[kf_(k)]);
 /* чего не хватает, чтобы за тобой пришли */
-const owed=()=>[!WLD.dog.t&&'пса домой',!WLD.kg&&'Егорке свистульку',!WLD.sng&&'Варваре сыграть'].filter(Boolean);
+const owed=()=>[!WLD.dog.t&&'найти пса',!WLD.kg&&'Егорке свистульку',!WLD.sng&&'Варваре сыграть'].filter(Boolean);
 {const f0=flushDung,fa=findAct,dp=drawPlaces,pg=pages,dd=deeds,dz=drawSaga,sp=speak,os=openSmith,s0=stepMon,sr=setupRegion;
 const free=(x,y,r,z)=>z?!solidT(x,y)&&!blockedAt(x,y/KY)&&!solidT(x+14,y)&&!solidT(x-14,y)&&!solidT(x,y+12):!WATER[(y|0)*WW+(x|0)]&&(REG<2||DPW[(y|0)*WW+(x|0)]===0&&DPW[(y+9|0)*WW+(x|0)]===0)&&!obs(x,y).some(o=>Math.hypot(o.x-x,(o.y-y)/KY)<o.r+r)&&!FIRES.some(f=>Math.hypot(f.x-x,f.y-y)<44);
 const spot=(X,Y,z,g,r=15,n=26)=>{let b=null,bv=1e9;for(let i=0;i<420;i++){const l=n+i*.42,a=g()*TAU,x=X+Math.cos(a)*l|0,y=Y+Math.sin(a)*l*.62|0;if(l>=bv||!free(x,y,i<300?r:7,z))continue;bv=l;b=[x,y]}return b||[X+n,Y+14]};
@@ -7294,11 +7294,20 @@ deeds=function(){const A=dd();if((REG===1?WLD.rk:WLD.nr)&&!doneS()&&(REG||!/^m/.
 NEWS.unshift([0,'hk',()=>WLD.nr&&!kinDead('kn'),'На перевал собрался? А знамя их не там. В поле кто-то с ним стоит, я издали видела.'],[0,'hd',()=>WLD.nr&&kinDead('kn')&&!kinDead('dr'),'С болота опять выли. Мальчика зовёт. У войска-то барабанщик совсем малой был.'])}
 /* запись о том, что над строем пусто: живёт, пока старик не скажет всё прямо */
 {const pg=pages;pages=function(){const A=pg();if(WLD.rk&&!WLD.pdn&&!WLD.nds){const z=!WLD.kzn,b=!WLD.kdm;if(z||b)A.push(z&&b?'Над ними голое древко, и барабан молчит. Так войско не ходит.':z?'Над ними голое древко. Без знамени войско не ходит.':'Знамя на месте, а барабан молчит.')}return A}}
+/* рыбалка одной кнопкой: та же плашка подсекает и тянет, а полоса на ней показывает, сколько осталось и не рвётся ли леса */
+{const sf=stepFish,b=$('act');let pid=null,key=0,on=0;const fish=()=>mode==='play'&&h?.fish&&h.fish.ph>0,off=()=>{pid=null;key=0;pressA(0)};
+document.addEventListener('pointerdown',e=>{if(!fish()||!b.contains(e.target))return;e.preventDefault();e.stopImmediatePropagation();pid=e.pointerId;pressA(1)},true);
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(pid===e.pointerId)off()},true);
+addEventListener('keydown',e=>{if(e.code!=='KeyE'||!fish()&&!key)return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){key=1;pressA(1)}},true);addEventListener('keyup',e=>{if(e.code==='KeyE'&&key)off()},true);
+stepFish=function(dt){sf(dt);const q=h.fish;if(!q){if(on){on=0;b.style.removeProperty('background');if(pid!=null||key)off()}return}
+  if(q.ph===2){on=1;const p=cl(q.pr,0,1)*100,r=q.run,c=r?'#a8261a':q.te>.7?'#9a5a1c':'#3f6a3a';b.hidden=false;b.textContent=(r?'Отпусти!':'Держи, тяни')+(TOUCH?'':'  [E]');b.style.setProperty('background',`linear-gradient(90deg,${c} ${p}%,${r?'#4a100ce0':'#0a0708d0'} ${p}%)`,'important')}
+  else if(q.ph===1){on=1;b.hidden=false;b.textContent='Подсекай!'+(TOUCH?'':'  [E]');b.style.setProperty('background','#8a6a1ee0','important')}
+  else if(on){on=0;b.style.removeProperty('background')}}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.44-12261126',NAME='0.44';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.45-12261245',NAME='0.45';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
