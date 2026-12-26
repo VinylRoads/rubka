@@ -1404,7 +1404,7 @@ function build(e,q,dm){
   const ch=[p[0]+Math.sin(ln)*tl,0,p[2]+Math.cos(ln)*tl],mi=[(p[0]+ch[0])/2-Math.cos(ln)*.8,0,(p[2]+ch[2])/2],hu=[Math.sin(q[3]),0,Math.cos(q[3])];
   const nk=add(ch,hu,3.2),hd=add(nk,hu,dm.hd),no=[hd[0]+hu[2]*4,Math.sin(q[4]*.4)*3,hd[2]-hu[0]*4],sd=[-Math.sin(q[4]),Math.cos(q[4]),0];
   const sl=add(ch,sd,-dm.sw),sr=add(ch,sd,dm.sw),hl=[p[0],-dm.hw,p[2]-1],hr=[p[0],dm.hw,p[2]-1];
-  const[el,wl]=ik(sl,[q[5],q[6],q[7]],dm.a1,dm.a2,dm.quad?[1,-.12,.1]:[-.6,-1,-.7]),[er,wr]=ik(sr,[q[8],q[9],q[10]],dm.a1,dm.a2,dm.quad?[1,.12,.1]:[-.6,1,-.7]),[kl,fl]=ik(hl,[q[11],q[12],q[13]],dm.l1,dm.l2,dm.quad?[-1,-.1,.25]:[1,-.15,.2]),[kr,fr]=ik(hr,[q[14],q[15],q[16]],dm.l1,dm.l2,dm.quad?[-1,.1,.25]:[1,.15,.2]);
+  const[el,wl]=ik(sl,[q[5],q[6],q[7]],dm.a1,dm.a2,dm.quad?dm.hf?[1,-.12,.1]:[-1,-.16,-.1]:[-.6,-1,-.7]),[er,wr]=ik(sr,[q[8],q[9],q[10]],dm.a1,dm.a2,dm.quad?dm.hf?[1,.12,.1]:[-1,.16,-.1]:[-.6,1,-.7]),[kl,fl]=ik(hl,[q[11],q[12],q[13]],dm.l1,dm.l2,dm.quad?[-1,-.1,.25]:[1,-.15,.2]),[kr,fr]=ik(hr,[q[14],q[15],q[16]],dm.l1,dm.l2,dm.quad?[-1,.1,.25]:[1,.15,.2]);
   for(const v of[p,ch,hd,sl,el,wl,sr,er,wr,hl,kl,fl,hr,kr,fr,no,nk,mi])J.push([e.x+(v[0]*c-v[1]*s)*k,e.y+(v[0]*s+v[1]*c)*k,Math.max(.6,(e.z||0)+v[2]*k)]);
   return J}
 const frame=(J,mask)=>{const up=nor(sub(J[C],J[MI])),sd=nor(sub(J[SR],J[SL])),fw=cross(sd,up),hu=nor(sub(J[H],J[NK])),hf=nor(sub(J[NO],J[H])),hs=cross(hu,hf);return{up,sd,fw,hu,hf,hs}};
@@ -2198,7 +2198,7 @@ let hr='',wr=-1;function hudRpg(){const w=h.fm&&h.fm!=='i'?Math.ceil(FO.m):COLD&
 /* Звери: олени пасутся и бегут, волки охотятся стаей, кабан бросается, если подойти близко. */
 'use strict';
 const WD={quad:1,wild:1,wind:.4,range:20,cd:1,tl:15,hd:5,sw:3,hw:2.8,a1:7.6,a2:8,l1:7.6,l2:8};
-Object.assign(K,{de:{...WD,hd:9.5,a1:9.2,a2:9.6,l1:9.2,l2:9.6,name:'олень',k:1.05,hp:26,spd:158,r:7,dmg:0,part:{H:18,AL:12,AR:12,LL:12,LR:12}},wo:{...WD,name:'волк',k:.86,hp:34,spd:112,r:6,dmg:9,part:{H:22,AL:14,AR:14,LL:14,LR:14}},kb:{...WD,name:'кабан',k:.88,hp:78,spd:128,r:8,dmg:17,tl:14,part:{H:60,AL:30,AR:30,LL:30,LR:30}},
+Object.assign(K,{de:{...WD,hf:1,hd:9.5,a1:9.2,a2:9.6,l1:9.2,l2:9.6,name:'олень',k:1.05,hp:26,spd:158,r:7,dmg:0,part:{H:18,AL:12,AR:12,LL:12,LR:12}},wo:{...WD,name:'волк',k:.86,hp:34,spd:112,r:6,dmg:9,part:{H:22,AL:14,AR:14,LL:14,LR:14}},kb:{...WD,name:'кабан',k:.88,hp:78,spd:128,r:8,dmg:17,tl:14,part:{H:60,AL:30,AR:30,LL:30,LR:30}},
  sk:{name:'костяк',k:1.05,hp:52,spd:44,part:{H:26,AL:16,AR:16,LL:18,LR:18},r:7,dmg:13,wind:.46,range:29,cd:.9,tl:12.4,hd:4.2,sw:5.2,hw:2.4,a1:8.4,a2:9,l1:8.6,l2:8.6}});
 function beastCaps(kind,k,J,mask,w,o){const L=[],F=frame(J),{up,sd,fw,hu,hf,hs}=F,c=(a,b,r1,r2,m,e=0,q=0)=>L.push([...a,...b,r1*k,r2*k,m,e,q]),at=(p,f,s,u)=>[p[0]+(fw[0]*f+sd[0]*s+up[0]*u)*k,p[1]+(fw[1]*f+sd[1]*s+up[1]*u)*k,p[2]+(fw[2]*f+sd[2]*s+up[2]*u)*k],ha=(f,s,u)=>[J[H][0]+(hf[0]*f+hs[0]*s+hu[0]*u)*k,J[H][1]+(hf[1]*f+hs[1]*s+hu[1]*u)*k,J[H][2]+(hf[2]*f+hs[2]*s+hu[2]*u)*k];
   /* тело лежит горизонтально: up смотрит вперёд, fw вниз */
@@ -2684,7 +2684,7 @@ function frameMood(vis){const m=mood();FM.snw=0;Object.assign(FM,m);FM.sky=m.sky
 /* Конь: стоит на привязи, отвязать, свистнуть, ехать, рубить на скаку. */
 'use strict';
 Object.assign(M,{bay:[72,43,31],bayD:[36,24,21],mane:[30,24,26],sock:[168,152,132]});
-const HD_={quad:1,hd:10.4,tl:15,sw:3.1,hw:2.9,a1:9.6,a2:10,l1:9.6,l2:10},HK=1.42,RIDE=[7,2,14,1.1,.7,0,.15,.16,15];
+const HD_={quad:1,hf:1,hd:10.4,tl:15,sw:3.1,hw:2.9,a1:9.6,a2:10,l1:9.6,l2:10},HK=1.42,RIDE=[7,2,14,1.1,.7,0,.15,.16,15];
 const HORSE={k:HK,x:905,y:470/KY,z:0,a:2.4,vx:0,vy:0,sp:0,wp:0,t:0,st:'graze',tame:0,reg:0,run:0,runT:0,ph:2,met:0,q:null,J:null,fr:0};
 /* по городу и по небу верхом не проехать, на остальных краях можно; у каждого своя привязь */
 const hRg=()=>REG<2||REG===4,HTI=[null,null,null,null,null],hTie=()=>REG?HTI[REG]:HPOS;
@@ -7564,7 +7564,7 @@ sleep_=function(){nxF=1;sl()}}
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.50-12261834',NAME='0.50';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.50-12261840',NAME='0.50';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
