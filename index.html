@@ -210,7 +210,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 .t #act{left:auto;right:calc(var(--sr) + 14px);bottom:calc(var(--sb,0px) + 200px);transform:none;max-width:52vw}.t #act:active{transform:translateY(1px)}
 #start{place-items:stretch;background:#04060c;padding:0;overflow:hidden}
 #tart{position:absolute;inset:0 -7% 0 15%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 22%);mask-image:linear-gradient(90deg,#0000,#000 22%);background-size:cover;background-position:86% 42%;image-rendering:pixelated;filter:brightness(.8) saturate(.9)}
-#tsn{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}#start:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#03050bf2 0%,#03050be8 20%,#03050b70 38%,#03050b00 56%),linear-gradient(#03050b88,#0000 26%,#0000 70%,#03050ba6)}
+#tsnd{all:unset;position:absolute;z-index:3;right:calc(var(--sr) + 14px);top:max(14px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;color:#d8c08c;opacity:.75;cursor:pointer;filter:drop-shadow(0 1px 2px #000)}#tsnd:active{opacity:1}#start.hlp #tsnd{display:none}#tsn{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}#start:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#03050bf2 0%,#03050be8 20%,#03050b70 38%,#03050b00 56%),linear-gradient(#03050b88,#0000 26%,#0000 70%,#03050ba6)}
 #start .st{position:relative;z-index:2;display:block;width:auto;max-width:none;height:100%;padding:max(14px,env(safe-area-inset-top)) var(--sr) max(14px,env(safe-area-inset-bottom)) calc(var(--sl) + 22px)}
 #start .l{position:absolute;left:calc(var(--sl) + 24px);top:50%;transform:translateY(-50%);width:min(420px,46%);gap:10px;justify-items:start}
 #start h1{font-size:clamp(40px,min(8vmax,17.5vh),104px);line-height:.98;white-space:nowrap;margin-bottom:4px}#start .l p{max-width:340px;color:#d5cfc0}#start .l .bt{min-width:230px}#start #hb{min-width:0;font-size:17px;opacity:.9}
@@ -1141,12 +1141,12 @@ MUS.init=()=>{const C=SND.ctx;if(!C||O)return;O=MUS.make(C,SND.m);O.master.gain.
   timer=setInterval(()=>{if(A&&C.state==='running'&&SND.on&&MUS.vol)A.run(C.currentTime+1.1)},220)};
 const play=(n,tr,rate,fade)=>{const C=SND.ctx,t=C.currentTime+.08;if(A)A.stop(t,5);A=n?O.track(n,tr,rate):null;if(A){A.start(t,fade??2.4);A.run(t+1)}MUS.cur=n};
 /* что звучит где: у каждого места несколько пьес, они сменяют друг друга с тишиной между ними. Бой ничего не прерывает */
-const POOL={field:['field','river','mist'],night:['night','deep','mist'],pass:['pass','snow'],crypt:['crypt','stone'],camp:['camp','ash'],village:['village','dusk'],city:['tide','veil','gondola'],sky:['fallen','lamp','deep'],bor:['bor','bayun','deep'],kosh:['kosh','stone','veil'],cist:['veil','stone','crypt']},last={};let gap=0,cand='',candT=0;
+const POOL={field:['field','river','mist'],night:['night','deep','mist'],pass:['pass','snow'],crypt:['crypt','stone'],camp:['camp','ash'],village:['village','dusk'],city:['tide','veil','gondola'],sky:['fallen','lamp','deep'],bor:['bor','bayun','deep'],kosh:['kosh','stone','veil'],cist:['veil','stone','crypt'],title:['lamp','snow']},last={title:'snow'};let gap=0,cand='',candT=0;
 const next=w=>{const L=POOL[w].filter(n=>n!==last[w]&&n!==MUS.cur),n=L[rn()*L.length|0]||POOL[w][0];last[w]=n;return n},put_=(w,f)=>{want=w;gap=0;play(next(w),0,1,f);if(A)A.one=1};
 /* живая лютня: каждая струна сама по себе, тема при этом уступает */
 MUS.lute=(m,v)=>{const C=SND.ctx;if(!O||!SND.on||!C||C.state!=='running')return;if(!MUS.lt){const g=C.createGain(),w=C.createGain();g.gain.value=.95;w.gain.value=.8;g.connect(SND.m);w.connect(O.rv);const lw=C.createGain();MUS.lt={g,w2:w,tr:0}}if(A&&!A.done){A.stop(C.currentTime,1.6);A=null}hold=time+9;want='';O.note(MUS.lt,C.currentTime+.005,[0,'g',m,2.6,v,(m-62)*.02])};
 MUS.dawn=()=>{if(!O||!MUS.ready||!MUS.vol)return;play('dawn',0,1,1.5);if(A)A.one=1;hold=time+20};
-MUS.step=dt=>{if(!O||!MUS.ready||!MUS.vol||hold>time)return;const w=mode==='camp'?'camp':inCrypt()?(REG===2?'cist':REG===4?'kosh':'crypt'):typeof townNear==='function'&&townNear()?'village':REG===4?'bor':REG===3?'sky':REG===2?'city':COLD?'pass':dayL()<.18?'night':'field',C=SND.ctx,far=(a,b)=>a!==b&&!(a+b==='fieldnight'||a+b==='nightfield');
+MUS.step=dt=>{if(!O||!MUS.ready||!MUS.vol||hold>time)return;const w=mode==='start'?'title':mode==='camp'?'camp':inCrypt()?(REG===2?'cist':REG===4?'kosh':'crypt'):typeof townNear==='function'&&townNear()?'village':REG===4?'bor':REG===3?'sky':REG===2?'city':COLD?'pass':dayL()<.18?'night':'field',C=SND.ctx,far=(a,b)=>a!==b&&!(a+b==='fieldnight'||a+b==='nightfield');
   /* место сменилось всерьёз, а не на пару шагов: одна тема медленно уступает другой */
   if(far(w,want)){if(cand!==w){cand=w;candT=0}candT+=dt;if(!A||candT>(w==='camp'||w==='crypt'||w==='cist'||w==='kosh'||want==='cist'||want==='kosh'||want==='crypt'||want==='camp'?1:5)){cand='';put_(w,want?4:3)}return}cand='';
   if(!A){put_(w,3);return}if(A.end&&C.currentTime>A.end+1){if(!gap)gap=C.currentTime+A.P.rest[0]*.6+rn()*(A.P.rest[1]-A.P.rest[0])*.6;else if(C.currentTime>gap)put_(w,2.5)}};
@@ -1850,7 +1850,7 @@ function loop(ms){requestAnimationFrame(loop);const dt=last?Math.min(.05,(ms-las
     MUS.step(dt);const sl=stepCine(dt);{/* пауза на ударе отнимает ровно своё время, а не целый кадр: на медленном телефоне из-за этого бой еле шёл */acc+=dt*sl;let n=0;while(n++<5){if(hs>0){const q=Math.min(hs,acc);hs-=q;acc-=q;if(hs>1e-4)break;hs=0}if(acc<1/60||n>4)break;acc-=1/60;sim(1/60)}if(acc>.1)acc=0}
     trauma=Math.max(0,trauma-dt*2.1);stepSky(dt);hurtV=Math.max(0,hurtV-dt*2);flashL=Math.max(0,flashL-dt*2.5);/* мелкими шагами: на редких кадрах пружина толчка разлеталась и уводила камеру */for(let n=Math.ceil(dt/.008),q=dt/n;n--;)for(const i of[0,1]){kick[i+2]+=(-kick[i]*260-kick[i+2]*24)*q;kick[i]=cl(kick[i]+kick[i+2]*q*9,-16,16)}
     $('hurt').style.opacity=Math.max(hurtV*.8,h.hp<30?.35:0);$('hp').firstElementChild.style.width=h.hp+'%';const s=hudText();arrow();bossBar();hudRpg();talkTick(dt);if(TOUCH)btnState();if(s!==hud)$('info').textContent=hud=s}
-  else if(mode==='bag')UI.tick(dt);else if(mode==='camp'){campTick(dt);MUS.step(dt)}else if(mode==='shop')UI.shopTick(dt);else if(mode==='dlg')dlgTick(dt);else if(mode==='start'){time+=dt;stepFx(dt);h.pv=IDLE;heroPose();stepCloak(dt)}
+  else if(mode==='bag')UI.tick(dt);else if(mode==='camp'){campTick(dt);MUS.step(dt)}else if(mode==='shop')UI.shopTick(dt);else if(mode==='dlg')dlgTick(dt);else if(mode==='start'){time+=dt;MUS.step(dt);stepFx(dt);h.pv=IDLE;heroPose();stepCloak(dt)}
   if(mode!=='pause'&&mode!=='over'&&mode!=='bag'&&mode!=='shop'&&mode!=='fade'){const t=performance.now();render(dt);rC=rC*.95+(performance.now()-t)*.05}UI.aim(dt)}
 let CLEAN;if(coarse)touchOn();
 if(!gl){$('go').textContent='Нужен WebGL';$('go').disabled=true;$('fade').style.display='none';relayout();addEventListener('resize',relayout);{const p=document.createElement('p');p.textContent='Браузер не даёт игре видеокарту (WebGL). Включи аппаратное ускорение в настройках браузера или открой игру в другом.';$('go').after(p)}}
@@ -7171,11 +7171,29 @@ const b=document.createElement('button');b.className='bt';b.id='hb';b.textConten
 {const st=$('start'),tb=$('tart'),c=document.createElement('canvas');c.id='tsn';tb.after(c);const x=c.getContext('2d');let W=0,H=0,sc=1,ox=0,oy=0,F=[],G=[],t0=0,t=0,wind=.4;
 const rnd=Math.random,fit=()=>{const w=GW(),h=GH(),L=w>h,bw=L?w*.92:w,bl=L?w*.15:0;sc=L?Math.max(bw/519,h/291):h*.62/291;ox=bl+(bw-519*sc)*(L?.86:.62);oy=L?(h-291*sc)*.42:0;W=Math.ceil(w/sc);H=Math.ceil(h/sc);c.width=W;c.height=H;const n=Math.min(330,W*H/440|0);F=Array.from({length:n},(_,i)=>{const d=i%6?i%6<3?1:0:2;return{x:rnd()*W,y:rnd()*H,d,p:rnd()*7,v:[13,21,34][d]*(.8+rnd()*.4)}});G=Array.from({length:7},()=>({x:rnd()*W,y:H*(.3+rnd()*.7),l:14+rnd()*30}))};
 const draw=dt=>{t+=dt;/* ветер то стихнет, то налетит */const g=Math.max(0,Math.sin(t*.31)+Math.sin(t*.83+2)*.5-.25);wind+=((.25+g*1.5)-wind)*Math.min(1,dt*.9);x.clearRect(0,0,W,H);
+ SND.blow?.(wind);
  const lx=(ox/sc+468)|0,ly=(oy/sc+145)|0,f=.8+.12*Math.sin(t*5.1)+.08*Math.sin(t*12.7+1);for(const[r,a]of[[46,.05],[30,.07],[17,.1],[8,.16]]){x.fillStyle=`rgba(255,190,96,${a*f})`;x.beginPath();x.arc(lx,ly,r*(.94+.06*f),0,7);x.fill()}
  if(wind>.7)for(const q of G){q.x-=dt*(70+wind*60);if(q.x<-q.l){q.x=W+rnd()*60;q.y=H*(.3+rnd()*.7);q.l=14+rnd()*30}for(let i=0;i<q.l;i+=2){x.fillStyle=`rgba(214,226,246,${.2*Math.min(1,(wind-.7)*2)*Math.sin(i/q.l*3.14)})`;x.fillRect(q.x+i|0,q.y+Math.sin(i*.13+t*2+q.l)*1.6|0,2,1)}}
  for(const s of F){s.y+=s.v*dt*(1+wind*.25);s.x-=dt*(wind*[16,30,52][s.d]+Math.sin(t*1.2+s.p)*5);if(s.y>H){s.y=-2;s.x=rnd()*(W+40)}if(s.x<-2)s.x+=W+3;else if(s.x>W+2)s.x-=W+3;const n=Math.max(0,1-Math.hypot(s.x-lx,s.y-ly)/48);x.fillStyle=n>.05?`rgba(255,${232-n*26|0},${230-n*90|0},${.6+n*.4})`:['rgba(158,178,214,.5)','rgba(206,220,244,.75)','rgba(240,246,255,.92)'][s.d];x.fillRect(s.x|0,s.y|0,s.d>1?2:1,s.d>1?2:1)}};
 const tick=ms=>{if(st.hidden||document.hidden){t0=0;setTimeout(()=>requestAnimationFrame(tick),400);return}requestAnimationFrame(tick);if(!W||Math.abs(W-Math.ceil(GW()/sc))>1||Math.abs(H-Math.ceil(GH()/sc))>1)fit();if(!t0)t0=ms;const d=(ms-t0)/1000;if(d<.03)return;t0=ms;draw(Math.min(.08,d))};
 window.tsn_=()=>[W,H,F.length,wind];fit();if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(.01);else requestAnimationFrame(tick)}
+
+/* метель за окном меню: низкий гул, вой в порывах, шорох снега. Воет вместе с ветром на картинке */
+window.blizz_=(C,to)=>{const sr=C.sampleRate,N=sr*7|0,b=C.createBuffer(2,N,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c),X=sr>>1;let a=0,e=0,f=0;const T_=new Float32Array(N+X);for(let i=0;i<N+X;i++){const w=Math.random()*2-1;a=a*.997+w*.04;e=e*.96+w*.12;f=f*.6+w*.3;T_[i]=a+e+f*.45}for(let i=0;i<N;i++){const k=i<X?i/X:1;d[i]=T_[i]*Math.sqrt(k)+(i<X?T_[N+i]*Math.sqrt(1-k):0)}}
+ const out=C.createGain();out.gain.value=0;const hp=C.createBiquadFilter();hp.type='highpass';hp.frequency.value=135;hp.Q.value=.5;out.connect(hp);hp.connect(to);const S_=[],lay=(type,f,Q,rate)=>{const s=C.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=rate;const q=C.createBiquadFilter();q.type=type;q.frequency.value=f;q.Q.value=Q;const g=C.createGain();g.gain.value=0;s.connect(q);q.connect(g);g.connect(out);s.start(0,Math.random()*5);S_.push(s);return{q,g}};
+ const A=lay('lowpass',330,.4,.8),B1=lay('bandpass',430,11,1),B2=lay('bandpass',610,14,.93),H_=lay('bandpass',3000,.7,1);let ph=Math.random()*9;
+ return{out,set(w,t=C.currentTime){const u=Math.min(1.2,w),g=u*u;ph+=.033;const wb=Math.sin(ph*.7)*.5+Math.sin(ph*1.63+1)*.5;A.g.gain.setTargetAtTime(.13+.2*u,t,.5);A.q.frequency.setTargetAtTime(250+230*u,t,.6);B1.g.gain.setTargetAtTime(.05+.62*g,t,.45);B1.q.frequency.setTargetAtTime(330+190*u+wb*38,t,.35);B2.g.gain.setTargetAtTime(.5*g*(.6+.4*wb),t,.4);B2.q.frequency.setTargetAtTime(500+300*u+wb*60,t,.4);H_.g.gain.setTargetAtTime(.05+.16*u,t,.4)},
+  stop(){const t=C.currentTime;out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(0,t,.9);setTimeout(()=>{for(const s of S_)try{s.stop()}catch{}out.disconnect()},5200)}}};
+{let Z=null;const st=$('start'),on=()=>!st.hidden;
+SND.blow=w=>{const C=SND.ctx;if(!C||!SND.m||C.state!=='running'||!on())return;if(!Z){Z=blizz_(C,SND.m);Z.set(w);Z.out.gain.setTargetAtTime(.42,C.currentTime,1.4)}else Z.set(w)};
+new MutationObserver(()=>{if(!on()&&Z){Z.stop();Z=null}}).observe(st,{attributes:true,attributeFilter:['hidden']});
+/* браузер пускает звук только после первого касания; если уже доверяет странице, зазвучит сразу */
+const wake=()=>{if(on())SND.init()};for(const n of['pointerdown','keydown','touchend'])addEventListener(n,wake,{capture:true,passive:true});
+addEventListener('load',()=>{let k=0;const q=setInterval(()=>{if(!on()||++k>60){clearInterval(q);return}if($('go').disabled)return;clearInterval(q);if(navigator.getAutoplayPolicy?.('audiocontext')==='allowed'||navigator.userActivation?.hasBeenActive)setTimeout(wake,500)},500)});
+document.addEventListener('visibilitychange',()=>{const C=SND.ctx;if(!C||!on())return;document.hidden?C.suspend():C.resume()});
+/* динамик в углу: видно, что звук есть, и можно убрать */
+const b=document.createElement('button');b.id='tsnd';b.setAttribute('aria-label','Звук');const pic=()=>{b.innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5Z" fill="currentColor"/>${SND.on?'<path d="M15.4 9.2c1.5 1.6 1.5 4 0 5.6M18 6.8c2.8 3 2.8 7.4 0 10.4"/>':'<path d="M16 9.6l5 4.8M21 9.6l-5 4.8"/>'}</svg>`};pic();
+b.addEventListener('click',()=>{const C=SND.ctx,fresh_=!b.dataset.u&&SND.on&&(!C||performance.now()-(wake.t||0)<900);b.dataset.u=1;if(!fresh_)SND.set(!SND.on);pic()});addEventListener('pointerdown',()=>{if(!wake.t)wake.t=performance.now()},true);st.append(b)}
 
 </script><script>
 /* Дневник, полный экран и защита сохранения. */
@@ -7569,7 +7587,7 @@ sleep_=function(){nxF=1;sl()}}
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.50-12261932',NAME='0.50';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.51-12261954',NAME='0.51';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
