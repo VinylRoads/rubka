@@ -6010,7 +6010,7 @@ stepTown=function(dt){AMB=1;try{st(dt)}finally{AMB=0}};
 
 /* ───────── кто что говорит ───────── */
 function mine(n){if(REG||!n.npc||zoneOf(h)||Math.hypot(n.x-h.x,n.y-h.y)>100)return;const say_=t=>{n.lin=1;return t};
-  if(n.who==='wife'&&WLD.sr&&WLD.nm&&!WLD.wl){WLD.wl=1;save();setTimeout(newPage,7000);return say_('Лампу видел, значит. Каждый вечер ставила. Думала, увидишь и дойдёшь.')}
+  if(n.who==='wife'&&WLD.sr&&WLD.nm&&!WLD.wl){WLD.wl=1;save();setTimeout(newPage,7000);return say_('Лампу видел, значит. Каждый вечер ставила. Думала, увидишь и дойдёшь.'+(owed().length?' Раз дошёл…'+(WLD.dog.t?'':' Пса бы домой.')+(WLD.kg?'':' Егорка свистульку ждёт, ты обещал.')+(WLD.sng?'':' И сыграл бы. Как раньше, у огня.')+' Не уходи так.':''))}
   if(n.who==='wife'&&WLD.wm&&!(WLD.lt&&!WLD.nm)&&WLD.dog.t&&!WLD.wd&&DOG&&Math.hypot(DOG.x-n.x,DOG.y-n.y)<170){WLD.wd=1;save();DOG.sit=9;return say_('Нашёлся. С осени дома не был.')}
   if(n.who==='old'){if(oldBusy()||n.e4)return;if(n.wat){const L=WLD.nm?['Тут вы и познакомились. Она ведро упустила, ты в сапогах полез.','Большую щуку отпускай. Она здесь старше меня.','Сиди. Мне не мешаешь.']:['Садись, раз пришёл. Место твоё.','Большую щуку отпускай. Она здесь старше меня.','По утрам за водой барабан чудится. Далеко.'];if(!WLD.rd)return'Удочка вон стоит. Осенью хозяин оставил. Я не трогаю.';n.li=((n.li??-1)+1)%L.length;return L[n.li]}
     if(!WLD.rd&&!WLD.ro){WLD.ro=1;return say_('На мостках удочка стоит с осени. Бери, не чужая.')}return}
@@ -6389,7 +6389,7 @@ stepMon=function(e,dt){if(e.kind==='ki'&&e.boss&&!e.dead&&!WLD.kkd&&e.s.st===0&&
 {const f1=findAct;findAct=function(){const a=f1();if(a?.t!=='Поговорить с Ягой'||WLD.kya)return a;return{t:a.t,f:()=>{WLD.kya=1;save();const o=owed();talkD('Яга',['Русским духом не пахнет. Землёй пахнет, воском. И чуть-чуть хлебом.','Живому в чужую шкуру не влезть, сердце мешает. А на тебе она как своя. Не догадался ещё, почему?','Я границу стерегу. Ты через неё прошёл, да не в ту сторону. На чужом огоньке выбрался.','Под холмом сидит один, обещать горазд. Слушай его, да руку не жми.',o.length?`Один к строю придёшь, один и останешься. Сперва долги раздай: ${o.join(', ')}. Глядишь, и за тобой придут.`:'К строю не один пойдёшь. Долги ты раздал, теперь за тобой придут.'],[['Поклониться',()=>{toast('Яга кивнула на печь: заходи','#d8e8b0');setTimeout(newPage,1500)}]])}}}}
 /* ───────── записи ───────── */
 pages=function(){const A=pg();if(WLD.qaa||WLD.qab||WLD.qac)A.push('На перевале их стоянка. Костры погасли разом, все тридцать шесть.');if(WLD.kya)A.push('Яга сказала, что я прошёл границу не в ту сторону.');if(WLD.kwv)A.push('Рукавицы теперь обе. Она вязала парой.');if(WLD.kzn)A.push('Знамя висит над строем.');return A};
-deeds=function(){const A=dd();if(kidW())A.push('Барабанная палочка. В деревне её кто-нибудь узнает.');if(WLD.kkn&&!WLD.kzn)A.push('Знамя у меня. Место ему на перевале, у строя.');if(WLD.kwi&&!WLD.kwv&&WLD.wm)A.push('Рукавица без пары. Вязала её женская рука.');if(WLD.kya&&!doneS()){const o=owed();if(o.length)A.push(`Долги, про которые говорила Яга: ${o.join(', ')}.`)}return A};
+deeds=function(){const A=dd();if(kidW())A.push('Барабанная палочка. В деревне её кто-нибудь узнает.');if(WLD.kkn&&!WLD.kzn)A.push('Знамя у меня. Место ему на перевале, у строя.');if(WLD.kwi&&!WLD.kwv&&WLD.wm)A.push('Рукавица без пары. Вязала её женская рука.');if((WLD.kya||WLD.wl)&&!doneS()){const o=owed();if(o.length)A.push(`${WLD.wl?'Остались долги дома':'Долги, про которые говорила Яга'}: ${o.join(', ')}.`)}return A};
 drawSaga=function(){dz();const L=seen().map(k=>`<p><b>${KIN[k][3]}.</b> ${KIN[k][4]}</p>`);if(boDead())L.push('<p><b>Боцман.</b> Возил наверх письма. Последнее привёз назад.</p>');if(WLD.bk)L.push('<p><b>Звездочёт.</b> Смотрел за нашими звёздами и всё записал.</p>');if(WLD.kd)L.push('<p><b>Кощей.</b> Обещал, что никто не умрёт. Слово сдержал.</p>');if(L.length)$('szr').insertAdjacentHTML('beforeend','<h3 class="d">Кем они были</h3>'+L.join(''))}}
 
 </script><script>
@@ -7298,7 +7298,7 @@ NEWS.unshift([0,'hk',()=>WLD.nr&&!kinDead('kn'),'На перевал собра�
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.43-12260349',NAME='0.43';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.44-12261126',NAME='0.44';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
