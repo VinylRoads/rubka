@@ -2322,7 +2322,7 @@ function doAct(){if(ACT&&mode==='play'){const a=ACT;ACT=null;$('act').hidden=tru
 function openChest(p){p.open=1;OPENED.add(REG+':'+p.i);SND.wood(pan(p.x));SND.loot(2);vib([20,20,40]);shake(.2);chestLoot(p.x,p.y+10)}
 
 /* ───────── костёр ───────── */
-const CRAFT=[['Волчья шкура',4,()=>giveAt(h.x,h.y,'wolf'),()=>owns('wolf'),'furc','Волки и кабаны перестанут трогать'],['Сумка побольше',5,()=>{PACK=1},()=>PACK,'bag','Мяса влезет восемь кусков вместо пяти'],['Меховая подкладка',6,()=>{ECO.lin=1;calc()},()=>ECO.lin,'pelt','Холод берёт вдвое слабее в любой одежде'],['Широкий пояс',7,()=>{ECO.belt=1},()=>ECO.belt,'net','Дыхания в бою хватает заметно дольше']];
+const CRAFT=[['Волчья шкура',4,()=>{BAG.push(gear('wolf'));$('nb').hidden=false;calc()},()=>owns('wolf'),'furc','Волки и кабаны перестанут трогать'],['Сумка побольше',5,()=>{PACK=1},()=>PACK,'bag','Мяса влезет восемь кусков вместо пяти'],['Меховая подкладка',6,()=>{ECO.lin=1;calc()},()=>ECO.lin,'pelt','Холод берёт вдвое слабее в любой одежде'],['Широкий пояс',7,()=>{ECO.belt=1},()=>ECO.belt,'net','Дыхания в бою хватает заметно дольше']];
 /* свет суток: ночь длиннее дня */
 const dayL=()=>{if(REG===3)return PROG[3].dry?.72:0;const v=cl((Math.sin((CLK-.25)*TAU)+.2)/.75,0,1);return v*v*(3-2*v)};
 
@@ -2821,7 +2821,7 @@ function shopCard(){const C=$('shcard'),q=shopList().find(q=>q[0]===shS);if(!q){
 function shopTap(b){if(b.dataset.t){shT=b.dataset.t;shS=null;$('shl').scrollTop=0;SND.latch(0);drawShop();return}if(b.dataset.n){shS=shopList()[+b.dataset.n][0];SND.latch(0);for(const q of $('shl').querySelectorAll('.rw'))q.classList.toggle('sel',q===b);shopCard();return}
   const a=b.dataset.a,q=shopList().find(q=>q[0]===shS);if(!a||!q)return;const[i,p]=q;if(SMITH&&a[0]==='x'){smithAlt(i,+a[1]);drawShop();return}if(a==='b'&&SMITH){smithUp(i,p);drawShop();return}
   if(a==='b'){if(p>COIN)return;if(i==='m'){if(MEAT>=MEATM())return;MEAT++;STOCK.m--}else if(i[0]==='x'){xBuy(i)}else if(i==='cdl'){ECO.cd=(ECO.cd|0)+Math.min(5,35-(ECO.cs|0)-(ECO.cd|0));$('shq').textContent='Отнесёшь им? Ну… дело твоё. Хорошее.'}else if(i==='sack'){STOCK.sack--;const r=R(),L=WANDER.filter(q=>!owns(q));if(r<.12&&L.length){const g=gear(L[R()*L.length|0]);BAG.push(g);$('nb').hidden=false;toast(g.n,RAR[2][1]);$('shq').textContent='Хм. Знал бы, просил бы втрое.'}else if(r<.4){TRO++;toast('Трофей','#e0a94a');$('shq').textContent='Вот видишь. А ты сомневался.'}else if(r<.75){const c=20+(R()*50|0);COIN+=c;toast('+'+c,'#f0cf7a');$('shq').textContent='Монеты в мешке. Обидно даже.'}else{HIDE++;toast('Шкура','#c9b48e');$('shq').textContent='Ну, бывает. Узел был хороший.'}}else{BAG.push(gear(i));$('nb').hidden=false;toast(GEAR[i].n,RAR[2][1])}COIN-=p;SND.coin(0)}
-  else{if(i==='m')MEAT--;else if(i==='s')HIDE--;COIN+=p;SND.coin(0)}calc();drawShop()}
+  else if(a==='s'&&i==='s'&&HIDE>0){HIDE--;COIN+=p;SND.coin(0)}else return;calc();drawShop()}
 
 /* ───────── огонь ───────── */
 const BFX={fire:['Пламя взревело и пошло вверх.',[255,150,50]],frost:['Пламя посинело, но жар остался.',[120,190,255]],shock:['В огне затрещало, запахло грозой.',[170,150,255]],blood:['Пламя налилось багровым.',[230,36,40]],quake:['Угли ушли в землю и загудели.',[214,150,80]],wind:['Дым лёг на землю и побежал кругом.',[190,230,214]],thorn:['Огонь ощетинился иглами.',[170,200,110]],beast:['В огне мелькнули глаза.',[255,120,40]],greed:['Огонь пожелтел, как монета.',[255,214,90]],hot:['Железо побелело и потекло.',[255,196,150]]};
@@ -5686,7 +5686,7 @@ function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='d
 document.addEventListener('fullscreenchange',()=>mode==='bag'&&page==='o'&&drawOpt());
 
 /* ───────── привязка ───────── */
-ICONS.item(document.querySelector('[data-coin]'),'coin',56);UI.watch();tap($('nav'),b=>{if(b.dataset.p){SND.latch(0);ask=0;setPage(b.dataset.p)}});$('bx').onclick=()=>closeBag();tap($('pg_i'),bagTap);tap($('pg_s'),skClick);tap($('pg_o'),optTap);tap($('shop'),shopTap);tap($('camp'),b=>{if(b.dataset.lm){SND.latch(0);luteMode(b.dataset.lm)}else if(b.dataset.l==null)campTap(b)});{/* струны: касание и ведение пальцем */const q=new Map,at=e=>{const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('[data-l]');return b?+b.dataset.l:null};$('crf').addEventListener('pointerdown',e=>{const i=at(e);if(i==null)return;e.preventDefault();try{e.target.releasePointerCapture(e.pointerId)}catch{}q.set(e.pointerId,i);pluckL(i)});addEventListener('pointermove',e=>{if(!q.has(e.pointerId)||mode!=='camp')return;const i=at(e);if(i!=null&&i!==q.get(e.pointerId)){const o=q.get(e.pointerId),s=Math.sign(i-o);for(let k=o+s;k!==i+s;k+=s)pluckL(k);q.set(e.pointerId,i)}});for(const n of['pointerup','pointercancel'])addEventListener(n,e=>q.delete(e.pointerId));addEventListener('keydown',e=>{if(e.repeat||mode!=='camp'||cfT!=='l')return;const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);if(m)pluckL(m[1]-1)})}tap($('trav'),b=>jump(+b.dataset.r,!!b.dataset.d));
+ICONS.item(document.querySelector('[data-coin]'),'coin',56);UI.watch();tap($('nav'),b=>{if(b.dataset.p){SND.latch(0);ask=0;setPage(b.dataset.p)}});$('bx').onclick=()=>closeBag();/* по имени, а не напрямую: позже эти функции оборачивают (амбар), и старая ссылка вела к торговцу */tap($('pg_i'),(b,e)=>bagTap(b,e));tap($('pg_s'),(b,e)=>skClick(b,e));tap($('pg_o'),(b,e)=>optTap(b,e));tap($('shop'),(b,e)=>shopTap(b,e));tap($('camp'),b=>{if(b.dataset.lm){SND.latch(0);luteMode(b.dataset.lm)}else if(b.dataset.l==null)campTap(b)});{/* струны: касание и ведение пальцем */const q=new Map,at=e=>{const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('[data-l]');return b?+b.dataset.l:null};$('crf').addEventListener('pointerdown',e=>{const i=at(e);if(i==null)return;e.preventDefault();try{e.target.releasePointerCapture(e.pointerId)}catch{}q.set(e.pointerId,i);pluckL(i)});addEventListener('pointermove',e=>{if(!q.has(e.pointerId)||mode!=='camp')return;const i=at(e);if(i!=null&&i!==q.get(e.pointerId)){const o=q.get(e.pointerId),s=Math.sign(i-o);for(let k=o+s;k!==i+s;k+=s)pluckL(k);q.set(e.pointerId,i)}});for(const n of['pointerup','pointercancel'])addEventListener(n,e=>q.delete(e.pointerId));addEventListener('keydown',e=>{if(e.repeat||mode!=='camp'||cfT!=='l')return;const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);if(m)pluckL(m[1]-1)})}tap($('trav'),b=>jump(+b.dataset.r,!!b.dataset.d));
 /* мышь: навёл и видишь */
 $('pg_i').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('[data-w]'),n=b&&!b.disabled&&byRef(b.dataset.w);if(n&&n!==sel){sel=n;mark()}});
 {let d=null;const c=$('doll');c.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,UI.ang];c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(d)UI.ang=d[2]-(ROT?e.clientY-d[1]:e.clientX-d[0])*.014});for(const u of['pointerup','pointercancel'])c.addEventListener(u,()=>d=null)}
@@ -7647,10 +7647,20 @@ poseFolk=function(n,dt){pf(n,dt);if(!n.J||n.st!=='free'||n.role==='kid'||n.act!=
   else if(cold&&(u=win(q,.6,.74))){arm(0,at(6.2,-1.2,27+Math.sin(time*7)*.5),u);arm(1,at(6.2,1.2,27-Math.sin(time*7)*.5),u);if(u>.9&&R()<dt*1.6)PT.push({k:5,x:n.x+c*9,y:n.y+s*9,z:28*k,vx:c*8,vy:s*8,vz:5,l:.5,s:1})}
   else if(u=win(q,.82,.92)){J[NO][2]+=3.4*u;J[H][0]-=c*.8*u;J[H][1]-=s*.8*u}}}
 
+</script><script>
+/* Вещи не теряются: что осталось лежать на земле, уходит с тобой в другой край и в сохранение. */
+'use strict';
+{const sr=setupRegion,lg=loadGame,nw=newWorld,pe=packE,le=loadEco,left=()=>ITEM.filter(m=>!m.got&&(m.it||m.tro));
+setupRegion=function(){const L=mode==='start'?[]:left(),has_=id=>[...BAG,...ECO.sh,...Object.values(EQ)].some(i=>i&&i.id===id);let nm=[],t=0;for(const m of L){m.got=1;if(m.tro){TRO++;t++}else if(!has_(m.it.id)){BAG.push(m.it);nm.push(m.it.n)}}sr();if(nm.length||t){$('nb').hidden=false;setTimeout(()=>{if(mode==='play'||mode==='fade')toast('Забрал с собой: '+[...nm,...(t?[t>1?'трофеи':'трофей']:[])].join(', '),'#f0dfbf')},1600)}};
+/* новая игра и загрузка начинают с чистой земли */
+loadGame=function(...a){ITEM=[];return lg(...a)};newWorld=function(...a){ITEM=[];return nw(...a)};
+packE=()=>{const o=pe(),L=left(),I_=L.filter(m=>m.it).map(m=>[m.it.id,m.it.up,m.it.alt]),t=L.length-I_.length;if(I_.length)o.gi=I_;if(t)o.gt=t;return o};
+loadEco=function(o){le(o);if(!o||typeof o!=='object')return;const S_=new Set([...BAG,...ECO.sh,...Object.values(EQ)].map(i=>i?.id));for(const q of Array.isArray(o.gi)?o.gi:[])if(Array.isArray(q)&&GEAR[q[0]]&&!S_.has(q[0])){S_.add(q[0]);BAG.push(gear(q[0],cl(q[1]|0,0,UPM),GEAR[q[0]].alt?cl(q[2]??-1,-1,1):-1))}TRO+=cl(o.gt|0,0,40)}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.52-12262112',NAME='0.52';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.53-12262358',NAME='0.53';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
