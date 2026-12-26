@@ -1404,7 +1404,7 @@ function build(e,q,dm){
   const ch=[p[0]+Math.sin(ln)*tl,0,p[2]+Math.cos(ln)*tl],mi=[(p[0]+ch[0])/2-Math.cos(ln)*.8,0,(p[2]+ch[2])/2],hu=[Math.sin(q[3]),0,Math.cos(q[3])];
   const nk=add(ch,hu,3.2),hd=add(nk,hu,dm.hd),no=[hd[0]+hu[2]*4,Math.sin(q[4]*.4)*3,hd[2]-hu[0]*4],sd=[-Math.sin(q[4]),Math.cos(q[4]),0];
   const sl=add(ch,sd,-dm.sw),sr=add(ch,sd,dm.sw),hl=[p[0],-dm.hw,p[2]-1],hr=[p[0],dm.hw,p[2]-1];
-  const[el,wl]=ik(sl,[q[5],q[6],q[7]],dm.a1,dm.a2,dm.quad?dm.hf?[1,-.12,.1]:[-1,-.16,-.1]:[-.6,-1,-.7]),[er,wr]=ik(sr,[q[8],q[9],q[10]],dm.a1,dm.a2,dm.quad?dm.hf?[1,.12,.1]:[-1,.16,-.1]:[-.6,1,-.7]),[kl,fl]=ik(hl,[q[11],q[12],q[13]],dm.l1,dm.l2,dm.quad?[-1,-.1,.25]:[1,-.15,.2]),[kr,fr]=ik(hr,[q[14],q[15],q[16]],dm.l1,dm.l2,dm.quad?[-1,.1,.25]:[1,.15,.2]);
+  const[el,wl]=ik(sl,[q[5],q[6],q[7]],dm.a1,dm.a2,dm.quad?dm.hf?[1,-.12,.1]:[-1,-.16,-.1]:[-.6,-1,-.7]),[er,wr]=ik(sr,[q[8],q[9],q[10]],dm.a1,dm.a2,dm.quad?dm.hf?[1,.12,.1]:[-1,.16,-.1]:[-.6,1,-.7]),[kl,fl]=ik(hl,[q[11],q[12],q[13]],dm.l1,dm.l2,dm.quad||dm.hk?[-1,-.1,.25]:[1,-.15,.2]),[kr,fr]=ik(hr,[q[14],q[15],q[16]],dm.l1,dm.l2,dm.quad||dm.hk?[-1,.1,.25]:[1,.15,.2]);
   for(const v of[p,ch,hd,sl,el,wl,sr,er,wr,hl,kl,fl,hr,kr,fr,no,nk,mi])J.push([e.x+(v[0]*c-v[1]*s)*k,e.y+(v[0]*s+v[1]*c)*k,Math.max(.6,(e.z||0)+v[2]*k)]);
   return J}
 const frame=(J,mask)=>{const up=nor(sub(J[C],J[MI])),sd=nor(sub(J[SR],J[SL])),fw=cross(sd,up),hu=nor(sub(J[H],J[NK])),hf=nor(sub(J[NO],J[H])),hs=cross(hu,hf);return{up,sd,fw,hu,hf,hs}};
@@ -1416,7 +1416,9 @@ const K={
  sb:{name:'щитник',k:1.1,hp:86,spd:31,part:{H:44,AL:34,AR:26,LL:28,LR:28},r:8,dmg:15,wind:.55,range:28,cd:1.1,tl:12.4,hd:4,sw:5.8,hw:2.8,a1:8,a2:8.6,l1:8.6,l2:8.6},
  fa:{name:'раздутый',k:1.2,hp:74,spd:27,part:{H:40,AL:24,AR:24,LL:36,LR:36},r:11,dmg:22,wind:.95,range:27,cd:1,tl:11,hd:3,sw:6.4,hw:3.4,a1:7.6,a2:8,l1:7.4,l2:7.4},
  br:{name:'громила',k:1.55,hp:290,spd:31,part:{H:120,AL:70,AR:76,LL:85,LR:85},r:13,dmg:28,wind:.72,range:42,cd:1.2,tl:13,hd:2.6,sw:7.4,hw:3.4,a1:9.4,a2:10,l1:7.6,l2:7.6}};
-function capsMon(k0,k,J,mask,w,o={}){const kind=ALIAS[k0]||k0;
+/* у родни одна лепка, но шкура своя: иначе у волколака бёдра рвача */
+const LMAT={vk:'wolfD',mt:'mothD',ww:'furWd',ls:'bark',lh:'bark',gl:'slateD'};
+function capsMon(k0,k,J,mask,w,o={}){const kind=ALIAS[k0]||k0,lm=LMAT[k0],hR=lm||'hide',hD=lm||'hideD';
   if(K[kind].wild)return beastCaps(kind,k,J,mask,w,o);
   const L=[],F=frame(J),{up,sd,fw,hu,hf,hs}=F,c=(a,b,r1,r2,m,e=0,wd=0)=>L.push([a[0],a[1],a[2],b[0],b[1],b[2],r1*k,r2*k,m,e,wd]);
   const at=(p,f,s,u)=>[p[0]+(fw[0]*f+sd[0]*s+up[0]*u)*k,p[1]+(fw[1]*f+sd[1]*s+up[1]*u)*k,p[2]+(fw[2]*f+sd[2]*s+up[2]*u)*k],ha=(f,s,u)=>[J[H][0]+(hf[0]*f+hs[0]*s+hu[0]*u)*k,J[H][1]+(hf[1]*f+hs[1]*s+hu[1]*u)*k,J[H][2]+(hf[2]*f+hs[2]*s+hu[2]*u)*k];
@@ -1425,7 +1427,7 @@ function capsMon(k0,k,J,mask,w,o={}){const kind=ALIAS[k0]||k0;
     c(J[C],J[MI],5.2*T,4.3*T,skin,0,wT);
     if(!br&&!fa&&!sb&&!bs)for(let i=0;i<3;i++)for(const s of[-1,1])c(at(J[C],4.3*T,s*.4,-.6-i*2.3),at(J[C],2.2*T,s*4*T,-1.6-i*2.3),.75,.6,'bone',0,wT*.6);
     if(hd)for(let i=0;i<5;i++){const q=lp(J[C],J[MI],i*.32-.2);c(q,at(q,-6.5+i*.5,0,2.4),1.2,.5,'bone')}
-    if(br&&k0!=='va'&&k0!=='ls'&&k0!=='lh'){c(at(J[C],1,-4,2),at(J[C],1,4,2),5,5,'fur',0,wT*.5);c(at(J[MI],3,0,-1),at(J[MI],3.5,0,-3),6.2,6,'hide',0,wT);for(const s of[-1,1]){c(at(s<0?J[SL]:J[SR],0,s*1.4,2),at(s<0?J[SL]:J[SR],0,s*3.4,0),4.6,3.8,'steelD');c(at(s<0?J[SL]:J[SR],0,s*2,4),at(s<0?J[SL]:J[SR],0,s*4,9),1.4,.5,'bone')}}
+    if(br&&k0!=='va'&&k0!=='ls'&&k0!=='lh'){c(at(J[C],1,-4,2),at(J[C],1,4,2),5,5,'fur',0,wT*.5);c(at(J[MI],3,0,-1),at(J[MI],3.5,0,-3),6.2,6,hR,0,wT);for(const s of[-1,1]){c(at(s<0?J[SL]:J[SR],0,s*1.4,2),at(s<0?J[SL]:J[SR],0,s*3.4,0),4.6,3.8,'steelD');c(at(s<0?J[SL]:J[SR],0,s*2,4),at(s<0?J[SL]:J[SR],0,s*4,9),1.4,.5,'bone')}}
     if(fa){const z=1+(o.sw||0)*.28;c(at(J[MI],3,0,.5),at(J[MI],3.6,0,-2),8.6*z,8.2*z,'bloat',0,wT*.6);for(let i=0;i<7;i++){const a=i*2.4,q=at(J[MI],3+Math.cos(a)*3+6*z,Math.sin(a*1.7)*7*z,Math.cos(a*2.3)*5);c(q,q,1.5+i%3*.4,1.4,'eyeG',o.dead?0:.35+(o.sw||0)*.6)}}
     if(sb){c(at(J[C],2,-3,1),at(J[MI],3,3,-1),3.6,3.4,'leatherD',0,wT);c(at(J[C],0,-4.5,1.6),at(J[C],0,4.5,1.6),3.2,3.2,'steelD')}
     if(kind==='sh'){c(at(J[C],1.5,-4,2),at(J[MI],2,4,-2),2.6,2.4,'rag',0,wT);c(at(J[C],-3.4,0,1.5),at(J[C],-3.2,0,-3),3.4,2.4,'skinD',0,wT);for(let i=0;i<3;i++){const q=at(J[C],-4.6,0,2.6-i*2.6);c(q,q,1.2,1.2,'bone')}}
@@ -1434,7 +1436,7 @@ function capsMon(k0,k,J,mask,w,o={}){const kind=ALIAS[k0]||k0;
     for(const[b,S,E]of[[bAL,SL,EL],[bAR,SR,ER]])if(!(mask&b)){const Z=o.dead?at(J[S],0,b===bAL?-3:3,-8):J[E],m=lp(J[S],Z,.28);c(J[S],m,2.8*T,2.5*T,skin,0,.7);c(m,lp(J[S],Z,.36),2.3*T,1.9*T,'raw');c(m,lp(J[S],Z,.5),.8,.7,'bone')}
   }
   if(mask&bD){
-    c(J[MI],J[P],4.3*T,4.2*T,br?'hideD':hd?'hide':'rag',0,wT);
+    c(J[MI],J[P],4.3*T,4.2*T,br?hD:hd?hR:'rag',0,wT);
     if(kind==='sh'||sb||kind==='sk')for(let i=0;i<5;i++){const a=i*1.26+.4,q=at(J[P],Math.cos(a)*3.6,Math.sin(a)*3.8,1),sw=o.dead?0:Math.sin(time*3+i*2)*1.2;c(q,[q[0]+fw[0]*Math.cos(a)*2.4+sw,q[1]+fw[1]*Math.cos(a)*2.4,Math.max(1,q[2]-(6+i*37%5)*k)],1.7,.7,i%2?'rag':'cloth2')}
     if(!hd)c(at(J[P],2,0,0),[J[P][0]+fw[0]*3*k,J[P][1]+fw[1]*3*k,Math.max(2,J[P][2]-8*k)],3.4*T,2.6*T,'rag');
     if(!(mask&bU)){c(J[MI],lp(J[MI],J[P],.3),4*T,4*T,'raw');c(J[MI],add(J[MI],nor(sub(J[MI],J[P])),2.4*k),1.2,1,'bone')}
@@ -1442,21 +1444,21 @@ function capsMon(k0,k,J,mask,w,o={}){const kind=ALIAS[k0]||k0;
   }
   if(mask&bH){
     const wd=w.H||0;c(J[NK],lp(J[NK],J[H],.6),2.5*T,2.5*T,skin,0,wd);if(!(mask&bU)){c(J[NK],add(J[NK],hu,-1.2*k),2.2*T,1.7*T,'raw')}
-    if(hd){c(J[H],ha(3,0,.2),3.4,2.6,'hide',0,wd);c(ha(3,0,.6),ha(9,0,-.4),2.4,1.3,'bone',0,wd);c(ha(1.5,0,-2),ha(8,0,-3.4-(o.jaw||0)*3),1.5,.9,'bone',0,wd);c(ha(2.5,0,-1),ha(6.5,0,-2),1.2,.8,'raw');for(const s of[-1,1]){c(ha(3.8,s*1.9,1.8),ha(4.1,s*1.9,1.7),.95,.8,o.dead?'hole':'eyeG',em);c(ha(-1,s*2,2),ha(-6,s*3.4,5),1.2,.5,'hide')}}
+    if(hd){c(J[H],ha(3,0,.2),3.4,2.6,hR,0,wd);c(ha(3,0,.6),ha(9,0,-.4),2.4,1.3,'bone',0,wd);c(ha(1.5,0,-2),ha(8,0,-3.4-(o.jaw||0)*3),1.5,.9,'bone',0,wd);c(ha(2.5,0,-1),ha(6.5,0,-2),1.2,.8,'raw');for(const s of[-1,1]){c(ha(3.8,s*1.9,1.8),ha(4.1,s*1.9,1.7),.95,.8,o.dead?'hole':'eyeG',em);c(ha(-1,s*2,2),ha(-6,s*3.4,5),1.2,.5,hR)}}
     else if(br&&k0!=='va'&&k0!=='ls'&&k0!=='lh'){c(J[H],ha(1,0,-1),4.4,4,'hide',0,wd);c(ha(1.4,0,-2.4),ha(3,0,-3.6-(o.jaw||0)*2),3,2.4,'hideD',0,wd);for(const s of[-1,1]){c(ha(4.2,s*1.6,.8),ha(4.4,s*1.6,.7),.8,.7,o.dead?'hole':'eye',em);c(ha(0,s*3.4,2),ha(1.6,s*7.4,3.6),1.7,1.2,'bone');c(ha(1.6,s*7.4,3.6),ha(4.4,s*8,8),1.2,.4,'bone');c(ha(4.6,s*1.7,-3.6),ha(5.2,s*2,-.8),.8,.4,'bone')}}
     else if(k0!=='ls'&&k0!=='lh'){if(sb){c(J[H],ha(-.4,0,1.2),4.5,4.1,'steelD',0,wd*.5);c(ha(3.6,0,1.6),ha(4.6,0,-2.6),.8,.6,'steel');for(let i=0;i<4;i++)c(ha(1.8-i*1.7,0,4.6),ha(.4-i*2.6,0,8.4-i*.7),1.2,.7,'cloth')}c(J[H],ha(.9,0,-.8),3.9,3.4,'pale',0,wd);c(ha(1.6,0,-2.6),ha(3,0,-3.8-(o.jaw||0)*2.4),1.9,1.4,'pale',0,wd);c(ha(3.6,0,-1.9),ha(3.8,0,-2.6-(o.jaw||0)*1.6),1.1,.9,'hole');for(const s of[-1,1]){c(ha(3.3,s*1.5,.5),ha(3.4,s*1.5,.5),1.25,1.1,'hole');c(ha(4.1,s*1.5,.5),ha(4.3,s*1.5,.5),.7,.6,o.dead?'hole':'eye',em);c(ha(-1.5,s*2.6,2),ha(-3.4,s*3.6,-4),1,.5,'hood')}}
   }
   for(const[b,S,E,W,q,s]of[[bAL,SL,EL,WL,w.AL,-1],[bAR,SR,ER,WR,w.AR,1]])if(mask&b){
     const wd=q||0,off=!(mask&bU),d=nor(sub(J[W],J[E])),a=off?lp(J[S],J[E],.3):J[S];
-    c(a,J[E],2.6*T,2*T,skin,0,wd);if(!off&&kind!=='sk'&&kind!=='ki'){c(J[S],lp(J[S],J[E],.28),3.1*T,2.8*T,skin,0,wd);c(lp(J[S],J[C],-.05),lp(J[NK],J[C],.35),2.3*T,2.4*T,skin,0,wd*.6);c(lp(J[E],J[W],.1),lp(J[E],J[W],.5),2.35*T,1.9*T,br?'hide':skin==='rot'?'skin':skin,0,wd)}c(J[E],J[W],2.1*T,(br?2.6:1.7)*T,br?'hide':skin==='rot'?'skin':skin,0,wd);if((sb||kind==='sk')&&b===bAR&&!o.dead){const u=nor([d[0]+fw[0]*.7,d[1]+fw[1]*.7,d[2]+.5]),g=add(J[W],u,5*k);c(J[W],g,1,1,'wood');c(g,add(g,u,12*k),1.9,1.5,'steel',0,.12);c(add(g,u,3*k),add(g,u,13*k),1.4,.7,'steel',0,.2)}
+    c(a,J[E],2.6*T,2*T,skin,0,wd);if(!off&&kind!=='sk'&&kind!=='ki'){c(J[S],lp(J[S],J[E],.28),3.1*T,2.8*T,skin,0,wd);c(lp(J[S],J[C],-.05),lp(J[NK],J[C],.35),2.3*T,2.4*T,skin,0,wd*.6);c(lp(J[E],J[W],.1),lp(J[E],J[W],.5),2.35*T,1.9*T,br?hR:skin==='rot'?'skin':skin,0,wd)}c(J[E],J[W],2.1*T,(br?2.6:1.7)*T,br?hR:skin==='rot'?'skin':skin,0,wd);if((sb||kind==='sk')&&b===bAR&&!o.dead){const u=nor([d[0]+fw[0]*.7,d[1]+fw[1]*.7,d[2]+.5]),g=add(J[W],u,5*k);c(J[W],g,1,1,'wood');c(g,add(g,u,12*k),1.9,1.5,'steel',0,.12);c(add(g,u,3*k),add(g,u,13*k),1.4,.7,'steel',0,.2)}
     if(sb&&b===bAL&&o.shield){const q=add(J[W],fw,2.6*k);for(let i=-2;i<3;i++){const e=Math.abs(i)===2?6:8.4;c(add(add(q,sd,i*2.7*k),up,-e*k),add(add(q,sd,i*2.7*k),up,e*k),1.7,1.7,i%2?'woodD':'wood',0,o.shw||0)}for(const u of[-4.4,4.4])c(add(add(add(q,fw,1.3*k),sd,-5.6*k),up,u*k),add(add(add(q,fw,1.3*k),sd,5.6*k),up,u*k),1,1,'steelD');c(add(q,fw,1.5*k),add(q,fw,2.6*k),2.5,1.8,'steel')}
     if(off){c(a,lp(J[S],J[E],.2),2.3*T,1.8*T,'raw');c(a,lp(J[S],J[E],.05),.9,.7,'bone')}
     if(br&&b===bAR&&k0!=='va'&&k0!=='ls'&&k0!=='lh'){const e=add(J[W],d,7*k);c(add(J[W],d,-3*k),e,2,3.4,'bone');c(e,add(e,d,4*k),4.6,3.8,'bone',0,.25);for(let i=0;i<5;i++){const an=i*1.26,v=[Math.cos(an),Math.sin(an),(i%2)-.4];c(add(e,v,3*k),add(e,v,7.4*k),1.2,.4,'steelD')}}
-    else for(let i=-1;i<2;i++){const e=add(add(J[W],d,(hd?6:4.6)*k),sd,i*1.7*k);c(add(J[W],sd,i*.8*k),e,br?1.4:.95,.55,hd||br?'bone':'nail',0,.1)}
+    else for(let i=-1;i<2;i++){const e=add(add(J[W],d,(hd?6:4.6)*k),sd,i*1.7*k);if(hd||br)c(add(J[W],sd,i*.8*k),e,br?1.4:.95,.55,'bone',0,.1);else{/* ладонь своя, темнеют только ногти */const m=lp(J[W],e,.62),hs_=skin==='rot'?'skin':skin;c(add(J[W],sd,i*.8*k),m,1.05,.85,hs_,0,.1);c(m,e,.8,.5,'nail',0,.1)}}
   }
   for(const[b,S,E,W,q]of[[bLL,HL,KL,FL,w.LL],[bLR,HR,KR,FR,w.LR]])if(mask&b){
     const wd=q||0,off=!(mask&bD),a=off?lp(J[S],J[E],.3):J[S],ff=nor([fw[0]+up[0]*.9,fw[1]+up[1]*.9,0]);
-    c(a,J[E],3.1*T,2.3*T,hd?'hide':br?'hideD':'rag',0,wd);if(!off&&!hd&&!br&&kind!=='sk'){/* порванная штанина и икра */const d=sub(J[W],J[E]);for(let i=0;i<3;i++){const z=add(add(J[E],sd,(i-1)*1.5*k),fw,(i===1?1.1:.2)*k);c(z,add(z,d,.26+(i*7%3)*.08),1.35*T,.6*T,'rag',0,wd)}c(add(add(J[E],d,.14),fw,-.9*k),add(add(J[E],d,.52),fw,-.7*k),1.95*T,1.4*T,skin,0,wd)}c(J[E],J[W],2.2*T,1.6*T,skin,0,wd);c(J[W],off||o.dead?add(J[W],nor(cross(sub(J[W],J[E]),sd)),2.6*k):add(J[W],ff,3.4*k),1.7*T,1.2*T,skin,0,wd);if(!off&&!o.dead&&!hd)for(let i=-1;i<2;i++){const z=add(add(J[W],ff,3.2*k),sd,i*1.1*k);c(z,add(z,ff,1.3*k),.75*T,.5*T,i?skin:'nail',0,wd)}if(off){c(a,lp(J[S],J[E],.2),2.6*T,2*T,'raw');c(a,lp(J[S],J[E],.05),1,.8,'bone')}
+    c(a,J[E],3.1*T,2.3*T,hd?hR:br?hD:'rag',0,wd);if(!off&&!hd&&!br&&kind!=='sk'){/* порванная штанина и икра */const d=sub(J[W],J[E]);for(let i=0;i<3;i++){const z=add(add(J[E],sd,(i-1)*1.5*k),fw,(i===1?1.1:.2)*k);c(z,add(z,d,.26+(i*7%3)*.08),1.35*T,.6*T,'rag',0,wd)}c(add(add(J[E],d,.14),fw,-.9*k),add(add(J[E],d,.52),fw,-.7*k),1.95*T,1.4*T,skin,0,wd)}c(J[E],J[W],2.2*T,1.6*T,skin,0,wd);c(J[W],off||o.dead?add(J[W],nor(cross(sub(J[W],J[E]),sd)),2.6*k):add(J[W],ff,3.4*k),1.7*T,1.2*T,skin,0,wd);if(!off&&!o.dead&&!hd)for(let i=-1;i<2;i++){const z=add(add(J[W],ff,3.2*k),sd,i*1.1*k);c(z,add(z,ff,1.3*k),.75*T,.5*T,i?skin:'nail',0,wd)}if(off){c(a,lp(J[S],J[E],.2),2.6*T,2*T,'raw');c(a,lp(J[S],J[E],.05),1,.8,'bone')}
   }
   coldCaps(k0,c,at,ha,J,mask,k);if(k0==='ar'&&!o.dead)bowCaps((a,b,r1,r2,m,e)=>c(a,b,r1,r2,m,e||0,0),J,mask,k,o.jaw,F);
   if(bs)dress(kind,k,J,mask,w,o,{c,at,ha,F});
@@ -1679,6 +1681,7 @@ function poseMon(e,dt){
   if(D.wild)[q,rate]=poseW(e);else if(D.boss)[q,rate]=poseB(e,step,s,o,mv);
   else if(e.crawl){const r=Math.max(0,s)*3,r2=Math.max(0,-s)*3,at=e.st==='wind'?1:e.st==='strike'?2:0;q=[4,0,at===2?1:1.32,at?.3:.75,s*.25,11+o*6,-5,r+.5,11-o*6,5,r2+.5,-15,-3,1,-15,3,1];if(at===1){q[5]=4;q[7]=18;q[8]=4;q[10]=18}if(at===2){q[5]=18;q[7]=5;q[8]=18;q[10]=5}}
   else if(KND(e)==='hd'){const f=step(8,2.6,5);q=[10.5+Math.abs(s)*1.6*mv,-4,1.18,.35,s*.12*mv,13-6*o*mv,-3.6,Math.max(0,s)*5*mv+.6,13+6*o*mv,3.6,Math.max(0,-s)*5*mv+.6,f[0]-6,f[1],f[2]+.6,f[3]-6,f[4],f[5]+.6];
+    if(D.hk){/* бежит на лапах, а не на коленях */q[0]+=2.6;q[2]=1.28;for(const i of[11,14])q[i]=(q[i]+6)*.8-4.2;q[13]*=1.4;q[16]*=1.4}
     if(e.st==='wind')q=[6,-6,1.0,.05,0,9,-5,.6,9,5,.6,-4,-3.4,.6,-4,3.4,.6];if(e.st==='leap'){q=[11,0,1.15,.5,0,19,-4,14,19,4,14,-13,-3,6,-13,3,6];rate=26}}
   else if(KND(e)==='br'){const f=step(6,4.4,4);q=[14+Math.abs(s)*.8,0,.34+s*.05,.3,s*.22*mv,7-3*s*mv,-10,8,7+3*s*mv,10,7,...f];w=t/D.wind;
     if(e.st==='wind'){q[2]=-.22;q[3]=-.1;q[4]=.5;q[5]=0;q[6]=-6;q[7]=32;q[8]=-3;q[9]=6;q[10]=35;rate=8}if(e.st==='strike'){q[0]=10.5;q[2]=.95;q[4]=-.2;q[5]=15;q[6]=-3;q[7]=2;q[8]=16;q[9]=2;q[10]=3;rate=34}}
@@ -3036,7 +3039,7 @@ function folkCaps(n){const J=n.J,k=n.k,L=[],F=frame(J),{up,sd,fw,hu,hf,hs}=F,c=(
     if(n.act==='chop'){const v=nor([fw[0]*.6,fw[1]*.6,Math.sin(n.t*4)>0?.9:.1]),t=add(J[WR],v,11*k);c(J[WR],t,.9,.9,'wood');c(t,add(add(t,v,1*k),fw,4*k),1.6,1,'steel')}}
   return L}
 function poseFolk(n,dt){const s=Math.sin(n.wp),o=Math.cos(n.wp),mv=cl(n.sp/30,0,1),run=cl((n.sp-50)/50,0,1),st=6.4+run*4,b=Math.sin(time*1.9+n.ph)*.3*(1-mv),A=n.act,f=(q,l)=>[Math.cos(n.wp+q)*st*mv,l*2.8,Math.max(0,-Math.sin(n.wp+q))*(3+run*4)*mv];let q,rate=12;const a=f(0,-1),c=f(PI,1);
-  q=[16.4+Math.abs(s)*mv+b,0,.06+run*.2,.08,s*.12*mv+Math.sin(time*.7+n.ph)*.1*(1-mv),5+o*5*mv,-5.6,9.5+mv,5-o*5*mv,5.6,9.5+mv,...a,...c];
+  const up_=n.who==='old'?0:A==='chop'||A==='dig'||A==='sweep'||A==='forge'?.7:1.5-mv*.9;q=[16.4+up_+Math.abs(s)*mv+b,0,.06+run*.2,.08,s*.12*mv+Math.sin(time*.7+n.ph)*.1*(1-mv),5+o*5*mv,-5.6,9.5+mv,5-o*5*mv,5.6,9.5+mv,...a,...c];
   if(mv<.2){if(A==='warm'){q[5]=q[8]=11;q[6]=-3;q[9]=3;q[7]=q[10]=14+b}else if(A==='sit'||n.sit){q[0]=5.6;q[2]=.3;q[11]=q[14]=10;q[12]=-3.6;q[15]=3.6;q[13]=q[16]=.4;q[5]=q[8]=9;q[7]=q[10]=9+b;q[6]=-3;q[9]=3}
     else if(A==='sweep'||A==='dig'){const z=Math.sin(n.t*(A==='dig'?3:4.6));q[2]=.34;q[4]=z*.35;q[5]=6;q[6]=-3+z*2;q[7]=17;q[8]=11;q[9]=3+z*3;q[10]=A==='dig'?9-z*4:9}else if(A==='chop'){const z=Math.sin(n.t*4);q[2]=.2+(z<0?.35:0);q[5]=8;q[7]=z>0?26:8;q[8]=9;q[9]=2;q[10]=z>0?28:7;rate=22}
     else if(A==='forge'){const z=Math.sin(n.t*5.2);q[2]=.22;q[5]=11;q[6]=-4;q[7]=12;q[8]=11;q[9]=3;q[10]=z>0?26:13;rate=26}else if(A==='talk'){q[8]=9;q[9]=4;q[10]=16+Math.sin(time*4+n.ph)*3;q[3]=Math.sin(time*3+n.ph)*.12}else if(A==='pray'){q[0]=9;q[2]=.3;q[3]=.6;q[5]=q[8]=7;q[6]=-1;q[9]=1;q[7]=q[10]=16;q[11]=2;q[14]=-7}}
@@ -4701,7 +4704,7 @@ function stepObor(dt){for(const p of PKT)if(p.t==='b'&&!WRG().gt['b'+p.i]){if(p.
 /* Нечисть бора, Соловей, Змей, леший, кот, баня, цвет папоротника. */
 'use strict';
 Object.assign(CSK,{up:'pale',vk:'wolfD',kk:'mud',ls:'bark',so:'skinF2',lh:'bark',bn:'pale'});Object.assign(CSZ,{up:.94,vk:.98,kk:.84,ls:1.42,so:1.16,lh:1.5,bn:1.05});ARK.kk=1;
-Object.assign(K,{up:{...K.sh,name:'упырь',hp:82,spd:46,dmg:14},vk:{...K.hd,name:'волколак',k:1.08,hp:62,spd:104,dmg:12},kk:{...K.ar,name:'кикимора',k:.9,hp:50,spd:46,dmg:12,wind:.9},ls:{...K.br,name:'лешак',hp:340,spd:30,dmg:29},
+Object.assign(K,{up:{...K.sh,name:'упырь',hp:82,spd:46,dmg:14},vk:{hk:1,...K.hd,name:'волколак',k:1.08,hp:62,spd:104,dmg:12},kk:{...K.ar,name:'кикимора',k:.9,hp:50,spd:46,dmg:12,wind:.9},ls:{...K.br,name:'лешак',hp:340,spd:30,dmg:29},
  lh:{...K.br,name:'Леший',k:2.1,hp:980,spd:40,r:15,dmg:32,range:50},bn:{...K.sh,name:'Банник',k:.84,hp:330,spd:84,dmg:15,wind:.4,cd:.6},
  so:{...BD,name:'Соловей-разбойник',k:1.36,hp:1650,spd:58,r:11,dmg:21,part:bp(230,250),sw:6.6},zm:{...BD,name:'Змей Горыныч',k:1.9,hp:2300,spd:54,r:17,dmg:25,part:bp(9999,9999),sw:7,hw:4.4}});
 Object.assign(XPV,{lh:90});Object.assign(MV,{whist:{w:.95,s:.55},climb:{w:.5,s:.3},breath:{w:.95,s:1.5},bite:{w:.46,s:.3,r:58,arc:.95,d:.8}});NEXT.bite='bite';
@@ -6467,7 +6470,7 @@ folkCaps=function(n){const L=fc(n);if(!n.J||!n.nid&&!n.who)return L;const J=n.J,
     else if(!dn){const u=nor([fw[0]*.5,fw[1]*.5,.85]),t=add(J[WR],u,12*k);c(J[WR],t,.9,.6,'wood');c(add(add(J[WR],u,2.6*k),sd,-2.4*k),add(add(J[WR],u,2.6*k),sd,2.4*k),.7,.7,'woodD')}}
   else if(n.nid==='bak'){c(at(J[C],3.6,0,1),at(J[P],4.6,0,-8),3,3.2,'flour');c(J[H],ha(-.6,0,2.6),3.8,3.6,'flour');c(ha(-.8,0,3),ha(-1,0,6),3.6,4.4,'flour');if(!dn&&n.act!=='sweep')for(let i=-1;i<2;i++)c(at(J[P],7.4,i*2.4-1.4,4.4),at(J[P],7.4,i*2.4+1.4,4.6),2,2,i?'crust':'straw')}
   else if(n.nid==='lau'){const q=at(J[P],2,-7,2);for(let i=0;i<7;i++){const a=i/7*TAU,b=(i+1)/7*TAU;c([q[0]+Math.cos(a)*4.6*k,q[1]+Math.sin(a)*4.6*k,q[2]],[q[0]+Math.cos(b)*4.6*k,q[1]+Math.sin(b)*4.6*k,q[2]],1.6,1.6,'straw')}c(q,add(q,[0,0,1]),3.4,2.6,'linen');c(add(q,[1.6,0,1.4]),add(q,[3,2,2.6]),2,1.4,'linen');c(add(q,[-1.6,1,1.4]),add(q,[-2,2,2.8]),1.7,1.2,'cloth2')}
-  else if(n.nid==='car'){c(at(J[C],3.6,0,-1),at(J[P],4.4,0,-7),3,2.8,'leather');c(J[H],ha(-.2,0,2),3.6,3.5,'leatherD');if(!dn)for(const u of[0,1.7])c(at(J[C],-15,4.4+u,4.2-u*.3),at(J[C],14,4.4+u,6.4-u*.3),1.1,1.1,u?'woodD':'wood')}
+  else if(n.nid==='car'){c(at(J[C],3.6,0,-1),at(J[P],4.4,0,-7),3,2.8,'leather');c(J[H],ha(-.2,0,2),3.6,3.5,'leatherD');/* доску носит, а работает без неё */if(!dn&&n.act==='walk')for(const u of[0,1.7])c(at(J[C],-15,4.4+u,4.2-u*.3),at(J[C],14,4.4+u,6.4-u*.3),1.1,1.1,u?'woodD':'wood')}
   else if(n.nid==='her'){c(J[H],ha(-1,0,.9),4.2,4,'scarfY');c(ha(2.2,0,-3),at(J[C],3,0,2),1.8,1.4,'scarfY');for(let i=0;i<5;i++){const p=at(J[P],3.4,-3+i*1.5,.4);c(p,add(p,[Math.sin(i*2)*1.4,1,-5.4]),.9,1.3,i%2?'leafG':'herbG')}}
   else if(n.who==='wid'){c(J[C],J[MI],4.8,4.4,'mourn');c(J[MI],J[P],4.4,4.6,'mourn');for(let i=0;i<8;i++){const a=i*.785,q=at(J[P],Math.cos(a)*2.8,Math.sin(a)*3.1,0);c(q,[q[0]+Math.cos(a)*2.2,q[1]+Math.sin(a)*2.2,Math.max(1.5,q[2]-13*k)],3,2.8,i%2?'mourn':'mournD')}for(const[S_,E,W]of[[SL,EL,WL],[SR,ER,WR]]){c(J[S_],J[E],2.7,2.4,'mourn');c(J[E],J[W],2.3,1.9,'mourn')}c(J[H],ha(-1,0,.9),4.3,4.1,'mournD');c(ha(-1.6,0,-1),at(J[C],-1,0,3),3.8,4.8,'mournD');if(WLD.wc)c(at(J[WR],1,0,1),at(J[WR],1,0,4),.8,.8,'foxA',0)}
   else if(n.who==='old'){c(at(J[C],0,-3.6,2),at(J[C],0,3.6,2),4,4,'fur');c(at(J[C],-1,0,0),at(J[P],-1,0,1),4.9,4.8,'fur');c(ha(2.8,0,-2),ha(3,0,-9),2.7,1.1,'hairG');c(J[H],ha(-.6,0,2.2),4,3.6,'fur');if(!dn&&n.act!=='sit'){const w=J[WR];c([w[0],w[1],w[2]+3*k],[w[0]+fw[0]*2,w[1]+fw[1]*2,.6],.9,.8,'woodD');c([w[0],w[1],w[2]+3*k],add([w[0],w[1],w[2]+3.4*k],fw,-2.6*k),1,.9,'woodD')}}
@@ -7566,7 +7569,7 @@ sleep_=function(){nxF=1;sl()}}
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.50-12261851',NAME='0.50';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.50-12261932',NAME='0.50';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
