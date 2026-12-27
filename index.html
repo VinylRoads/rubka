@@ -234,7 +234,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 #szr .in_>p{position:relative;padding:4px 0 5px 15px}#szr .in_>p:before{content:'';position:absolute;left:1px;top:.86em;width:5px;height:5px;background:#be9448aa;transform:rotate(45deg)}#szr .in_>p b{color:#f0d49a}
 #szr .d.tabs{gap:6px}#szr .tabs button{all:unset;cursor:pointer;min-height:36px;display:flex;align-items:center;padding:0 9px;color:#d8c08c88;font:inherit;border-bottom:2px solid #0000}#szr .tabs button.on{color:#f0d49a;border-color:#be9448}#szr .ask,#trav .ask{opacity:.72} .wh{display:block;font:600 .8em/1.25 Piazzolla,Georgia,serif;letter-spacing:.02em;color:#b08a4c}.wh.hr{color:#f0c264}#szr .in_>p.dn{opacity:.8}
 .rl{display:grid;grid-template-columns:repeat(9,1fr);gap:7px 3px;max-width:270px;margin:4px auto 8px}.rl i{justify-self:center;width:13px;height:22px;background:radial-gradient(circle at 50% 3.5px,currentColor 0 3.4px,#0000 3.7px),linear-gradient(currentColor,currentColor) 50% 8px/11px 7px no-repeat,linear-gradient(currentColor,currentColor) 50% 14px/7px 8px no-repeat;color:#4a3f48}.rl .kn{color:#a9b6c6}.rl .ca{color:#f0b85a;filter:drop-shadow(0 0 4px #f0a03a88)}.rl .me{color:#a82a20}#szr .in_>p.rn{padding:0 0 4px;text-align:center;font-size:.92em;color:#cdbb94}#szr .in_>p.rn:before{display:none}
-#ask{z-index:6;background:#040304f0!important}.land #start .l:has(#cont:not([hidden]))>p:not(#ver){display:none}#ask .box{max-width:480px}#ask .db{display:grid;gap:10px;margin-top:14px}#ask .wt{opacity:.45}
+#ask{z-index:6;background:#040304f0!important}#ask p{white-space:pre-line}#ask.yes .db .bt:last-child{order:-1}#mv.one .box{max-width:440px}.land #mv.one .mvg{grid-template-columns:1fr}#mv.one p{text-align:center}@media(max-height:460px){.land #ask .box{max-width:600px;padding:18px 26px;gap:8px}.land #ask h2{font-size:34px}.land #ask p{font-size:17px;line-height:1.3}.land #ask .db{grid-template-columns:1fr 1fr;margin-top:8px}.land #ask .bt{min-width:0;font-size:19px}}#mv{z-index:6;background:#040304f0!important}#mv{outline:0}#mv .box{max-width:720px;position:relative;text-align:left;gap:12px}#mv h2{text-align:center}#mv .x{position:absolute;right:16px;top:14px}#mv .mvg{display:grid;gap:14px 30px}.land #mv .mvg{grid-template-columns:1fr 1fr}#mv .mvg>div{display:grid;gap:8px;align-content:start}#mv p{margin:0;font-size:18px;line-height:1.3}#mv .bt{width:100%;min-width:0}#mv input{width:100%;box-sizing:border-box;min-height:46px;padding:6px 12px;font:500 17px Piazzolla,Georgia,serif;color:#f0e2c2;background:#0c0806b0;border:1px solid #6b4a26;border-radius:2px;user-select:text;-webkit-user-select:text}#mv input::placeholder{color:#c9b48c99}#mv input:focus{outline:2px solid #be9448}#mvs{min-height:1.3em;text-align:center;color:#f0c264}#mvs.er{color:#f09a7c}@media(max-height:460px){#mv .box{padding:16px 24px 14px;gap:8px}#mv p{font-size:16px}#mv .bt{min-height:44px;font-size:18px;padding:5px 10px 8px}}.land #start .l:has(#cont:not([hidden]))>p:not(#ver){display:none}#ask .box{max-width:480px}#ask .db{display:grid;gap:10px;margin-top:14px}#ask .wt{opacity:.45}
 .land #start .l{width:min(430px,48%)}#smb{display:flex;flex-wrap:wrap;gap:8px}#start #smb .bt{min-width:0;font-size:16.5px;padding:6px 13px 9px;min-height:44px}.land #turn{display:none}@media(max-height:460px){.land #start .l p{font-size:16px}.land #start .l{gap:8px}.land #start #cont{padding-top:7px;padding-bottom:9px}}#start .l{grid-auto-flow:row}
 @media(max-height:460px),(max-width:460px){#szl.dy{padding:12px 20px 14px 8px}#szl.dy p{padding:5px 0 5px 44px;min-height:36px}#szl.dy p canvas{width:30px;height:30px;left:2px}#szr.dr{padding:12px 17px 13px}.rl{gap:5px 2px}}
 /* мясо и действие супа одной строкой под шкалами */
@@ -7326,13 +7326,14 @@ if(/^http/.test(location.protocol)||location.protocol==='file:'){let on=0;const 
 {const OLD=KEY+'.old',raw=k=>{try{return localStorage.getItem(k)}catch{return null}},parse=t=>{try{const s=JSON.parse(t);return s&&s.v?s:null}catch{return null}},
  won=s=>(s?.PROG||[]).reduce((a,p)=>a+(p.sites||[]).filter(Boolean).length+(p.dun?1:0),0),cnt=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c),
  tx=s=>{const n=won(s);return`День ${(s.DAYN|0)+1}${n?', '+(n%10===1&&n%100!==11?'повержен ':'повержено ')+cnt(n,'хозяин','хозяина','хозяев'):''}${s.COIN?', '+cnt(s.COIN|0,'монета','монеты','монет'):''}`};
- const e=document.createElement('div');e.id='ask';e.className='ov';e.hidden=true;e.innerHTML='<div class="box" data-tex="wood"><h2></h2><p></p><div class="db"><button class="bt go" data-a="0"></button><button class="bt" data-a="1"></button></div></div>';$('fin').after(e);let cb=null,at=0;
- const askB=(t,s,no,yes,f)=>{e.querySelector('h2').innerHTML=qmark(t);e.querySelector('p').textContent=s;const[b0,b1]=e.querySelectorAll('button');b0.textContent=no;b1.textContent=yes;cb=f;at=performance.now();e.hidden=false;b1.classList.add('wt');setTimeout(()=>b1.classList.remove('wt'),900)};
- e.addEventListener('click',q=>{const b=q.target.closest('button');if(!b)return;if(b.dataset.a==='1'&&performance.now()-at<900)return;e.hidden=true;SND.init();SND.latch?.(0);if(b.dataset.a==='1')cb?.();cb=null});
+ const e=document.createElement('div');e.id='ask';e.className='ov';e.hidden=true;e.innerHTML='<div class="box" data-tex="wood"><h2></h2><p></p><div class="db"><button class="bt go" data-a="0"></button><button class="bt" data-a="1"></button></div></div>';$('fin').after(e);let cb=null,nb=null,at=0;
+ const askB=(t,s,no,yes,f,g)=>{nb=g;e.classList.remove('yes');e.querySelector('h2').innerHTML=qmark(t);e.querySelector('p').textContent=s;const[b0,b1]=e.querySelectorAll('button');b0.classList.add('go');b1.classList.remove('go');b0.textContent=no;b1.textContent=yes;cb=f;at=performance.now();e.hidden=false;b1.classList.add('wt');setTimeout(()=>b1.classList.remove('wt'),900)};
+ e.addEventListener('click',q=>{const b=q.target.closest('button');if(!b)return;if(b.dataset.a==='1'&&performance.now()-at<900)return;e.hidden=true;SND.init();SND.latch?.(0);const f=cb,g=nb;cb=nb=null;b.dataset.a==='1'?f?.():g?.()});
+ window.SVX={tx,won,raw,parse,OLD,ask:askB};
  const f0=fresh;window.newGameAsk=before=>{if(['play','bag'].includes(mode)&&h&&h.st!=='dead')save();const s=readSave();askB('Начать заново?',`${s?tx(s)+'. ':''}Всё начнётся с первого костра. Нынешнюю игру отложу, её можно будет вернуть с заставки.`,'Играть дальше','Начать заново',()=>{before?.();fresh()})};
- fresh=function(){const r=raw(KEY),s=parse(r),o=parse(raw(OLD));/* пустяковое начало не затирает отложенную большую игру */if(s&&(won(s)>0||(s.DAYN|0)>0||!o))try{localStorage.setItem(OLD,r)}catch{}f0()};
+ fresh=function(){const r=raw(KEY),s=parse(r),o=parse(raw(OLD));/* пустяковое начало не затирает отложенную большую игру */if(s&&(won(s)>0||(s.DAYN|0)>0||!o))try{localStorage.setItem(OLD,r)}catch{}try{localStorage.removeItem('rubka.mv')}catch{}f0()};
  $('go').onclick=()=>readSave()?newGameAsk():begin();if(readSave())$('smb').prepend($('go'));
- const o=parse(raw(OLD)),s=readSave();if(o&&(!s||won(o)>=won(s))){const b=document.createElement('button');b.className='bt';b.id='oldb';b.textContent='Вернуть прошлую игру';$('smb').prepend(b);b.onclick=()=>askB('Вернуть прошлую игру?',tx(o)+'. Нынешняя займёт её место, потом можно поменять обратно.','Оставить как есть','Вернуть',()=>{const a=raw(KEY),c=raw(OLD);try{localStorage.setItem(KEY,c);if(a)localStorage.setItem(OLD,a);else localStorage.removeItem(OLD)}catch{}mode='gone';location.reload()})}}
+ const o=parse(raw(OLD)),s=readSave();if(o&&(!s||won(o)>=won(s)||raw('rubka.mv'))){const b=document.createElement('button');b.className='bt';b.id='oldb';b.textContent='Вернуть прошлую игру';$('smb').prepend(b);b.onclick=()=>askB('Вернуть прошлую игру?',tx(o)+'. Нынешняя займёт её место, потом можно поменять обратно.','Оставить как есть','Вернуть',()=>{const a=raw(KEY),c=raw(OLD);try{localStorage.setItem(KEY,c);if(a)localStorage.setItem(OLD,a);else localStorage.removeItem(OLD)}catch{}mode='gone';location.reload()})}}
 
 /* ───────── книга у костра: что варил и что давал огонь ───────── */
 {const ORD=['hm','gm','fm','mm','fh','fg','ff','gh','gg','hh','tri'],PLACE={ff:'мясо в сумку',par:'баня в бору'},
@@ -8260,10 +8261,67 @@ stepLife=function(dt){ts(dt);const m=mkHere();if(!m||h.st==='dead'||!!m.z!==!!zo
   if(!mkN){mkN=1;const g=rngOf(m.x*3+m.y);for(let i=0,k=0;i<60&&k<4;i++){const x=m.x+(g()-.5)*90,y=m.y+(g()-.5)*56;if(obs(x,y).some(o=>Math.hypot(o.x-x,(o.y-y)/KY)<o.r+5)||inField(x,y)>=1||DPW.length&&DPW[(y|0)*WW+(x|0)]===1)continue;k++;CROW.push({x,y:y/KY,z:0,vx:0,vy:0,f:g()<.5?1:-1,i:k*3+(g()*9|0),fly:0,mk:1})}}
   if((mkC-=dt)<=0){mkC=2.6+R()*4;const L=CROW.filter(c=>c.mk&&!c.fly);if(L.length&&d>90){const c=L[R()*L.length|0];c.f*=-1;SND.caw(pan(c.x),cl(1.1-d/640,.2,1))}}}}
 
+</script><script>
+/* Перенос игры между устройствами: всё сохранение лежит прямо в ссылке после решётки, на сервер оно не уходит. */
+'use strict';
+{const SITE='https://vinylroads.github.io/rubka/',B=document,ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return null}},ver=()=>typeof UPD!=='undefined'&&UPD?.n||'';
+/* только буквы, цифры, точка и дефис: подчёркивания и звёздочки мессенджеры принимают за разметку */
+const sum=t=>{let a=2166136261;for(let i=0;i<t.length;i++)a=Math.imul(a^t.charCodeAt(i),16777619);return(a>>>0).toString(36).padStart(7,'0')},
+ toB=u=>{let s='';for(let i=0;i<u.length;i+=4096)s+=String.fromCharCode(...u.subarray(i,i+4096));return btoa(s).replace(/\+/g,'-').replace(/\//g,'.').replace(/=+$/,'')},
+ frB=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/\./g,'/')),c=>c.charCodeAt(0)),
+ pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer()),
+ num=v=>String(v).split('.').reduce((a,n)=>a*1000+(+n||0),0);
+/* длинные списки чисел (срубленные деревья, открытые сундуки) кладём по порядку и разностями: так ссылка влезает в одно сообщение */
+const thin=L=>{let p=0;return[...L].sort((a,b)=>a-b).map(v=>{const d=v-p;p=v;return d.toString(36)}).join()},fat=t=>{let p=0;return t?t.split(',').map(d=>p+=parseInt(d,36)):[]},ints=L=>Array.isArray(L)&&L.every(v=>Number.isInteger(v)&&v>=0),
+ pack=t=>{const s=JSON.parse(t);if(Array.isArray(s.OPENED)&&s.OPENED.every(q=>/^\d:\d+$/.test(q))){const L=[[],[],[],[],[],[],[],[],[],[]];for(const q of s.OPENED)L[q[0]].push(+q.slice(2));s.OPENED=L.map(thin).join('/')}for(const r of s.WLD?.r||[])if(ints(r.cut))r.cut=thin(r.cut);return JSON.stringify(s)},
+ unpack=t=>{const s=JSON.parse(t);if(typeof s.OPENED==='string')s.OPENED=s.OPENED.split('/').flatMap((q,i)=>fat(q).map(v=>i+':'+v));for(const r of s.WLD?.r||[])if(typeof r.cut==='string')r.cut=fat(r.cut);return JSON.stringify(s)};
+async function encode(){const g=ls(KEY);if(!g||!readSave())return null;const u=new TextEncoder().encode(JSON.stringify({n:ver(),d:difK,z:ls(NKEY)||'',a:ls('rubka.all')?1:0,g:pack(g)}));
+ let k='0',b=u;if(window.CompressionStream)try{b=await pipe(u,new CompressionStream('deflate-raw'));k='1'}catch{b=u}const t=k+toB(b);return t+sum(t)}
+const good=c=>c&&c.length>60&&c.length<60000&&/^[01][\w.-]+$/.test(c)&&sum(c.slice(0,-7))===c.slice(-7)?c:null;
+/* в поле могут вставить и ссылку, и сообщение целиком, и длинную ссылку, разбитую на строки */
+const find=t=>{for(const q of[t,t.replace(/\s+/g,'')]){const c=good(/#s=([\w.-]+)/.exec(q)?.[1])||good(q.trim());if(c)return c}return null};
+async function decode(c){let b=frB(c.slice(1,-7));if(c[0]==='1'){if(!window.DecompressionStream)throw'old';b=await pipe(b,new DecompressionStream('deflate-raw'))}
+ const o=JSON.parse(new TextDecoder().decode(b));if(typeof o.g!=='string'||/[<>]/.test(o.g))throw 0;const t=unpack(o.g),s=JSON.parse(t);if(!s||s.v!==2||!Array.isArray(s.PROG)||!s.G)throw 0;
+ return{t,s,n:String(o.n||''),d:DIFS[o.d]?o.d:'',z:String(o.z||'').split(',').filter(q=>/^[a-z0-9]{1,8}$/i.test(q)),a:o.a===1}}
+
+/* ───────── окно ───────── */
+const W=B.createElement('div');W.id='mv';W.className='ov';W.hidden=true;W.tabIndex=-1;W.innerHTML=`<div class="box" data-tex="wood"><button class="x" id="mvx" aria-label="Закрыть"></button><h2>Перенести игру</h2><div class="mvg"><div id="mvo"><p></p><button class="bt go" id="mvl"></button></div><div id="mvr"><p></p><input id="mvi" aria-label="Ссылка с игрой" placeholder="Ссылка с игрой" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="bt" id="mvp">Вставить</button></div></div><p id="mvs" role="status"></p></div>`;$('ask').before(W);
+const say_=(t,er)=>{const e=$('mvs');e.textContent=t;e.classList.toggle('er',!!er)},inp=$('mvi');let code=null;
+const canS=TOUCH&&!!navigator.share;
+const close=()=>{W.hidden=true;inp.value='';inp.blur()};
+async function open_(msg,er){if(['play','bag'].includes(mode)&&h&&h.st!=='dead')save();const s=readSave();code=null;inp.value='';$('mvo').hidden=!s;W.classList.toggle('one',!s);$('mvr').querySelector('p').textContent=s?'А если игра на другом устройстве, вставь сюда ссылку оттуда.':'На другом устройстве нажми «Перенести игру», а ссылку открой здесь или вставь сюда.';W.hidden=false;say_(msg||'',er);W.focus({preventScroll:true});
+ if(!s)return;$('mvo').querySelector('p').textContent=`${SVX.tx(s)}. Вся игра поместится в ссылку. Открой её на ${TOUCH?'компьютере':'телефоне'} и продолжишь с последнего костра.`;$('mvl').textContent=canS?'Отправить ссылку':'Скопировать ссылку';code=await encode()}
+const link=()=>SITE+'#s='+code;
+async function copy(){const t=link();try{await navigator.clipboard.writeText(t)}catch{inp.value=t;inp.focus();inp.select();let ok=false;try{ok=B.execCommand('copy')}catch{}if(!ok){say_('Скопируй ссылку из поля вручную.');return}inp.value=''}say_('Скопировано. Отправь ссылку себе и открой на другом устройстве.')}
+$('mvl').onclick=async()=>{if(!code)return;SND.init();SND.latch?.(0);if(canS)try{await navigator.share({title:'Тридцать пять душ',url:link()});say_('Теперь открой эту ссылку на другом устройстве.');return}catch(e){if(e?.name==='AbortError')return}copy()};
+$('mvx').onclick=close;W.addEventListener('keydown',e=>{e.stopPropagation();if(e.code==='Escape')close();else if(e.code==='Enter'&&e.target===inp)take(inp.value)});W.addEventListener('keyup',e=>e.stopPropagation());
+W.addEventListener('contextmenu',e=>e.stopPropagation());
+$('mvp').onclick=async()=>{if(inp.value.trim()){take(inp.value);return}let t='';try{t=await navigator.clipboard.readText()}catch{}if(t){take(t);return}inp.focus();say_('Нажми на поле подольше и выбери «Вставить».')};
+inp.addEventListener('input',()=>{if(find(inp.value))take(inp.value)});
+
+/* ───────── приём: молча ничего не затираем ───────── */
+const clean=()=>{if(/^#s=/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}};
+const low=s=>SVX.tx(s).replace(/^Д/,'д'),age=s=>(s.DAYN|0)+(+s.CLK||0);let busy=0;
+async function take(t){if(busy)return;busy=1;try{const c=find(t);if(!c){clean();if(W.hidden)await open_();say_(/#s=|^\s*[01][\w.-]{60,}/.test(t)?'Ссылка пришла не целиком. Скопируй её ещё раз, до самого конца.':'Это не ссылка с игрой.',1);return}
+  let o;try{o=await decode(c)}catch(e){clean();if(W.hidden)await open_();say_(e==='old'?'Этот браузер слишком старый, ссылку не прочесть.':'Ссылка испорчена, игру из неё не достать.',1);return}
+  if(o.n&&ver()&&num(o.n)>num(ver())){/* ссылка из более новой игры: держим её в адресе, после обновления спросим сами */try{history.replaceState(history.state,'','#s='+c)}catch{}if(W.hidden)await open_();say_(`Эта игра из версии ${o.n}, а здесь ${ver()}. Сначала обнови игру.`,1);UPD.look?.();return}
+  if(['play','bag'].includes(mode)&&h&&h.st!=='dead')save();const a=ls(KEY),s=readSave();if(s&&pack(a)===pack(o.t)){clean();if(W.hidden)await open_();say_('Эта игра уже здесь.');return}
+  if(mode==='play')pause();const same=s&&(s.WS|0)===(o.s.WS|0),old=ls(SVX.OLD),tiny=s&&!SVX.won(s)&&!(s.DAYN|0)&&old,inapp=/; wv\)|FBAN|FBAV|Instagram/.test(navigator.userAgent)||!!window.TelegramWebviewProxy;
+  close();SVX.ask('Взять игру из ссылки?',`В ссылке: ${low(o.s)}.`+(s?`\nЗдесь: ${low(s)}.`+(same&&age(o.s)<age(s)-.002?'\nОсторожно, в ссылке та же игра, но раньше.':'')+(tiny?'\nЗдешняя только началась, она пропадёт.':'\nЗдешнюю отложу, её можно будет вернуть с заставки.'):'')+(inapp?'\nПохоже, это браузер внутри мессенджера. Лучше открой ссылку в обычном.':''),s?'Оставить здешнюю':'Не надо','Взять из ссылки',()=>{
+   if(a&&!tiny){ls(SVX.OLD,a);ls('rubka.mv','1')}if(!ls(KEY,o.t)){if(a)ls(KEY,a);open_('Не вышло: браузер не даёт сохранить.',1);return}
+   if(o.d)ls('rubka.dif',o.d);const Z=new Set([...(ls(NKEY)||'').split(','),...o.z].filter(Boolean));if(Z.size)ls(NKEY,[...Z].join());if(o.a)ls('rubka.all','1');mode='gone';clean();location.reload()},clean);if(!s){$('ask').classList.add('yes');const[q,w]=$('ask').querySelectorAll('.db button');q.classList.remove('go');w.classList.add('go')}}
+ finally{busy=0}}
+
+/* ───────── кнопки ───────── */
+{const b=B.createElement('button');b.className='bt';b.id='mvb';b.textContent='Перенести игру';$('smb').append(b);b.onclick=()=>open_()}
+const dO=drawOpt,oT=optTap;drawOpt=function(){dO();const n=$('opts').querySelector('[data-o="new"]');if(!n)return;const b=B.createElement('button');b.className='op';b.dataset.o='mv';b.innerHTML='<span>Перенести игру</span><b>телефон, ПК</b>';n.before(b)};
+optTap=function(b,e){if(b.dataset.o==='mv'){SND.latch(0);open_();return}oT(b,e)};
+const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после загрузки: к этому времени известна и версия */B.readyState==='complete'?see():addEventListener('load',see);addEventListener('hashchange',see)}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.73-12272207',NAME='0.73';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.74-12280204',NAME='0.74';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
@@ -8278,7 +8336,7 @@ const look=hand=>{if(busy)return;busy=1;at=Date.now();if(hand)sp.textContent='П
  }).catch(()=>{if(hand)sp.textContent='Нет связи с сайтом'}).finally(()=>{busy=0})};
 bt.onclick=()=>nw?go():look(1);m.onclick=go;show();look();
 setInterval(()=>{if(!document.hidden)look()},6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>6e4)look()});
-return{look,go}})();
+return{look,go,n:NAME}})();
 </script>
 </body>
 </html>
