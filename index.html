@@ -7159,6 +7159,9 @@ const LUD=[
 const LID={};for(const q of LUD)LID[q.id]=q;const lf_=(q,c)=>'l'+q.id+c;
 const hostDead=k=>k==='bo'?boDead():k==='as'?skDead('as'):k==='kz'?kzDead():kinDead(k);
 /* ───────── что заметили ───────── */
+/* что уже неправда, того не повторяют */
+const LSTALE={pr:[[/Ночью стучали/,()=>LUDQ.done(LID.pr),'Сплю теперь до света. Отвык совсем.'],[/Под часовней считают/,()=>hostDead('ki')]],fe:[[/По ночам кто-то сеть чинит/,()=>hostDead('ne')]],us:[[/сидит без дела/,()=>hostDead('sl')],[/Через реку теперь каждый сам/,()=>hostDead('sl'),'Перевоз опять ходит. Работы поубавилось, а я и рад.']],pk:[[/Мотыльки на окно садятся/,()=>hostDead('mm'),'На окне чисто. Всю дорогу видно.']]};
+const liveL=q=>{const S=LSTALE[q.id];if(!S)return q.L;return q.L.map(t=>{const s=S.find(s=>s[0].test(t)&&s[1]());return s?s[2]:t}).filter(Boolean)};
 const repD=(r,id)=>!!WLD.r[r]?.rep[id],NEWS=[
  [0,'ew',()=>repD(0,'wl'),'Вода чистая пошла. Я и забыла, какая она на вкус.'],[0,'em',()=>repD(0,'ml'),'Мельница вертится! Кто мелет, не спрашиваю, а мука хорошая.'],[0,'eb',()=>repD(0,'br'),'По мосту опять телеги ходят. Скрипит, а держит.'],
  [0,'eg',()=>WLD.bur>4,'Ты их хоронишь. Всех подряд. Спасибо. Там и мои были.'],[0,'el',()=>repD(0,'all'),'Фонари до самого леса. Дети спать не хотят, смотрят.'],[0,'ep',()=>(ECO.ps||[]).length>0,'На дороге застава! Брат к сестре ночью ходил. И вернулся.'],
@@ -7192,7 +7195,7 @@ speak=function(n,t){if(t||!n||zoneOf(h)||AMB||Math.hypot(n.x-h.x,n.y-h.y)>110){s
   if(n.lid==='pk'&&hasN(SEAT.find(s=>s.n==='Глеб'))&&!WLD.lpkg){WLD.lpkg=1;save();n.lin=1;sp(n,'Глеб… Ты его видел. Стоит? Ну, раз стоит, дождусь.');return}
   const w=news(n);if(w){sp(n,w);return}
   if(able(q)&&!have(q)&&(n.rmd!==DAYN||R()<.35)){n.rmd=DAYN;const v=RQI[q.k][2]();sp(n,v?`Есть ${v}? Ещё ${q.m-v} бы.`:q.a);return}
-  n.li=((n.li??-1)+1)%q.L.length;sp(n,q.L[n.li])};
+  const L=liveL(q);n.li=((n.li??-1)+1)%L.length;sp(n,L[n.li])};
 findAct=function(){const a=fa();if(a&&a.t==='Поговорить'&&calm()&&!h.car&&!zoneOf(h))for(const r of REPS)if(Math.hypot(r.x-h.x,r.y/KY-h.y)<r.r){const q=repAct(r);if(q)return q}if(a&&a.t!=='Поговорить'||zoneOf(h)||h.mt||h.car||h.fm||h.st==='dead'||!calm())return a;let b=null,bd=32;for(const n of FOLK){if(!n.lid||n.in||n.st==='down')continue;const d=Math.hypot(n.x-h.x,n.y-h.y);if(d<bd){bd=d;b=n}}if(!b)return a;const q=LID[b.lid],n=b;return able(q)&&!ask(q)&&have(q)?{t:'Отдать '+acc(q),f:()=>giveTo(n)}:a||{t:'Поговорить',f:()=>{n.act='idle';n.at=4;n.to=null;n.lk=2;SND.latch(pan(n.x));speak(n)}}};
 errand=()=>{const A=er();for(const n of FOLK){if(!n.lid||n.in)continue;const q=LID[n.lid];if(able(q)&&(ask(q)||have(q)))A.push({x:n.x,y:n.y*KY,n:q.n})}return A};
 let lT=0;stepLife=function(dt){ts(dt);if((lT-=dt)>0)return;lT=.3;if(zoneOf(h)||mode!=='play'||h.st==='dead')return;const ev=!REG&&evening();if(ev!==stepLife.e){stepLife.e=ev;if(ev)for(const n of FOLK)if(!n.lid&&n.town?.k==='v'&&n.role!=='guard'&&n.who!=='wife'){n.in=0;n.act='idle';n.at=R()*3;n.to=null}}
@@ -8246,7 +8249,7 @@ stepLife=function(dt){ts(dt);const m=mkHere();if(!m||h.st==='dead'||!!m.z!==!!zo
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.67-12272021',NAME='0.67';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.68-12272046',NAME='0.68';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
