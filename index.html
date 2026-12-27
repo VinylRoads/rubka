@@ -3096,7 +3096,7 @@ function poseFolk(n,dt){const s=Math.sin(n.wp),o=Math.cos(n.wp),mv=cl(n.sp/30,0,
   const up_=n.who==='old'?0:A==='chop'||A==='dig'||A==='sweep'||A==='forge'?.7:1.5-mv*.9;q=[16.4+up_+Math.abs(s)*mv+b,0,.06+run*.2,.08,s*.12*mv+Math.sin(time*.7+n.ph)*.1*(1-mv),5+o*5*mv,-5.6,9.5+mv,5-o*5*mv,5.6,9.5+mv,...a,...c];
   if(mv<.2){if(A==='warm'){q[5]=q[8]=11;q[6]=-3;q[9]=3;q[7]=q[10]=14+b}else if(A==='sit'||n.sit){q[0]=5.6;q[2]=.3;q[11]=q[14]=10;q[12]=-3.6;q[15]=3.6;q[13]=q[16]=.4;q[5]=q[8]=9;q[7]=q[10]=9+b;q[6]=-3;q[9]=3}
     else if(A==='sweep'||A==='dig'){const z=Math.sin(n.t*(A==='dig'?3:4.6));q[2]=.34;q[4]=z*.35;q[5]=6;q[6]=-3+z*2;q[7]=17;q[8]=11;q[9]=3+z*3;q[10]=A==='dig'?9-z*4:9}else if(A==='chop'){const z=Math.sin(n.t*4);q[2]=.2+(z<0?.35:0);q[5]=8;q[7]=z>0?26:8;q[8]=9;q[9]=2;q[10]=z>0?28:7;rate=22}
-    else if(A==='forge'){const z=Math.sin(n.t*5.2);q[2]=.22;q[5]=11;q[6]=-4;q[7]=12;q[8]=11;q[9]=3;q[10]=z>0?26:13;rate=26}else if(A==='talk'){q[8]=9;q[9]=4;q[10]=16+Math.sin(time*4+n.ph)*3;q[3]=Math.sin(time*3+n.ph)*.12}else if(A==='pray'){q[0]=9;q[2]=.3;q[3]=.6;q[5]=q[8]=7;q[6]=-1;q[9]=1;q[7]=q[10]=16;q[11]=2;q[14]=-7}}
+    else if(A==='forge'){const z=Math.sin(n.t*5.2);q[2]=.22;q[5]=11;q[6]=-4;q[7]=12;q[8]=11;q[9]=3;q[10]=z>0?26:13;rate=26}else if(A==='talk'){q[8]=9;q[9]=4;q[10]=16+Math.sin(time*4+n.ph)*3;q[3]=Math.sin(time*3+n.ph)*.12}else if(A==='kneel'){q[0]=9;q[2]=.12;q[3]=-.12;q[5]=q[8]=3;q[6]=-8;q[9]=8;q[7]=q[10]=25+Math.sin(time*17+n.ph)*.5;q[11]=2;q[14]=-7;if(n.lie1){q[8]=-6;q[9]=3;q[10]=12}}else if(A==='pray'){q[0]=9;q[2]=.3;q[3]=.6;q[5]=q[8]=7;q[6]=-1;q[9]=1;q[7]=q[10]=16;q[11]=2;q[14]=-7}}
   if(n.role==='kid'&&A==='play'){q[7]=q[10]=22;q[6]=-7;q[9]=7}
   if(n.role==='guard'){const at=n.st==='atk',u=n.t;q[5]=at?(u<.28?-5:13):3;q[6]=-5;q[7]=at?(u<.28?14:13):11;q[8]=at?(u<.28?3:19):7;q[9]=at?1:5;q[10]=at?(u<.28?17:15):19;if(at){q[2]=u<.28?-.12:.4;q[4]=u<.28?.7:-.3;rate=u<.28?12:34}}
   if(n.scare>0){q[7]=q[10]=24;q[2]=.3}
@@ -6325,8 +6325,8 @@ stepMon=function(e,dt){e.dg=(e.dg||0)-dt;e.ev=(e.ev||0)-dt;e.arm=(e.arm||0)-dt;i
     else if(h.st==='chg'&&h.chg>.32&&d<62&&Math.abs(rel)<1&&e.ev<=0&&R()<dt*1.5*A)hop(e,th+(R()<.5?-.8:.8),235,.2);
     if(e.dg<=0&&d<135){
       /* не толпятся перед топором, а заходят со спины */
-      if(d>18&&e.cd>.12&&Math.abs(rel)<2.35&&mob().length>1){const s=Math.abs(rel)<.5?e.side||1:Math.sign(rel),v=D.spd*dt*(2.2+2.4*A);e.vx+=-Math.sin(th)*s*v;e.vy+=Math.cos(th)*s*v}
-      /* ждёт своей очереди там, где топор не достаёт */if(q!=='hd'&&q!=='fa'&&A>.4&&e.cd>.12){const w=62+(ST.reach||0)+(e.ph*7%3|0)*7;if(d<w){const v=dt*430*Math.min(1,A)*Math.min(1,(w-d)/14+.35);e.vx-=dx/d*v;e.vy-=dy/d*v}}
+      if(!(e.shl>time)&&d>18&&e.cd>.12&&Math.abs(rel)<2.35&&mob().length>1){const s=Math.abs(rel)<.5?e.side||1:Math.sign(rel),v=D.spd*dt*(2.2+2.4*A);e.vx+=-Math.sin(th)*s*v;e.vy+=Math.cos(th)*s*v}
+      /* ждёт своей очереди там, где топор не достаёт */if(!(e.shl>time)&&q!=='hd'&&q!=='fa'&&A>.4&&e.cd>.12){const w=62+(ST.reach||0)+(e.ph*7%3|0)*7;if(d<w){const v=dt*430*Math.min(1,A)*Math.min(1,(w-d)/14+.35);e.vx-=dx/d*v;e.vy-=dy/d*v}}
       if(Math.abs(rel)>1.9)e.cd-=dt*.55*A;
       /* ешь или машешь впустую: накинутся */if(h.eat>0&&d<130){e.cd=Math.min(e.cd,.12);e.vx+=dx/d*D.spd*dt*4*A;e.vy+=dy/d*D.spd*dt*4*A}}
     /* выпад издали */
@@ -8270,7 +8270,7 @@ stepLife=function(dt){ts(dt);const m=mkHere();if(!m||h.st==='dead'||!!m.z!==!!zo
 /* Тесно: никто не появляется внутри другого, а слипшихся разводит, даже если они стоят, сидят или вылезают из земли. */
 'use strict';
 {const rad=e=>{const D=K[e.kind];return D.r*(e.big&&D.k?Math.min(1.8,e.k/D.k):1)},
- /* летящих, прыгающих, пойманных и отброшенных не трогаем */loose=e=>e.dead||e.hid||e.boss||e.z>14||e.kicked>0||e.kf>0||HSW===e||h.hk&&h.hk.e===e||/^(leap|jump|fall|dive|fly|held|charge)$/.test(e.st),
+ /* летящих, прыгающих, пойманных и отброшенных не трогаем */loose=e=>e.dead||e.play||e.hid||e.boss||e.z>14||e.kicked>0||e.kf>0||HSW===e||h.hk&&h.hk.e===e||/^(leap|jump|fall|dive|fly|held|charge)$/.test(e.st),
  free_=(e,x,y)=>!blockedAt(x,y)&&!(REG===3&&!zoneOf(e)&&DPW.length&&DPW[(y*KY|0)*WW+(x|0)]);
 const sp=spawn;spawn=function(...a){const e=sp(...a);if(!e||e.boss||e.dead||!K[e.kind])return e;const r=rad(e),z=zoneOf(e),L=EN.filter(o=>o!==e&&!o.dead&&!o.hid&&Math.abs(o.x-e.x)<90&&Math.abs(o.y-e.y)<90&&zoneOf(o)===z),P=z?PROP.filter(p=>p.k!=='wall'&&p.k!=='head'&&Math.abs(p.x-e.x)<90&&Math.abs(p.y-e.y)<90):[],hit=(x,y)=>L.some(o=>Math.hypot(o.x-x,o.y-y)<(rad(o)+r)*1.1)||P.some(p=>Math.hypot(p.x-x,p.y-y)<12);
  if(!hit(e.x,e.y))return e;const a0=R()*TAU;for(let q=1;q<6;q++)for(let i=0;i<8;i++){const t=a0+i*TAU/8+q*.4,x=e.x+Math.cos(t)*q*11,y=e.y+Math.sin(t)*q*11;if(hit(x,y)||!free_(e,x,y))continue;e.x=x;e.y=y;if(e.home)e.home=[x,y];poseMon(e,.016);return e}return e};
@@ -8285,6 +8285,77 @@ const jam=dt=>{for(const e of EN){if(!(e.y*KY>FLD))continue;if(loose(e)||e.los||
   if(b){const a=Math.atan2(b.y-e.y,b.x-e.x);if(/^(pot|crate|barrel)$/.test(b.k))smash(b,a);else if(b.k==='tar'){b.vx=Math.cos(a)*60;b.vy=Math.sin(a)*60}continue}
   /* зацепился за угол или прижат к сундуку: на середину ближайшей свободной клетки */const X0=e.x/16|0,Y0=(e.y*KY-FLD)/16|0;let g=null,gd=1e9;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const n=(Y0+v)*CW+X0+u,x=(X0+u)*16+8,y=(FLD+(Y0+v)*16+8)/KY;if(CELL[n]!==1||FPR[n]||!free_(e,x,y))continue;const d=Math.hypot(x-e.x,y-e.y)+FLOW[n];if(d<gd){gd=d;g=[x,y]}}if(g){e.x=g[0];e.y=g[1]}}};
 const s0=sim;sim=function(dt){s0(dt);if(mode==='play'&&EN.length){if(EN.length>1)part(dt);if(zoneOf(h))jam(dt)}}}
+
+</script><script>
+/* Коварство: притворщик среди тел, свои за щитом, подранок бежит к логову, мародёр сдаётся. У каждой хитрости есть примета. */
+'use strict';
+let HTc={p:60,r:40};
+{const up=e=>KND(e)==='sh'&&!ARK[e.kind]&&!(e.sh>0)&&!e.crawl&&(e.mask&bH)&&(e.mask&bLL)&&(e.mask&bLR)&&(e.mask&(bAL|bAR)),dist=e=>Math.hypot(e.x-h.x,e.y-h.y),
+ /* там, где идёт чужая драка, бой с хозяином или вылазка, никто не хитрит */
+ quiet_=e=>!SITES.some(s=>s.st===1)&&!(DUN.s?.st===1&&zoneOf(h))&&!SQD&&!townNear()&&!(e.tg&&!e.tg.dead)&&!FOLK.some(n=>!n.in&&Math.hypot(n.x-e.x,n.y-e.y)<260),
+ busyFx=e=>e.burn>0||e.frz>0||e.held>0||e.kf>0||e.kicked>0||e.dn>0||e.jp||e.z<-1||h.hk&&h.hk.e===e,
+ dry=e=>zoneOf(e)?!WATER[(e.y*KY|0)*WW+(e.x|0)]:!WATER[(e.y*KY|0)*WW+(e.x|0)]&&!deepC(e.x,e.y*KY),
+ back=e=>Math.abs(wrap(Math.atan2(e.y-h.y,e.x-h.x)-h.a))>1.75;
+
+/* ───────── притворщик ───────── */
+const lay=e=>{e.play={t:0,ph:0,b:0,tw:1.4+R()};e.own0=e.own;e.own=1;e.idle=1;e.ko=1;e.mh0=e.hp;e.st='walk';e.cd=1;e.fl=0;HTc.p=170+R()*90;SND.die(e.kind,pan(e.x));dust(e.x,e.y,9,60);for(let i=0;i<5;i++)splat(e.x+(R()-.5)*12,e.y*KY+(R()-.5)*7,2+R()*2)},
+ wake=e=>{e.play=null;e.own=e.own0;e.idle=0;e.ko=0;e.act=null;e.st='walk';e.t=0},
+ /* лежит так же, как лежат тела: стойка кладётся набок */
+ flat=(e,k)=>{const c=Math.cos(e.a),s=Math.sin(e.a),q0=e.play,tw=q0&&q0.ph===1&&q0.tw<.22?Math.sin(q0.tw/.22*PI):0,sk=((e.ph||0)%1-.5)*7;for(let i=0;i<18;i++){const q=e.J[i];if(!q)continue;const rx=q[0]-e.x,ry=q[1]-e.y,l=-rx*s+ry*c,f=rx*c+ry*s,u=q[2]-15,F_=f*.35-u*.98,L=l*1.15+u*.012*sk,Z=Math.max(1.7,3.4+f*.35)+(i===WR?tw*3.6:i===ER?tw*1.2:0),nf=mix(f,F_,k),nl=mix(l,L,k);q[0]=e.x+nf*c-nl*s;q[1]=e.y+nf*s+nl*c;q[2]=mix(q[2],Z,k)}};
+function stepPlay(e,dt){const q=e.play,d=dist(e);e.fl=Math.max(0,e.fl-dt*8);
+  if(e.hp<e.mh0||!e.idle||busyFx(e)){const hit=e.hp<e.mh0;wake(e);if(hit){e.st='stag';e.t=.7;e.open=.7}return false}
+  q.t+=dt;q.tw-=dt;if(q.tw<=0)q.tw=2.1+R()*1.6;e.vx*=Math.exp(-6*dt);e.vy*=Math.exp(-6*dt);move(e,dt,6);e.sp=0;e.wp=0;poseMon(e,dt);let k;
+  if(q.ph===0){k=cl(q.t/.38,0,1);k*=k;if(q.t>.38)q.ph=1}
+  else if(q.ph===1){k=1;/* ждёт, когда отвернёшься */q.b=h.st!=='dead'&&q.t>2.2&&d>30&&d<175&&back(e)?q.b+dt:Math.max(0,q.b-dt);if(q.b>.45||q.t>24||d>430){q.ph=2;q.t=0}}
+  else{k=1-cl(q.t/.5,0,1);if(q.t>.5){const near=d<210;wake(e);e.a=Math.atan2(h.y-e.y,h.x-e.x);e.cd=near?0:.5;e.rush=near?1.5:0;if(near&&!WLD.hpd){WLD.hpd=1;setTimeout(()=>mode==='play'&&toast('Лежал и ждал, пока отвернёшься','#c9ae84'),900)}return false}}
+  flat(e,k);return true}
+
+/* ───────── за щитом ───────── */
+function hide_(e,dt){if(!up(e)||e.idle||e.sleep||e.run||e.st!=='walk'||e.rush>0||SLY()<.45)return;let S=null,bd=130;for(const o of EN){if(o===e||o.dead||!(o.sh>0)||o.idle||o.sleep||o.boss||o.st==='stag'||zoneOf(o)!==zoneOf(e)||(o.fol|0)>2&&e.shS!==o)continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<bd&&dist(o)<230){bd=d;S=o}}
+  if(!S){e.shS=null;return}if(e.shS!==S){e.shS=S;e.shT=0}e.shT+=dt;const dS=dist(S);
+  /* щитник ударил, и остальные вылетают из-за спины вместе с ним. Вечно никто не прячется */if(S.st==='strike'||S.st==='wind'&&S.t>.2||e.shT>5.5||dist(e)<44){if(e.shl>time)e.cd=Math.min(e.cd,.12+R()*.25);if(e.shT>5.5)e.shT=-6;e.shl=0;return}if(e.shT<0)return;
+  e.shl=time+.2;e.cd=Math.max(e.cd,.3);const ux=(S.x-h.x)/(dS||1),uy=(S.y-h.y)/(dS||1),i=e.shi=e.shi??(S.fn=(S.fn|0)+1),s=(i%3-1)*13,X=S.x+ux*(20+(i%2)*9)-uy*s,Y=S.y+uy*(20+(i%2)*9)+ux*s,x=X-e.x,y=Y-e.y,l=Math.hypot(x,y);if(l>5){const v=K[e.kind].spd*dt*9*Math.min(1,l/18);e.vx+=x/l*v;e.vy+=y/l*v}}
+const ds=dropShield;dropShield=function(e,a){ds(e,a);let n=0;for(const o of EN)if(o.shS===e&&o.shl>time&&!o.dead){o.shS=null;o.shl=0;o.shT=-6;o.fear=1+R()*.7;n++}if(n){SND.growl('hd',pan(e.x),1.1);if(!WLD.hsh){WLD.hsh=1;toast('Без щита они разбегаются','#c9ae84')}}};
+
+/* ───────── подранок ───────── */
+const lair=e=>{if(zoneOf(e))return null;let b=null,bd=780;for(const n of NESTS){if(!n||n===e.nst||n.post||n.k==='dd'||!(n.on?n.left>0:nOk(n)))continue;const d=Math.hypot(n.x-e.x,n.y/KY-e.y);if(d>230&&d<bd){bd=d;b=n}}return b};
+function stepRun(e,dt){const r=e.run,n=r.n,x=n.x-e.x,y=n.y/KY-e.y,d=Math.hypot(x,y)||1;r.t+=dt;
+  if(r.t>17||busyFx(e)||h.st==='dead'||e.crawl){e.run=null;e.cd=.6;return false}if(e.st==='stag')return false;
+  if(d<74){e.run=null;e.cd=1.1;const L=EN.filter(o=>o.nst===n&&!o.dead&&o.idle);if(L.length&&dist(e)<420){rouse(L[0]);SND.growl('sb',pan(e.x),1.5);shake(.15);if(!WLD.hrn){WLD.hrn=1;toast('Подранок привёл тебя к своим','#c9ae84')}}return false}
+  if((r.b=(r.b||0)-dt)<=0){r.b=.16+R()*.14;splat(e.x+(R()-.5)*5,e.y*KY+(R()-.5)*3,1.4+R()*1.3)}
+  e.st='walk';e.cd=1;e.tT=1;e.tg=null;const D=K[e.kind],v=Math.max(0,80-D.spd)*7*dt;e.vx+=x/d*v;e.vy+=y/d*v;asIf(mirage(n.x,n.y/KY,'free'),()=>s0(e,dt));return true}
+
+/* ───────── мародёр сдаётся ───────── */
+const PLEA=['Не бей! Всё отдам!','Стой! Я топор бросил, видишь?','Не надо! Я тут не главный был!','Пощади. Меня дома ждут.'];
+function yield_(e){e.sur={l:R()<.42?1:0,t:0,ph:0,b:0};e.idle=1;e.ko=1;e.mh0=e.hp;e.act='kneel';e.st='walk';e.vx=e.vy=0;e.w.kn=e.sur.l;e.lie1=e.sur.l;e.role='bandit';SND.wood(pan(e.x));dust(e.x,e.y,6,40);speak(e,PLEA[R()*PLEA.length|0])}
+const rise_=(e,fight)=>{e.idle=0;e.ko=0;e.act=null;e.w.kn=0;e.lie1=0;if(fight){e.sur=null;e.st='walk';e.t=0;e.cd=0;e.rush=1.4;SND.growl('sb',pan(e.x));speak(e,'Дурак!')}},gone=e=>{e.w.kn=0;e.act=null;e.sur.ph=1;e.sur.t=0};
+function letGo(e){const q=e.sur;h.a=Math.atan2(e.y-h.y,e.x-h.x);SND.latch(0);q.go=1;q.t=0;if(q.l){speak(e,'Спасибо, добрый человек.');q.ph=2}else{speak(e,['Век не забуду.','Живи долго. Слышишь? Живи.'][R()*2|0]);dropCoin(e.x+(h.x-e.x)*.4,e.y+(h.y-e.y)*.4,9+(R()*13|0));if(!WLD.hsu)WLD.hsu=1;gone(e);save()}}
+function stepSur(e,dt){const q=e.sur,d=dist(e);q.t+=dt;e.t+=dt;e.fl=Math.max(0,e.fl-dt*8);if(q.t>1.1)e.ko=0;
+  if(e.hp<e.mh0||busyFx(e)){const l=q.l;rise_(e,l&&e.hp>0);e.sur=null;return false}
+  if(h.st==='dead'&&q.ph!==1)gone(e);let sp=0,ta=Math.atan2(h.y-e.y,h.x-e.x);
+  if(q.ph===0){/* лжец ждёт твоей спины, честный просто ждёт */if(q.l&&d<125&&q.t>1.6&&back(e)){if((q.b+=dt)>.35){rise_(e,1);return false}}else q.b=0;if(q.t>14||d>330)gone(e)}
+  else if(q.ph===2){/* отпустил лжеца: встал, отошёл и кинулся */ta+=PI;e.act=q.t>.5?null:'kneel';sp=q.t>.5?34:0;if(q.t>1&&d<150&&(back(e)||q.t>2.6)){rise_(e,1);return false}if(d>=150)gone(e)}
+  else{ta+=PI;sp=128;if(d>vw*.62||q.t>9&&!onScr(e)){e.dead=true;return true}}
+  e.a+=cl(wrap(ta-e.a),-7*dt,7*dt);const f=6;e.vx*=Math.exp(-f*dt);e.vy*=Math.exp(-f*dt);if(sp){e.vx+=Math.cos(ta)*sp*f*dt;e.vy+=Math.sin(ta)*sp*f*dt}move(e,dt,6);e.sp=Math.hypot(e.vx,e.vy);e.wp+=e.sp*dt*.13;if(!sp)e.a+=Math.sin(time*31+e.ph)*.006;e.st='free';poseFolk(e,dt);e.st='walk';return true}
+let suT=0;const lookSur=()=>{for(const e of EN){if(e.kind!=='ma'||e.dead||e.idle||e.sur||e.sRl||!e.poi||zoneOf(e)||e.st!=='walk'||e.crawl||!(e.mask&bAL)||!(e.mask&bAR)||!(e.mask&bLL)||!(e.mask&bLR))continue;const p=e.poi;if(EN.some(o=>o!==e&&!o.dead&&(o.poi===p||!o.idle&&!o.wild&&dist(o)<220)))continue;const d=dist(e);if(d>150||d<20||h.st!=='free'&&h.st!=='dash'||h.mt||busyFx(e)||!dry(e)||!quiet_(e)||!((p.camp|0)>2||p.k===3)||time-(p.kt||-99)>9)continue;e.sRl=1;if(R()<.62)yield_(e)}};
+
+/* ───────── всё вместе ───────── */
+const s0=stepMon,h0=hitEnemy,sp0=spawn,k0=kill,ts=stepLife,fa=findAct,sr=setupRegion,cm=capsMon,pg=pages;
+spawn=function(...a){const e=sp0(...a);if(e)e.hp0=e.hp;return e};
+stepMon=function(e,dt){if(e.dead||e.boss){s0(e,dt);return}if(e.play&&stepPlay(e,dt))return;if(e.sur&&stepSur(e,dt))return;if(e.run&&stepRun(e,dt))return;
+  if(e.rush>0){e.rush-=dt;if(e.st==='walk'&&h.st!=='dead'&&!HSW){const d=dist(e)||1;if(d>26){const v=70*7*dt;e.vx+=(h.x-e.x)/d*v;e.vy+=(h.y-e.y)/d*v}e.cd=Math.min(e.cd,0)}}
+  if(!HSW)hide_(e,dt);s0(e,dt)};
+hitEnemy=function(e,k,a,d){const p=e.play,su=e.sur;if(p&&!e.dead&&p.ph<2){wake(e);e.open=1;if(!WLD.hpd){WLD.hpd=1;toast('Этот только прикидывался','#c9ae84')}h0(e,k,a,d*1.7);return}
+  if(su&&!e.dead){const l=su.l,q=su.ph;e.ko=0;e.w.kn=0;h0(e,k,a,d*2);if(e.dead){if(l&&q!==1)toast('В руке за спиной был нож','#c9ae84');else if(!l&&!WLD.hsk)WLD.hsk=1}return}
+  h0(e,k,a,d);if(e.dead||e.boss||HSW||e.play||e.run||e.sur||!e.hp0||!plain(e)||e.st!=='stag'||!up(e)||e.mir||e.theme||e.noLoot||e.big||e.z<0||e.z>4)return;const u=e.hp/e.hp0,A=SLY();if(A<.45||!dry(e)||busyFx(e)||!quiet_(e))return;
+  if(u<.5&&HTc.p<=0&&!/^(hv|bm)/.test(k)&&R()<.2*A){lay(e);return}
+  if(u<.36&&HTc.r<=0&&R()<.34*A){const n=lair(e);if(n){HTc.r=130+R()*80;e.run={n,t:0};e.fear=0;SND.growl('hd',pan(e.x),1.2)}}};
+kill=function(e,...a){const p=!e.dead&&e.poi;if(e.play)wake(e);k0(e,...a);if(p&&e.dead)p.kt=time};
+stepLife=function(dt){ts(dt);HTc.p-=dt;HTc.r-=dt;if((suT-=dt)<=0){suT=.25;for(const e of EN)if(e.sh>0)e.fol=0;for(const e of EN)if(e.shS&&e.shl>time)e.shS.fol=(e.shS.fol|0)+1;lookSur()}};
+findAct=function(){if(!zoneOf(h)&&!h.mt&&!h.car&&(h.st==='free'||h.st==='atk'))for(const e of EN)if(e.sur&&!e.dead&&e.sur.ph===0&&e.sur.t>.5&&dist(e)<48)return{t:'Отпустить',f:()=>e.sur&&e.sur.ph===0&&letGo(e)};return fa()};
+setupRegion=function(){HTc={p:60,r:40};sr()};
+/* у лжеца за спиной нож */capsMon=function(k,kk,J,mask,w,o={}){const L=cm(k,kk,J,mask,w,o);if(k==='ma'&&w&&w.kn&&!o.dead){const a=J[WR],b=J[ER],d=nor(sub(a,b));L.push([...a,...add(a,[d[0]*2,d[1]*2,1.5]),1.1,1,'leatherD',0,0],[...add(a,[0,0,1.5]),...add(a,[d[0]*2,d[1]*2,10]),1.3,.5,'steel',.25,0])}return L};
+pages=function(){const A=pg();if(WLD.hsu)A.push('Один бросил топор и просил не бить. Я отпустил. Живой ведь.');if(WLD.hsk)A.push('Один бросил топор и просил не бить. Я ударил.');return A}}
 
 </script><script>
 /* Перенос игры между устройствами: всё сохранение лежит прямо в ссылке после решётки, на сервер оно не уходит. */
@@ -8346,7 +8417,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.77-12280257',NAME='0.77';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.78-12280323',NAME='0.78';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
