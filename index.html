@@ -3117,7 +3117,7 @@ function stepPerson(n,dt){n.t+=dt;n.fl=Math.max(0,n.fl-dt*8);n.cd-=dt;n.inv-=dt;
   else{/* остальные прячутся */if((n.ft=(n.ft||0)-dt)<=0){n.ft=.5;const e=EN.find(e=>!e.dead&&!e.hid&&!e.ally&&!e.idle&&e.kind!=='de'&&!zoneOf(e)&&(!e.boss||e.s.st===1)&&Math.hypot(e.x-n.x,e.y-n.y)<120);if(e){n.scare=2.6;n.from=[e.x,e.y];if(R()<.25&&n.cd<=0){n.cd=9;speak(n,['Сюда! Сюда!','Стража!','Они снова здесь!','Закройте двери!'][R()*4|0])}}}
     if(n.scare>0){const d=n.door;if(d&&Math.hypot(d.x+7-n.x,(d.y+8)/KY-n.y)<16){n.in=1;n.wake=9+R()*8;n.scare=0;return}ta=d&&Math.hypot(d.x-n.from[0],d.y/KY-n.from[1])>50?Math.atan2((d.y+8)/KY-n.y,d.x+7-n.x):Math.atan2(n.y-n.from[1],n.x-n.from[0]);sp=88;n.act='walk';n.to=null;n.at=0}}
   if(!sp&&!n.foe){if(n.wait>0)n.wait-=dt;else if(n.act==='walk'&&n.to){const dx=n.to[0]-n.x,dy=n.to[1]/KY-n.y,d=Math.hypot(dx,dy);n.wt+=dt;if(d<9||n.wt>46){if(n.then==='in'&&d<24){n.in=1;n.wake=0;n.act='idle';n.at=1;return}n.act=n.then==='in'?'idle':n.then;n.at=n.tt||2;n.t=0;n.to=null;n.run=0}else{ta=Math.atan2(dy,dx)+(n.dv>0?n.ds*1.35:0);n.dv-=dt;sp=n.run?74:n.role==='guard'?44:36+n.ph}}
-    else{n.at-=dt;if(n.face&&(n.act==='talk'||n.act==='warm'||n.act==='sit')){const p=n.face.npc?[n.face.x,n.face.y]:[n.face[0],n.face[1]/KY];ta=Math.atan2(p[1]-n.y,p[0]-n.x)}if(n.act==='forge'){ta=.1;if(Math.sin(n.t*5.2)<0&&Math.sin((n.t-dt)*5.2)>=0){const v=1-Math.hypot(h.x-n.x,h.y-n.y)/260;if(v>0){sparks([ANV.x,ANV.y/KY,13],-PI/2,3);if(v>.15)SND.clang(pan(n.x))}}}
+    else{n.at-=dt;if(n.face&&(n.act==='talk'||n.act==='warm'||n.act==='sit')){const p=n.face.npc?[n.face.x,n.face.y]:[n.face[0],n.face[1]/KY];ta=Math.atan2(p[1]-n.y,p[0]-n.x)}if(n.act==='forge'){ta=.1;if(Math.sin(n.t*5.2)<0&&Math.sin((n.t-dt)*5.2)>=0){const v=1-Math.hypot(h.x-n.x,h.y-n.y)/(n.early?520:260);if(v>0){sparks([ANV.x,ANV.y/KY,13],-PI/2,3);if(v>.15)SND.clang(pan(n.x))}}}
       if(n.at<=0){n.act='idle';n.face=null;planFolk(n)}
       /* поворачиваются к тебе, если подошёл */if(h.st!=='dead'&&Math.hypot(h.x-n.x,h.y-n.y)<40&&n.act!=='forge')ta=Math.atan2(h.y-n.y,h.x-n.x)+(!REG&&!WLD.nm&&n.role==='folk'&&n.ph%2<1.2&&(!TALK||TALK.n!==n)?2.3:0)}}
   n.a+=cl(wrap(ta-n.a),-7*dt,7*dt);const f=7;n.vx*=Math.exp(-f*dt);n.vy*=Math.exp(-f*dt);if(sp&&n.st!=='atk'){n.vx+=Math.cos(sp<0?ta+PI:n.a)*Math.abs(sp)*f*dt;n.vy+=Math.sin(sp<0?ta+PI:n.a)*Math.abs(sp)*f*dt}
@@ -3208,9 +3208,11 @@ function wakePoi(p){const nt=outNight(),pw=power(),put=(k,u,v)=>{const q=freeSpo
   else if(p.k===1){if(nt&&lifeOk(p,1))p.gr=1}
   else if(p.k===0||p.k===4){if(!lifeOk(p,2)||h2(p.i,LY.s%89)<.35)return;for(let i=0;i<2+(pw>4);i++){const e=rest_(put(p.k?'fa':'sh',-24+i*26,18),null);e.a=-PI/2;e.face=[e.x,e.y*KY-60]}}
   else if(p.k===6&&!REG){if(!lifeOk(p,2))return;const e=put('kb',0,6);e.wild=1;e.st='graze';e.home=[e.x,e.y]}}
+/* кто гонится за тобой и виден, тот не растворится: место уснёт, когда он скроется */
+const onScr=e=>Math.abs(e.x-cam[0])<vw*.5+60&&Math.abs(e.y*KY-cam[1])<vh*.5+80;
 function sleepPoi(p){p.on=0;p.look=p.gr=0;EN=EN.filter(e=>e.poi!==p||e.boss)}
 function stepLife(dt){if(zoneOf(h)){STAND=0;return}const ys=h.y*KY;
-  if((lfT-=dt)<=0){lfT=.5;const bz=SITES.some(s=>s.st===1);for(const p of POIS){const d=Math.hypot(p.x-h.x,(p.y-ys)/KY);if(!p.on&&d<620&&!bz){if(d>vw*.5+20||time-p.t0<3||p.t0==null)wakePoi(p)}else if(p.on&&d>900)sleepPoi(p);else if(p.on&&p.nt!==outNight()&&d>vw*.6&&!EN.some(e=>e.poi===p&&!e.idle)){sleepPoi(p)}
+  if((lfT-=dt)<=0){lfT=.5;const bz=SITES.some(s=>s.st===1);for(const p of POIS){const d=Math.hypot(p.x-h.x,(p.y-ys)/KY);if(!p.on&&d<660&&!bz){if(d>vw*.5+75||time-p.t0<3||p.t0==null)wakePoi(p)}else if(p.on&&d>900){if(!EN.some(e=>e.poi===p&&!e.dead&&onScr(e)))sleepPoi(p)}else if(p.on&&p.nt!==outNight()&&d>vw*.6&&!EN.some(e=>e.poi===p&&!e.idle)){sleepPoi(p)}
       if(p.on&&(p.k===8||p.k===3||p.k===2||p.k===0||p.k===4)&&!EN.some(e=>e.poi===p&&!e.dead)&&p.had){LIF[poiKey(p)]=DAYN;p.had=0;if(p.k===8){toast('Стоянка опустела','#f0dfbf');dropCoin(p.x,p.y+8,12+(R()*14|0));save()}}else if(p.on&&EN.some(e=>e.poi===p))p.had=1;
       if(p.on&&p.gr&&d<80){p.gr=0;LIF[poiKey(p)]=DAYN;SND.horn();for(let i=0;i<3;i++){const q=freeSpot(p.x-30+i*30,p.y+16,20),e=own(spawn(i===2?'hd':'sh',q[0],q[1]/KY),p);e.st='rise';e.z=-44;e.t=-i*.3;dust(q[0],q[1]/KY,10,50)}}}
     if(!HUNT&&phase!=='intro')setHunt();if(!bz)trackHunt()}
@@ -3258,7 +3260,7 @@ let trD=-1;function moveTrader(){if(REG>1||trD===DAYN+':'+REG)return;const p=tHe
 function setHunt(){if(HUNTD[REG]||phase==='intro')return;const g=rngOf(LY.s+REG*7+31),L=LYR(),P=[];let x=CX+(g()-.5)*900,y=CYs+(g()-.5)*600,a=g()*TAU;for(let i=0,n=0;i<15&&n<300;n++){const X=x+Math.cos(a)*92,Y=y+Math.sin(a)*60;if(inField(X,Y)>.8||WATER[(Y|0)*WW+(X|0)]||ICE[(Y|0)*WW+(X|0)]||L.nodes.some(q=>DD(q,{x:X,y:Y})<q.r+20)){a+=.9+g();continue}P.push([x=X,y=Y]);a+=(g()-.5)*.9;i++}
   HUNT={p:P,i:0,seen:0};for(let i=0;i<P.length-1;i++){const[a0,b0]=P[i],[a1,b1]=P[i+1],l=Math.hypot(a1-a0,b1-b0),c=(a1-a0)/l,s=(b1-b0)/l;for(let t=0;t<l;t+=13){const k=(t/13|0)%2?1:-1,X=a0+c*t-s*k*5,Y=b0+s*t+c*k*4;for(let v=-2;v<3;v++)for(let u=-3;u<4;u++)if(u*u/9+v*v/4<1.2)tint(X+u,Y+v,COLD?70:20,COLD?78:15,COLD?98:13,.72,.12);if(g()<.12)for(let q=0;q<9;q++)tint(X+(g()-.5)*16,Y+(g()-.5)*9,96,12,14,.85,.7)}if(i%3===1)bones(P[i][0]+14|0,P[i][1]|0,1)}}
 function trackHunt(){if(!HUNT||HUNTD[REG])return;const P=HUNT.p,ys=h.y*KY;if(!HUNT.seen&&P.some(q=>Math.hypot(q[0]-h.x,(q[1]-ys)/KY)<60)){HUNT.seen=1;say(COLD?'Огромный волчий след':'Огромный след')}const L=P[P.length-1];if(!L)return;
-  const d=Math.hypot(L[0]-h.x,(L[1]-ys)/KY);if(!HUNT.e&&d<560&&d>vw*.5){const e=spawn(COLD?'wo':'kb',L[0],L[1]/KY);Object.assign(e,{wild:1,big:1,own:1,k:COLD?1.75:1.9,hp:760+power()*90,st:'graze',home:[L[0],L[1]/KY],theme:COLD?'wi':'vp',stag:0});e.mh=e.hp;HUNT.e=e}else if(HUNT.e){if(HUNT.e.dead&&!HUNTD[REG])HUNT.e=null;else if(d>1500){HUNT.e.dead=true;HUNT.e=null}else if(!HUNT.e.awake&&(HUNT.e.mad||HUNT.e.hp<HUNT.e.mh)){HUNT.e.awake=1;HUNT.e.mad=true;say(COLD?'Белая Мать':'Вепрь-пращур');SND.howl(pan(HUNT.e.x));SND.growl(HUNT.e.kind,pan(HUNT.e.x),1.5);shake(.5)}}}
+  const d=Math.hypot(L[0]-h.x,(L[1]-ys)/KY);if(!HUNT.e&&d<600&&d>vw*.5+50){const e=spawn(COLD?'wo':'kb',L[0],L[1]/KY);Object.assign(e,{wild:1,big:1,own:1,k:COLD?1.75:1.9,hp:760+power()*90,st:'graze',home:[L[0],L[1]/KY],theme:COLD?'wi':'vp',stag:0});e.mh=e.hp;HUNT.e=e}else if(HUNT.e){if(HUNT.e.dead&&!HUNTD[REG])HUNT.e=null;else if(d>1500){HUNT.e.dead=true;HUNT.e=null}else if(!HUNT.e.awake&&(HUNT.e.mad||HUNT.e.hp<HUNT.e.mh)){HUNT.e.awake=1;HUNT.e.mad=true;say(COLD?'Белая Мать':'Вепрь-пращур');SND.howl(pan(HUNT.e.x));SND.growl(HUNT.e.kind,pan(HUNT.e.x),1.5);shake(.5)}}}
 function bigDead(e){HUNTD[REG]=1;HUNT=null;HIDE+=6;prize(COLD?'mo':'vp',e.x,e.y);for(let i=0;i<4;i++)drop(e.x,e.y,{});say(COLD?'Белая Мать больше не воет':'Лес выдохнул');MUS.dawn();shake(.8);setTimeout(save,1200)}
 
 /* ───────── крюк с седла: тащим за конём ───────── */
@@ -5125,7 +5127,7 @@ findAct=function(){if(REG!==4||zoneOf(h)||h.st==='dead'||h.fm||h.mt)return f0();
   return a};
 stepPlaces=function(dt){p0(dt);
   if(fl('zhem')&&h.st!=='dead'&&!h.fm&&WATER[(h.y*KY|0)*WW+(h.x|0)])h.hp=Math.min(ST.hpm,h.hp+dt*2.4);
-  if(fl('klub')&&!zoneOf(h)&&h.st!=='dead'){const t=yarnT();if(!YRN)YRN={x:h.x,y:h.y,z:0,r:0,T:[]};const y=YRN;if(t){const d=Math.hypot(t[0]-h.x,t[1]-h.y)||1,l=Math.min(d,62),gx_=h.x+(t[0]-h.x)/d*l,gy=h.y+(t[1]-h.y)/d*l;const v=Math.min(1,dt*3.4);const ox=y.x,oy=y.y;y.x+=(gx_-y.x)*v;y.y+=(gy-y.y)*v;const s=Math.hypot(y.x-ox,y.y-oy);y.r+=s*.3;y.z=d<70?Math.abs(Math.sin(time*5))*7:Math.min(3,s)}}else YRN=null;
+  if(fl('klub')&&!zoneOf(h)&&h.st!=='dead'){const t=yarnT();if(!YRN)YRN={x:h.x,y:h.y,z:0,r:0,T:[]};const y=YRN;if(t){const d=Math.hypot(t[0]-h.x,t[1]-h.y)||1,l=Math.min(d,62),gx_=h.x+(t[0]-h.x)/d*l,gy=h.y+(t[1]-h.y)/d*l;const v=Math.min(1,dt*3.4);const ox=y.x,oy=y.y;/* верхом клубок не отстаёт: сначала сдвигается вместе с тобой */if(y.hx!=null&&Math.hypot(h.x-y.hx,h.y-y.hy)<30){y.x+=h.x-y.hx;y.y+=h.y-y.hy}y.hx=h.x;y.hy=h.y;y.x+=(gx_-y.x)*v;y.y+=(gy-y.y)*v;const s=Math.hypot(y.x-ox,y.y-oy);y.r+=s*.3;y.z=d<70?Math.abs(Math.sin(time*5))*7:Math.min(3,s)}}else YRN=null;
   if(REG!==4||zoneOf(h))return;stepFB(dt);stepRus(dt);
   if(STN&&STN.rd>time){const dx=h.x-STN.x,dy=h.y-STN.y,d=Math.hypot(dx,dy);if(d>72&&d<200){if(Math.abs(dx)>Math.abs(dy))stoneGo(dx<0?'l':'r');else if(dy<0)stoneGo('u')}}
   /* хозяйка возвращается, когда избу обжили */if(PROG[4].sites[0]||SITES[0]&&SITES[0].st===2){if(!GB().yg&&!EN.some(e=>e.kind==='ya')){if((inI()||IZB&&Math.hypot(IZB.x-h.x,IZB.y-h.y)<260)&&!SITES.some(s=>s.st===1)&&mode==='play'&&h.st!=='dead'&&!EN.some(e=>e.theme&&!e.dead)){YT-=dt*(inI()?1.6:1);if(YT<=0){YT=70;yaCome()}}}}
@@ -5411,7 +5413,7 @@ function riseOne(){const cap=(freeR()?3:9)*(!REG&&ECO.b.watch?.5:1)|0;if(RN.d!==
 stepWaves=function(dt){roam=99;w0(dt);if(h.st==='dead'||inCrypt()||phase!=='hunt'&&phase!=='free')return;
   if((nsT-=dt)<=0){nsT=.4;const bz=busyB(),ys=h.y*KY;for(const n of NESTS){const d=dK(n.x,n.y,h.x,ys);
       if(!n.on){if(d<560&&!bz&&EN.length<34&&nOk(n)&&(d>vw*.5+40||n.t0==null&&d>190)&&!ltNear(n.x,n.y,120))wakeNest(n);if(d<900&&n.t0==null)n.t0=time;continue}
-      const M_=mem(n);if(d>780||n.k!=='dd'&&!M_.length||M_.length&&M_.every(e=>!e.idle&&Math.hypot(e.x-h.x,e.y-h.y)>520)){restNest(n);continue}
+      const M_=mem(n);if(M_.some(onScr))continue;if(d>780||n.k!=='dd'&&!M_.length||M_.length&&M_.every(e=>!e.idle&&Math.hypot(e.x-h.x,e.y-h.y)>520)){restNest(n);continue}
       if(n.k==='dd'&&!n.up&&d<(h.spd<60&&h.st!=='dash'&&!h.mt?58:104)&&!h.fm){n.up=1;const K_=nestKinds(n);for(let i=0;i<n.left;i++)putMem(n,K_[i],i,n.left,1);SND.growl('sh',pan(n.x),1.3);shake(.35);vib([20,30,20])}else if(n.k==='dd'&&n.up&&!M_.length)restNest(n)}}
   const quiet=busyB()||SMOKE||townNear()||mob().length>2,nt=outNight();
   if((bandT-=dt)<=0){bandT=(nt?48:85)+R()*60;if(freeR())bandT*=2;if(!quiet&&(!freeR()||nt))band()}
@@ -5912,7 +5914,7 @@ DREAM[0].push('Снилось, что было тесно и тихо.','Сни�
 
 /* кузнец ждёт у дороги с самого начала, а в деревню перебирается, когда она свободна */
 {const ts=stepLife;let eT=0;const ring=[150,220,300,400];
-function earlySmith(){let s=null;const g=rngOf(LY.s+7177);for(const r of ring){for(let i=0;i<40&&!s;i++){const p=seek(CX,CYs,24,r,g,30,14);if(p&&lineD(LYR().roads,p[0],p[1])>30&&lineD(LYR().roads,p[0],p[1])<120&&Math.hypot(p[0]-HPOS.x,p[1]-HPOS.y)>95&&Math.hypot(p[0]-CX,p[1]-CYs)>85&&!FIRES.some(f=>Math.hypot(f.x-p[0],f.y-p[1])<60))s=p}if(s)break}
+function earlySmith(){let s=null;const g=rngOf(LY.s+7177);/* не вырастает на глазах: место берём за краем экрана */const uns=p=>Math.abs(p[0]-cam[0])>vw*.5+46||Math.abs(p[1]-cam[1])>vh*.5+70;const far_=r=>{for(let k=0;k<60;k++){const a=g()*TAU,l=90+g()*(r-90),q=[CX+Math.cos(a)*l|0,CYs+Math.sin(a)*l*.7|0];if(okSpot(q[0],q[1],24,30,14)&&uns(q))return q}return null};for(const v of[1,0])for(const r of v?[260,340,430]:ring){for(let i=0;i<40&&!s;i++){const p=v?far_(r):seek(CX,CYs,24,r,g,30,14);if(p&&lineD(LYR().roads,p[0],p[1])>30&&lineD(LYR().roads,p[0],p[1])<120&&Math.hypot(p[0]-HPOS.x,p[1]-HPOS.y)>95&&Math.hypot(p[0]-CX,p[1]-CYs)>85&&!FIRES.some(f=>Math.hypot(f.x-p[0],f.y-p[1])<60)&&(!v||uns(p)))s=p}if(s)break}
   if(!s)s=freeSpot(CX+120,CYs+30,80);ANV={x:s[0],y:s[1]};const n=person('smith',s[0]-15,s[1]+1,TOWNS[0][1],{w:false,beard:true,dress:'gamb',early:1,hp:400});n.home=[s[0]-15,s[1]+1]}
 stepLife=function(dt){ts(dt);if((eT-=dt)>0)return;eT=1;if(REG||zoneOf(h)||phase==='intro'||TOWNS[0][0].on||FOLK.some(n=>n.role==='smith'))return;earlySmith();if(!WLD.ks){WLD.ks=1;setTimeout(()=>{if(mode==='play')toast('Где-то рядом бьют по железу','#f0dfbf')},2500)}}}
 
@@ -8251,7 +8253,7 @@ stepLife=function(dt){ts(dt);const m=mkHere();if(!m||h.st==='dead'||!!m.z!==!!zo
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.69-12272110',NAME='0.69';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.70-12272135',NAME='0.70';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
