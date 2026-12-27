@@ -263,7 +263,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 #hp i,#bb div i{background:linear-gradient(#cf5240,#9d2019 45%,#650f0f)!important}
 .book[data-tex],.box[data-tex],#camp .cp[data-tex]{box-shadow:0 0 0 1px #080504,0 0 0 2px #533a20,inset 0 0 0 5px #0000004d,inset 0 0 0 6px var(--ln2),inset 0 0 60px 6px #0009,0 18px 54px #000,0 0 90px #000c}
 .ov{background:radial-gradient(ellipse 72% 74% at center,#050304b0,#020102f8 84%)}
-.sct{display:grid;grid-template-columns:1fr auto;gap:0 14px;margin:0 2px 16px}.sct>*{padding:5px 2px;border-bottom:1px dotted #5a38183d;font:500 18px/1.25 Piazzolla,Georgia,serif;color:var(--pen)}.sct b{font-weight:700;text-align:right;color:#7a1f14}.nch{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.nch>div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px;align-items:center;padding:6px 0;opacity:.68}.nch>.on{opacity:1}.nch canvas,.nch i{width:36px;height:36px;image-rendering:pixelated;filter:grayscale(1) brightness(.6)}.nch .on canvas{filter:none}.nch i{display:grid;place-items:center;font:400 24px/1 Gotika,serif;color:#4a2c14;border:1px dashed #5a381866;border-radius:9px}#szl.dy .nch p{display:block;min-height:0;padding:0;border:0;opacity:1;font:500 14.5px/1.22 Piazzolla,Georgia,serif}.nch p b{display:block;font-size:16.5px;color:#3a1c0c}.nch .on p b{color:#7a1f14}#nchb{display:block;width:100%;margin:2px 0 8px;min-height:44px}#fnc{opacity:.75;font-size:.86em;margin-top:6px}@media(max-height:460px),(max-width:460px){.sct>*{font-size:15.5px;padding:3px 2px}#szl.dy .nch p{font-size:13px}.nch p b{font-size:15px}.nch{gap:2px 10px}#nchb{min-height:40px;font-size:18px}}
+.rdp{display:grid;grid-template-columns:1fr auto;gap:2px 14px;margin:0 4px 14px;font:600 19px/1.25 Piazzolla,Georgia,serif;color:var(--pen)}.rdp b{color:#7a1f14;font-size:22px;line-height:1}.rdp i{grid-column:1/3;height:5px;border-radius:3px;background:#5a381826}.rdp u{display:block;height:100%;min-width:3px;border-radius:3px;background:#7a1f14}.rdp em{grid-column:1/3;font:500 14.5px/1.25 Piazzolla,Georgia,serif;opacity:.72}.sct{display:grid;grid-template-columns:1fr auto;gap:0 14px;margin:0 2px 16px}.sct>*{padding:5px 2px;border-bottom:1px dotted #5a38183d;font:500 18px/1.25 Piazzolla,Georgia,serif;color:var(--pen)}.sct b{font-weight:700;text-align:right;color:#7a1f14}.nch{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.nch>div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:9px;align-items:center;padding:6px 0;opacity:.68}.nch>.on{opacity:1}.nch canvas,.nch i{width:36px;height:36px;image-rendering:pixelated;filter:grayscale(1) brightness(.6)}.nch .on canvas{filter:none}.nch i{display:grid;place-items:center;font:400 24px/1 Gotika,serif;color:#4a2c14;border:1px dashed #5a381866;border-radius:9px}#szl.dy .nch p{display:block;min-height:0;padding:0;border:0;opacity:1;font:500 14.5px/1.22 Piazzolla,Georgia,serif}.nch p b{display:block;font-size:16.5px;color:#3a1c0c}.nch .on p b{color:#7a1f14}#nchb{display:block;width:100%;margin:2px 0 8px;min-height:44px}#fnc{opacity:.75;font-size:.86em;margin-top:6px}@media(max-height:460px),(max-width:460px){.sct>*{font-size:15.5px;padding:3px 2px}#szl.dy .nch p{font-size:13px}.nch p b{font-size:15px}.nch{gap:2px 10px}#nchb{min-height:40px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -1294,7 +1294,7 @@ function dropShield(e,a){e.sh=0;const p=e.J[WL];bits(p,a,14,150,'wood');bits(p,a
 
 /* ───────── крюк ───────── */
 /* за что держится гарпун: стволы, камни, стены, стога и статуи, но не голая земля */
-const HOLDS=()=>[...OB.filter(o=>!o.w&&Math.abs(o.x-h.x)<190&&Math.abs(o.y-h.y*KY)<150).map(o=>[o.x,o.y/KY,o.r]),...PROP.filter(FIXED).map(p=>[p.x,p.y,p.k==='hay'?13:8])],deepZ=e=>(e.z||0)<-16;
+const HOLDS=()=>[...OB.filter(o=>!o.w&&Math.abs(o.x-h.x)<190&&Math.abs(o.y-h.y*KY)<150).map(o=>[o.x,o.y/KY,o.r]),...PROP.filter(FIXED).map(p=>[p.x,p.y,p.k==='hay'?13:8])],deepZ=e=>(e.z||0)<(REG===2&&e.dk?-36:-16);
 const hookL=()=>fl('som')?245:165;
 function startHook(){const mv=I.x||I.y;let d=I.aim!=null?I.aim:mv?Math.atan2(I.y,I.x):h.a;const t=target(d,hookL());if(t&&(I.aim==null||Math.abs(wrap(Math.atan2(t.y-h.y,t.x-h.x)-d))<.5))d=Math.atan2(t.y-h.y,t.x-h.x);else if(!t&&sk('c',3)&&!zoneOf(h)){/* гарпун сам доводит до ближайшей твёрдой опоры в ту же сторону */let b=null,bs=.42;for(const o of HOLDS()){const q=Math.hypot(o[0]-h.x,o[1]-h.y),w=Math.abs(wrap(Math.atan2(o[1]-h.y,o[0]-h.x)-d));if(q>44&&q<158&&w+q*.0008<bs){bs=w+q*.0008;b=o}}if(b)d=Math.atan2(b[1]-h.y,b[0]-h.x)}h.a=d;h.st='hook';h.t=0;h.buf=null;h.atk=null;h.spin=0;h.hcd=time+.85;h.hk={p:[h.x+Math.cos(d)*10,h.y+Math.sin(d)*10,19],d,ph:0,e:null,L:0};SND.chain();vib(12,.3)}
 function stepHook(dt){const k=h.hk;if(!k){h.st='free';return}const c=Math.cos(k.d),s=Math.sin(k.d);
@@ -2578,7 +2578,7 @@ function shadowRing(x,y,r,u){for(let i=0;i<r*5;i++){const a=i/(r*5)*TAU;px(x+Mat
 
 /* ───────── лучник ───────── */
 function stepArcher(e,dt){const D=K.ar,dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy)||1,an=Math.atan2(dy,dx),z=zoneOf(e);if(!(e.mask&bAL)||!(e.mask&bAR)||e.crawl||!(e.mask&bH)||e.burn>0)return false;
-  e.t+=e.st==='stag'?-dt:dt;e.cd-=dt;e.fl=Math.max(0,e.fl-dt*10);e.kicked=(e.kicked||0)-dt;e.open=(e.open||0)-dt;e.z=Math.max(0,(e.z||0)-190*dt);let sp=0,ta=an;const way=z?flow(e,an):an,see=!z||e.los;
+  e.t+=e.st==='stag'?-dt:dt;e.cd-=dt;e.fl=Math.max(0,e.fl-dt*10);e.kicked=(e.kicked||0)-dt;e.open=(e.open||0)-dt;e.z=REG===2&&e.dk?e.z:Math.max(0,(e.z||0)-190*dt);let sp=0,ta=an;const way=z?flow(e,an):an,see=!z||e.los;
   if(e.st==='stag'){if(e.t<=0){e.st='walk';e.t=0;e.cd=.4}}
   else if(e.st==='wind'){if(!e.tick&&D.wind-e.t<.25){e.tick=1;SND.tick(pan(e.x))}if(e.t>=D.wind){shootA(e,Math.atan2(h.y+h.vy*d/420-e.y,h.x+h.vx*d/420-e.x),320,D.dmg);e.st='walk';e.t=0;e.cd=1.2+R()*1.2;e.side*=-1}}
   else if(h.st!=='dead'){if(!see||d>200){ta=way;sp=D.spd*1.3}else if(d<78){ta=an+PI;sp=D.spd*1.5}else{ta=an;e.vx+=-Math.sin(an)*e.side*D.spd*dt*4;e.vy+=Math.cos(an)*e.side*D.spd*dt*4}if(e.cd<=0&&see&&d<215&&d>40){e.st='wind';e.t=0;e.tick=0;e.side=1}}
@@ -3938,7 +3938,7 @@ Object.assign(TEC,{w1:{n:'Водоворот',d:'Кувырок стягивае
 const CBASE={sky:[.075,.125,.165],moon:[.19,.33,.44],fog:[.58,.76,.78],fd:1.35},CDAY={sky:[.27,.32,.35],moon:[.48,.49,.45],fog:[.88,.95,.95]},CRYC={sky:[.04,.058,.066],moon:[0,0,0],fog:[.6,.8,.78],fd:1.3,bolt:0},
  CMOOD=[{sky:[.115,.12,.13],moon:[.25,.31,.36],fog:[.75,.74,.66],fd:1},{sky:[.1,.1,.17],moon:[.26,.28,.46],fog:[.72,.74,.9],fd:1.2},{sky:[.07,.14,.15],moon:[.18,.36,.38],fog:[.6,.82,.78],fd:1.6}];
 let BOATS=[],RW=[],STEAMS=[],GUSH=[],LEV=null,levT=26,safeQ=[0,0],wetT=0,VALA=0;
-const swims=e=>!e.npc&&!!K[e.kind]&&!e.boss&&!K[e.kind].wild&&e.kind!=='rd';
+const swims=e=>!e.npc&&!!K[e.kind]&&!e.boss&&!K[e.kind].wild&&e.kind!=='rd'&&e.kind!=='ma',tumbl=e=>e.kind==='ma'&&(e.jp||e.dn>0||e.kicked>0||e.kf>0||e.st==='stag'&&Math.hypot(e.vx,e.vy)>70);
 
 /* ───────── вид: утопцы, гарпунщик, рачник, водолаз ───────── */
 {const c0=coldCaps;coldCaps=function(k0,c,at,ha,J,mask,k){c0(k0,c,at,ha,J,mask,k);const t=i=>Math.sin(time*2.2+i*1.9)*1.2;
@@ -4001,14 +4001,15 @@ let ROPE=null;
 const landNear=(x,y,r)=>{for(let l=3;l<=r;l+=3)for(let i=0;i<16;i++){const a=i*.3927,X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;if(!deepC(X,Y*KY)&&!blockedAt(X,Y))return[X,Y]}return null};
 const splashAt=(x,y,n=14)=>{for(let i=0;i<5;i++)ringF(x+(R()-.5)*16,y+(R()-.5)*14);for(let i=0;i<n;i++)PT.push({k:2,x:x+(R()-.5)*8,y,z:3,vx:(R()-.5)*80,vy:(R()-.5)*60,vz:60+R()*90,l:.5,s:2});SND.splash(pan(x))};
 {const m0=move;move=function(e,dt,r){if(REG<2||e.y*KY>FLD){m0(e,dt,r);return}const x0=e.x,y0=e.y,w0=deepC(x0,y0*KY);m0(e,dt,r);if(w0||!deepC(e.x,e.y*KY))return;
-  if(REG===3&&e!==h&&shd(e)&&onGh(e))return;if(e===h&&!HSW&&(h.st==='dash'||h.st==='hook'||REG===2&&fl('diver')||REG===4&&fl('scale')&&!h.fm||h.bt))return;if(e!==h&&(REG>=3?REG===3&&flo(e)||(e.kicked>0||e.st==='stag'&&Math.hypot(e.vx,e.vy)>70)&&!e.boss&&!e.npc&&!!K[e.kind]:swims(e)))return;
+  if(REG===3&&e!==h&&shd(e)&&onGh(e))return;if(e===h&&!HSW&&(h.st==='dash'||h.st==='hook'||REG===2&&fl('diver')||REG===4&&fl('scale')&&!h.fm||h.bt))return;if(e!==h&&(REG>=3?REG===3&&flo(e)||(e.kicked>0||e.st==='stag'&&Math.hypot(e.vx,e.vy)>70)&&!e.boss&&!e.npc&&!!K[e.kind]:swims(e)||REG===2&&tumbl(e)))return;
   if(!deepC(e.x,y0*KY)){e.y=y0;e.vy=0}else if(!deepC(x0,e.y*KY)){e.x=x0;e.vx=0}else{e.x=x0;e.y=y0;e.vx*=.3;e.vy*=.3}}}
+const SINK={ut:25,ga:24,va:27,rk:9};
 {const s0=stepMon;stepMon=function(e,dt){
   if(REG!==2||zoneOf(e)||!swims(e)||e.st==='rise'){s0(e,dt);return}
-  const w=deepC(e.x,e.y*KY);if(!w){if(e.dk){e.dk=0;splashAt(e.x,e.y,6)}s0(e,dt);return}
+  const w=deepC(e.x,e.y*KY);if(!w){if(e.dk){e.dk=0;e.sk=null;splashAt(e.x,e.y,6)}s0(e,dt);return}
   if(!e.dk){e.dk=1;splashAt(e.x,e.y);if(e.kicked>0||e.st==='stag'&&e.sp>60){/* столкнули: тонет и вылезает не сразу */e.hp-=34;e.dn=1.7;e.burn=0;if(!WLD.dk){WLD.dk=1;toast('В воду их! Вылезут не сразу','#a8cfe4')}if(e.hp<=0){e.nx=0;drownE(e);return}}}
-  if(e.dn>0){e.dn-=dt;e.st='walk';e.t=0;e.vx*=.9;e.vy*=.9;e.z=-44;if(R()<dt*9)ringF(e.x+(R()-.5)*14,e.y+(R()-.5)*12);poseMon(e,dt);if(e.dn<=0){splashAt(e.x,e.y,8);e.z=-14}return}
-  e.z=-14-90*dt;e.burn=0;s0(e,dt*(e.kind==='rk'?.9:.72));if(R()<dt*4)ringF(e.x,e.y)};
+  if(e.dn>0){e.dn-=dt;e.st='walk';e.t=0;e.vx*=.9;e.vy*=.9;e.z=-44;if(R()<dt*9)ringF(e.x+(R()-.5)*14,e.y+(R()-.5)*12);poseMon(e,dt);if(e.dn<=0){splashAt(e.x,e.y,8);e.sk=34}return}
+  /* плывёт по грудь, для удара поднимается из воды */const up=e.st==='wind'||e.st==='strike'||e.st==='rec'||e.st==='aim',q=(SINK[e.kind]||22)*(up?.62:1);if(e.sk==null)e.sk=6;e.sk+=(q-e.sk)*Math.min(1,dt*(up?9:4));if(e.st!=='leap')e.z=-(e.sk+(up?0:Math.sin(time*2.2+e.ph)*1.6));e.burn=0;s0(e,dt*(e.kind==='rk'?.9:.72));if(R()<dt*4)ringF(e.x,e.y)};
 function drownE(e){e.dead=true;kills++;lootFrom(e);gainXP(e);SND.die(e.kind,pan(e.x));for(let i=0;i<26;i++)PT.push({k:5,x:e.x+(R()-.5)*14,y:e.y,z:R()*4,vx:0,vy:0,vz:16+R()*20,l:.5+R()*.6,s:1})}
   }
 {const s0=settle;settle=function(r){const j=r.mask&bU?MI:r.mask&bH?H:r.u[0],p=r.p[j];if(REG>1&&p&&p[1]*KY<FLD&&deepC(p[0],p[1]*KY)){const i=RAG.indexOf(r);if(i>=0)RAG.splice(i,1);EMI=EMI.filter(e=>e.o!==r);ringF(p[0],p[1]);return}s0(r)}}
@@ -4422,6 +4423,22 @@ drawPlaces=function(vis){dn(vis);if(REG!==2||zoneOf(h))return;const G=WRG().gt;
   for(const c of CND)if(vis(c.x,c.y*KY,14)){const z=Math.sin(time*1.6+c.p)*.4,u=Math.min(1,c.l*.5);sculpt([[c.x-2.6,c.y,.8+z,c.x+2.6,c.y,.8+z,1.7,1.7,'bark'],[c.x,c.y,2+z,c.x,c.y,5+z,1.3,1.2,'bone'],[c.x,c.y,6.4+z,c.x+Math.sin(time*9+c.p)*.4,c.y,9.4+z,1.2*u,.4,'lamp',1]],Math.round(c.y*KY)+1)}
   if(LVH&&LEV&&h.J){const a=h.J[WL],b=[LEV.x,LEV.y,2];for(let i=0;i<70;i++){const p=lp(a,b,i/70);px(p[0],p[1],p[2]-Math.sin(i/70*PI)*3,i%3?[176,182,196]:[88,92,104],1,.04,p[1]*KY+8,.8)}}};
 placeLight=function(all){pl(all);if(REG===2&&!zoneOf(h)&&CND.length){let n=0;for(const c of CND)if(n<2&&Math.abs(c.x-cam[0])<vw*.5&&Math.abs(c.y*KY-cam[1])<vh*.5){n++;const q=flick(c.p);all.push([c.x,c.y*KY+1,8,1*q,.6*q,.22*q,54])}}}}
+/* ───────── мародёры в городе: люди плавать не умеют, скачут по крышам рывком; столкнули в воду, вылезают на берег битыми ───────── */
+{const s0=stepMon,JMAX=80;
+const jumpTo=(e,g)=>{const an=Math.atan2(g.y-e.y,g.x-e.x),d0=Math.hypot(g.x-e.x,g.y-e.y);let B=null,bs=1e9;
+  for(const o of[0,.35,-.35,.7,-.7,1.05,-1.05]){const c=Math.cos(an+o),s=Math.sin(an+o);let w=0;for(let l=4;l<=JMAX;l+=3){const x=e.x+c*l,y=e.y+s*l;if(!w){if(deepC(x,y*KY))w=l;else if(l>18||blockedAt(x,y))break;continue}
+    if(deepC(x,y*KY))continue;const X=x+c*7,Y=y+s*7;if(l-w<8||deepC(X,Y*KY)||blockedAt(X,Y)||blockedAt(x,y))break;const q=Math.hypot(g.x-X,g.y-Y);if(q<d0-12&&q+Math.abs(o)*22<bs){bs=q+Math.abs(o)*22;B=[X,Y]}break}}return B},
+ wetIn=e=>{e.jp=null;e.kf=0;e.dk=1;e.dn=1.2;e.hp-=36;e.burn=0;e.st='walk';e.t=0;splashAt(e.x,e.y);SND.splash(pan(e.x));SND.growl('ma',pan(e.x));if(!WLD.dkm){WLD.dkm=1;toast('Люди плавать не умеют','#a8cfe4')}};
+stepMon=function(e,dt){if(REG!==2||e.kind!=='ma'||zoneOf(e)){s0(e,dt);return}
+  if(e.dn>0){/* под водой, потом карабкается на ближний берег */e.dn-=dt;e.vx=e.vy=0;e.z=-44;if(R()<dt*9)ringF(e.x+(R()-.5)*14,e.y+(R()-.5)*12);if(e.hp<=0){e.dead=true;e.nx=0;kills++;lootFrom(e);gainXP(e);SND.die('ma',pan(e.x));return}
+    if(e.dn<=0){const p=landNear(e.x,e.y,260);e.dk=0;e.dn=0;e.z=0;e.kicked=0;if(p){splashAt(e.x,e.y,8);const l=Math.hypot(p[0]-e.x,p[1]-e.y)||1,X=p[0]+(p[0]-e.x)/l*7,Y=p[1]+(p[1]-e.y)/l*7,q=!deepC(X,Y*KY)&&!blockedAt(X,Y);e.x=q?X:p[0];e.y=q?Y:p[1]}e.st='stag';e.t=.5;e.cd=1;e.jc=time+1.4}poseMon(e,dt);return}
+  if(e.jp){const j=e.jp;j.t+=dt;if(e.st==='stag'||e.kicked>0||e.kf>0||e.burn>0){e.jp=null;e.z=0}
+    else if(j.t<.24){/* присел */e.vx=e.vy=0;e.a=j.a;e.z=-2.4*Math.sin(j.t/.24*PI);poseMon(e,dt);return}
+    else{const u=cl((j.t-.24)/j.d,0,1);if(!j.go){j.go=1;SND.dash();dust(e.x,e.y,5,34)}e.x=mix(j.x,j.X,u);e.y=mix(j.y,j.Y,u);e.a=j.a;e.vx=e.vy=0;e.wp+=dt*9;e.z=Math.sin(u*PI)*13;if(u>=1){e.jp=null;e.z=0;e.st='walk';e.t=0;e.cd=Math.max(e.cd,.35);e.jc=time+.7;dust(e.x,e.y,6,36);SND.thud(.5,pan(e.x))}poseMon(e,dt);return}}
+  if(deepC(e.x,e.y*KY)){wetIn(e);return}
+  s0(e,dt);if(e.dead||e.idle||e.st!=='walk'||e.kicked>0||(e.jc||0)>time||(e.jn=(e.jn??.25+R()*.6)-dt)>0)return;e.jn=.22;
+  const g=e.tg&&!e.tg.dead&&!e.tg.in?e.tg:h;if(g.st==='dead')return;const d=Math.hypot(g.x-e.x,g.y-e.y);if(d<30||d>330)return;
+  const p=jumpTo(e,g);if(!p||EN.some(o=>o!==e&&!o.dead&&(o.jp&&Math.hypot(o.jp.X-p[0],o.jp.Y-p[1])<20)))return;const l=Math.hypot(p[0]-e.x,p[1]-e.y);e.jp={x:e.x,y:e.y,X:p[0],Y:p[1],t:0,d:.16+l/300,a:Math.atan2(p[1]-e.y,p[0]-e.x)}}}
 
 </script>
 <script>
@@ -7317,6 +7334,10 @@ const NC=[
  ['rock','Громче грома','Сыграл в грозу','whis',null,1],
  ['hd','Зубами','Враг загрызен чужой головой','skull',null,1],
  ['e1','На своём месте','','cloak',null,1],['e2','Последний фонарь','','lens',()=>WLD.eb,1],['e3','Чужая жизнь','','heart',()=>WLD.ec,1],['e4','Домой','','boot',()=>WLD.ed,1]];
+/* сколько пройдено: «дорога» считает только сюжет, «всё» считает всё, что в игре можно найти и сделать */
+const roadP=()=>{const w=WLD,f=w.eb||w.ec||w.ed||w.fsn;if(f)return 100;const S=[vFree(),w.pg||w.gy,w.gy,w.nr,w.rk,w.lt,w.nm,w.bk||w.sr,w.sr,w.wl,w.kzn,w.kdm,w.kki,w.ksl,w.og];return Math.floor(S.filter(Boolean).length/(S.length+1)*100)},
+ allP=()=>{const c=(n,t)=>cl(n/t,0,1),N=NC.filter(q=>!/^e\d$/.test(q[0])),A=[[20,roadP()/100],[24,c(bossN(),bossT())],[14,c(rollN(),35)],[14,c(LUD.filter(q=>LUDQ.done(q)).length+(ECO.rq|0),LUD.length+RQ.length)],[8,c([1,2,3,4].filter(k=>NCH.has('e'+k)).length,4)],[6,c(PLT.filter(p=>ECO.b[p.k]).length,PLT.length)],[8,c(N.filter(q=>NCH.has(q[0])).length,N.length)],[6,fogN().p.reduce((a,p)=>a+c(p,60),0)/5]];return Math.floor(A.reduce((a,[w,v])=>a+w*v,0)+1e-6)},
+ roadB=(n,p,t)=>`<div class="rdp"><span>${n}</span><b>${p}%</b><i><u style="width:${p}%"></u></i><em>${t}</em></div>`;
 let nQ=[],nT=0;function notch(id){if(NCH.has(id)||!NC.some(q=>q[0]===id))return;NCH.add(id);try{localStorage.setItem(NKEY,[...NCH].join())}catch{}nQ.push(id);nT=nQ.length>1?nT:1.6}
 {const ts=stepLife,rv=revive,pr=parry,kl=kill,hu=hurtHero,bd=bossDie,fa=findAct,pe=packE,le=loadEco,sp=speak,ds=drawSaga,sg=setPage,dm=drawMap,do_=drawOpt;let T1=0,lx=0,ly=0,FT=null;
 packE=()=>{const F=ECO.fg,o=pe();if(ECO.st)o.st=Object.fromEntries(Object.entries(ECO.st).map(([k,v])=>[k,Math.round(v)]));if(F)o.fg={s:F.s,t:F.t,p:F.p,m:F.m.map(a=>{let s='';for(let i=0;i<a.length;i+=6){let v=0;for(let j=0;j<6;j++)v=v*2+(a[i+j]||0);s+=B64[v]}return s.replace(/A+$/,'')})};return o};
@@ -7334,7 +7355,7 @@ speak=function(n,t){if(!t&&n?.lid&&!AMB&&!zoneOf(h)&&!GIV){const q=LID[n.lid],k=
 /* ───────── страница ───────── */
 let nV=0;const ic=k=>`<canvas data-i="${k}"></canvas>`;
 function sheet(){const s=stN(),F=fogN(),R_=[['Идёт',pl_(DAYN+1,'день','дня','дней').replace(/^(\d+) .*/,(m,n)=>n+'-й день')],['В пути',hm(s.t)],['Пройдено',pl_(Math.round(s.w/21340*10)/10|0,'верста','версты','вёрст')],['Исхожено',`${Math.round(F.p.reduce((a,b)=>a+b,0)/5)}% земли`],['Повержено хозяев',`${bossN()} из ${bossT()}`],['Побито нечисти',s.k],['Отбито ударов',s.p],['Зажжено фонарей',lanN()],['Похоронено',WLD.bur],...(WLD.rk?[['Позвано по именам',`${rollN()} из 35`]]:[]),...(repN()?[['Починено',repN()]]:[]),...(WLD.fs?[['Поймано рыбы',WLD.fs]]:[]),...(s.g?[['Поглажен пёс',pl_(s.g,'раз','раза','раз')]]:[]),['Ты падал',pl_(s.d,'раз','раза','раз')]];
-  return`<h3><span>Счёт</span></h3><div class="sct">${R_.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div><h3><span>Зарубки, ${NC.filter(q=>NCH.has(q[0])).length} из ${NC.length}</span></h3><div class="nch">${NC.map(([i,n,t,k,,hid])=>{const on=NCH.has(i);return`<div class="${on?'on':''}">${on||!hid?ic(k):'<i>?</i>'}<p><b>${on||!hid?n:'Тайная'}</b>${on||!hid?(t||'Так кончилась твоя дорога'):'Узнаешь, когда случится'}</p></div>`}).join('')}</div>`}
+  return`<h3><span>Счёт</span></h3>${roadB('Дорога',roadP(),roadP()>99?'До конца дошёл':'Сколько пройдено до развязки')}${roadB('Весь мир',allP(),'Хозяева, люди, имена, просьбы, зарубки, концовки')}<div class="sct">${R_.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')}</div><h3><span>Зарубки, ${NC.filter(q=>NCH.has(q[0])).length} из ${NC.length}</span></h3><div class="nch">${NC.map(([i,n,t,k,,hid])=>{const on=NCH.has(i);return`<div class="${on?'on':''}">${on||!hid?ic(k):'<i>?</i>'}<p><b>${on||!hid?n:'Тайная'}</b>${on||!hid?(t||'Так кончилась твоя дорога'):'Узнаешь, когда случится'}</p></div>`}).join('')}</div>`}
 drawSaga=function(){ds();const L=$('szl').querySelector('.in_'),E=$('szr').querySelector('.in_'),b=document.createElement('button');b.className='bt';b.id='nchb';b.textContent=nV?'Что помню':'Зарубки и счёт';b.onclick=()=>{nV^=1;SND.latch(0);drawSaga()};E.querySelector('.seal')?.after(b);if(nV&&L){L.innerHTML=sheet();icons(L,34);L.scrollTop=0}};
 setPage=function(p){if(p!=='z'||page!=='z')nV=0;sg(p)};
 /* режим разработчика не на виду: пять касаний по слову «Игра» */
@@ -7342,7 +7363,7 @@ let dvU=0,dvN=0;try{dvU=/[?&]dev/.test(location.search)||localStorage.getItem('r
 drawOpt=function(){do_();const b=$('opts').querySelector('[data-o="dv"]');if(b&&!devOn&&!dvU)b.hidden=true};
 $('opts').addEventListener('click',e=>{if(e.target.tagName!=='H4'||e.target.textContent!=='Игра')return;if(++dvN>4){dvU=1;try{localStorage.setItem('rubka.dvu','1')}catch{}drawOpt()}})}
 /* итог под концовкой */
-function finStat(k){notch('e'+k);let e=$('fnc');if(!e){e=document.createElement('p');e.id='fnc';$('fns').after(e)}e.textContent=[pl_(DAYN+1,'день','дня','дней'),hm(stN().t),pl_(bossN(),'хозяин','хозяина','хозяев'),pl_(rollN(),'имя','имени','имён')].join(' · ')}
+function finStat(k){notch('e'+k);WLD.fsn=1;let e=$('fnc');if(!e){e=document.createElement('p');e.id='fnc';$('fns').after(e)}e.textContent=[pl_(DAYN+1,'день','дня','дней'),hm(stN().t),pl_(bossN(),'хозяин','хозяина','хозяев'),pl_(rollN(),'имя','имени','имён'),`мир открыт на ${allP()}%`].join(' · ')}
 /* в поле остались те, кто знает о войске: одна зацепка за раз, прямо никто не посылает */
 {const dd=deeds,LEAD=[['kn','Знамя войска видели тут, в поле. Кто-то стоит с ним и не уходит.'],['dr','На болоте по ночам воет женщина. Зовёт барабанщика.'],['ki','Под часовней кто-то считает вслух. До тридцати пяти, и сначала.']],LEADS={1:[['hu','По перевалу сами ходят сани, вниз и вверх. Кого-то всё возят.'],['og','В башне кто-то большой напевает. Песня солдатская.'],['mi','Из шахты стучат. Ровно, будто по буквам.'],['wi','В метели мелькает рукавица. Одна, левая.']],2:[['sl','Перевоз стоит с осени. Под городом, в цистерне, кто-то листает книгу.'],['zv','Колокол бьёт тридцать шесть раз, сбивается и начинает заново.'],['ne','По ночам кто-то тянет сети. Дыра в них в рост человека.']],3:[['mm','Мотыльки летят в одну сторону. И не на огонь.']],4:[['zm','Мост в бору раскалён. Кто-то стережёт его и спорит сам с собой.'],['so','В чаще свистят и подолгу ждут ответа.']]};LEADS[0]=LEAD;
 deeds=function(){const A=dd();if((REG===1?WLD.rk:WLD.nr)&&!doneS()&&(REG||!/^m/.test(goal().id))){/* то, что уже велит цель, не повторяем */const need=/^m/.test(goal().id)&&REG===2,q=LEADS[REG].find(q=>!kinDead(q[0])&&!(need&&q[0]==='sl'));if(q)A.unshift(q[1])}return A};
@@ -7581,7 +7602,7 @@ stepHero=function(dt){const s=SCN;if(!s){sh(dt);return}s.t+=dt;h.inv=.5;h.vx=h.v
   while(s.ev.length&&s.t>s.ev[0][0])s.ev.shift()[1]();if(s.i<s.L.length&&s.t>1.2+s.i*s.st){const[t,who]=s.L[s.i++];tell(who?`«${t}»`:t,who||'',s.st-.7)}
   /* палец мог ещё лежать на стике: уходит только новый шаг */const mv=Math.hypot(I.x,I.y)>.5;if(!mv)s.rel=1;const out=s.t>1.2&&(mv&&(s.rel||s.t>4)||I.press.d);I.press.a=I.press.d=I.press.k=I.press.h=0;if(s.t>1.6+s.L.length*s.st)endC(1);else if(out||mob().length)endC(0)};
 const LOWZ=/^(rise|dive|under|boil|burst)$/;
-stepLife=function(dt){ts(dt);/* сбили, пока вылезал: всё равно вылезет, а не застрянет по пояс в земле */for(const e of EN)if(e.z<0&&!e.boss&&!e.hid&&!LOWZ.test(e.st)&&!(e.frz>0))e.z=Math.min(0,e.z+150*dt);nightClean(dt);if(ZWK)lampStep(dt);if(zoneOf(h)||mode!=='play')return;
+stepLife=function(dt){ts(dt);/* сбили, пока вылезал: всё равно вылезет, а не застрянет по пояс в земле */for(const e of EN)if(e.z<0&&!e.boss&&!e.hid&&!LOWZ.test(e.st)&&!(e.frz>0)&&!(REG===2&&e.dk))e.z=Math.min(0,e.z+150*dt);nightClean(dt);if(ZWK)lampStep(dt);if(zoneOf(h)||mode!=='play')return;
   if((lvT-=dt)>0)return;lvT=.4;for(const id of['pr','pk','zo'])if(LID[id].r===REG&&livOn(id)&&livDk()&&!SCN){const n=livN(id);if(n&&n.in){n.in=0;const[x,y]=livAt(n);n.x=x+18;n.y=(y+15)/KY;n.act='idle';n.at=6;n.to=null}}
   if(REG===1&&SNM&&hatOn()&&!WLD.ltis&&Math.hypot(SNM.x-h.x,SNM.y/KY-h.y)<62&&!subBusy()&&calm()){WLD.ltis=1;save();tell('На снеговике солдатская шапка. Следов вокруг нет.')}};
 let lvT=0;
@@ -7656,11 +7677,18 @@ setupRegion=function(){const L=mode==='start'?[]:left(),has_=id=>[...BAG,...ECO.
 loadGame=function(...a){ITEM=[];return lg(...a)};newWorld=function(...a){ITEM=[];return nw(...a)};
 packE=()=>{const o=pe(),L=left(),I_=L.filter(m=>m.it).map(m=>[m.it.id,m.it.up,m.it.alt]),t=L.length-I_.length;if(I_.length)o.gi=I_;if(t)o.gt=t;return o};
 loadEco=function(o){le(o);if(!o||typeof o!=='object')return;const S_=new Set([...BAG,...ECO.sh,...Object.values(EQ)].map(i=>i?.id));for(const q of Array.isArray(o.gi)?o.gi:[])if(Array.isArray(q)&&GEAR[q[0]]&&!S_.has(q[0])){S_.add(q[0]);BAG.push(gear(q[0],cl(q[1]|0,0,UPM),GEAR[q[0]].alt?cl(q[2]??-1,-1,1):-1))}TRO+=cl(o.gt|0,0,40)}}
+/* Место в строю и холод. Кто догадался там замёрзнуть, узнаёт, что холод его уже не берёт. */
+{const sw=stepWinter,rv=revive,pg=pages;let sT=0,sS=0,cold=0;const at_=()=>GAP&&REG===1&&!zoneOf(h)&&!h.mt&&!h.fm&&h.st!=='dead'&&Math.hypot(GAP.x-h.x,GAP.y/KY-h.y)<22;
+stepWinter=function(dt){if(!at_()){sT=sS=0;sw(dt);cold=h.st==='dead'?cold:WARM<=0?1:0;return}
+  const w=WARM=Math.max(WARM,2);sw(dt);WARM=Math.max(WARM,w);cold=0;if(HOLD||OG.length||WLD.hld)return;sT+=dt;if(sT<9||subBusy())return;
+  if(!sS){sS=sT;tell('Стужа, а мне не холодно.')}else if(sT-sS>7){tell('Холод меня не берёт. Один раз уже взял.');WLD.hld=1;SND.toll(.3,0);save()}};
+revive=function(){const c=cold&&REG===1;cold=0;rv();if(c&&!WLD.mrz){WLD.mrz=1;tell('Замёрз. И как будто не впервые.');save()}};
+pages=function(){const A=pg();if(WLD.mrz&&!WLD.hld)A.push('Замёрз на перевале. Тело вспомнило, как это.');if(WLD.hld)A.push('Стоял на пустом месте в метель и ждал холода. Он меня не берёт. Один раз уже взял.');return A}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.53-12262358',NAME='0.53';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.54-12271028',NAME='0.54';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
