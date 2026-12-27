@@ -2336,9 +2336,14 @@ const blockedAt=(x,y)=>y*KY>FLD?solidT(x,y*KY):inField(x,y*KY)>.98||deepC(x,y*KY
 function cryptMove(e,r){const R0=Math.max(4,r*.62);for(let it=0;it<2;it++){const x=e.x,y=e.y*KY,i=x/16|0,j=(y-FLD)/16|0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=(i+u)*16,Y=FLD+(j+v)*16;if(cellAt(X+8,Y+8)===1)continue;const cx=cl(e.x,X,X+16),cy=cl(e.y*KY,Y,Y+16),dx=e.x-cx,dy=e.y*KY-cy,d=Math.hypot(dx,dy);if(d<R0){if(d<.01){e.x+=(e.x<X+8?-1:1)*3;continue}e.x=cx+dx/d*R0;e.y=(cy+dy/d*R0)/KY}}}}
 /* поле путей: враги обходят стены */
 const FLOW=new Int16Array(CW*CH),FQ=new Int32Array(CW*CH);let flT=0;
-function flowField(){FLOW.fill(-1);const i=(h.x/16|0)+((h.y*KY-FLD)/16|0)*CW;if(i<0||i>=FLOW.length)return;let a=0,b=0;FQ[b++]=i;FLOW[i]=0;while(a<b){const c=FQ[a++],x=c%CW,y=c/CW|0;for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+u,Y=y+v,n=Y*CW+X;if(X<0||Y<0||X>=CW||Y>=CH||CELL[n]!==1||FLOW[n]>=0)continue;FLOW[n]=FLOW[c]+1;FQ[b++]=n}}}
+/* сперва путь в обход ящиков, горшков и бочек, и только если иначе никак, то через них */
+const FPR=new Uint8Array(CW*CH);
+function flowField(){FLOW.fill(-1);FPR.fill(0);const i=(h.x/16|0)+((h.y*KY-FLD)/16|0)*CW;if(i<0||i>=FLOW.length)return;
+  for(const p of PROP){if(p.k==='wall'||p.k==='head'||p.dead||p.y*KY<FLD)continue;const x=p.x/16|0,y=(p.y*KY-FLD)/16|0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=x+u,Y=y+v;if(X<0||Y<0||X>=CW||Y>=CH)continue;if(!u&&!v||Math.hypot(X*16+8-p.x,(FLD+Y*16+8)/KY-p.y)<11)FPR[Y*CW+X]=1}}FPR[i]=0;
+  let a=0,b=0,L=[];FQ[b++]=i;FLOW[i]=0;for(let g=0;g<30;g++){while(a<b){const c=FQ[a++],x=c%CW,y=c/CW|0;for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+u,Y=y+v,n=Y*CW+X;if(X<0||Y<0||X>=CW||Y>=CH||CELL[n]!==1||FLOW[n]>=0)continue;if(FPR[n]===1){FPR[n]=2;L.push([n,FLOW[c]+20]);continue}if(FPR[n])continue;FLOW[n]=FLOW[c]+1;FQ[b++]=n}}
+    if(!L.length)break;for(const[n,f]of L)if(FLOW[n]<0){FLOW[n]=f;FQ[b++]=n}L=[]}}
 function sees(e){const n=Math.ceil(Math.hypot(h.x-e.x,(h.y-e.y)*KY)/8);for(let i=1;i<n;i++)if(solidT(mix(e.x,h.x,i/n),mix(e.y,h.y,i/n)*KY))return false;return true}
-function flow(e,an){if((e.lt=(e.lt||0)-1/60)<=0){e.lt=.25;e.los=sees(e)}if(e.los)return an;const x=e.x/16|0,y=(e.y*KY-FLD)/16|0;let b=FLOW[y*CW+x],bx=null;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=x+u,Y=y+v,f=X>=0&&Y>=0&&X<CW&&Y<CH?FLOW[Y*CW+X]:-1;if(f<0||(u&&v&&(CELL[y*CW+X]!==1||CELL[Y*CW+x]!==1)))continue;if(b<0||f<b){b=f;bx=[X*16+8,(FLD+Y*16+8)/KY]}}return bx?Math.atan2(bx[1]-e.y,bx[0]-e.x):an}
+function flow(e,an){if((e.lt=(e.lt||0)-1/60)<=0){e.lt=.25;e.los=sees(e)}e.noway=0;if(e.los)return an;const x=e.x/16|0,y=(e.y*KY-FLD)/16|0;let b=FLOW[y*CW+x],bx=null;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=x+u,Y=y+v,f=X>=0&&Y>=0&&X<CW&&Y<CH?FLOW[Y*CW+X]:-1;if(f<0||(u&&v&&(CELL[y*CW+X]!==1||CELL[Y*CW+x]!==1||FPR[y*CW+X]||FPR[Y*CW+x])))continue;if(b<0||f<b){b=f;bx=[X*16+8,(FLD+Y*16+8)/KY]}}if(!bx&&FLOW[y*CW+x]<0)e.noway=1;return bx?Math.atan2(bx[1]-e.y,bx[0]-e.x):an}
 function wakeUp(e){e.sleep=0;for(const o of EN)if(o.sleep&&Math.hypot(o.x-e.x,o.y-e.y)<100)o.sleep=0}
 function spawnCrypt(){if(DUN.spawned||DUN.done)return;DUN.spawned=true;for(const[k,x,y]of[...DMOB]){const e=spawn(k,x*16+8,(FLD+y*16+8)/KY);e.sleep=1;e.a=R()*TAU}putBoss(DUN.s)}
 
@@ -6375,7 +6380,7 @@ function navTurn(e,dt,r){const v=Math.hypot(e.vx,e.vy);if(v<13)return 0;const di
   if(!navHit(e,dir,L)){if(e.ns&&(e.no=(e.no||0)+.085)>.22){e.ns=0;e.nw=0}if(!e.ns)return e.nr=0;return e.nr=(e.nr||0)*.5}
   e.no=0;const side=s=>{for(const k of NAVS)if(k&&!navHit(e,dir+k*s,L))return k;return 3.1};if(!e.ns){const a=side(1),b=side(-1);e.ns=a<b||a===b&&(e.ph||0)%2<1?1:-1;e.nw=0}e.nw=(e.nw||0)+.085;if(e.nw>3.4){e.ns*=-1;e.nw=0}return e.nr=side(e.ns)*e.ns}
 {const m0=move,s0=stepMon;let cur=null;
-move=function(e,dt,r){if(e!==cur||e.boss||e===h||HSW===e||e.kicked>0||e.kf>0||e.dg>0||!(e.st==='walk'||e.kind==='rd'||e.st==='flee'||e.st==='mad'||e.st==='chase')){m0(e,dt,r);return}const x=e.x,y=e.y,vx=e.vx,vy=e.vy,t=navTurn(e,dt,r);if(t){const c=Math.cos(t),s=Math.sin(t);e.vx=vx*c-vy*s;e.vy=vx*s+vy*c;m0(e,dt,r);e.vx=vx;e.vy=vy;if(e.kind==='rd'||KND(e)==='hd'||K[e.kind].wild)e.a+=cl(t,-1.6,1.6)*dt*(e.kind==='rd'?3.4:4)}else m0(e,dt,r);
+move=function(e,dt,r){if(e!==cur||e.boss||e===h||HSW===e||e.kicked>0||e.kf>0||e.dg>0||!(e.st==='walk'||e.kind==='rd'||e.st==='flee'||e.st==='mad'||e.st==='chase')){m0(e,dt,r);return}const D_=e.y*KY>FLD&&!e.los&&e.st==='walk'&&!K[e.kind].wild;/* за решёткой пути нет: стоит и ждёт, а не бьётся в стену */if(D_&&e.noway){e.vx=e.vy=0;m0(e,dt,r);return}const x=e.x,y=e.y,vx=e.vx,vy=e.vy,/* в подземелье путь уже проложен по клеткам, второй обход его только сбивает */t=D_?0:navTurn(e,dt,r);if(t){const c=Math.cos(t),s=Math.sin(t);e.vx=vx*c-vy*s;e.vy=vx*s+vy*c;m0(e,dt,r);e.vx=vx;e.vy=vy;if(e.kind==='rd'||KND(e)==='hd'||K[e.kind].wild)e.a+=cl(t,-1.6,1.6)*dt*(e.kind==='rd'?3.4:4)}else m0(e,dt,r);
   /* совсем заклинило: сдвинуться на свободное место рядом */const v=Math.hypot(vx,vy);if(v>22){const q=Math.hypot(e.x-x,e.y-y)/(v*dt||1);e.jm=q<.22?(e.jm||0)+dt:Math.max(0,(e.jm||0)-dt*2);if(e.jm>.9){e.jm=0;e.ns=-(e.ns||1);e.nw=0;for(let i=0;i<24;i++){const a=i*2.4,l=8+i*1.6,X=e.x+Math.cos(a)*l,Y=e.y+Math.sin(a)*l;if(!blockedAt(X,Y)&&!blockedAt((X+e.x)/2,(Y+e.y)/2)){e.x=X;e.y=Y;break}}}}};
 stepMon=function(e,dt){if(e.kf>0&&!e.dead){if(e.frz>0)e.kf=0;else{stepFly2(e,dt);return}}const c=cur;cur=e;
   if(e.kind==='rd'){/* дух: если его всё же зажало, растает и выедет с другой стороны */const x=e.x,y=e.y;s0(e,dt);cur=c;if(e.dead||e.st==='stag')return;e.rm=Math.hypot(e.x-x,e.y-y)<60*dt?(e.rm||0)+dt:Math.max(0,(e.rm||0)-dt*2);if(e.rm>.7){e.rm=0;for(let i=0;i<40;i++){const a=R()*TAU,l=170+R()*90,X=h.x+Math.cos(a)*l,Y=h.y+Math.sin(a)*l;if(blockedAt(X,Y)||WATER[(Y*KY|0)*WW+(X|0)]||navHit({x:X,y:Y},a+PI,60))continue;smoke(e);e.x=X;e.y=Y;e.a=a+PI;e.vx=Math.cos(e.a)*120;e.vy=Math.sin(e.a)*120;e.go=0;smoke(e);break}}return}
@@ -8262,6 +8267,26 @@ stepLife=function(dt){ts(dt);const m=mkHere();if(!m||h.st==='dead'||!!m.z!==!!zo
   if((mkC-=dt)<=0){mkC=2.6+R()*4;const L=CROW.filter(c=>c.mk&&!c.fly);if(L.length&&d>90){const c=L[R()*L.length|0];c.f*=-1;SND.caw(pan(c.x),cl(1.1-d/640,.2,1))}}}}
 
 </script><script>
+/* Тесно: никто не появляется внутри другого, а слипшихся разводит, даже если они стоят, сидят или вылезают из земли. */
+'use strict';
+{const rad=e=>{const D=K[e.kind];return D.r*(e.big&&D.k?Math.min(1.8,e.k/D.k):1)},
+ /* летящих, прыгающих, пойманных и отброшенных не трогаем */loose=e=>e.dead||e.hid||e.boss||e.z>14||e.kicked>0||e.kf>0||HSW===e||h.hk&&h.hk.e===e||/^(leap|jump|fall|dive|fly|held|charge)$/.test(e.st),
+ free_=(e,x,y)=>!blockedAt(x,y)&&!(REG===3&&!zoneOf(e)&&DPW.length&&DPW[(y*KY|0)*WW+(x|0)]);
+const sp=spawn;spawn=function(...a){const e=sp(...a);if(!e||e.boss||e.dead||!K[e.kind])return e;const r=rad(e),z=zoneOf(e),L=EN.filter(o=>o!==e&&!o.dead&&!o.hid&&Math.abs(o.x-e.x)<90&&Math.abs(o.y-e.y)<90&&zoneOf(o)===z),P=z?PROP.filter(p=>p.k!=='wall'&&p.k!=='head'&&Math.abs(p.x-e.x)<90&&Math.abs(p.y-e.y)<90):[],hit=(x,y)=>L.some(o=>Math.hypot(o.x-x,o.y-y)<(rad(o)+r)*1.1)||P.some(p=>Math.hypot(p.x-x,p.y-y)<12);
+ if(!hit(e.x,e.y))return e;const a0=R()*TAU;for(let q=1;q<6;q++)for(let i=0;i<8;i++){const t=a0+i*TAU/8+q*.4,x=e.x+Math.cos(t)*q*11,y=e.y+Math.sin(t)*q*11;if(hit(x,y)||!free_(e,x,y))continue;e.x=x;e.y=y;if(e.home)e.home=[x,y];poseMon(e,.016);return e}return e};
+const part=dt=>{const L=EN.filter(e=>!loose(e)&&Math.abs(e.x-h.x)<620&&Math.abs(e.y-h.y)<520),k=Math.min(1,dt*9);
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let x=a.x-b.x,y=a.y-b.y;const m=(rad(a)+rad(b))*.95;if(Math.abs(x)>m||Math.abs(y)>m)continue;let q=Math.hypot(x,y);if(q>=m||zoneOf(a)!==zoneOf(b))continue;
+  /* ровно в одной точке: сторону выбираем сами, у каждой пары свою */if(q<.5){const t=(i*7+j*3)*2.4;x=Math.cos(t);y=Math.sin(t);q=1}
+  const wa=rad(b)**2,wb=rad(a)**2,s=(m-Math.min(q,m))*k/q,go=(e,u)=>{for(const t of[0,1.1,-1.1]){const c=Math.cos(t),n=Math.sin(t),X=e.x+(x*c-y*n)*u,Y=e.y+(x*n+y*c)*u;if(free_(e,X,Y)){e.x=X;e.y=Y;return true}}return false};
+  const u=s*wa/(wa+wb),v=s*wb/(wa+wb),A=go(a,u);if(!go(b,A?-v:-s)&&A)go(a,v)}};
+/* в подземелье упёрся в ящик и секунду не сдвинулся: ломает его. Бочку с дёгтем отпихивает */
+const jam=dt=>{for(const e of EN){if(!(e.y*KY>FLD))continue;if(loose(e)||e.los||e.noway||e.idle||e.sleep||e.st!=='walk'){e.jq=null;continue}const q=e.jq;if(!q||Math.hypot(e.x-q[0],e.y-q[1])>7){e.jq=[e.x,e.y,0];continue}if((q[2]+=dt)<1.1)continue;e.jq=null;
+  let b=null,m=20;for(const p of PROP){if(p.k==='wall'||p.k==='head'||p.k==='chest')continue;const d=Math.hypot(p.x-e.x,p.y-e.y);if(d<m){m=d;b=p}}
+  if(b){const a=Math.atan2(b.y-e.y,b.x-e.x);if(/^(pot|crate|barrel)$/.test(b.k))smash(b,a);else if(b.k==='tar'){b.vx=Math.cos(a)*60;b.vy=Math.sin(a)*60}continue}
+  /* зацепился за угол или прижат к сундуку: на середину ближайшей свободной клетки */const X0=e.x/16|0,Y0=(e.y*KY-FLD)/16|0;let g=null,gd=1e9;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const n=(Y0+v)*CW+X0+u,x=(X0+u)*16+8,y=(FLD+(Y0+v)*16+8)/KY;if(CELL[n]!==1||FPR[n]||!free_(e,x,y))continue;const d=Math.hypot(x-e.x,y-e.y)+FLOW[n];if(d<gd){gd=d;g=[x,y]}}if(g){e.x=g[0];e.y=g[1]}}};
+const s0=sim;sim=function(dt){s0(dt);if(mode==='play'&&EN.length){if(EN.length>1)part(dt);if(zoneOf(h))jam(dt)}}}
+
+</script><script>
 /* Перенос игры между устройствами: всё сохранение лежит прямо в ссылке после решётки, на сервер оно не уходит. */
 'use strict';
 {const SITE='https://vinylroads.github.io/rubka/',B=document,ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return null}},ver=()=>typeof UPD!=='undefined'&&UPD?.n||'';
@@ -8321,7 +8346,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.76-12280235',NAME='0.76';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.77-12280257',NAME='0.77';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
