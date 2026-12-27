@@ -5423,7 +5423,7 @@ setupRegion=function(){g0();for(const n of NESTS){n.on=0;n.t0=null;n.left=0}band
 const target=()=>{const m=mkTo();if(m)return m;const o=SITES.filter(q=>q.st===0);if(o.length)return o.reduce((a,b)=>dK(a.x,a.y,h.x,h.y*KY)<dK(b.x,b.y,h.x,h.y*KY)?a:b);return phase==='free'&&!REG?PORTAL.find(p=>p.reg&&PROG[p.reg[0]].sites.filter(Boolean).length<SITE_DEF[p.reg[0]].length):null};
 function signs(dt){for(const c of CROW)if(c.gd){c.z=c.gd+Math.sin(time*3+c.i)*3;if(!c.cw&&Math.abs(c.x-h.x)<60){c.cw=1;if(c.i%3===0)SND.caw(pan(c.x))}}
   for(const s of SITES)if(s.st!==2&&R()<dt*9&&Math.abs(s.x-cam[0])<vw&&Math.abs(s.y-cam[1])<vh*1.6){const a=R()*TAU;PT.push({k:5,x:s.x+Math.cos(a)*46,y:s.y/KY+Math.sin(a)*40,z:6+R()*20,vx:7+R()*10,vy:0,vz:46+R()*36,l:2.2+R()*2,s:1})}
-  if(sgS===0&&sgT>1.2&&phase==='hunt'&&!sgF){sgF=1;sgT=1.2}if((sgT-=dt)>0||busyB()||inCrypt())return;const s=target();if(!s){sgT=20;return}const d=dK(s.x,s.y,h.x,h.y*KY);if(d<(s.mk?190:260)||mob().length){sgT=5;return}sgS++;sgT=s.mk?5+R()*2.5:11+R()*7;
+  if(sgS===0&&sgT>1.2&&phase==='hunt'&&!sgF){sgF=1;sgT=1.2}if((sgT-=dt)>0||busyB()||inCrypt())return;const s=target();if(!s){sgT=20;return}const d=dK(s.x,s.y,h.x,h.y*KY);if(d<(s.mk?190:260)||mob().length){sgT=5;return}sgS++;sgT=s.mk?mkWait(s):11+R()*7;
   if(sgS%3===0&&s.boss){SND.growl(s.boss,cl((s.x-h.x)/260,-1,1),cl(1.1-d/1500,.22,.8));if(R()<.4)SND.thud(.3,pan(s.x))}
   else{const a=Math.atan2(s.y/KY-h.y,s.x-h.x),n=3+(R()*4|0);for(let i=0;i<n;i++){const b=vw*.62+20+i*13+R()*14,q=(i%2?1:-1)*((i+1)>>1)*13+(R()-.5)*8+(sgS%2?26:-26);CROW.push({x:h.x-Math.cos(a)*b-Math.sin(a)*q,y:h.y-Math.sin(a)*b+Math.cos(a)*q,z:52,gd:52+i%3*6,vx:Math.cos(a)*165,vy:Math.sin(a)*165,f:Math.cos(a)>0?-1:1,i:i+R()*9|0,fly:.01})}if(!WLD.crw){WLD.crw=1;setTimeout(()=>mode==='play'&&toast('Вороны знают, где пожива','#c9ae84'),1500)}}}
 
@@ -5636,7 +5636,7 @@ function zoom(f,x,y){const cv=$('mapc'),w=cv.clientWidth,h_=cv.clientHeight,b=MB
 {const cv=$('mapc'),P=new Map;let mv=0,lt=0;const at=e=>[e.offsetX,e.offsetY];
 cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch{}P.set(e.pointerId,at(e));if(P.size===1)mv=0;e.preventDefault()});
 cv.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p||e.target!==cv)return;const q=at(e);if(P.size===1){const dx=q[0]-p[0],dy=q[1]-p[1];mv+=Math.hypot(dx,dy);if(mv>5){VW.x-=dx/VW.z;VW.y-=dy/VW.z;later()}}else if(P.size===2){const o=[...P.entries()].find(v=>v[0]!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(q[0]-o[0],q[1]-o[1]);mv+=9;VW.x-=(q[0]-p[0])/2/VW.z;VW.y-=(q[1]-p[1])/2/VW.z;if(d0>8&&d1>8)zoom(d1/d0,(q[0]+o[0])/2,(q[1]+o[1])/2)}P.set(e.pointerId,q)});
-const up=e=>{const p=P.get(e.pointerId);if(!p)return;P.delete(e.pointerId);if(mv>5||e.type!=='pointerup'||P.size)return;const t=performance.now();if(t-lt<320){lt=0;const z0=zlim(MB,cv.clientWidth,cv.clientHeight)[0];zoom(VW.z>z0*2.6?.01:2,p[0],p[1]);return}lt=t;const X_=(p[0]-cv.clientWidth/2)/VW.z+VW.x,Y_=(p[1]-cv.clientHeight/2)/VW.z+VW.y,ps=VW.sel;let b=null,bd=1e9;for(const[x,y,r,m]of VW.m){const d=Math.hypot(x-p[0],y-p[1]);if(d<r+9&&d<bd){bd=d;b=m}}const n=b?b.n:null;clearTimeout(mkT);if(mkOver(X_,Y_,13/VW.z)){mkT=setTimeout(()=>{if(lt===t){mkClear();later()}},330)}else if(!n&&!ps||n&&n===ps)mkT=setTimeout(()=>{if(lt!==t||mode==='play')return;const q=n?b:{x:X_,y:Y_};VW.sel=null;mkSet(q.x,q.y,!!inCrypt());later()},330);if(n!==VW.sel||n){VW.sel=n;if(n)SND.latch(0);later()}};
+const up=e=>{const p=P.get(e.pointerId);if(!p)return;P.delete(e.pointerId);if(mv>5||e.type!=='pointerup'||P.size)return;const t=performance.now();if(t-lt<320){lt=0;const z0=zlim(MB,cv.clientWidth,cv.clientHeight)[0];zoom(VW.z>z0*2.6?.01:2,p[0],p[1]);return}lt=t;const X_=(p[0]-cv.clientWidth/2)/VW.z+VW.x,Y_=(p[1]-cv.clientHeight/2)/VW.z+VW.y,ps=VW.sel;let b=null,bd=1e9;for(const[x,y,r,m]of VW.m){const d=Math.hypot(x-p[0],y-p[1]);if(d<r+9&&d<bd){bd=d;b=m}}const n=b?b.n:null;clearTimeout(mkT);if(mkOver(p[0],p[1])){mkT=setTimeout(()=>{if(lt===t){mkClear();later()}},330)}else if(!n&&!ps||n&&n===ps)mkT=setTimeout(()=>{if(lt!==t||mode==='play')return;const q=n?b:{x:X_,y:Y_};VW.sel=null;mkSet(q.x,q.y,!!inCrypt());later()},330);if(n!==VW.sel||n){VW.sel=n;if(n)SND.latch(0);later()}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
 $('mz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=cv.clientWidth,h_=cv.clientHeight;SND.latch(0);if(b.dataset.z==='me'){VW.x=h.x;VW.y=h.y*KY;const z0=zlim(MB,w,h_)[0];if(VW.z<z0*2)VW.z=z0*2.2;later()}else zoom(b.dataset.z==='+'?1.6:1/1.6,w/2,h_/2)});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(mode==='bag'&&!$('pg_m').hidden)later()}).observe(cv)}
@@ -8219,16 +8219,21 @@ let mkT=0,mkN=0,mkC=0;
 const mkHere=()=>WLD.mk&&WLD.mk.r===REG?WLD.mk:null;
 function mkSet(x,y,z){WLD.mk={r:REG,x:x|0,y:y|0,z:z?1:0};WLD.mku=1;mkN=0;CROW=CROW.filter(c=>!c.mk);sgT=.7;SND.cut(0);vib(8,.3);save()}
 function mkClear(q){WLD.mk=null;mkN=0;if(!q)SND.dash?.();save()}
-const mkOver=(x,y,r)=>{const m=mkHere();return!!m&&!!m.z===!!inCrypt()&&Math.hypot(m.x-x,m.y-y)<r};
+/* где крестик на раскрытой карте: на месте или, если он дальше, у прохода в ту сторону (чуть в стороне от значка) */
+function mkSeen(cr){const m=WLD.mk;if(!m)return null;if(m.r===REG&&!!m.z===!!cr)return m;const p=cr?PORTAL.find(p=>p.y>FLD&&!p.boss)||PORTAL.find(p=>p.y>FLD):mkTo();return p?{x:p.x,y:p.y,far:1}:null}
+/* касание сверяем с тем, где крестик нарисован */
+const MKO=[19,-11];let mkP=null;const mkOver=(x,y)=>!!mkP&&!!mkSeen(!!inCrypt())&&Math.hypot(mkP[0]-x,mkP[1]-y)<17;
 /* куда лететь: само место, вход в подземелье или проход к нужному краю */
 function mkTo(){const m=WLD.mk;if(!m||inCrypt())return null;if(m.r===REG){if(!m.z)return{x:m.x,y:m.y,mk:1};const p=PORTAL.find(p=>p.dun&&p.y<FLD);return p?{x:p.x,y:p.y,mk:1}:null}
   const S={[REG]:null},Q=[REG];while(Q.length){const a=Q.shift();if(a===m.r)break;for(const b of NEIG[a])if(!(b in S)){S[b]=a;Q.push(b)}}let b=m.r;while(S[b]!=null&&S[b]!==REG)b=S[b];const p=PORTAL.find(p=>p.reg&&p.reg[0]===b);return p?{x:p.x,y:p.y,mk:1}:null}
+/* идёшь верно, вороны почти не мешают; сбился или стоишь, пролетят скорее */
+const mkWait=s=>{const u=s.x-h.x,v=s.y/KY-h.y,l=Math.hypot(u,v)*Math.hypot(h.vx,h.vy);return l>1&&(u*h.vx+v*h.vy)/l>.6?18+R()*8:10+R()*4};
 /* два неровных штриха углём */
-function mkDraw(g,X,Y,k,cr,w,h_){const m=mkHere();if(!m||!!m.z!==!!cr)return;const x=X(m.x),y=Y(m.y);if(x<-20||y<-20||x>w+20||y>h_+20)return;const s=9.5*k,dk=REG===3&&!cr,H=(i,j)=>h2(i*7+m.x,j*5+m.y)-.5;
+function mkDraw(g,X,Y,k,cr,w,h_){mkP=null;const m=mkSeen(cr);if(!m)return;const x=X(m.x)+(m.far?MKO[0]:0);let y=Y(m.y)+(m.far?MKO[1]:0);/* не под лентой с именем */if(m.far&&y<46*k&&Math.abs(x-w/2)<100*k)y=46*k;mkP=[x,y];if(x<-20||y<-20||x>w+20||y>h_+20)return;const s=(m.far?7.5:9.5)*k,dk=REG===3&&!cr,H=(i,j)=>h2(i*7+m.x,j*5+m.y)-.5;
   for(const[pass,wd,c]of[[0,5.4,dk?'#0a0812cc':'#f3e4bcd0'],[1,3.3,dk?'#f0e2bd':'#1a0f0a'],[2,1.5,dk?'#fffbe8aa':'#000000a0']]){g.lineCap='round';g.strokeStyle=c;for(const f of[-1,1]){const N=9;for(let i=0;i<N;i++){const p=t=>[x+(t*2-1)*s*f*(f>0?1.12:1)+Math.sin(t*3.1)*f*1.5*k+H(i+(t===1?1:0),f+3)*1.7*k,y+(t*2-1)*s*(f>0?.92:1.04)+H(i,f+9)*1.5*k],a=p(i/N),b=p((i+1)/N);g.lineWidth=wd*k*(pass?(.72+h2(i+f*3,m.x)*.5)*(i===N-1?.6:1):1);if(pass===2&&h2(i,f+m.y)<.4)continue;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}}}
   if(!cr)for(let i=0;i<7;i++){g.fillStyle=dk?'#f0e2bd66':'#1a0f0a55';g.beginPath();g.arc(x+H(i,1)*s*3,y+H(i,2)*s*2.6,.8*k,0,TAU);g.fill()}}
 /* строка внизу карты; объясняем, пока не попробовал */
-const mkHint=(s,cr)=>{if(WLD.mku)return s||'';return s?s+'. Нажми ещё раз, поставишь крестик':cr?'':'Нажми на карту: крестик покажет воронам, куда лететь'};
+const mkHint=(s,cr)=>{if(WLD.mku){const m=WLD.mk;return s||(m&&mkSeen(cr)?.far?m.r!==REG?'Крестик дальше: '+RNAME[m.r]:cr?'Крестик наверху':'Крестик внизу, под землёй':'')}return s?s+'. Нажми ещё раз, поставишь крестик':cr?'':'Нажми на карту: крестик покажет воронам, куда лететь'};
 {const ts=stepLife,rr=rpgReset,sr=setupRegion;
 rpgReset=function(){rr();clearTimeout(mkT);mkN=0};
 setupRegion=function(){sr();mkN=0;if(WLD.mk)sgT=Math.min(sgT,3)};
@@ -8241,7 +8246,7 @@ stepLife=function(dt){ts(dt);const m=mkHere();if(!m||h.st==='dead'||!!m.z!==!!zo
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.66-12272000',NAME='0.66';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.67-12272021',NAME='0.67';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
