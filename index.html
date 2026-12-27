@@ -226,7 +226,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 #szr.dr{padding:16px 22px 18px}.seal{position:relative;padding:2px 4px 14px;margin-bottom:4px;text-align:center}.seal h3{border:0!important;margin:0 0 6px;padding:0;font-size:1.55em;line-height:1.12;color:#f4c165}.seal h3:after{content:'';display:block;width:64%;height:9px;margin:8px auto 0;background:linear-gradient(90deg,#0000,#be9448 30% 70%,#0000) 0 4px/100% 1px no-repeat,radial-gradient(circle at 50% 50%,#d9a94a 0 3px,#0000 3.4px)}.seal p{font-size:1.05em}
 #szr .d{border:0!important;display:flex;align-items:center;gap:9px;margin:16px 0 8px;padding:0;font-size:1.12em;color:#d8c08c}#szr .d:before,#szr .d:after{background:linear-gradient(90deg,#0000,#be944899) 0 3px/100% 1px no-repeat,radial-gradient(circle at calc(100% - 4px) 50%,#be9448 0 2.2px,#0000 2.6px)}
 #szr .in_>p{position:relative;padding:4px 0 5px 15px}#szr .in_>p:before{content:'';position:absolute;left:1px;top:.86em;width:5px;height:5px;background:#be9448aa;transform:rotate(45deg)}#szr .in_>p b{color:#f0d49a}
-#szr .d.tabs{gap:6px}#szr .tabs button{all:unset;cursor:pointer;min-height:36px;display:flex;align-items:center;padding:0 9px;color:#d8c08c88;font:inherit;border-bottom:2px solid #0000}#szr .tabs button.on{color:#f0d49a;border-color:#be9448}#szr .ask,#trav .ask{opacity:.72}#szr .in_>p.dn{opacity:.8}
+#szr .d.tabs{gap:6px}#szr .tabs button{all:unset;cursor:pointer;min-height:36px;display:flex;align-items:center;padding:0 9px;color:#d8c08c88;font:inherit;border-bottom:2px solid #0000}#szr .tabs button.on{color:#f0d49a;border-color:#be9448}#szr .ask,#trav .ask{opacity:.72} .wh{display:block;font:600 .8em/1.25 Piazzolla,Georgia,serif;letter-spacing:.02em;color:#b08a4c}.wh.hr{color:#f0c264}#szr .in_>p.dn{opacity:.8}
 .rl{display:grid;grid-template-columns:repeat(9,1fr);gap:7px 3px;max-width:270px;margin:4px auto 8px}.rl i{justify-self:center;width:13px;height:22px;background:radial-gradient(circle at 50% 3.5px,currentColor 0 3.4px,#0000 3.7px),linear-gradient(currentColor,currentColor) 50% 8px/11px 7px no-repeat,linear-gradient(currentColor,currentColor) 50% 14px/7px 8px no-repeat;color:#4a3f48}.rl .kn{color:#a9b6c6}.rl .ca{color:#f0b85a;filter:drop-shadow(0 0 4px #f0a03a88)}.rl .me{color:#a82a20}#szr .in_>p.rn{padding:0 0 4px;text-align:center;font-size:.92em;color:#cdbb94}#szr .in_>p.rn:before{display:none}
 #ask{z-index:6;background:#040304f0!important}.land #start .l:has(#cont:not([hidden]))>p:not(#ver){display:none}#ask .box{max-width:480px}#ask .db{display:grid;gap:10px;margin-top:14px}#ask .wt{opacity:.45}
 .land #start .l{width:min(430px,48%)}#smb{display:flex;flex-wrap:wrap;gap:8px}#start #smb .bt{min-width:0;font-size:16.5px;padding:6px 13px 9px;min-height:44px}.land #turn{display:none}@media(max-height:460px){.land #start .l p{font-size:16px}.land #start .l{gap:8px}.land #start #cont{padding-top:7px;padding-bottom:9px}}#start .l{grid-auto-flow:row}
@@ -5932,8 +5932,8 @@ function pages(){const A=[],a=(c,t)=>c&&A.push(t),F=vFree();a(1,'Очнулся 
 function deeds(){const A=[];if(WLD.wa)A.push(WLD.wc?'Вдова взяла две свечки.':WLD.wb?'Лисья шапка у меня. Отнести вдове в деревню.':'Вдова ждёт мужа с перевала. У него шапка с лисьим хвостом.');if(vFree()){const n=PLT.filter(p=>!ECO.b[p.k]).length;if(n)A.push(n===PLT.length?'В деревне заложены срубы. Дать бы им монет.':`В деревне ещё недостроено: ${PLT.filter(p=>!ECO.b[p.k]).map(p=>p.n.toLowerCase()).join(', ')}.`)}return A}
 PGS.splice(1,0,['z','Записи']);
 {const sp0=setPage,dm=drawMap;setPage=function(p){sp0(p);$('pg_z').hidden=p!=='z';if(p==='z')drawSaga()};
-drawMap=function(){dm();const g=goal(),e=$('now');if(e)e.innerHTML=`<b>${g.q}</b><span>${g.s}</span>`}}
-function drawSaga(){const g=goal(),P=pages(),D_=deeds();$('szl').innerHTML=`<h3>Что помню</h3>`+P.map(t=>`<p>${t}</p>`).join('');$('szr').innerHTML=`<h3>${g.q}</h3><p>${g.s}</p>${D_.length?`<h3 class="d">По пути</h3>${D_.map(t=>`<p>${t}</p>`).join('')}`:''}`;$('szl').scrollTop=1e5}
+drawMap=function(){dm();const g=goal(),e=$('now');if(e)e.innerHTML=`<b>${g.q}</b><span>${g.s?wayT(g.r):''}${g.s}</span>`}}
+function drawSaga(){const g=goal(),P=pages(),D_=deeds();$('szl').innerHTML=`<h3>Что помню</h3>`+P.map(t=>`<p>${t}</p>`).join('');$('szr').innerHTML=`<h3>${g.q}</h3><p>${g.s?wayT(g.r):''}${g.s}</p>${D_.length?`<h3 class="d">По пути</h3>${D_.map(t=>`<p>${t}</p>`).join('')}`:''}`;$('szl').scrollTop=1e5}
 
 /* ───────── дорога к цели: фонари загораются сами ───────── */
 function route(a,b){const L=LYR().roads,V=[],E=[];for(const R_ of L){let l=-1;for(const p of R_){V.push(p);E.push([]);const i=V.length-1;if(l>=0){E[i].push(l);E[l].push(i)}l=i}}for(let i=0;i<V.length;i++)for(let j=0;j<i;j++)if(Math.abs(V[i][0]-V[j][0])<74&&Math.abs(V[i][1]-V[j][1])<56){E[i].push(j);E[j].push(i)}
@@ -7508,14 +7508,24 @@ const ASKW={h:'травы',s:'шкуры',d:'дрова',f:'рыбу',m:'мяс�
   bak:'Фома печёт пироги с грибами.',her:'Ульяне хватит трав до весны.',car:'В избах тепло. Мирон разнёс дрова.',lau:'Дуня сшила детям тулупы.',wid:'Марья налила свечей для строя.',old:'Дед Ефим поел рыбы.',ego:'Егорка накормил пса.',smith:'У кузнеца под прессом стоят черепа.'},
  FINL=/^(Вдова взяла|Марья взяла|Егорка свистит|Свистулька свистит)/,MINR=/^(В деревне|Стража|За кого-то|У торговца|Свечи с собой)/;
 let dnV=0;
-function askL(){const A=[];for(const q of LUD)if(q.r===REG&&!q.lv&&LUDQ.able(q)&&!LUDQ.ask(q))A.push([q.n.split(',')[0],ASKW[q.k],LUDQ.have(q)]);const q=rqNow();if(q&&(ECO.ra|0)===(ECO.rq|0)+1)A.push([RQWHO[q.w],ASKW[q.k],rqOk(q)]);return A}
-const livL=()=>typeof LIVQ==='undefined'?[]:Object.keys(LIVQ).filter(livOn).map(id=>id==='ny'&&WLD.lnyc?'Рассказать Нюше про кота.':LIVQ[id].s);
+/* где это: край, а если известно, то и место */
+const WHR=[[/^Лисья шапка|^В деревне|Егорк|^Барабанная палочка/,0,'деревня'],[/^Марья ждёт/,1],[/^Знамя у меня|^Я вспомнил имена|^Свечи с собой/,1,'у строя'],[/^Рукавица без пары/,0,'крайний дом'],[/^(Остались долги|Долги)/,0,'деревня'],[/^Палочка без барабана/,1,'у дороги'],[/^Приказ отступать|^Под часовней/,0,'склеп под часовней'],[/^Стража/,0,'вышка в деревне'],
+ [/^Знамя войска|^На болоте/,0],[/^По перевалу|^В метели/,1],[/^В башне/,1,'башня'],[/^Из шахты/,1,'шахта'],[/^Перевоз стоит/,2,'цистерна'],[/^Колокол бьёт|^По ночам кто-то тянет/,2],[/^Мотыльки/,3],[/^Мост в бору|^В чаще/,4]],
+ thR=['поле','перевал','город','небо','бор'],
+ whT=(r,p)=>`<small class="wh${r===REG?' hr':''}">${RNAME[r]}${p?', '+p:''}${r===REG&&!p?', здесь':''}</small>`,
+ whTag=t=>{if(/^(За кого-то|У торговца остались)/.test(t))return'<small class="wh">У любого торговца</small>'+t;if(/^Имена остались/.test(t)){const S_=[...new Set(SEAT.filter(q=>!hasN(q)).map(q=>q.k==='bo'?2:q.k==='as'?3:KIN[q.k]?.[0]))].filter(r=>r!=null).sort();return`<small class="wh">${S_.map(r=>RNAME[r]).join(', ')}</small>`+t}
+  if(/свистульку. Вырезать/.test(t))return'<small class="wh">У любого костра</small>'+t;const q=WHR.find(q=>q[0].test(t));return q?whT(q[1],q[2])+t:t},
+ wayT=r=>{if(r===REG)return whT(r);const S_={[REG]:null},Q=[REG];while(Q.length){const a=Q.shift();for(const b of NEIG[a])if(!(b in S_)){S_[b]=a;Q.push(b)}}let b=r;while(S_[b]!=null&&S_[b]!==REG)b=S_[b];return`<small class="wh">${RNAME[r]}${b!==r?', дорога через '+thR[b]:''}</small>`};
+function askL(){const A=[];for(const q of LUD)if(!q.lv&&LUDQ.able(q)&&!LUDQ.ask(q))A.push([q.n.split(',')[0],ASKW[q.k],LUDQ.have(q),q.r]);const q=ECO.b.barn&&vFree()&&!postE()&&(ECO.rq|0)<RQ.length?RQ[ECO.rq|0]:null;if(q&&(ECO.ra|0)===(ECO.rq|0)+1)A.push([RQWHO[q.w],ASKW[q.k],rqOk(q),0]);return A}
+const livL=()=>typeof LIVQ==='undefined'?[]:Object.keys(LIVQ).filter(id=>LUDQ.able(LID[id])&&!LUDQ.ask(LID[id])).sort((a,b)=>(LID[b].r===REG)-(LID[a].r===REG)).map(id=>whT(LID[id].r)+(id==='ny'&&WLD.lnyc?'Рассказать Нюше про кота.':LIVQ[id].s));
 const vstL=()=>postE()?[]:VST.filter(vstUp);
 function doneL(){const A=RQ.filter((q,i)=>rqGot(i)).map(q=>DOLW[q.w]);for(const q of LUD)if(LUDQ.done(q))A.push(q.lv&&WLD[lf_(q,'n')]?LIVQ[q.id].o:DOLW[q.id]);if(WLD.wc)A.push('Марья взяла две свечки.');if(WLD.kg)A.push('Егорка свистит на всю деревню.');
   const v=VST.filter(v=>vsG()[v[0]]===2);if(v.length)A.push(`Вести донёс: ${v.map(v=>v[2]).join(', ')}.`);const b=PLT.filter(p=>ECO.b[p.k]);if(b.length)A.push(`В деревне отстроено: ${b.map(p=>p.n.toLowerCase()).join(', ')}.`);return A.reverse()}
 {const dd=deeds,ds=drawSaga,sg=setPage,main=()=>{const A=dd().filter(t=>!FINL.test(t));return[...A.filter(t=>!MINR.test(t)),...A.filter(t=>MINR.test(t))].slice(0,5)};
-deeds=function(){const A=main(),K=askL(),V=vstL(),r=K.filter(q=>q[2]),w=K.filter(q=>!q[2]),L=a=>a.map(q=>`${q[0]} ${q[1]}`).join(', ');
-  for(const t of livL())A.push(`<span class="ask">${t}</span>`);if(r.length)A.push(`<b>Можно отдать:</b> ${r.map(q=>`${q[1]} ${ASKD[q[0]]||q[0]}`).join(', ')}.`);if(w.length)A.push(`<span class="ask">${w.length>1?'Ждут: '+L(w):w[0][0][0].toUpperCase()+w[0][0].slice(1)+' ждёт '+w[0][1]}.</span>`);if(V.length)A.push(`<span class="ask">Передать весть: ${V.map(v=>v[2]).join(', ')}.</span>`);return A};
+deeds=function(){const A=main().map(whTag),K=askL(),V=vstL();for(const t of livL())A.push(`<span class="ask">${t}</span>`);
+  /* по одной строке на край, этот первым */for(const c of[0,1,2,3,4].sort((a,b)=>(b===REG)-(a===REG)||a-b)){const k=K.filter(q=>q[3]===c),r=k.filter(q=>q[2]),w=k.filter(q=>!q[2]);if(!k.length)continue;const W=w.length>1?'Ждут: '+w.map(q=>`${q[0]} ${q[1]}`).join(', ')+'.':w.length?w[0][0][0].toUpperCase()+w[0][0].slice(1)+' ждёт '+w[0][1]+'.':'';
+   A.push(`${r.length?'':'<span class="ask">'}${whT(c)}${r.length?`<b>Можно отдать:</b> ${r.map(q=>`${q[1]} ${ASKD[q[0]]||q[0]}`).join(', ')}. `:''}${W}${r.length?'':'</span>'}`)}
+  if(V.length)A.push(`<span class="ask">${whT(1,'у строя')}Передать весть: ${V.map(v=>v[2]).join(', ')}.</span>`);return A};
 noteN=()=>pages().length+main().length+askL().length+livL().length+vstL().length+doneL().length;
 drawSaga=function(){ds();const E=$('szr').querySelector('.in_');if(!E)return;const D_=doneL();if(!D_.length){dnV=0;return}
   let H=[...E.querySelectorAll('h3.d')].find(e=>/По пути/.test(e.textContent));if(!H){H=document.createElement('h3');H.className='d';const f=E.querySelector('h3.d');f?f.before(H):E.append(H)}
@@ -7684,11 +7694,23 @@ stepWinter=function(dt){if(!at_()){sT=sS=0;sw(dt);cold=h.st==='dead'?cold:WARM<=
   if(!sS){sS=sT;tell('Стужа, а мне не холодно.')}else if(sT-sS>7){tell('Холод меня не берёт. Один раз уже взял.');WLD.hld=1;SND.toll(.3,0);save()}};
 revive=function(){const c=cold&&REG===1;cold=0;rv();if(c&&!WLD.mrz){WLD.mrz=1;tell('Замёрз. И как будто не впервые.');save()}};
 pages=function(){const A=pg();if(WLD.mrz&&!WLD.hld)A.push('Замёрз на перевале. Тело вспомнило, как это.');if(WLD.hld)A.push('Стоял на пустом месте в метель и ждал холода. Он меня не берёт. Один раз уже взял.');return A}}
+/* Факел не занимает рук для разговора и находок. Для дела двумя руками его втыкают рядом, потом берут обратно. */
+let TPL=null;
+{const fa=findAct,ts=stepLife,dp=drawPlaces,pl=placeLight,sr=setupRegion,rr=rpgReset,NO=/^(Бросить факел|Взять (огонь|головню)|Поднять )/;
+findAct=function(){const a=fa();if(!TOR()||h.mt||h.fm||a&&/^(Поджечь|Прижечь)/.test(a.t)||!calm()&&target(I.aim??h.a,175))return a;
+  const c=h.car;h.car=null;let b=null;try{b=fa()}finally{h.car=c}if(!b||NO.test(b.t))return a;
+  return{...b,f:()=>{const x=h.x,y=h.y;h.car=null;b.f();if(h.car||h.fm||h.dv||h.st==='dead')return;if(h.dig||h.fish||mode!=='play')TPL={c,x:h.x+(Math.cos(h.a)>0?-11:11),y:h.y+3,r:REG};else h.car=c}}};
+stepLife=function(dt){ts(dt);const q=TPL;if(!q)return;q.c.t-=dt;if(R()<dt*20)PT.push({k:4,x:q.x+(R()-.5)*3,y:q.y,z:27,vx:(R()-.5)*14,vy:0,vz:26+R()*26,l:.3+R()*.4,s:1});
+  if(q.c.t<=0){TPL=null;SND.sizzle(0);return}if(h.car||h.fm||h.dv||h.st==='dead'||q.r!==REG){TPL=null;return}if(h.dig||h.fish||h.st!=='free'||mode!=='play')return;
+  if(Math.hypot(q.x-h.x,q.y-h.y)<90)h.car=q.c;TPL=null};
+drawPlaces=function(vis){dp(vis);const q=TPL;if(q&&vis(q.x,q.y*KY,40)){const s=Math.sin(time*17);sculpt([[q.x,q.y,0,q.x+1,q.y,21,1.3,1.5,'wood'],[q.x+1,q.y,20,q.x+1,q.y,25,2.4,2.6,'tar'],[q.x+1,q.y,25,q.x+1+s,q.y,32+Math.sin(time*23)*1.6,2.6,.7,'lamp',1]],Math.round(q.y*KY)+1)}};
+placeLight=function(all){pl(all);const q=TPL;if(q){const f=flick(5),k=Math.min(1,q.c.t/12)*.5+.5;all.unshift([q.x,q.y*KY+3,28,2.3*f*k,1.24*f*k,.48*f*k,205*k])}};
+setupRegion=function(){TPL=null;sr()};rpgReset=function(){TPL=null;rr()}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.54-12271028',NAME='0.54';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.55-12271101',NAME='0.55';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
