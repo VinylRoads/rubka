@@ -785,7 +785,7 @@ function genCrypt(){
 <script>
 /* Звук целиком синтезируется: слои шума, низа и щелчков, общий компрессор и тёмный зал. */
 'use strict';
-const SND={on:true,ctx:null};
+const SND={on:true,ctx:null};try{SND.on=localStorage.getItem('rubka.snd')!=='0'}catch{}
 {
 let rainF=null;
 function rainLoop(sr,sec){const n=sr*sec|0,O=[new Float32Array(n),new Float32Array(n)],X=sr>>1,S=12345;let sd=S;const r=()=>(sd=(sd*16807)%2147483647)/2147483647,TA=Math.PI*2;
@@ -808,7 +808,7 @@ SND.init=()=>{if(C){if(C.state!=='running')C.resume();return}try{C=new(window.Au
   const ks=C.createBufferSource();ks.buffer=k;ks.loop=true;const kf=C.createBiquadFilter();kf.type='bandpass';kf.frequency.value=1500;kf.Q.value=.5;fireG=C.createGain();fireG.gain.value=0;ks.connect(kf);kf.connect(fireG);fireG.connect(bus);ks.start();
   /* дождь: мягкий шорох и отдельные капли по листьям, земле и лужам; лепится заранее и ходит по кругу */rainG=C.createGain();rainG.gain.value=0;rainG.connect(bus);setTimeout(()=>{const sr=24000,[L,R_]=rainLoop(sr,14),b=C.createBuffer(2,L.length,sr);b.getChannelData(0).set(L);b.getChannelData(1).set(R_);const rs=C.createBufferSource();rs.buffer=b;rs.loop=true;rainF=C.createBiquadFilter();rainF.type='lowpass';rainF.frequency.value=3200;rainF.Q.value=.3;rs.connect(rainF);rainF.connect(rainG);rs.start()},900);if(window.MUS_)MUS_.init();setTimeout(cook_,300);
 };
-SND.set=v=>{SND.on=v;if(SND.m)SND.m.gain.value=v?.8:0};
+SND.set=v=>{SND.on=v;try{localStorage.setItem('rubka.snd',v?'1':'0')}catch{}if(SND.m)SND.m.gain.value=v?.8:0};
 SND.fire=v=>{if(fireG)fireG.gain.setTargetAtTime(v*.32,C.currentTime,.2)};
 /* под землёй дождь глухой, на воле чуть светлее, когда расходится */
 SND.rain=v=>{if(!rainG)return;rainG.gain.setTargetAtTime(Math.pow(v,1.25)*.75,C.currentTime,.9);if(rainF)rainF.frequency.setTargetAtTime(v<.13?700:2200+v*1500,C.currentTime,1.2)};
@@ -1835,13 +1835,12 @@ function render(dt){
 }
 
 /* ───────── ввод ───────── */
-let TOUCH=false,rotOn=true,resMode='auto';
+let TOUCH=false,rotOn=true,resMode='auto';try{rotOn=localStorage.getItem('rubka.rot')!=='0'}catch{}
 const I={x:0,y:0,a:0,aT:0,aim:null,press:{a:0,d:0,k:0,h:0},key:{},mouse:null,js:null},st=$('stick'),kn=st.firstElementChild;
-const pad=()=>{try{return[...(navigator.getGamepads?.()||[])].find(g=>g&&g.connected)}catch{return null}};let padP={};
+const pad=()=>{try{return[...(navigator.getGamepads?.()||[])].find(g=>g&&g.connected)}catch{return null}};let PADON=0;
 const pressA=v=>{if(v&&!I.a){I.press.a=1;I.aT=0}I.a=v?1:0};
 function readInput(dt){
   let x=0,y=0;const k=I.key;if(k.KeyW||k.ArrowUp)y--;if(k.KeyS||k.ArrowDown)y++;if(k.KeyA||k.ArrowLeft)x--;if(k.KeyD||k.ArrowRight)x++;if(I.js){x=I.js.x;y=I.js.y}
-  const g=pad();if(g){if(Math.hypot(g.axes[0],g.axes[1])>.2){x=g.axes[0];y=g.axes[1]}const b=(i,n)=>{const v=g.buttons[i]?.pressed;if(v&&!padP[i]){if(n==='a')pressA(1);else I.press[n]=1}if(!v&&padP[i]&&n==='a')pressA(0);padP[i]=v};b(2,'a');b(0,'d');b(1,'k');b(3,'h')}
   const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}I.x=x;I.y=y;if(I.a)I.aT+=dt;
   I.aim=I.mouse&&!lastTouch?Math.atan2((I.mouse[1]/css+D.oy)/KY-(h.y-20),I.mouse[0]/css+D.ox-h.x):null;
   if(window.BOT)window.BOT(I,dt)}
@@ -1918,7 +1917,7 @@ function kdrShow(ms){if(!HZF_.t)HZF_.t=ms;const w=ms-HZF_.t;if(w<1000)return;con
 function kdrSet(v){HZF_.on=v?1:0;HZF_.t=0;HZF_.n=HZF_.s=HZF_.r=HZF_.g=0;$('fps').hidden=!v;$('fps').textContent='';try{localStorage.setItem('rubka.fps',HZF_.on)}catch{}}
 {const r0=resize;resize=function(){r0();HZF_.f=1}}
 {const e0=endFrame;endFrame=function(...a){if(!HZF_.on)return e0(...a);const t=performance.now();e0(...a);HZF_.g+=performance.now()-t}}
-function loop(ms){requestAnimationFrame(loop);kdrTick(ms);HZF_.st=0;const T0_=HZF_.on?performance.now():0;const dt=last?Math.min(.05,(ms-last)/1000):.016;last=ms;
+function loop(ms){requestAnimationFrame(loop);padStep?.(ms);kdrTick(ms);HZF_.st=0;const T0_=HZF_.on?performance.now():0;const dt=last?Math.min(.05,(ms-last)/1000):.016;last=ms;
   if(mode==='play'){avg=avg*.97+dt*1000*.03;if(avg>22&&Q>13)Q-=.06;tuneRes(dt);
     MUS.step(dt);const sl=stepCine(dt);{/* пауза на ударе отнимает ровно своё время, а не целый кадр: на медленном телефоне из-за этого бой еле шёл */acc+=dt*sl;let n=0;while(n++<5){if(hs>0){const q=Math.min(hs,acc);hs-=q;acc-=q;if(hs>1e-4)break;hs=0}if(acc<1/60||n>4)break;acc-=1/60;HZF_.st++;sim(1/60)}if(acc>.1)acc=0}
     trauma=Math.max(0,trauma-dt*2.1);stepSky(dt);hurtV=Math.max(0,hurtV-dt*2);flashL=Math.max(0,flashL-dt*2.5);/* мелкими шагами: на редких кадрах пружина толчка разлеталась и уводила камеру */for(let n=Math.ceil(dt/.008),q=dt/n;n--;)for(const i of[0,1]){kick[i+2]+=(-kick[i]*260-kick[i+2]*24)*q;kick[i]=cl(kick[i]+kick[i+2]*q*9,-16,16)}
@@ -5861,7 +5860,7 @@ function act_(a,to){const i=sel;if(a==='fire'){closeBag();buildFire();return}if(
 /* ───────── настройки ───────── */
 let ask=0;
 function drawOpt(){const full=!!fsEl(),row=(id,n,v)=>`<button class="op" data-o="${id}"><span>${n}</span><b>${v}</b></button>`;$('opts').innerHTML='<h4>Игра</h4>'+row('df','Сложность',DF(0))+row('fs','Полный экран',full?'есть':'нет')+(TOUCH?row('rt','Разворот по горизонтали',rotOn?'да':'нет'):row('am','Прицел',UI.aimName()))+row('cm','Камера',CAMR[camK][2])+row('rs','Графика',{auto:'авто',hi:'красивая',md:'проще',lo:'самая простая'}[resMode])+row('fp','Счётчик кадров',HZF_.on?'есть':'нет')+row('sn','Звук',SND.on?'есть':'нет')+row('mu','Музыка',['нет','тихо','средне','громко'][MUS.vol])+row('vb','Вибрация',['нет','мягкая','полная'][VBL])+`<button class="op" data-o="dv" role="checkbox" aria-checked="${devOn}"><span>Режим разработчика</span><i class="ck${devOn?' on':''}"></i></button>`+'<h4>Путь</h4>'+`<button class="op bad" data-o="new"><span>${ask?'Точно начать заново?':'Начать заново'}</span><b>${ask?'Стереть всё':''}</b></button>`}
-function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='dv')setDev(!devOn);else if(o==='fs')toggleFull();else if(o==='fp')kdrSet(!HZF_.on);else if(o==='am')UI.aimNext();else if(o==='cm'){camK={n:'m',m:'f',f:'n'}[camK];try{localStorage.setItem('rubka.cam',camK)}catch{}resize();render(0)}else if(o==='rt'){rotOn=!rotOn;if(rotOn)enterFull();else{try{screen.orientation.unlock()}catch{}}relayout()}else if(o==='rs'){resMode={auto:'hi',hi:'md',md:'lo',lo:'auto'}[resMode];try{localStorage.setItem('rubka.gfx',resMode)}catch{}noUp=0;SC=0;setRes(resMode==='lo'?1:resMode==='hi'?3:2);render(0)}
+function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='dv')setDev(!devOn);else if(o==='fs')toggleFull();else if(o==='fp')kdrSet(!HZF_.on);else if(o==='am')UI.aimNext();else if(o==='cm'){camK={n:'m',m:'f',f:'n'}[camK];try{localStorage.setItem('rubka.cam',camK)}catch{}resize();render(0)}else if(o==='rt'){rotOn=!rotOn;try{localStorage.setItem('rubka.rot',rotOn?'1':'0')}catch{}if(rotOn)enterFull();else{try{screen.orientation.unlock()}catch{}}relayout()}else if(o==='rs'){resMode={auto:'hi',hi:'md',md:'lo',lo:'auto'}[resMode];try{localStorage.setItem('rubka.gfx',resMode)}catch{}noUp=0;SC=0;setRes(resMode==='lo'?1:resMode==='hi'?3:2);render(0)}
   else if(o==='sn')SND.set(!SND.on);else if(o==='df')setDif({e:'n',n:'h',h:'e'}[difK]);else if(o==='mu')MUS.setVol((MUS.vol+1)%4);else if(o==='vb')vbNext();else if(o==='new'){newGameAsk(()=>{keepH=null;$('bag').hidden=true});return}drawOpt()}
 document.addEventListener('fullscreenchange',()=>mode==='bag'&&page==='o'&&drawOpt());
 
@@ -8297,8 +8296,8 @@ let vbE=0,vbW=0,vbL=0;
 vib=function(p,str=.7,force){if(!VBL||mode!=='play'&&!force)return false;let L=(Array.isArray(p)?p:[p]).map(v=>Math.max(1,Math.round(v)));const now=performance.now();let on=0,all=0;L.forEach((v,i)=>{all+=v;if(!(i&1))on+=v});
   /* пока звучит сильный рисунок, мелочь его не обрывает */if(now<vbE-25&&on<vbW*.8||on<=22&&now-vbL<70)return false;
   if(VBL===1)L=L.map((v,i)=>i&1?v:Math.max(6,Math.round(v*.55)));vbE=now+all;vbW=on;vbL=now;
-  try{if(navigator.vibrate)navigator.vibrate(L);else if(iOS){/* айфон умеет только щелчки: до трёх, по самым заметным местам */let t=0,n=0;L.forEach((v,i)=>{if(!(i&1)&&n<3){n++;t?setTimeout(()=>{try{$('hapl').click()}catch{}},t):$('hapl').click()}t+=v})}}catch{}
-  const g=pad();if(g&&g.vibrationActuator)g.vibrationActuator.playEffect('dual-rumble',{duration:Math.min(700,all),strongMagnitude:str,weakMagnitude:Math.min(1,str+.2)}).catch(()=>{});return true};
+  try{if(PADON){}else if(navigator.vibrate)navigator.vibrate(L);else if(iOS){/* айфон умеет только щелчки: до трёх, по самым заметным местам */let t=0,n=0;L.forEach((v,i)=>{if(!(i&1)&&n<3){n++;t?setTimeout(()=>{try{$('hapl').click()}catch{}},t):$('hapl').click()}t+=v})}}catch{}
+  const g=PADON&&pad();if(g&&g.vibrationActuator)g.vibrationActuator.playEffect('dual-rumble',{duration:Math.min(700,all),strongMagnitude:str,weakMagnitude:Math.min(1,str+.2)}).catch(()=>{});return true};
 /* фон: только в «полной» и только когда ничего не звучит */
 const hum=(p,s=.2)=>{if(VBL===2&&performance.now()>vbE+20)vib(p,s)};
 function vbNext(){VBL=(VBL+2)%3;vibOn=VBL>0;try{localStorage.setItem('rubka.vib',VBL)}catch{}vbE=0;vib([14,60,40],.6,1)}
@@ -9394,6 +9393,70 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 speak=function(n,t){const b=TALK;sp(n,t);const T_=TALK;if(!T_||T_===b||!T_.n||typeof T_.t!=='string')return;const w=!!T_.n.w,x=gnd(T_.t,w);if(x!==T_.t){T_.t=x;const e=$('talk');if(!e.hidden)e.textContent=x}if(Array.isArray(T_.q))T_.q=T_.q.map(q=>typeof q==='string'?gnd(q,w):q)}}
 
 </script><script>
+/* Геймпад: бой, книга, костёр, торговец, разговоры, заставка. Всё, что делается пальцем или мышью, делается и с него. */
+'use strict';
+let padStep=null;
+{const NB=17,P_={d:new Array(NB).fill(false),rx:0,ry:0,nt:0,nd:'',f:null,sg:'',c:null,on:0,was:0,id:''},
+ mk=document.createElement('style');mk.textContent='.gpf{outline:3px solid #f0c978!important;outline-offset:2px;border-radius:8px}.gp #touch{display:none!important}.gp #act{left:50%!important;right:auto!important;bottom:calc(var(--sb,0px) + 22px)!important;transform:translateX(-50%)!important}#gpx{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #b3261e;border-radius:50%;pointer-events:none;z-index:2}#gpx:before,#gpx:after{content:"";position:absolute;background:#b3261e}#gpx:before{left:10px;top:-6px;width:2px;height:34px}#gpx:after{top:10px;left:-6px;height:2px;width:34px}';document.head.append(mk);
+/* ───────── кто сейчас управляет ───────── */
+HELP.pad=[['Левый стик','Бег. Правым можно целиться'],['X или RT','Серия из трёх. Держи и отпусти: тяжёлый. В миг вражеского удара: отбив'],['A','Рывок. Удар из рывка рубит ноги'],['B','Пинок в костёр, на колья, по бочке. Ползущего добивает и лечит'],['Y','Крюк: дёргает врага, срывает щит, с коня тащит бревно'],['RB, LB','Поднять, взять, поговорить; съесть мясо'],['LT','Свистнуть коню или слезть'],['Start, Back','Карта, вещи. Крестовина делает то же самое'],['В книге','LB и RB листают, правый стик крутит, X надевает, B закрывает']];
+const use=v=>{if(P_.on===v)return;P_.on=v;PADON=v;document.body.classList.toggle('gp',!!v);if(v){lastTouch=true;help('pad');$('turn').hidden=true}else{unf();help(TOUCH?'tel':'pc')}},
+ unf=()=>{P_.f?.classList.remove('gpf');P_.f=null;$('gpx')?.remove()};
+for(const n of['pointerdown','keydown'])addEventListener(n,e=>{if(e.isTrusted)use(0)},true);addEventListener('pointermove',e=>{if(e.isTrusted&&e.pointerType==='mouse'&&(e.movementX||e.movementY))use(0)},true);
+addEventListener('gamepadconnected',()=>{if(mode!=='start')toast('Геймпад подключён','#f0dfbf')});
+/* батарейка села или кабель выпал посреди боя: пауза, а не смерть */
+addEventListener('gamepaddisconnected',()=>{if(!P_.on||pad())return;pressA(0);I.dH=0;I.x=I.y=0;P_.d.fill(false);use(0);if(mode==='play'&&h.st!=='dead'){pause();toast('Геймпад отключился','#e8a080')}});
+/* ───────── окна: рамка ходит по кнопкам ───────── */
+const seen=e=>{if(!e||!e.isConnected||e.disabled||e.offsetParent===null)return false;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(e).visibility!=='hidden'},
+ top_=()=>{for(const id of['ask','mv','let','fin','dlg','menu','shop','camp','bag','start']){const e=$(id);if(e&&!e.hidden&&e.offsetParent!==null||e&&!e.hidden&&getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().height>9)return e}return null},
+ /* игра бывает развёрнута на бок: считаем в её собственных осях */box=e=>{const r=e.getBoundingClientRect();return ROT?{x:r.y+r.height/2,y:innerWidth-r.x-r.width/2,w:r.height,h:r.width}:{x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height}},
+ list=W=>[...W.querySelectorAll('button,[data-l]')].filter(e=>seen(e)&&!e.closest('#nav,#shtabs,#cftabs')&&!/^(bx|shx|mvx)$/.test(e.id)&&!e.closest('#mz')),
+ sig=e=>e.id||JSON.stringify(e.dataset),
+ foc=(e,q)=>{if(P_.f!==e){P_.f?.classList.remove('gpf');P_.f=e;e.classList.add('gpf');e.scrollIntoView({block:'nearest',inline:'nearest'});if(!q)SND.tick(0)}P_.sg=sig(e);P_.c=box(e);
+   /* навёл на вещь, и сразу видно, что это */if(!q&&(e.dataset.w&&e.closest('#pg_i')||e.dataset.n&&e.closest('#shop'))&&!e.classList.contains('sel'))hit(e)},
+ hit=e=>{e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}))},
+ /* список перерисовался под рамкой: ищем ту же кнопку или ближнюю */keep=W=>{const L=list(W);if(!L.length){unf();return null}if(P_.f&&L.includes(P_.f)&&W.contains(P_.f))return P_.f;const c=P_.c,e=c&&P_.w===W.id&&(L.find(e=>sig(e)===P_.sg)||L.slice().sort((a,b)=>{const p=box(a),q=box(b);return Math.hypot(p.x-c.x,p.y-c.y)-Math.hypot(q.x-c.x,q.y-c.y)})[0])||(W.id==='camp'?L.find(e=>e.closest('#crf')):0)||L.find(e=>e.classList.contains('go')&&!e.closest('.card'))||L.find(e=>e.classList.contains('sel'))||L[0];P_.w=W.id;foc(e,1);return e},
+ go_=(W,dx,dy)=>{const f=keep(W);if(!f)return;const a=box(f);let b=null,bd=1e9;for(const e of list(W)){if(e===f)continue;const q=box(e),u=q.x-a.x,v=q.y-a.y,al=u*dx+v*dy,sd=Math.abs(u*dy)+Math.abs(v*dx);/* край в край: строка ниже важнее, чем чуть ближе по косой */const ed=al-(dx?q.w+a.w:q.h+a.h)/2;if(al<4||ed<-(dx?a.w:a.h)*.5)continue;const ov=Math.max(0,sd-(dx?q.h+a.h:q.w+a.w)/2),d=Math.max(0,ed)+ov*3+sd*.25;if(d<bd){bd=d;b=e}}
+   if(b)foc(b);else{const s=scr(W,f);if(s&&dy)s.scrollTop+=dy*60}},
+ scr=(W,f)=>{const S=[...W.querySelectorAll('.scr,.in_,.tx')].filter(e=>e.offsetParent!==null&&e.scrollHeight>e.clientHeight+4);return S.find(e=>f&&e.contains(f))||S[0]},
+ tab=(W,k)=>{const n=W.id==='bag'?$('nav'):W.id==='shop'?$('shtabs'):W.id==='camp'?$('cftabs'):null;if(!n)return;const L=[...n.querySelectorAll('button')].filter(seen);if(L.length<2)return;const i=L.findIndex(b=>b.getAttribute('aria-pressed')==='true'||b.classList.contains('on')||b.classList.contains('sel'));hit(L[(Math.max(0,i)+k+L.length)%L.length]);P_.c=null},
+ back=W=>{const k={bag:()=>closeBag(),shop:()=>closeShop(),camp:()=>closeCamp(),mv:()=>$('mvx').click(),ask:()=>W.querySelector('.db button').click(),let:()=>nextLtr()}[W.id];if(k)k()},
+ /* главное дело с выбранным: надеть, купить, сварить */main=W=>{const b=[...W.querySelectorAll('.card .ac .go,.card .ac button')].find(seen);if(b){hit(b);return true}return false};
+function menu(W,ms,D,X,Y,RX,RY){
+  const mp=W.id==='bag'&&!$('pg_m').hidden,lu=W.id==='camp'&&!!$('lut');
+  if(D(4))tab(W,-1);if(D(5))tab(W,1);
+  if(mp){/* карта: правый стик двигает, курки приближают, X ставит крестик посередине */const V=MAP.VW,c=$('mapc');if(RX||RY){V.x+=RX*7/V.z;V.y+=RY*7/V.z;MAP.later()}if(D(7))hit($('mz').querySelector('[data-z="+"]'));if(D(6))hit($('mz').querySelector('[data-z="-"]'));if(D(3))hit($('mz').querySelector('[data-z="me"]'));let x=$('gpx');if(!x){x=document.createElement('i');x.id='gpx';c.parentElement.append(x)}x.style.left=c.offsetLeft+c.clientWidth/2+'px';x.style.top=c.offsetTop+c.clientHeight/2+'px';if(D(2)){const m=mkSeen(!!inCrypt());if(m&&!m.far&&Math.hypot(m.x-V.x,m.y-V.y)*V.z<17)mkClear();else mkSet(V.x,V.y,!!inCrypt());MAP.later()}}else{$('gpx')?.remove();const s=scr(W,P_.f);if(s&&RY)s.scrollTop+=RY*9}
+  if(lu){/* струны: A по выбранной, курки ведут по соседним */const S=()=>[...document.querySelectorAll('#lut [data-l]')];for(const[b,k]of[[7,1],[6,-1]])if(D(b)){const L=S(),i=L.indexOf(P_.f),j=i<0?0:cl(i+k,0,L.length-1);foc(L[j],1);pluckL(+L[j].dataset.l)}}
+  let dx=0,dy=0;if(P_.d[14])dx=-1;if(P_.d[15])dx=1;if(P_.d[12])dy=-1;if(P_.d[13])dy=1;if(!dx&&!dy&&Math.hypot(X,Y)>.55)Math.abs(X)>Math.abs(Y)?dx=Math.sign(X):dy=Math.sign(Y);
+  const k=dx+','+dy;if(!dx&&!dy)P_.nd='';else if(k!==P_.nd||ms>P_.nt){P_.nt=ms+(k!==P_.nd?340:95);P_.nd=k;if(mp&&!devOn){const s=$('trav');s.scrollTop+=dy*46}else go_(W,dx,dy)}
+  const f=keep(W);
+  /* реплика сменилась: частые нажатия не должны сами выбрать ответ */if(W.id==='dlg'){const k=$('dgt').textContent.length+'|'+$('dgb').textContent;if(k!==P_.dk){P_.dk=k;P_.lk=ms+(/^(Дальше)?$/.test($('dgb').textContent)?140:480)}if(ms<P_.lk)return}
+  if(D(0)){if(W.id==='let')nextLtr();else if(f){if(f.dataset.l!=null)pluckL(+f.dataset.l);else if(f.classList.contains('sel')&&(f.dataset.w||f.dataset.n)&&main(W)){}else hit(f)}else if(W.id==='dlg')hit(W)}
+  else if(D(2)&&!mp&&(W.id==='bag'||W.id==='shop'))main(W);
+  else if(D(1))back(W);
+  else if(D(9)||D(8)){if(W.id==='start'){if(f)hit(f)}else if(W.id!=='dlg'&&W.id!=='fin'&&W.id!=='menu')back(W)}}
+/* ───────── каждый кадр ───────── */
+padStep=ms=>{const g=pad();if(!g){if(P_.on&&P_.was){P_.was=0}return}P_.was=1;
+  const dz=(x,y,m)=>{const l=Math.hypot(x,y);if(!(l>m))return[0,0];const k=Math.min(1,(l-m)/(.92-m))/l;return[x*k,y*k]},[X,Y]=dz(g.axes[0]||0,g.axes[1]||0,.18),[RX,RY]=dz(g.axes[2]||0,g.axes[3]||0,.25),B=[];for(let i=0;i<NB;i++){const b=g.buttons[i];B.push(!!b&&(b.pressed||b.value>.45))}
+  const was=P_.d.slice();P_.d=B;const D=i=>B[i]&&!was[i],U=i=>!B[i]&&was[i];
+  if(B.some((v,i)=>v&&!was[i])||Math.hypot(X,Y)>.3||Math.hypot(RX,RY)>.3)use(1);if(!P_.on)return;
+  P_.X=X;P_.Y=Y;P_.RX=RX;P_.RY=RY;
+  const atk=B[2]||B[7],wasA=was[2]||was[7],W=mode==='play'?(!$('ask').hidden?$('ask'):!$('mv').hidden?$('mv'):null):top_();
+  if(W){if(I.a&&P_.at){pressA(0);P_.at=0}if(P_.aw!==W){P_.aw=W;P_.d.forEach((v,i)=>v&&(was[i]=true));unf();P_.c=null}menu(W,ms,D,X,Y,RX,RY);return}
+  if(P_.aw){P_.aw=null;unf()}
+  if(mode==='dlg'){if(D(0)||D(1)||D(9))END.skip&&END.skip();return}
+  if(mode!=='play')return;
+  if(RSV){if((D(0)||D(1)||D(9))&&RSV.ph===1&&RSV.t>1.2)RSV.sk=1;return}
+  if(atk&&!wasA){lastTouch=true;pressA(1);P_.at=1}if(!atk&&wasA&&P_.at){pressA(0);P_.at=0}
+  if(D(0)){I.press.d=1;I.dH=1}if(U(0))I.dH=0;if(D(1))I.press.k=1;if(D(3))I.press.h=1;
+  if(D(5)){if(ACT)doAct();else if(h.fish){pressA(1);P_.at=1}}if(U(5)&&h.fish&&P_.at){pressA(0);P_.at=0}
+  if(D(4)||D(13))eat();if(D(6)||D(15))h.mt?dismount():whistle();
+  if(D(9)||D(12))pause();else if(D(8)||D(14))openBag();
+  /* подпись на кнопке дела */if(ACT&&!$('act').hidden){const t=ACT.t+'  [RB]',b=$('act');if(b.textContent!==t)b.textContent=t}};
+/* стики */const ri=readInput;readInput=function(dt){ri(dt);if(!P_.on||!pad())return;const l=Math.hypot(P_.X||0,P_.Y||0);if(l>0){I.x=P_.X;I.y=P_.Y}if(Math.hypot(P_.RX||0,P_.RY||0)>.35)I.aim=Math.atan2(P_.RY/KY,P_.RX);else I.aim=null};
+}
+
+</script><script>
 /* Чтобы игра не пропала: чужая вкладка, браузер без места, смерть с перезагрузкой. И окна, которые не пускают клавиши к бою. */
 'use strict';
 /* упал: пишем сразу то, что будет после «Подняться», чтобы перезагрузка не отменяла смерть */
@@ -9414,7 +9477,7 @@ addEventListener('keydown',q=>{if(!e.hidden){const b=B_().filter(v=>!v.hidden),i
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.4-12290135',NAME='0.99.4';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.5-12290156',NAME='0.99.5';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
