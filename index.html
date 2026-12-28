@@ -9355,7 +9355,7 @@ const W=B.createElement('div');W.id='mv';W.className='ov';W.hidden=true;W.tabInd
 const say_=(t,er)=>{const e=$('mvs');e.textContent=t;e.classList.toggle('er',!!er)},inp=$('mvi');let code=null;
 const canS=TOUCH&&!!navigator.share;
 const close=()=>{W.hidden=true;inp.value='';inp.blur()};
-async function open_(msg,er){if(['play','bag'].includes(mode)&&h&&h.st!=='dead')save();const s=readSave();code=null;inp.value='';$('mvo').hidden=!s;W.classList.toggle('one',!s);$('mvr').querySelector('p').textContent=s?'А если игра на другом устройстве, вставь сюда ссылку оттуда.':'На другом устройстве нажми «Перенести игру», а ссылку открой здесь или вставь сюда.';W.hidden=false;say_(msg||'',er);W.focus({preventScroll:true});
+async function open_(msg,er){if(mode==='play')pause();if(['play','bag'].includes(mode)&&h&&h.st!=='dead')save();const s=readSave();code=null;inp.value='';$('mvo').hidden=!s;W.classList.toggle('one',!s);$('mvr').querySelector('p').textContent=s?'А если игра на другом устройстве, вставь сюда ссылку оттуда.':'На другом устройстве нажми «Перенести игру», а ссылку открой здесь или вставь сюда.';W.hidden=false;say_(msg||'',er);W.focus({preventScroll:true});
  if(!s)return;$('mvo').querySelector('p').textContent=`${SVX.tx(s)}. Вся игра поместится в ссылку. Открой её на ${TOUCH?'компьютере':'телефоне'} и продолжишь с последнего костра.`;$('mvl').textContent=canS?'Отправить ссылку':'Скопировать ссылку';code=await encode()}
 const link=()=>SITE+'#s='+code;
 async function copy(){const t=link();try{await navigator.clipboard.writeText(t)}catch{inp.value=t;inp.focus();inp.select();let ok=false;try{ok=B.execCommand('copy')}catch{}if(!ok){say_('Скопируй ссылку из поля вручную.');return}inp.value=''}say_('Скопировано. Отправь ссылку себе и открой на другом устройстве.')}
@@ -9477,7 +9477,7 @@ addEventListener('keydown',q=>{if(!e.hidden){const b=B_().filter(v=>!v.hidden),i
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.5-12290156',NAME='0.99.5';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.6-12290201',NAME='0.99.6';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
