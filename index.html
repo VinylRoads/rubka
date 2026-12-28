@@ -2113,7 +2113,7 @@ const KN=[
  {s:'u',k:['r2','b1','y1'],n:'Кровавый азарт',d:['Убил, и четыре секунды бьёшь быстрее. Вокруг тебя красное пламя','Каждое убийство ещё и прибавляет силы, до пяти раз','После кувырка азарт вспыхивает сам']},
  {s:'u',k:['n2'],n:'Голову долой',d:['Снял голову, и следующий удар тройной: лезвие золотое, бьёт и по соседям']},
  {s:'u',k:['y3','f2'],n:'Прижечь',d:['Отрубил руку или ногу, и враг вспыхивает','Горящий взрывается, когда гибнет, и поджигает остальных']},
- {s:'u',k:['r3'],n:'Вихрь',d:['Полный замах становится долгим вращением и втягивает врагов под топор']},
+ {s:'u',k:['r3'],n:'Вихрь',d:['Полный замах становится долгим вращением и втягивает врагов под удар. Собственный полный замах оружия при этом молчит']},
  {s:'u',k:['i1'],n:'Стылая кровь',d:['Тяжёлый удар гонит вперёд ледяной гребень: кто попал, тот застыл']},
  {s:'u',k:['w4'],n:'Кипяток',d:['Тяжёлый удар обдаёт паром: ошпаренные бегут от тебя']},
  {s:'u',k:['x1'],n:'Падающая звезда',d:['Удар с полного замаха роняет три звезды на врагов рядом']},
@@ -6819,7 +6819,7 @@ gearHeavy=function(f){gh(f);const[x,y]=f,u=up(),t=ty(),full=h.pow>1.3,a=h.a,c=Ma
   else if(t==='sword'){let l=0;const X=h.x,Y=h.y;for(let q=6;q<=128;q+=6){const nx=X+c*q,ny=Y+s*q;if(blockedAt(nx,ny)||!zoneOf(h)&&deepC(nx,ny*KY)||(zoneOf(h)?solidT(nx,ny*KY):inField(nx,ny*KY)>.97))break;l=q}
     if(l>20){for(let i=0;i<5;i++)GHS.push({J:h.J.map(p=>p&&[p[0]+c*l*i/5,p[1]+s*l*i/5,p[2]]),x:X+c*l*i/5,y:Y+s*l*i/5,t:.02+i*.03,c:.95});h.x=X+c*l;h.y=Y+s*l;h.inv=Math.max(h.inv,.35);cam[0]+=c*l*.2;SND.dash();near(X+c*l/2,Y+s*l/2,l/2+26,e=>{const v=Math.abs((e.x-X)*-s+(e.y-Y)*c),q=(e.x-X)*c+(e.y-Y)*s;if(v>32+ENEMY_R(e)*.5||q<-10||q>l+20)return;e.held=Math.max(e.held||0,e.boss?.1:.3);late(.2+q*.0012,()=>{if(e.dead)return;CUTS.push({k:'cut',p:[e.x,e.y,20],a:R()*PI,L:30,w:2.6,t:0,l:.2,c:[255,250,232]});flash([e.x,e.y,20],.8);SND.clang(pan(e.x));cutE(e,V()*1.25,a+PI)})})}}
   else if(t==='hammer')for(let i=0;i<3;i++)late(.16+i*.17,()=>{const X=x+c*(26+i*36),Y=y+s*(26+i*36);SND.slam(pan(X));shake(.7,PI/2,6);vib([35,10,30],1);crack(X,Y,22);dust(X,Y,26,120);ring(X,Y,50,[240,220,190],[170,120,84]);bits([X,Y,3],a,12,160,'stone');for(let j=0;j<6;j++)spike(X+Math.cos(j*1.05)*20,Y+Math.sin(j*1.05)*20,'stoneD',.85,1,j%2*.03);near(X,Y,40,(e,b)=>{cutE(e,V()*.7,b,'hv');drop_(e,b,1.1)})});
-  else if(t==='spear'){SND.wood(0);SND.clang(0);for(let i=-4;i<5;i++){const X=x+c*(34-Math.abs(i)*2)-s*i*13,Y=y+s*(34-Math.abs(i)*2)+c*i*13;spike(X,Y,i%2?'steel':'wood',1.25,2.6,Math.abs(i)*.03)}near(x+c*34,y+s*34,64,(e,b)=>{const v=Math.abs((e.x-x-c*34)*c+(e.y-y-s*34)*s);if(v>26+ENEMY_R(e))return;cutE(e,V()*.9,a);if(!e.dead)e.held=Math.max(e.held||0,e.boss?.7:2.4)})}
+  else if(t==='spear'){SND.wood(0);SND.clang(0);for(let i=-4;i<5;i++){const X=x+c*(34-Math.abs(i)*2)-s*i*13,Y=y+s*(34-Math.abs(i)*2)+c*i*13;spike(X,Y,/* сталь здесь голубела и читалась льдом */i%2?'woodD':'wood',1.25,2.6,Math.abs(i)*.03)}near(x+c*34,y+s*34,64,(e,b)=>{const v=Math.abs((e.x-x-c*34)*c+(e.y-y-s*34)*s);if(v>26+ENEMY_R(e))return;cutE(e,V()*.9,a);if(!e.dead)e.held=Math.max(e.held||0,e.boss?.7:2.4)})}
   else if(t==='flail')ORB={t:5,a:a,n:0,h:new Map()};
   else if(t==='scythe'){RNGS.push({t:0,h:new Set(),h2:new Set()});SND.whoosh(1,0);SND.toll(.35,0)}
   else if(t==='club'){PIL.push({x,y,t:0});SND.fire(1.6);flash([x,y,30],1.8);shake(.5)}};
@@ -8443,7 +8443,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.83-12281141',NAME='0.83';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.84-12281418',NAME='0.84';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
