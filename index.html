@@ -463,7 +463,8 @@ function bake(P,flash,char,blood,base){const o=T;T=S;S.flat=base==null;sculpt(P,
   for(let y=(b-9)>>5;y<=(d+9)>>5;y++)for(let x=(a-9)>>5;x<=(c+9)>>5;x++)if(x>=0&&y>=0&&x<TX_&&y<TY_)dirty.add(y*TX_+x)}
 
 /* ───────── шейдеры: 1) тени в точках мира, 2) чистовой кадр в мелких точках ───────── */
-const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+const cv=document.getElementById('c'),GLO={antialias:false,alpha:false},
+ /* старый телефон может отказать в мощной видеокарте, но дать обычную */gl=cv.getContext('webgl',{...GLO,powerPreference:'high-performance'})||cv.getContext('webgl',GLO)||cv.getContext('webgl')||cv.getContext('experimental-webgl');
 const NL=7;
 /* Земля края лежит в памяти целиком, а видеокарта держит только окно 2048 на 2048 вокруг камеры.
    Окно свёрнуто кольцом: точка мира живёт в клетке по остатку, поэтому при ходьбе подменяются лишь новые куски. */
@@ -1900,7 +1901,9 @@ function loop(ms){requestAnimationFrame(loop);const dt=last?Math.min(.05,(ms-las
   else if(mode==='bag')UI.tick(dt);else if(mode==='camp'){campTick(dt);MUS.step(dt)}else if(mode==='shop')UI.shopTick(dt);else if(mode==='dlg')dlgTick(dt);else if(mode==='start'){time+=dt;MUS.step(dt);stepFx(dt);h.pv=IDLE;heroPose();stepCloak(dt)}
   if(mode!=='pause'&&mode!=='over'&&mode!=='bag'&&mode!=='shop'&&mode!=='fade'){const t=performance.now();render(dt);rC=rC*.95+(performance.now()-t)*.05}UI.aim(dt)}
 let CLEAN;if(coarse)touchOn();
-if(!gl){$('go').textContent='Нужен WebGL';$('go').disabled=true;$('fade').style.display='none';relayout();addEventListener('resize',relayout);{const p=document.createElement('p');p.textContent='Браузер не даёт игре видеокарту (WebGL). Включи аппаратное ускорение в настройках браузера или открой игру в другом.';$('go').after(p)}}
+/* видеокарту отобрали посреди игры: сохраняемся и поднимаемся заново, а не висим с чёрным экраном */
+if(gl)cv.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if((mode==='play'||mode==='bag')&&h&&h.st!=='dead')save()}catch{}mode='gone';let t=0;try{t=+sessionStorage.getItem('rubka.gl')||0;sessionStorage.setItem('rubka.gl',Date.now())}catch{}if(Date.now()-t>60000)setTimeout(()=>location.reload(),700);else alert('Телефону не хватило памяти на видеокарте. Игра сохранена. Закрой браузер полностью и открой снова.')});
+if(!gl){$('go').textContent='Попробовать ещё раз';$('go').onclick=()=>location.reload();$('go').disabled=false;$('fade').style.display='none';relayout();addEventListener('resize',relayout);{const p=document.createElement('p');p.textContent='Браузер не дал игре видеокарту (WebGL). Закрой браузер полностью, открой снова и вернись. Не помогло: перезагрузи телефон или обнови браузер. Сохранение цело.';$('go').after(p)}}
 else addEventListener('load',()=>setTimeout(()=>{{const s=readSave();layout(s?s.WS|0:newSeed())}genRegion(0);CLEAN=1;resize();initGL();reset();for(let i=0;i<70;i++)fireSim();relayout();addEventListener('resize',relayout);homeStick();$('go').disabled=false;{const sv=readSave();$('cont').hidden=!sv;$('go').textContent=sv?'Новая игра':'В бой';$('go').classList.toggle('go',!sv)}requestAnimationFrame(loop)},40));
 
 </script>
@@ -8426,7 +8429,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.80-12280930',NAME='0.80';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.81-12280944',NAME='0.81';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
