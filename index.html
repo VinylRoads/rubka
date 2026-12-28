@@ -2184,6 +2184,11 @@ function loadGear(s){BAG=[];EQ={};TK={};TON=[];TRO=0;PACK=0;CHN=0;FERRY=-1;const
   if(!EQ.w)EQ.w=gear('old')}
 let saveGear=()=>{const p=i=>[i.id,i.up,i.alt];return{E:Object.fromEntries(Object.entries(EQ).filter(q=>q[1]).map(([k,i])=>[k,p(i)])),B:BAG.map(p),T:TRO,P:PACK,C:CHN,F:FERRY,K:Object.keys(TK),N:TON}};
 
+/* огонь бежит языками вдоль лезвия, а не висит костром у рукояти */
+let WD_=null;{const wc0=weaponCaps;weaponCaps=function(c,G,D,B,w){if(G)WD_=[G,D];return wc0(c,G,D,B,w)}}
+function bladeFire(k,id,pal){WD_=null;capsHero(h.J);if(!WD_)return;const[G,D_]=WD_,t=ST.type||'axe',a=t==='sword'?5:t==='spear'?22:12,b=ST.w?.id==='night'?26:{sword:21,spear:31,hammer:21,scythe:20,flail:13,club:19}[t]||18,n=t==='sword'?6:4,by=Math.round((h.y*KY+10)*D.s);
+  for(let i=0;i<n;i++){const u=i/(n-1),p=add(G,D_,a+(b-a)*u);flame(p[0],p[1]*KY-p[2]*KZ+2.5,(.27-.09*u+Math.sin(time*9+i*2.1)*.03)*k,by,id+i*3,1.5,pal)}}
+
 </script>
 <script>
 /* Добыча: оружие, броня, особые свойства, сумка. Свойства меняют бой, а не цифру. */
@@ -6751,7 +6756,7 @@ stepLife=function(dt){ts(dt);for(const q of ICR)q.t+=dt;if(ICR.length)ICR=ICR.fi
 const azart=()=>h.st==='dead'||h.fm||h.mt?0:Math.max(FRENZY>0?Math.min(1,FRENZY)*.55:0,RAGE*.17),gold=()=>h.st!=='dead'&&!h.fm&&DBL>0&&(sk('n',2)||sk('w',3)||fl('hang'));
 drawPlaces=function(vis){dp(vis);if(MIR!==null)return;const F=D.s,Y=h.y*KY;
   for(const g of GHS)if(g.t>.03&&Math.hypot(g.x-h.x,g.y-h.y)>9){const L=capsHero(g.J),o=[];for(let i=0;i<L.length;i++)if(h2(i,g.x|0)>g.t*1.9)o.push(L[i]);sculpt(o,Math.round(g.y*KY)-1,0,g.c)}
-  const z=azart();if(z>.05)flame(h.x,Y+1,.42+z*.62,Math.round((Y-1)*F),5,4,AZF);if(gold()&&h.J){const p=h.fireAt||add(h.J[WR],nor(sub(h.J[WR],h.J[ER])),9);flame(p[0],p[1]*KY-p[2]*KZ+7,.62,Math.round((Y+10)*F),2,3,GLF)}
+  const z=azart();if(z>.05)flame(h.x,Y+1,.42+z*.62,Math.round((Y-1)*F),5,4,AZF);if(gold()&&h.J)bladeFire(1,2,GLF)
   for(const q of ICR)if(q.t>0&&vis(q.x,q.y*KY,30)){const b=Math.min(1,q.t*11)*Math.min(1,((q.l||1.5)-q.t)*4)*q.k,m=q.m||'ice',e=q.m?0:.4;sculpt([[q.x,q.y,0,q.x+(q.s-.5)*5,q.y,26*b+1,3.4,.5,m,e],[q.x-4,q.y+2,0,q.x-7,q.y+2,14*b+1,2.4,.4,m,e*.6],[q.x+4,q.y+1,0,q.x+7,q.y+1,17*b+1,2.4,.4,m,e*.6]],q.y*KY+3)}};
 placeLight=function(all){pl(all);const P=[],z=azart();if(z>.05)P.push([h.x,h.y*KY+4,16,2*z*flick(9),.4*z,.36*z,110]);if(gold())P.push([h.x,h.y*KY+4,24,1.7,1.25,.5,110]);const q=ICR.find(q=>!q.m&&q.t>0&&q.t<1.2);if(q)P.push([h.x+Math.cos(h.a)*50,(h.y+Math.sin(h.a)*50)*KY,14,.5,1,1.7,130]);{let w=null;for(const q of WV)if(q.k&&(!w||q.t<w.t))w=q;if(w){const u=1-w.t/w.l,c=w.c[0];P.unshift([w.x,w.y*KY+3,16,c[0]/115*u,c[1]/115*u,c[2]/115*u,w.r1*1.5+30])}}if(P.length)all.splice(Math.min(1,all.length),0,...P.slice(0,2))};
 setupRegion=function(){ICR=[];GHS=[];sr()}}
@@ -6817,7 +6822,7 @@ drawPlaces=function(vis){dp(vis);if(MIR!==null)return;const F=D.s;
   for(const q of JAB){const k=1-q.t/.16,c=Math.cos(q.a),s=Math.sin(q.a);for(let i=16;i<q.l;i+=.6){const w=(1-Math.abs(i/q.l-.75)*1.2)*2.4*k;for(let z=-w;z<=w;z+=.7)px(q.x+c*i,q.y+s*i,17+z,[255,246,220],k,k,(q.y+s*i)*KY+10)}}
   for(const q of RNGS){const r=rr_(q),n=r*3|0;for(let i=0;i<n;i++){const b=i/n*TAU+q.t*4,x=h.x+Math.cos(b)*r,y=h.y+Math.sin(b)*r;for(let k=0;k<4;k++)px(x-Math.cos(b)*k*1.6,y-Math.sin(b)*k*1.6,9+k*1.4,[226,248,206],.95-k*.2,.9-k*.2,y*KY+4)}}
   for(const q of PIL)if(vis(q.x,q.y*KY,90)){const s=Math.min(1,q.t*6)*Math.min(1,(2.5-q.t)*2.5),Y=q.y*KY;flame(q.x,Y+3,2.1*s,Math.round((Y+3)*F),1,8);flame(q.x-9,Y+5,1.1*s,Math.round((Y+6)*F),4,5);flame(q.x+10,Y+5,1.2*s,Math.round((Y+6)*F),6,5)}
-  if(NGT>0&&h.J&&h.st!=='dead'){const p=add(h.J[WR],nor(sub(h.J[WR],h.J[ER])),9);flame(p[0],p[1]*KY-p[2]*KZ+7,.6*Math.min(1,NGT),Math.round((h.y*KY+10)*F),3,3,NTF)}};
+  if(NGT>0&&h.J&&h.st!=='dead')bladeFire(Math.min(1,NGT),3,NTF)};
 placeLight=function(all){pl(all);const P=[];if(PIL.length){const q=PIL[0],k=Math.min(1,q.t*6)*Math.min(1,(2.5-q.t)*2.5)*flick(8);P.push([q.x,q.y*KY+6,30,3*k,1.5*k,.5*k,240])}if(RNGS.length)P.push([h.x,h.y*KY+4,16,1.1,1.5,.9,150]);if(NGT>0)P.push([h.x,h.y*KY+4,22,.7,.4,1.3,110]);if(P.length)all.splice(Math.min(1,all.length),0,...P.slice(0,2))};
 setupRegion=function(){THR=ORB=null;JAB=[];RNGS=[];PIL=[];lateQ=[];sr()};
 /* ───────── обереги: родственные слиты в один ───────── */
@@ -8284,7 +8289,9 @@ const jam=dt=>{for(const e of EN){if(!(e.y*KY>FLD))continue;if(loose(e)||e.los||
   let b=null,m=20;for(const p of PROP){if(p.k==='wall'||p.k==='head'||p.k==='chest')continue;const d=Math.hypot(p.x-e.x,p.y-e.y);if(d<m){m=d;b=p}}
   if(b){const a=Math.atan2(b.y-e.y,b.x-e.x);if(/^(pot|crate|barrel)$/.test(b.k))smash(b,a);else if(b.k==='tar'){b.vx=Math.cos(a)*60;b.vy=Math.sin(a)*60}continue}
   /* зацепился за угол или прижат к сундуку: на середину ближайшей свободной клетки */const X0=e.x/16|0,Y0=(e.y*KY-FLD)/16|0;let g=null,gd=1e9;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const n=(Y0+v)*CW+X0+u,x=(X0+u)*16+8,y=(FLD+(Y0+v)*16+8)/KY;if(CELL[n]!==1||FPR[n]||!free_(e,x,y))continue;const d=Math.hypot(x-e.x,y-e.y)+FLOW[n];if(d<gd){gd=d;g=[x,y]}}if(g){e.x=g[0];e.y=g[1]}}};
-const s0=sim;sim=function(dt){s0(dt);if(mode==='play'&&EN.length){if(EN.length>1)part(dt);if(zoneOf(h))jam(dt)}}}
+const s0=sim;sim=function(dt){s0(dt);if(mode==='play'&&EN.length){if(EN.length>1)part(dt);if(zoneOf(h))jam(dt)}}
+/* бочка под висящим фонарём сливалась с ним в одну непонятную вещь: отодвигаем */
+const sr=setupRegion;setupRegion=function(){sr();for(const p of PROP){if(!/^(barrel|tar|crate|pot)$/.test(p.k)||p.y*KY>FLD)continue;for(const l of LAN){const X=l.x+l.f*9,x=p.x-X,y=p.y*KY-l.y;if(Math.abs(x)>14||y<-46||y>-8)continue;const s=x<0?-1:1;for(const q of[s,-s]){const N=X+q*30;if(blockedAt(N,p.y)||PROP.some(o=>o!==p&&Math.hypot(o.x-N,o.y-p.y)<13))continue;p.x=N;break}break}}}}
 
 </script><script>
 /* Коварство: притворщик среди тел, свои за щитом, подранок бежит к логову, мародёр сдаётся. У каждой хитрости есть примета. */
@@ -8417,7 +8424,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.78-12280323',NAME='0.78';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.79-12280914',NAME='0.79';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
