@@ -2226,8 +2226,9 @@ function stepRpg(dt){stepGear(dt);for(const q of ARC)q.t-=dt;ARC=ARC.filter(q=>q
     else if(m.wood){m.got=1;WOODN++;toast('Дрова','#c9a070');SND.wood(0)}
     else if(m.herb){m.got=1;HERB+=m.herb;toast('Травы','#a9c98a');SND.cut(0)}
     else if(m.mush){m.got=1;MUSH+=m.mush;toast('Грибы','#d8c2a0');SND.cut(0)}
+    else if(m.fsh){m.got=1;FISH++;toast('Рыба','#a8cfe4');SND.eat()}
     else if(m.hide){m.got=1;HIDE++;toast('Шкура',RAR[0][1]);SND.eat()}
-    else{if(h.hp<50&&!fl('fang')){m.got=1;h.hp=Math.min(ST.hpm,h.hp+12);SND.eat()}else if(MEAT<MEATM()){m.got=1;MEAT++;toast('Мясо','#d98a70');SND.eat()}}}
+    else{if(h.hp<50&&!fl('fang')){m.got=1;h.hp=Math.min(ST.hpm,h.hp+12);SND.eat()}else if(MEAT<MEATM()){m.got=1;MEAT++;toast(m.rak?'Раки':'Мясо','#d98a70');SND.eat()}}}
   ITEM=ITEM.filter(m=>!m.got);if(ITEM.length>80){/* лишнее мясо и мелочь истлевают, пока на них не смотрят; вещи и трофеи лежат всегда */const i=ITEM.findIndex(m=>!m.it&&!m.tro&&Math.hypot(m.x-h.x,m.y-h.y)>400);if(i>=0)ITEM.splice(i,1)}
   if(h.eat>0&&h.st!=='dead'){h.eat-=dt;h.hp=Math.min(ST.hpm,h.hp+dt*16*DF(4))}
 }
@@ -5667,7 +5668,7 @@ function hold(b,w,h_){const[a,c]=zlim(b,w,h_);VW.z=cl(VW.z,a,c);const fix=(v,s,l
 /* ───────── всё, что на карте отмечено ───────── */
 function marks(cr){const M=[],a=(k,x,y,s,n,o={})=>M.push({k,x,y,s,n,...o}),RD='#7d1512',GR='#38561f',BR='#3a2212';{const p=WLD.pur;if(p&&p.r===REG&&(p.y*KY>FLD)===!!cr)a('purse',p.x,p.y*KY,22,'Твои монеты',{c:RD,fs:14,p:8})}
   if(cr){const s=DUN.s;a(DUN.done?'free':'skull',s.x,s.y,24,DUN.done?'Очищено':K[s.boss].mn||K[s.boss].name,{seal:DUN.done?2:1,c:DUN.done?GR:RD,fs:19,p:9});for(const p of PORTAL)if(p.y>FLD&&(!p.boss||DUN.done))a('stair',p.x,p.y-8,20,'Наверх',{c:BR,fs:14,p:5});if(DG.r===REG){for(const b of DG.bowls)a(b.on?'flame':'bowl',b.x,b.y*KY,18,b.on?'Чаша горит':'Чаша',{q:1});for(const v of DG.valves)a('valve',v.x,v.y*KY,19,'Вентиль',{q:1});for(const l of DG.levers)a('lever',l.x,l.y*KY,17,'Рычаг',{q:1});if(DG.cart)a('cart',DG.cart.x,DG.cart.y*KY,20,'Вагонетка',{q:1})}for(const p of PROP)if(p.k==='chest'&&p.y*KY>FLD&&!p.open&&fl('raven'))a('eye',p.x,p.y*KY,15,'Сундук',{q:1});return M}
-  gnMarks(a);for(const f of FIRES)a('flame',f.x,f.y,15,'Костёр',{q:1});
+  gnMarks(a);vrMarks(a);for(const f of FIRES)a('flame',f.x,f.y,15,'Костёр',{q:1});
   for(const p of PORTAL)if(p.y<FLD&&(p.dun||p.reg))a(p.dun?['chapel','gate','drop','','skull'][REG]:['mill','mount','boat','star','paw'][p.reg[0]],p.x,p.y,26,p.dun?['Склеп','Шахта','Цистерна','','Кощей'][REG]:['В поле','На перевал','К городу','К краю неба','В бор'][p.reg[0]],{c:BR,fs:16,p:7});
   if(!REG){a('mill',MILL.x,MILL.y-10,28,'Мельница',{c:BR,fs:13,p:3});for(const[p,n,k]of[[LY.f.dark,'Чёрный лес','dark'],[LY.f.mir,'Зеркальное озеро','mirror'],[LY.f.gal,'Виселичный холм','noose']])if(p)a(k,p.x,p.y-10,24,n,{c:'#3b2a50',fs:14,p:5})}
   if(fl('raven'))for(const p of POIS)if(LIF[poiKey(p)]==null&&p.k!==7&&p.k!==12&&p.k!==9)a('eye',p.x,p.y,17,'Нетронутое место',{q:1});
@@ -8200,7 +8201,7 @@ function hPoll(){if(mode!=='play'||RSV||!h||h.st==='dead'||HZL==null)return;cons
   /* недолго: оглядеться и подобрать, что под ногами. Остальное герой соберёт сам, а набежавшие звери к утру разойдутся */
   hWT+=.5;if(hWT<2||subT>0&&hWT<7)return;hShow(P[P.length-1])}
 let hCn=0;function hShow(k){hCn=0;hWT=0;keepProg();if(h.mt)dismount();pressA(0);I.key={};ACT=null;$('act').hidden=true;if(TALK){TALK=null;$('talk').hidden=true}mode='fade';const f=$('fade'),X=h.x,Y=h.y*KY,A=h.a;f.classList.add('ftx');const w=hLW&&hLW[0]===k?hLW:null;hLW=null;SUBQ.length=0;f.innerHTML=w?`<span class="lw"><b>${w[1]}</b>«${w[2]}»</span>`:HTXT[k];f.style.opacity=1;SND.fire(0);if(w)setTimeout(()=>{const s=f.firstElementChild;if(s)s.style.opacity=0},3000);
-  setTimeout(()=>{if(w)f.textContent=HTXT[k];setTimeout(()=>{try{const c=CLK;if(REG!==3){if(c>.3)DAYN++;CLK=.3}{/* что лежало под ногами, не пропадает: оружие и трофеи забирает veshi.js, остальное здесь */for(const m of ITEM){if(m.got||m.it||m.tro||Math.hypot(m.x-X,m.y-Y/KY)>420)continue;m.got=1;if(m.coin){const c=m.coin*(fl('greed')?2:1);COIN+=c;hCn+=c}else if(m.wood)WOODN++;else if(m.herb)HERB+=m.herb;else if(m.mush)MUSH+=m.mush;else if(m.hide)HIDE++;else MEAT=Math.min(Math.max(MEAT,MEATM()),MEAT+1)}}const on=TOWNS[REG].map(T_=>T_.on),tf=townFresh;genRegion(REG);setupRegion();/* вернулись домой: первые слова ещё впереди */townFresh=TOWNS[REG].some((T_,i)=>T_.on&&!on[i])?time:tf;
+  setTimeout(()=>{if(w)f.textContent=HTXT[k];setTimeout(()=>{try{const c=CLK;if(REG!==3){if(c>.3)DAYN++;CLK=.3}{/* что лежало под ногами, не пропадает: оружие и трофеи забирает veshi.js, остальное здесь */for(const m of ITEM){if(m.got||m.it||m.tro||Math.hypot(m.x-X,m.y-Y/KY)>420)continue;m.got=1;if(m.coin){const c=m.coin*(fl('greed')?2:1);COIN+=c;hCn+=c}else if(m.wood)WOODN++;else if(m.herb)HERB+=m.herb;else if(m.mush)MUSH+=m.mush;else if(m.hide)HIDE++;else if(m.fsh)FISH++;else MEAT=Math.min(Math.max(MEAT,MEATM()),MEAT+1)}}const on=TOWNS[REG].map(T_=>T_.on),tf=townFresh;genRegion(REG);setupRegion();/* вернулись домой: первые слова ещё впереди */townFresh=TOWNS[REG].some((T_,i)=>T_.on&&!on[i])?time:tf;
     let p=[X,Y];if(blockedAt(X,Y/KY)||WATER[(Y|0)*WW+(X|0)])p=freeSpot(X,Y,40);warp(p[0],p[1]);h.a=A;h.hp=ST.hpm;if(CAMP&&CAMP[2]===REG&&CAMP[1]<FLD&&blockedAt(CAMP[0],CAMP[1]/KY)){const c_=freeSpot(CAMP[0],CAMP[1],40);CAMP=[c_[0],c_[1],REG]}dawnCheck();EN=EN.filter(e=>e.boss||e.wild||Math.hypot(e.x-h.x,e.y-h.y)>700);spawnQ=[];RAIN=WET=0;rainOn=0;if(COLD){STORM=0;STM=0;stT=60;WARM=100}
     const V=HV.find(v=>v.k===k),q=V?.q||{x:X,y:Y};for(const T_ of TOWNS[REG])if(T_.on&&nodeOf(T_.k)&&Math.hypot(nodeOf(T_.k).x-q.x,nodeOf(T_.k).y-q.y)<400)for(const n of FOLK)if(n.town===T_)n.in=0;
     for(let i=0;i<240;i++){if(V?.step)V.step(1/30);for(const n of FOLK)if(n.hl===k)stepPerson(n,1/30)}
@@ -8719,6 +8720,38 @@ kill=function(e,...a){if(GRB?.e===e)GRB=null;if(e.thw)e.thw=null;if(e.gra){const
 setupRegion=function(...a){GRB=null;plan.c=0;UMt=0;return sr(...a)}}
 
 </script><script>
+/* Еда там, где нет дичи: верши у берега, раки с рачников, рыба со всплывших. И рыба больше не лежит мёртвым грузом до костра. */
+'use strict';
+Object.assign(M,{rakR:[186,62,40],rakD:[118,38,30]});
+let VRS=[];
+const vrDay=i=>WRG().gt['vr'+i],vrFull=i=>vrDay(i)!==DAYN;
+{const fd=flushDung,sr=setupRegion,fa=findAct,dp=drawPlaces,k0=kill,e0=eat,hr=hudRpg,ts=stepLife;
+/* верша стоит у края воды там, куда можно дойти: идём лучом от костра или площади до первой глубины. В раскладку ничего не добавляем */
+const vrPick=()=>{VRS=[];if(REG!==2||PROG[2].dry)return;const g=rngOf(LY.s*7+613),A=[{x:CX,y:CYs},...(LYR().nodes||[]),...F0],far=(x,y)=>!VRS.some(v=>DD(v,{x,y})<420)&&!FSP.some(s=>DD(s,{x,y})<150)&&!PORTAL.some(p=>DD(p,{x,y})<110)&&!SITES.some(s=>DD(s,{x,y})<230)&&!F0.some(f=>DD(f,{x,y})<62);
+  for(let n=0;n<900&&VRS.length<9;n++){const q=A[g()*A.length|0],a=g()*TAU,c=Math.cos(a),s=Math.sin(a)*KY;let L=0;for(let l=6;l<300;l+=4){const x=q.x+c*l,y=q.y+s*l;if(inField(x,y)>.93)break;if(deepC(x,y)){L=l;break}if(l>40&&blockedAt(x,y/KY))break}if(!L||L<30)continue;const x=q.x+c*(L-9)|0,y=q.y+s*(L-9)|0,X=q.x+c*(L+15),Y=q.y+s*(L+15);if(deepC(x,y)||blockedAt(x,y/KY)||!deepC(X,Y)||!deepC(X+9,Y)||!deepC(X-9,Y)||Math.abs(s)<.12&&g()<.5||!far(x,y))continue;VRS.push({x,y,X,Y,i:VRS.length,p:g()*9,u:0})}};
+/* свои костры игрока появляются позже, поэтому места запоминаем по исходным */let F0=[];flushDung=function(){F0=REG===2?FIRES.map(f=>({x:f.x,y:f.y})):[];fd();VRS=[]};
+setupRegion=function(...a){sr(...a);vrPick()};
+findAct=function(){const a=fa();if(!VRS.length||a&&a.t!=='Поговорить'&&a.t!=='Погладить'||zoneOf(h)||h.mt||h.fm||h.bt||h.car||h.dig||h.fish||h.st!=='free')return a;const v=VRS.find(v=>vrFull(v.i)&&Math.hypot(v.x-h.x,(v.y-h.y*KY)/KY)<25);if(!v||!calm())return a;
+  return{t:'Вынуть вершу',f:()=>{h.a=Math.atan2((v.Y-v.y)/KY,v.X-v.x);SND.splash(0);digFor(1.3,()=>{if(!vrFull(v.i))return;WRG().gt['vr'+v.i]=DAYN;v.u=1;splashAt(v.X,v.Y/KY,12);SND.wood(0);vib([18,30,18]);const n=2+(R()<.35);for(let i=0;i<n;i++)drop(h.x+(i-1)*11,h.y+4,{rak:1});if(R()<.6)drop(h.x,h.y+9,{fsh:1});save()})}}};
+/* добыча с тех, кто вырос в воде; а пустая сумка в долгом бою не приговор */
+kill=function(e,...a){const d=e.dead;k0(e,...a);if(d||!e.dead||e.boss||e.noLoot||K[e.kind]?.wild||e.kind==='kr'||e.kind==='de'||e.ally)return;const hard=!MEAT&&(SITES.some(s=>s.st===1)||DUN.s?.st===1&&zoneOf(h));
+  if(e.kind==='rk'&&R()<.6)drop(e.x,e.y,{rak:1});else if((e.kind==='ut'||e.kind==='ga')&&R()<.2)drop(e.x,e.y,{fsh:1});else if(hard&&R()<.34||!MEAT&&R()<.07)drop(e.x,e.y,REG===2?{rak:1}:{})};
+/* мяса нет, а рыба есть: ест рыбу. Сытости вдвое меньше, чем с огня */
+eat=function(){if(MEAT||!FISH||fl('fang')){e0();return}if(h.hp>=ST.hpm-1||h.eat>0||h.st==='dead')return;FISH--;h.hp=Math.min(ST.hpm,h.hp+4*DF(4));h.eat=h.eat0=.8;brGet(16);SND.eat();vib([10,75,10],.4);if(!WLD.rfe){WLD.rfe=1;toast('Сырая. На костре вышло бы сытнее','#a8cfe4')}};
+let ic='';hudRpg=function(){hr();const f=!MEAT&&FISH>0,k=f?'fish':'meat',b=$('eat');if(ic!==k){ic=k;ICONS.draw(b.firstChild,k,96,false)}if(f){const t=''+FISH;if($('mt_').textContent!==t)$('mt_').textContent=t;if(b.hidden)b.hidden=false;b.classList.toggle('hot',h.hp<60)}else if($('mt_').textContent!==''+MEAT){$('mt_').textContent=MEAT;b.hidden=!MEAT}};
+stepLife=function(dt){ts(dt);if(zoneOf(h))return;for(const v of VRS){v.u=mix(v.u,vrFull(v.i)?0:1,Math.min(1,dt*3));if(vrFull(v.i)&&Math.abs(v.X-h.x)<vw*.6&&R()<dt*.8)ringF(v.X,v.Y/KY);if(!WLD.vrh&&vrFull(v.i)&&Math.hypot(v.x-h.x,v.y/KY-h.y)<90&&calm()){WLD.vrh=1;tell('Верша у воды. Хозяин за ней уже не придёт.')}}};
+/* плетёная верша: полная сидит в воде по горло, пустая лежит на берегу */
+drawPlaces=function(vis){dp(vis);if(zoneOf(h))return;for(const v of VRS){if(!vis(v.X,v.Y,60))continue;const u=v.u,y=v.y/KY,Y=v.Y/KY,b=Math.sin(time*1.6+v.p)*.9*(1-u),a=Math.atan2(Y-y,v.X-v.x),c=Math.cos(a),s=Math.sin(a),px_=v.x-s*13+c*5,py=y+c*13*0+s*5,ox=mix(v.X,v.x+s*15,u),oy=mix(Y,y-c*4+3,u),z=mix(b-1,4.6,u),L=[[px_,py,0,px_+1,py,25,1.7,1.4,'wood'],[px_-.6,py+1,20,px_+1.8,py+1,22,2.1,2.1,'rope'],[px_,py,21,mix(px_,ox,.5),mix(py,oy,.5),mix(21,z+4,.5)-3,.6,.6,'rope'],[mix(px_,ox,.5),mix(py,oy,.5),mix(21,z+4,.5)-3,ox-c*8,oy-s*8,z+4,.6,.6,'rope']];
+  for(let i=0;i<5;i++){const q=i/4,X=ox+c*(q*17-8.5),Y_=oy+s*(q*17-8.5),r=5.6-q*2.6;for(let j=0;j<7;j++){const w=j/6*PI,w2=(j+1)/6*PI;if(j<6)L.push([X-s*Math.cos(w)*r,Y_+c*Math.cos(w)*r,Math.max(-1,z+Math.sin(w)*r),X-s*Math.cos(w2)*r,Y_+c*Math.cos(w2)*r,Math.max(-1,z+Math.sin(w2)*r),.85,.85,i%2?'straw':'wood'])}}
+  for(let j=1;j<6;j++){const w=j/6*PI;L.push([ox-c*8.5-s*Math.cos(w)*5.6,oy-s*8.5+c*Math.cos(w)*5.6,z+Math.sin(w)*5.6,ox+c*8.5-s*Math.cos(w)*3,oy+s*8.5+c*Math.cos(w)*3,z+Math.sin(w)*3,.75,.65,'straw'])}
+  if(u<.3)L.push([v.X-s*13,Y+c*13,1.6+b,v.X-s*13+.4,Y+c*13,3+b,2.4,2,'flag']);sculpt(L,Math.round(Math.max(v.y,oy*KY))+4)}};
+/* рак и рыба на земле */
+const dr=drawRpg;drawRpg=function(vis){const S_=ITEM.filter(m=>m.rak||m.fsh);if(!S_.length){dr(vis);return}const all=ITEM;ITEM=all.filter(m=>!m.rak&&!m.fsh);try{dr(vis)}finally{ITEM=all}
+  for(const m of S_)if(vis(m.x,m.y*KY,40)){const by=m.y*KY+3,w=Math.sin(time*(m.fsh?11:7)+m.x);if(m.rak){const L=[[m.x-2.5,m.y,2.4,m.x+2.5,m.y,2.8,2.6,2.2,'rakR'],[m.x-3,m.y,2.2,m.x-7,m.y,1.6,1.9,1.1,'rakD'],[m.x-7,m.y,1.6,m.x-9,m.y+.6,1.2,1.6,1.8,'rakR']];for(const s of[-1,1]){L.push([m.x+3,m.y+s*1.6,2.6,m.x+7,m.y+s*(3.6+w*.4),3,.8,.7,'rakD'],[m.x+7,m.y+s*(3.6+w*.4),3,m.x+10,m.y+s*(2.8+w*.8),3.4,1.6,.7,'rakR'],[m.x+4,m.y+s,3.4,m.x+11,m.y+s*(1.4+w),6.4,.35,.2,'rakD']);for(let i=0;i<3;i++)L.push([m.x-1.6+i*1.8,m.y+s*2,2,m.x-2+i*2,m.y+s*4.6,.4,.5,.35,'rakD'])}sculpt(L,by,.1)}
+   else sculpt([[m.x-3,m.y,2.2,m.x+3,m.y,2.2+w*.5,2.1,2.4,'steel'],[m.x+3,m.y,2.2+w*.5,m.x+6,m.y,2.2,2.3,1.1,'steelD'],[m.x-3,m.y,2.2,m.x-6,m.y+w*.8,2.6,1.4,.5,'steelD'],[m.x-6,m.y+w*.8,2.6,m.x-8.4,m.y+w*1.6,4.4,.6,1.4,'steel'],[m.x+4.6,m.y+1.7,3,m.x+4.7,m.y+1.7,3,.55,.55,'hole']],by,.12)}}}
+const vrMarks=a=>{if(REG===2)for(const v of VRS)if(vrFull(v.i))a('fish',v.X,v.Y,15,'Верша',{q:1})};
+
+</script><script>
 /* Перенос игры между устройствами: всё сохранение лежит прямо в ссылке после решётки, на сервер оно не уходит. */
 'use strict';
 {const SITE='https://vinylroads.github.io/rubka/',B=document,ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return null}},ver=()=>typeof UPD!=='undefined'&&UPD?.n||'';
@@ -8778,7 +8811,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.91-12281752',NAME='0.91';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.92-12281827',NAME='0.92';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
