@@ -828,6 +828,7 @@ SND.cut=on(p=>noise('highpass',3200,1900,.7,.07,.14,p));
 SND.hurt=on(()=>{thump(130,48,.2,.9);noise('lowpass',900,250,.8,.12,.6);voice(150,95,.28,.22,0,1.25)});
 SND.buzz=on(p=>{for(const f of[196,231])thump(J(f,.07),J(f*1.08,.08),.42,.03,p,0,'sawtooth');noise('bandpass',J(420),J(500),5,.34,.05,p,0,.05,.08)});
 SND.bird=on(p=>{for(let i=0;i<3;i++)thump(J(1150-i*120,.05),J(1700-i*160,.05),.12,.07,p,i*.13,'sine');for(let i=0;i<6;i++)noise('bandpass',J(700,.2),380,1,.07,.2,p,.05+i*.1)});
+SND.guard=on(p=>{noise('bandpass',J(2400),J(4200),4,.2,.22,p,0,.2,.03);thump(J(900,.05),J(1500,.05),.18,.05,p,.03,'triangle')});
 SND.sizzle=on(p=>noise('highpass',2600,4200,.6,.7,.18,p,0,.2,.05));
 function voice(f0,f1,dur,gain,pan,fm){const t=C.currentTime,o=C.createOscillator(),o2=C.createOscillator(),ws=C.createWaveShaper(),g=C.createGain();const cu=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cu[i]=Math.tanh(x*3.5)}ws.curve=cu;
   o.type='sawtooth';o2.type='sawtooth';for(const[q,d]of[[o,1],[o2,1.017]]){q.frequency.setValueAtTime(f0*d,t);q.frequency.linearRampToValueAtTime(f0*1.12*d,t+dur*.25);q.frequency.exponentialRampToValueAtTime(f1*d,t+dur)}
@@ -6183,7 +6184,7 @@ function tickOld(){const n=whoF('old');if(!n||!ROD||n.st==='down')return;const g
 findAct=function(){let a=fa();
   /* погладить можно и потом: пёс не заслоняет то, у чего ты стоишь */if(a?.t==='Погладить'){const d=DOG;DOG=null;let b;try{b=fa()}finally{DOG=d}if(b)a=b}
   /* у самой двери и у самой воды сосед рядом не мешает */if(a?.t==='Поговорить'&&!REG&&(HOM&&Math.hypot(HOM.x+7-h.x,HOM.y+10-h.y*KY)<13||FSP.some(s=>Math.hypot(s.x-h.x,s.y/KY-h.y)<17))){const F=FOLK;FOLK=[];let b;try{b=fa()}finally{FOLK=F}if(b&&/^(Войти в дом|Порыбачить)$/.test(b.t))a=b}
-  if(a?.t==='Порыбачить'&&!WLD.rd){const own=ROD&&Math.hypot(ROD.s.x-h.x,ROD.s.y/KY-h.y)<32;return own?{t:'Взять удочку',f:()=>{WLD.rd=1;SND.latch(0);hush();const o=whoF('old');if(o&&!o.in&&Math.hypot(o.x-h.x,o.y-h.y)<90){o.lin=1;speak(o,'Вот и ладно. Где стояла, оттуда и взял.')}else tell('Рукоять стёрта. Ладонь легла точно.');save();setTimeout(newPage,4000)}}:{t:'Посмотреть в воду',f:()=>{hush();SND.splash(0);tell('Рыба ходит у самых досок. Удить нечем.')}}}return a};
+  if(a?.t==='Порыбачить'&&!WLD.rd&&!WLD.rdc){if(REG)return{t:'Взять удочку',f:()=>{WLD.rdc=1;SND.latch(0);hush();tell('Чья-то удочка. Хозяина не видно, а леска цела.');save()}};const own=ROD&&Math.hypot(ROD.s.x-h.x,ROD.s.y/KY-h.y)<32;return own?{t:'Взять удочку',f:()=>{WLD.rd=1;SND.latch(0);hush();const o=whoF('old');if(o&&!o.in&&Math.hypot(o.x-h.x,o.y-h.y)<90){o.lin=1;speak(o,'Вот и ладно. Где стояла, оттуда и взял.')}else tell('Рукоять стёрта. Ладонь легла точно.');save();setTimeout(newPage,4000)}}:{t:'Посмотреть в воду',f:()=>{hush();SND.splash(0);tell('Рыба ходит у самых досок. Удить нечем. Удочка, помнится, стояла у воды за деревней.')}}}return a};
 catchFish=function(q){const n0=WLD.fs;cf(q);if(REG||n0>0||WLD.fo)return;const o=whoF('old');if(o&&!o.in&&Math.hypot(o.x-h.x,o.y-h.y)<120){WLD.fo=1;setTimeout(()=>{if(mode==='play'){o.lin=1;speak(o,'Ну вот. А говорили, руки забудут.')}},1300)}};
 dogAct=function(){const a=da();if(!a||DOG?.md!=='s')return a;return{t:'Протянуть руку',f:()=>{const e=DOG;WLD.dog.t=1;WLD.dog.f=2;e.md='f';e.sn=60;e.sit=9;e.a=Math.atan2(h.y-e.y,h.x-e.x);hush();vib(14,.4);tell('Обнюхал ладонь и лёг у ног.');tell('Когти стёрты, в шерсти глина.');save();setTimeout(newPage,7000)}}};
 /* на тебя он не лает, на остальных лает */
@@ -8763,14 +8764,15 @@ eat=function(){if(MEAT||!FISH||fl('fang')){e0();return}if(h.hp>=ST.hpm-1||h.eat>
 let ic='';hudRpg=function(){hr();const f=!MEAT&&FISH>0,k=f?'fish':'meat',b=$('eat');if(ic!==k){ic=k;ICONS.draw(b.firstChild,k,96,false)}if(f){const t=''+FISH;if($('mt_').textContent!==t)$('mt_').textContent=t;if(b.hidden)b.hidden=false;b.classList.toggle('hot',h.hp<60)}else if($('mt_').textContent!==''+MEAT){$('mt_').textContent=MEAT;b.hidden=!MEAT}};
 let vT=0;const VRT={v:'Верша у воды. Хозяин за ней уже не придёт.',l:'Вода ушла, а рыба не успела.',g:'Гнездо на самом краю. Кто-то живёт и здесь.',b:'Гудит. Борть, ещё тёплая от солнца.'};
 stepLife=function(dt){ts(dt);if(zoneOf(h)||h.st==='dead'){VRF.s=null;VRF.t=0;BEE=null;return}
-  /* постоял у края с удочкой */if(WLD.rd&&h.st==='free'&&!(I.x||I.y)&&!h.mt&&!h.fm&&!h.bt&&!h.fish&&!h.dv&&!h.uw&&Math.hypot(h.x-(VRF.x??0),h.y-(VRF.y??0))<4){const q=VRF.t;VRF.t+=dt;if(q<=.45&&VRF.t>.45)VRF.s=REG!==1&&calm()?anyF():null}else{VRF.t=0;VRF.s=null;VRF.x=h.x;VRF.y=h.y}
+  /* постоял у края с удочкой */if((WLD.rd||WLD.rdc)&&h.st==='free'&&!(I.x||I.y)&&!h.mt&&!h.fm&&!h.bt&&!h.fish&&!h.dv&&!h.uw&&Math.hypot(h.x-(VRF.x??0),h.y-(VRF.y??0))<4){const q=VRF.t;VRF.t+=dt;if(q<=.45&&VRF.t>.45)VRF.s=REG!==1&&calm()?anyF():null}else{VRF.t=0;VRF.s=null;VRF.x=h.x;VRF.y=h.y}
   if((vT-=dt)<=0){vT=.4;for(const v of VRS){if(!WLD['vh'+v.k]&&vrFull(v)&&Math.hypot(v.x-h.x,v.y/KY-h.y)<90&&calm()){WLD['vh'+v.k]=1;tell(VRT[v.k])}
       /* свалил дерево с бортью: соты твои, рой тоже */if(v.tr&&!TREES.includes(v.tr)){v.off=1;if(vrFull(v)){vrTake(v);for(let i=0;i<3;i++)drop(v.x+(i-1)*14,v.y/KY+16,{hon:1});if(Math.hypot(v.x-h.x,v.y/KY-h.y)<160)bees(v,1)}}}if(VRS.some(v=>v.off))VRS=VRS.filter(v=>!v.off)}
   for(const v of VRS){const f=vrFull(v);v.u=mix(v.u,f?0:1,Math.min(1,dt*3));const on=Math.abs(v.X-h.x)<vw*.6&&Math.abs(v.Y/KY-h.y)<vh;if(!on)continue;if(v.k==='v'&&f&&R()<dt*.8)ringF(v.X,v.Y/KY);if(v.k==='l'&&f&&R()<dt*1.3){ringF(v.x+(R()-.5)*22,v.y/KY+(R()-.5)*10);if(R()<.3)SND.splash(pan(v.x)*.6,.2)}
     if(v.k==='g'){/* птица сидит, пока не подошёл; прилетит, когда уйдёшь */const d=Math.hypot(v.x-h.x,v.y/KY-h.y);if(!v.fl&&v.b&&(d<74||f===false)){v.fl={t:0,a:Math.atan2(v.y/KY-h.y,v.x-h.x)+(R()-.5)*.8};v.b=0;SND.bird?.(pan(v.x));for(let i=0;i<7;i++)PT.push({k:1,m:'brd',x:v.x+(R()-.5)*10,y:v.y/KY,z:6+R()*8,vx:(R()-.5)*40,vy:(R()-.5)*20,vz:20,l:1.2+R(),s:1,b:0})}if(v.fl&&(v.fl.t+=dt)>4)v.fl=null;if(!v.b&&!v.fl&&f&&d>250)v.b=1}}
   const b=BEE;if(b){b.t-=dt;const dx=h.x-b.x,dy=h.y-b.y,d=Math.hypot(dx,dy)||1,v=Math.min(d*4,112);b.x+=dx/d*v*dt;b.y+=dy/d*v*dt;b.z+=(22-b.z)*Math.min(1,dt*3);if((b.s=(b.s||0)-dt)<=0){b.s=.32;SND.buzz(pan(b.x))}if(d<15&&(b.b-=dt)<=0){b.b=.62;if(h.hp>6){h.hp-=3;hurtV=Math.max(hurtV,.35);vib(16,.5);shake(.12)}}const wet=h.uw||REG>1&&deepC(h.x,h.y*KY)||WATER[(h.y*KY|0)*WW+(h.x|0)];if(b.t<=0||wet||TOR()||FIRES.some(f=>Math.hypot(f.x-h.x,f.y/KY-h.y)<50))BEE=null}};
 /* плетёная верша: полная сидит в воде по горло, пустая лежит на берегу */
-drawPlaces=function(vis){dp(vis);if(zoneOf(h))return;for(const v of VRS){if(!vis(v.X,v.Y,60))continue;if(v.k!=='v'){DRW[v.k](v);continue}const u=v.u,y=v.y/KY,Y=v.Y/KY,b=Math.sin(time*1.6+v.p)*.9*(1-u),a=Math.atan2(Y-y,v.X-v.x),c=Math.cos(a),s=Math.sin(a),px_=v.x-s*13+c*5,py=y+c*13*0+s*5,ox=mix(v.X,v.x+s*15,u),oy=mix(Y,y-c*4+3,u),z=mix(b-1,4.6,u),L=[[px_,py,0,px_+1,py,25,1.7,1.4,'wood'],[px_-.6,py+1,20,px_+1.8,py+1,22,2.1,2.1,'rope'],[px_,py,21,mix(px_,ox,.5),mix(py,oy,.5),mix(21,z+4,.5)-3,.6,.6,'rope'],[mix(px_,ox,.5),mix(py,oy,.5),mix(21,z+4,.5)-3,ox-c*8,oy-s*8,z+4,.6,.6,'rope']];
+drawPlaces=function(vis){dp(vis);if(zoneOf(h))return;
+  /* чья-то удочка у клёва: пока своей нет */if(REG&&!WLD.rd&&!WLD.rdc)for(const f of FSP)if(vis(f.x,f.y,60)){const q=Math.cos(f.a),w=Math.sin(f.a),x=f.x-w*13,y=(f.y+q*8)/KY;sculpt([[x,y,0,x,y,13,1.8,1.5,'woodD'],[x-q*3,y-w*3,1,x+q*3,y+w*3,15,1.3,1.1,'wood'],[x+q*3,y+w*3,15,x+q*15,y+w*15,31,1.1,.6,'wood'],[x+q*15,y+w*15,31,x+q*17,y+w*17,12,.35,.35,'sheet'],[x+q*17,y+w*17,12,x+q*17,y+w*17,11,1.5,1.2,'flag']],Math.round(f.y)+6)}for(const v of VRS){if(!vis(v.X,v.Y,60))continue;if(v.k!=='v'){DRW[v.k](v);continue}const u=v.u,y=v.y/KY,Y=v.Y/KY,b=Math.sin(time*1.6+v.p)*.9*(1-u),a=Math.atan2(Y-y,v.X-v.x),c=Math.cos(a),s=Math.sin(a),px_=v.x-s*13+c*5,py=y+c*13*0+s*5,ox=mix(v.X,v.x+s*15,u),oy=mix(Y,y-c*4+3,u),z=mix(b-1,4.6,u),L=[[px_,py,0,px_+1,py,25,1.7,1.4,'wood'],[px_-.6,py+1,20,px_+1.8,py+1,22,2.1,2.1,'rope'],[px_,py,21,mix(px_,ox,.5),mix(py,oy,.5),mix(21,z+4,.5)-3,.6,.6,'rope'],[mix(px_,ox,.5),mix(py,oy,.5),mix(21,z+4,.5)-3,ox-c*8,oy-s*8,z+4,.6,.6,'rope']];
   for(let i=0;i<5;i++){const q=i/4,X=ox+c*(q*17-8.5),Y_=oy+s*(q*17-8.5),r=5.6-q*2.6;for(let j=0;j<7;j++){const w=j/6*PI,w2=(j+1)/6*PI;if(j<6)L.push([X-s*Math.cos(w)*r,Y_+c*Math.cos(w)*r,Math.max(-1,z+Math.sin(w)*r),X-s*Math.cos(w2)*r,Y_+c*Math.cos(w2)*r,Math.max(-1,z+Math.sin(w2)*r),.85,.85,i%2?'straw':'wood'])}}
   for(let j=1;j<6;j++){const w=j/6*PI;L.push([ox-c*8.5-s*Math.cos(w)*5.6,oy-s*8.5+c*Math.cos(w)*5.6,z+Math.sin(w)*5.6,ox+c*8.5-s*Math.cos(w)*3,oy+s*8.5+c*Math.cos(w)*3,z+Math.sin(w)*3,.75,.65,'straw'])}
   if(u<.3)L.push([v.X-s*13,Y+c*13,1.6+b,v.X-s*13+.4,Y+c*13,3+b,2.4,2,'flag']);sculpt(L,Math.round(Math.max(v.y,oy*KY))+4)}
@@ -8794,6 +8796,47 @@ const dr=drawRpg;drawRpg=function(vis){const S_=ITEM.filter(m=>m.rak||m.fsh||m.e
    else if(m.hon)sculpt([[m.x-4,m.y,2.4,m.x+4,m.y,3,2.7,2.5,'hon',.12],...[0,1,2,3,4].map(i=>[m.x-3.6+i*1.8,m.y+2.4,2.4+i%2*1.7,m.x-3.5+i*1.8,m.y+2.4,2.5+i%2*1.7,.7,.7,'honD']),[m.x+4,m.y+1,2,m.x+6,m.y+1.4,.8,1,.7,'hon',.2]],by,.12);
    else sculpt([[m.x-3,m.y,2.2,m.x+3,m.y,2.2+w*.5,2.1,2.4,'fsS'],[m.x+3,m.y,2.2+w*.5,m.x+6,m.y,2.2,2.3,1.1,'fsB'],[m.x-3,m.y,2.2,m.x-6,m.y+w*.8,2.6,1.4,.5,'fsB'],[m.x-6,m.y+w*.8,2.6,m.x-8.4,m.y+w*1.6,4.4,.6,1.4,'fsS'],[m.x+4.6,m.y+1.7,3,m.x+4.7,m.y+1.7,3,.55,.55,'hole']],by,.12)}}}
 const vrMarks=a=>{for(const v of VRS)if(vrFull(v))a({v:'fish',l:'fish',g:'wing',b:'drop'}[v.k],v.X,v.Y,15,VRN[v.k][1],{q:1})};
+
+</script><script>
+/* Отбив: рядовой враг закрывается от однообразных ударов, отводит лезвие и отвечает. Примета: замер, оружие поперёк, по нему бежит блик.
+   Ломают это пинок, тяжёлый удар, молот, подкат и заход сбоку. Закрывается только один за раз. */
+'use strict';
+const OTB={n:0,t:0,hi:0,e:null};
+{const s0=stepMon,he=hitEnemy,kp=kickProps,sr=setupRegion,pm=poseMon,sp=spawn;
+const okG=e=>slyOk(e)&&!zoneOf(e)==!zoneOf(h)&&!K_HEAVY(e)&&!ARK[e.kind]&&/^(sh|sb|sk)$/.test(KND(e))&&!(e.sh>0)&&!(e.shl>time)&&(e.mask&bAL)&&(e.mask&bAR)&&(e.mask&bLL)&&(e.mask&bLR)&&!e.lst&&!e.run&&!e.play&&!e.sur&&!e.ny&&!e.jp&&!e.thw&&!e.gra&&!(e.kf>0)&&!(e.kicked>0)&&!(e.z<-1)&&!(e.fear>0)&&!(e.slow>0);
+/* люди учены лучше мертвецов */const skill=e=>(e.kind==='ma'?1.45:KND(e)==='sb'?1.2:1)*Math.min(1.1,SLY());
+const face=e=>Math.abs(wrap(Math.atan2(h.y-e.y,h.x-e.x)-e.a));
+const up=(e,t)=>{e.grd=t;e.grA=0;e.st='walk';e.t=0;OTB.e=e;OTB.t=time+1.3;e.gcd=time+2.6+R()*2;SND.guard?.(pan(e.x));if(!WLD.otb){WLD.otb=1;toast(TOUCH?'Закрылся. Пни или бей с замаха':'Закрылся. Пни его или бей с замаха','#e8c98a')}};
+const drop_=e=>{e.grd=0;if(OTB.e===e)OTB.e=null};
+/* защита сломана: руки в стороны, бей */
+const crackG=(e,a,t)=>{drop_(e);e.st='stag';e.t=t;e.sa=a;e.open=Math.max(e.open||0,t+.25);e.cd=.9;e.vx=Math.cos(a)*120;e.vy=Math.sin(a)*120;const p=[e.x,e.y,22];sparks(p,a,16);SND.parry(pan(e.x));stop(.08);shake(.45,a,5);vib([20,15,45],1);flash(p,.8)};
+stepMon=function(e,dt){
+  if(e.grd>0){if(!okG(e)||h.st==='dead'||h.mt||h.fm){drop_(e);s0(e,dt);return}
+    e.grd-=dt;e.grA+=dt;e.fl=Math.max(0,e.fl-dt*10);e.t=0;e.ev=Math.max(e.ev||0,.5);const an=Math.atan2(h.y-e.y,h.x-e.x),d=Math.hypot(h.x-e.x,h.y-e.y);/* поворачивается не мгновенно: зайти сбоку успеешь */e.a+=cl(wrap(an-e.a),-2.7*dt,2.7*dt);
+    e.vx*=Math.exp(-8*dt);e.vy*=Math.exp(-8*dt);const w=d>52?30:d<30?-26:0,s_=Math.sin(time*1.3+e.ph)*13;e.vx+=(Math.cos(e.a)*w-Math.sin(e.a)*s_)*dt*8;e.vy+=(Math.sin(e.a)*w+Math.cos(e.a)*s_)*dt*8;move(e,dt,ENEMY_R(e));e.sp=Math.hypot(e.vx,e.vy);e.wp+=e.sp*dt*.13;poseMon(e,dt);
+    if(e.grd<=0||d>120){drop_(e);/* так и не ударил: бьёт сам */if(d<60&&R()<.55){e.st='wind';e.t=0;e.tick=0;e.side=1}else e.cd=Math.min(e.cd,.35)}return}
+  /* закрывается, когда видит третий одинаковый взмах, а иногда и сам встаёт в стойку перед тобой */
+  if(time>OTB.t&&!OTB.e&&e.st==='walk'&&!(e.gcd>time)&&h.st!=='dead'&&!h.mt&&!h.fm&&!h.bt&&okG(e)){const d=Math.hypot(h.x-e.x,h.y-e.y);if(d<74&&d>15&&face(e)<1){const A=skill(e);
+      if(h.st==='atk'&&e.gsw!==h.at0){e.gsw=h.at0;if(RPT>1&&/^l/.test(h.atk||'')&&R()<(.26+.17*Math.min(4,RPT-1))*A){up(e,.95+R()*.35);return}}
+      else if(h.st==='free'&&d>34&&R()<dt*.55*Math.max(0,A-.35)){up(e,1+R()*.6);return}}}
+  s0(e,dt)};
+hitEnemy=function(e,k,a,d){if(!(e.grd>0)||e.dead){he(e,k,a,d);return}
+  const swing=/^l[123]$/.test(k)&&h.st==='atk'&&h.atk!=='wh',soft=swing&&face(e)<1.15&&e.grA>.09&&!fl('flail')&&!(DBL>0)&&!h.fm;
+  if(!soft){const hv=k==='hv'||h.atk==='wh'||DBL>0;if(hv&&face(e)<1.3){crackG(e,a,.95);he(e,k,a,d);return}drop_(e);he(e,k,a,d);return}
+  const pt=lp(e.J[WR],e.J[C],.35);
+  /* молоту и дубине всё равно, что там подставили */if(ST.type==='hammer'||ST.type==='club'){drop_(e);sparks(pt,a+PI,8);SND.block(pan(e.x));he(e,k,a,d*.6);return}
+  /* отвёл и отвечает */
+  sparks(pt,a+PI,18);bits(pt,a+PI,4,110,'steelD');flash(pt,1);SND.parry(pan(e.x));stop(.1);shake(.5,a+PI,6);vib([14,12,60],1);e.hp-=d*.06;e.fl=.35;OTB.n++;OTB.t=time+1.7/Math.max(.5,skill(e));drop_(e);
+  if(!h.mt){h.st='hurt';h.t=.06;h.atk=null;h.spin=0;h.buf=null;h.combo=0;h.cbT=0;h.vx=Math.cos(a+PI)*150;h.vy=Math.sin(a+PI)*150}
+  /* ответ летит чуть позже, чем кончится отдача: кто долбит дальше, тот поймает его лицом, а кто выждал миг, отобьёт */h.at0=time-.26;RPT=0;e.rpT=time;
+  e.a=Math.atan2(h.y-e.y,h.x-e.x);e.st='wind';e.side=1;e.tick=0;e.cd=0;const W=K[e.kind].wind||.5;e.t=Math.max(-.1,W-(difK==='e'?.5:difK==='h'?.3:.38));/* ответ не сбить лёгким */e.arm=.95;SND.growl(e.kind,pan(e.x),1.1);if(!WLD.otc){WLD.otc=1;setTimeout(()=>mode==='play'&&toast('Отвёл удар и бьёт в ответ. Встречай его взмахом или уходи','#e8c98a'),350)}};
+/* пинок сбивает стойку */
+kickProps=function(){for(const e of EN)if(e.grd>0&&!e.dead){const d=Math.hypot(e.x-h.x,e.y-h.y);if(d<30+ENEMY_R(e)&&Math.abs(wrap(Math.atan2(e.y-h.y,e.x-h.x)-h.a))<1.05)crackG(e,h.a,1.1)}kp()};
+/* поза: оружие поперёк груди, колени согнуты */
+poseMon=function(e,dt){pm(e,dt);if(!(e.grd>0)){e.gu=Math.max(0,(e.gu||0)-dt*7);if(!e.gu)return}else e.gu=Math.min(1,(e.gu||0)+dt*11);if(!e.q||!e.J||e.crawl)return;const u=e.gu*e.gu*(3-2*e.gu),q=e.q.slice(),b=Math.sin(time*5+e.ph)*.4,G=[null,-1.4,.12,.16,-.45,12,-2.4,24+b,9.5,5.4,17+b];q[0]-=1.6*u;for(let i=1;i<11;i++)q[i]=mix(q[i],G[i],u);const D_=K[e.kind];e.J=build(e,q,D_)};
+/* блик по лезвию: видно и на телефоне */
+{const dp=drawPlaces;drawPlaces=function(vis){dp(vis);for(const e of EN){if(!(e.grd>0)||!e.J||!vis(e.x,e.y*KY,40))continue;const a=e.J[WL],b=e.J[WR],u=(e.grA*1.7)%1,p=lp(a,b,u),g=Math.max(0,1-e.grA*1.3)*.6+.5;for(let i=-3;i<4;i++){const w=1-Math.abs(i)/4;px(p[0]+i*.9,p[1]+3,p[2]+2,[255,244,206],1,g*w,e.y*KY+14,w);if(i)px(p[0],p[1]+3,p[2]+2+i*.9,[255,244,206],1,g*w,e.y*KY+14,w)}}}}
+setupRegion=function(...a){OTB.e=null;OTB.t=0;return sr(...a)}}
 
 </script><script>
 /* Перенос игры между устройствами: всё сохранение лежит прямо в ссылке после решётки, на сервер оно не уходит. */
@@ -8855,7 +8898,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.93-12281853',NAME='0.93';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.94-12281927',NAME='0.94';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
