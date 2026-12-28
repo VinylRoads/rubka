@@ -823,6 +823,7 @@ SND.wet=on(p=>{for(let i=0;i<9;i++)noise('bandpass',J(900,.5),J(380,.4),3.5,.03+
 SND.thud=on((g,p)=>{thump(J(95),36,.2,g,p);noise('lowpass',420,110,.6,.12,g*.7,p)});
 SND.slam=on(p=>{thump(82,26,.55,1.2,p);noise('lowpass',700,70,.7,.4,1,p,0,.5);for(let i=0;i<6;i++)noise('bandpass',J(600,.5),300,1,.05,.2,p,.08+i*.04)});
 SND.clang=on(p=>{for(const f of[523,1187,1743,2611])thump(J(f,.03),f*.985,.32,.11,p,0,'triangle');noise('highpass',3000,2500,.5,.03,.4,p)});
+/* наковальня: глухой удар, один долгий низкий звон и отскок молотка; с полным замахом не спутать */SND.anvil=on((g,p)=>{thump(J(150),70,.09,.5*g,p,0,'triangle');for(const[f,a,d]of[[415,.13,.85],[1120,.045,.5]])thump(J(f,.015),f*.997,d,a*g,p,.004);noise('bandpass',1500,800,2,.03,.22*g,p);thump(J(300),210,.05,.14*g,p,.19,'triangle');thump(J(415,.015),413,.3,.035*g,p,.192)});
 SND.step=on((g,p)=>{noise('lowpass',J(420),160,.7,.07,.13*g,p,0,.05);noise('bandpass',J(1500),700,1,.04,.04*g,p,.01,0)});
 SND.dash=on(()=>noise('bandpass',350,900,.8,.2,.28,0,0,.1,.03));
 SND.cut=on(p=>noise('highpass',3200,1900,.7,.07,.14,p));
@@ -864,8 +865,8 @@ SND.horn=on(()=>{voice(66,62,1.5,.2,0,.7);thump(58,40,.9,.5)});
 
 /* ───────── готовые звуки: каждый удар собран из десятка шорохов, поэтому считаем их заранее, а в бою играем одной заготовкой ───────── */
 /* [место среди доводов: ширина, громкость, вид; виды; длина; важность 0..2; пауза между повторами] */
-const PREP={whoosh:[1,null,0,[0,1],.9,1,.05],flesh:[1,null,0,[0,1],.9,1,.045],bone:[0,null,null,null,.8,1,.05],wet:[0,null,null,null,1.1,0,.09],thud:[1,0,null,null,.8,1,.05],slam:[0,null,null,null,2,2,.09],clang:[0,null,null,null,1.1,1,.06],step:[1,0,null,null,.4,0,.05],dash:[null,null,null,null,.6,2,.05],cut:[0,null,null,null,.5,0,.07],hurt:[null,null,null,null,1.1,2,.1],sizzle:[0,null,null,null,1.6,0,.15],growl:[1,2,0,['fa','br','hd','sh'],2,0,.12],die:[1,null,0,['br','hd','sh'],2.4,1,.07],chain:[null,null,null,null,.9,2,.1],latch:[0,null,null,null,.6,1,.05],parry:[0,null,null,null,1.6,2,.05],block:[0,null,null,null,.6,1,.05],wood:[0,null,null,null,.7,1,.06],clay:[0,null,null,null,.7,1,.06],boom:[0,null,1,[0,1],2.4,2,.12],tick:[0,null,null,null,.3,1,.05],caw:[0,null,null,null,1.2,0,.2],splash:[0,null,null,null,.5,0,.05],eat:[null,null,null,null,.7,2,.1],loot:[null,null,0,[0,1,2],1.1,2,.08],zap:[0,null,null,null,.8,1,.08],ice:[0,null,null,null,1,1,.06],slow:[null,null,null,null,2.6,2,.3],whistle:[null,null,null,null,1.4,2,.2],neigh:[0,1,null,null,2,1,.2],snort:[0,null,null,null,.8,0,.15],hoof:[1,0,2,[0,1],.4,0,.04],coin:[0,null,null,null,.8,1,.06],howl:[0,null,null,null,3.2,1,.4],toll:[1,0,null,null,3.4,2,.2],horn:[null,null,null,null,2.6,2,.4],bark:[0,null,null,null,.9,1,.12]};
-const FAR=new Set(['slam','boom','parry','growl','die','howl','neigh','toll','horn','slow','caw','bark']),BNK={},LAST={},VO=[],LV={};let READY=0,SW=null;
+const PREP={whoosh:[1,null,0,[0,1],.9,1,.05],flesh:[1,null,0,[0,1],.9,1,.045],bone:[0,null,null,null,.8,1,.05],wet:[0,null,null,null,1.1,0,.09],thud:[1,0,null,null,.8,1,.05],slam:[0,null,null,null,2,2,.09],clang:[0,null,null,null,1.1,1,.06],anvil:[1,0,null,null,1.2,0,.2],step:[1,0,null,null,.4,0,.05],dash:[null,null,null,null,.6,2,.05],cut:[0,null,null,null,.5,0,.07],hurt:[null,null,null,null,1.1,2,.1],sizzle:[0,null,null,null,1.6,0,.15],growl:[1,2,0,['fa','br','hd','sh'],2,0,.12],die:[1,null,0,['br','hd','sh'],2.4,1,.07],chain:[null,null,null,null,.9,2,.1],latch:[0,null,null,null,.6,1,.05],parry:[0,null,null,null,1.6,2,.05],block:[0,null,null,null,.6,1,.05],wood:[0,null,null,null,.7,1,.06],clay:[0,null,null,null,.7,1,.06],boom:[0,null,1,[0,1],2.4,2,.12],tick:[0,null,null,null,.3,1,.05],caw:[0,null,null,null,1.2,0,.2],splash:[0,null,null,null,.5,0,.05],eat:[null,null,null,null,.7,2,.1],loot:[null,null,0,[0,1,2],1.1,2,.08],zap:[0,null,null,null,.8,1,.08],ice:[0,null,null,null,1,1,.06],slow:[null,null,null,null,2.6,2,.3],whistle:[null,null,null,null,1.4,2,.2],neigh:[0,1,null,null,2,1,.2],snort:[0,null,null,null,.8,0,.15],hoof:[1,0,2,[0,1],.4,0,.04],coin:[0,null,null,null,.8,1,.06],howl:[0,null,null,null,3.2,1,.4],toll:[1,0,null,null,3.4,2,.2],horn:[null,null,null,null,2.6,2,.4],bark:[0,null,null,null,.9,1,.12]};
+const FAR=new Set(['anvil','slam','boom','parry','growl','die','howl','neigh','toll','horn','slow','caw','bark']),BNK={},LAST={},VO=[],LV={};let READY=0,SW=null;
 async function cook_(){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC||READY)return;let sr=32000;try{new OC(1,64,sr)}catch{sr=C.sampleRate}
   for(let v=0;v<3;v++)for(const n in PREP){const q=PREP[n];for(const k of q[3]||[0]){const id=n+k;if(BNK[id]?.length>v)continue;
       const o=new OC(1,Math.ceil(sr*q[4]),sr),g=o.createGain(),r=o.createGain();g.connect(o.destination);
@@ -1883,8 +1884,8 @@ for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventLis
 /* чёткость: авто сама понижает, если кадр не успевает */
 let slow=0;function setRes(n){if(SC===n)return;SC=n;resize();avg=16;slow=0}
 /* 0 красиво, 1 проще, 2 совсем просто: меньше точек, искр и травы */const gfx=()=>resMode==='md'?1:resMode==='lo'?2:resMode==='auto'&&SC===1?1:0;try{const v=localStorage.getItem('rubka.gfx');if(['hi','md','lo'].includes(v)){resMode=v;SC=v==='lo'?1:v==='hi'?3:2}}catch{}
-let rC=9,upT=0,noUp=0;/* запас есть, значит лепим втрое чётче; не тянет, возвращаемся и больше не пробуем */
-function tuneRes(dt){if(resMode!=='auto')return;if(SC===2&&!noUp){upT=rC<5.2&&avg<19?upT+dt:0;if(upT>2.5){upT=0;setRes(3);return}}if(SC===3){slow=avg>20.5||rC>13?slow+dt:Math.max(0,slow-dt*.5);if(slow>1.4){noUp=1;setRes(2)}return}if(SC===1)return;slow=avg>25?slow+dt:Math.max(0,slow-dt);if(slow>2.5)setRes(1)}
+let rC=9,upT=0,noUp=0,upW=12,upS=0;/* запас есть, значит лепим втрое чётче. Кадр теперь рисуется 60 раз в секунду и на быстром экране, поэтому на него есть втрое больше времени, чем при 144. Не тянет в свалке: чёткость на ступень ниже, а после драки возвращается. Сорвалась сразу после подъёма, значит не тянет и в покое: ждём всё дольше */
+function tuneRes(dt){if(resMode!=='auto')return;if(noUp>0)noUp=Math.max(0,noUp-dt);if(SC===2&&!noUp){upT=rC<7.5&&avg<19?upT+dt:0;if(upT>2.5){upT=upS=0;setRes(3);return}}if(SC===3){upS+=dt;slow=avg>20.5||rC>13?slow+dt:Math.max(0,slow-dt*.5);if(slow>1.4){upW=upS<8?Math.min(600,upW*3):12;noUp=upW;setRes(2)}return}if(SC===1)return;slow=avg>25?slow+dt:Math.max(0,slow-dt);if(slow>2.5)setRes(1)}
 function show(t,s,b){$('mt').textContent=t;$('ms').textContent=s;$('mgo').textContent=b;$('menu').hidden=false}
 function resume(){SND.init();$('menu').hidden=true;mode='play';last=0}
 function begin(cont){if(TOUCH)enterFull();SND.init();$('start').hidden=true;$('menu').hidden=true;$('hud').hidden=false;reset();if(cont===1)loadGame();mode='play';last=0;relayout();homeStick()}
@@ -3182,7 +3183,7 @@ function stepPerson(n,dt){n.t+=dt;n.fl=Math.max(0,n.fl-dt*8);n.cd-=dt;n.inv-=dt;
   else{/* остальные прячутся */if((n.ft=(n.ft||0)-dt)<=0){n.ft=.5;const e=EN.find(e=>!e.dead&&!e.hid&&!e.ally&&!e.idle&&e.kind!=='de'&&!zoneOf(e)&&(!e.boss||e.s.st===1)&&Math.hypot(e.x-n.x,e.y-n.y)<120);if(e){n.scare=2.6;n.from=[e.x,e.y];if(R()<.25&&n.cd<=0){n.cd=9;speak(n,['Сюда! Сюда!','Стража!','Они снова здесь!','Закройте двери!'][R()*4|0])}}}
     if(n.scare>0){const d=n.door;if(d&&Math.hypot(d.x+7-n.x,(d.y+8)/KY-n.y)<16){n.in=1;n.wake=9+R()*8;n.scare=0;return}ta=d&&Math.hypot(d.x-n.from[0],d.y/KY-n.from[1])>50?Math.atan2((d.y+8)/KY-n.y,d.x+7-n.x):Math.atan2(n.y-n.from[1],n.x-n.from[0]);sp=88;n.act='walk';n.to=null;n.at=0}}
   if(!sp&&!n.foe){if(n.wait>0)n.wait-=dt;else if(n.act==='walk'&&n.to){const dx=n.to[0]-n.x,dy=n.to[1]/KY-n.y,d=Math.hypot(dx,dy);n.wt+=dt;if(d<9||n.wt>46){if(n.then==='in'&&d<24){n.in=1;n.wake=0;n.act='idle';n.at=1;return}n.act=n.then==='in'?'idle':n.then;n.at=n.tt||2;n.t=0;n.to=null;n.run=0}else{ta=Math.atan2(dy,dx)+(n.dv>0?n.ds*1.35:0);n.dv-=dt;sp=n.run?74:n.role==='guard'?44:36+n.ph}}
-    else{n.at-=dt;if(n.face&&(n.act==='talk'||n.act==='warm'||n.act==='sit')){const p=n.face.npc?[n.face.x,n.face.y]:[n.face[0],n.face[1]/KY];ta=Math.atan2(p[1]-n.y,p[0]-n.x)}if(n.act==='forge'){ta=.1;if(Math.sin(n.t*5.2)<0&&Math.sin((n.t-dt)*5.2)>=0){const v=1-Math.hypot(h.x-n.x,h.y-n.y)/(n.early?520:260);if(v>0){sparks([ANV.x,ANV.y/KY,13],-PI/2,3);if(v>.15)SND.clang(pan(n.x))}}}
+    else{n.at-=dt;if(n.face&&(n.act==='talk'||n.act==='warm'||n.act==='sit')){const p=n.face.npc?[n.face.x,n.face.y]:[n.face[0],n.face[1]/KY];ta=Math.atan2(p[1]-n.y,p[0]-n.x)}if(n.act==='forge'){ta=.1;if(Math.sin(n.t*5.2)<0&&Math.sin((n.t-dt)*5.2)>=0){const v=1-Math.hypot(h.x-n.x,h.y-n.y)/(n.early?520:260);if(v>0){sparks([ANV.x,ANV.y/KY,13],-PI/2,3);if(v>.08)SND.anvil(Math.min(1,.12+v*1.05),pan(n.x))}}}
       if(n.at<=0){n.act='idle';n.face=null;planFolk(n)}
       /* поворачиваются к тебе, если подошёл */if(h.st!=='dead'&&Math.hypot(h.x-n.x,h.y-n.y)<40&&n.act!=='forge')ta=Math.atan2(h.y-n.y,h.x-n.x)+(!REG&&!WLD.nm&&n.role==='folk'&&n.ph%2<1.2&&(!TALK||TALK.n!==n)?2.3:0)}}
   n.a+=cl(wrap(ta-n.a),-7*dt,7*dt);const f=7;n.vx*=Math.exp(-f*dt);n.vy*=Math.exp(-f*dt);if(sp&&n.st!=='atk'){n.vx+=Math.cos(sp<0?ta+PI:n.a)*Math.abs(sp)*f*dt;n.vy+=Math.sin(sp<0?ta+PI:n.a)*Math.abs(sp)*f*dt}
@@ -9254,6 +9255,8 @@ BST.rak={caps:rakCaps,
 /* во время увязшей клешни туша стоит у края, а бьют по клешне */
 {const c0=BST.rak.caps;BST.rak.caps=(e,dn)=>{if(!dn&&e.bs==='stuck'&&e.bx!=null){const x=e.x,y=e.y;e.x=e.bx;e.y=e.by;const L=c0(e,dn);e.x=x;e.y=y;return L}return c0(e,dn)}}
 {const he=hitEnemy;hitEnemy=function(e,k,a,d){const on=fl('klesh')&&k==='hv'&&!e.dead&&!e.boss&&!BST[e.kind]&&!K_HEAVY(e);he(e,k,a,d);if(on&&!e.dead&&!(e.klT>time)){e.klT=time+4;e.held=Math.max(e.held||0,1.5);SND.latch(pan(e.x));if(fl('klesh2'))e.bld=Math.max(e.bld||0,3)}}}
+/* карта суши и список домов нужны, только пока край собирается: 22 МБ, дальше не держим */
+{const g0=genRegion;genRegion=function(r){const o=g0(r);CTM=null;CTB=[];return o}}
 
 </script><script>
 /* Повадки по краям: враг дружит с местом, где живёт. У каждой хитрости своя примета, кто смотрит, тот успеет. Город уже умеет нырять, здесь остальные. */
@@ -9379,7 +9382,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.2-12282345',NAME='0.99.2';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.3-12290033',NAME='0.99.3';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
