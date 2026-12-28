@@ -2057,7 +2057,7 @@ const ARMR={
  shroud:{n:'Саван',v:8,look:['robe','hood'],col:['sheet','sheet'],fl:['shroud'],d:'Мертвецы смотрят мимо, пока не подойдёшь вплотную. Убитые не встают.'},
  hang:{n:'Плащ висельника',v:9,look:['robe','hood'],col:['shade','shadeL'],fl:['hang'],d:'После кувырка тебя теряют из виду: следующий удар двойной.'},
  boar:{n:'Шкура Пращура',v:21,look:['fur','horn'],col:['boar'],af:['thorn','beast'],warm:.5,d:'Щетина ранит того, кто ударил. Когда здоровья мало, звереешь.'},
- mother:{n:'Шкура Белой Матери',v:19,look:['fur','mask'],col:['furW'],fl:['frostd'],warm:.2,d:'Кувырок морозит тех, кто рядом. Холод почти не берёт.'}};
+ mother:{n:'Шкура Белой Матери',v:19,look:['fur','mask'],col:['furW'],fl:['frostd'],warm:.2,d:'Кувырок морозит тех, кто рядом. Холод почти не берёт. Волки не трогают, пока сам не ударишь.'}};
 const CHRM={
  tear:{n:'Слеза Утопленницы',i:'drop',af:['wind'],hpm:80,d:'Кувырок режет всех на пути.',c:'Здоровье не поднимается выше 80.'},
  fang:{n:'Кровавый клык',i:'tooth',fl:['fang'],d:'Каждое убийство лечит.',c:'Еда больше не лечит.'},
@@ -3448,7 +3448,7 @@ findAct=function(){const a=f0(),F=PL();if(!F||zoneOf(h)||h.mt||a&&a.t!=='Сес�
 stepMon=function(e,dt){if(e.held>0){e.held-=dt;e.vx=e.vy=0;e.fl=Math.max(0,e.fl-dt*8);if(!e.boss){if(e.st==='wind'||e.st==='strike')e.st='walk';poseMon(e,dt);return}}
   if(e.kind==='zh'){reaper(e,dt,s0);return}
   if(fl('shroud')&&!e.boss&&!e.own&&!e.idle&&!e.sv&&e.st==='walk'&&FAC(e)==='u'&&!zoneOf(e)&&phase!=='intro'&&Math.hypot(e.x-h.x,e.y-h.y)>58){e.sv=1;rest_(e,null)}s0(e,dt)};
-stepWild=function(e,dt){if(fl('wolfs')&&!e.big&&e.kind!=='de'&&!(e.hp<K[e.kind].hp)){e.mad=false;const x=h.x,o=e.own;e.own=1;h.x=-9e3;try{w0(e,dt)}finally{h.x=x;e.own=o}if(Math.hypot(e.x-h.x,e.y-h.y)>720&&!e.own)e.dead=true;return}w0(e,dt)};
+stepWild=function(e,dt){const mo=e.kind==='wo'&&EQ.a?.id==='mother';if((fl('wolfs')||mo)&&!e.big&&e.kind!=='de'&&!(e.hp<K[e.kind].hp)){e.mad=false;const x=h.x,o=e.own;e.own=1;h.x=-9e3;try{w0(e,dt)}finally{h.x=x;e.own=o}/* в шкуре Белой Матери стая замирает и смотрит вслед */if(mo&&e.st!=='stag'&&e.st!=='leap'){const dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy);if(d<130&&d>1){const q=Math.exp(-9*dt);e.vx*=q;e.vy*=q;e.a+=wrap(Math.atan2(dy,dx)-e.a)*Math.min(1,dt*5);if(!WLD.mwo&&d<100&&!zoneOf(h)&&h.st!=='dead'){WLD.mwo=1;toast('Стая узнала шкуру','#dfe6ea')}}}if(Math.hypot(e.x-h.x,e.y-h.y)>720&&!e.own)e.dead=true;return}w0(e,dt)};
 hitEnemy=function(e,k,a,d){if(e.dead||e.hid)return h0(e,k,a,d);if(DBL>0){DBL=0;d*=2;flash([e.x,e.y,22],.8);SND.clang(pan(e.x))}if(e.kind==='zh'&&litH())d*=1.4;
   /* у особых противников руки и голова держатся до последнего, иначе бой кончается раньше, чем начался */if((e.theme||e.big)&&!e.boss){const lo=e.hp<(e.mh||1)*.1;for(const p in e.pt)if(e.pt[p]<1e8||lo)e.pt[p]=lo?1:1e9}
   if(fl('reap')&&!e.boss&&!e.big&&!e.theme&&!e.wild&&e.mask&bH&&e.hp<K[e.kind].hp*(1+power()*.2)*.45){sever(e,'H',a,190);e.hp=1}
@@ -8467,7 +8467,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.86-12281519',NAME='0.86';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.87-12281523',NAME='0.87';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
