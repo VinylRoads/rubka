@@ -4176,7 +4176,7 @@ function stepCity(dt){
   if(REG!==2||zoneOf(h)){LEV=null;return}
   if(h.st==='free'&&h.atk)h.atk=null;driftItems(dt);if(CORPSE.length&&R()<dt)CORPSE=CORPSE.filter(c=>!deepC(c.x,c.y*KY));
   const ys=h.y*KY;
-  if(h.st!=='dead'&&!h.bt&&!h.dv){const w=deepC(h.x,ys);if(!w){if(h.uw){h.uw=0;splashAt(h.x,h.y,8)}if(h.st!=='dash'&&h.st!=='hook'&&!blockedAt(h.x,h.y))safeQ=[h.x,h.y]}
+  if(h.st!=='dead'&&!h.bt&&!h.dv&&!h.lj){const w=deepC(h.x,ys);if(!w){if(h.uw){h.uw=0;splashAt(h.x,h.y,8)}if(h.st!=='dash'&&h.st!=='hook'&&!blockedAt(h.x,h.y))safeQ=[h.x,h.y]}
     else if(fl('diver')){if(!h.uw){h.uw=1;splashAt(h.x,h.y,18)}h.z=0;if(R()<dt*6)PT.push({k:2,x:h.x+(R()-.5)*8,y:h.y,z:16,vx:0,vy:0,vz:30,l:.3,s:1});if(R()<dt*4&&h.spd>10)ringF(h.x,h.y)}
     else if(h.st!=='dash'&&h.st!=='hook'){/* не допрыгнул */if(TOR()){h.car=null;SND.sizzle(0);toast('Факел залило','#c9ae84')}const bt=BOATS.find(b=>Math.hypot(b.x-h.x,b.y-h.y)<74);if(bt&&!landNear(h.x,h.y,24)){/* лодка под рукой: влез обратно */splashAt(h.x,h.y,16);h.st='free';boardB(bt);return}const p=landNear(h.x,h.y,24);splashAt(h.x,h.y,p?10:26);if(p){h.x=p[0];h.y=p[1];h.vx=h.vy=0;SND.step(1,0)}else{h.x=safeQ[0];h.y=safeQ[1];h.vx=h.vy=0;h.st='free';h.inv=0;const d=h.hp>9?8:Math.max(0,h.hp-1);h.hp-=d;hurtV=.8;h.inv=1.1;SND.hurt();vib([50,30,50],1)}}}
   for(const b of BOATS)if(b!==h.bt){const v=Math.hypot(b.vx,b.vy);if(v>2){const x=b.x+b.vx*dt,y=b.y+b.vy*dt;if(boatFits(x,y,b.a)){b.x=x;b.y=y}else b.vx=b.vy=0;b.vx*=Math.exp(-1.4*dt);b.vy*=Math.exp(-1.4*dt)}else b.vx=b.vy=0}
@@ -8584,7 +8584,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.89-12281610',NAME='0.89';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.89-12281613',NAME='0.89';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
