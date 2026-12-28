@@ -44,6 +44,7 @@ button:disabled{cursor:var(--cur,default)}button:focus-visible{outline:2px solid
 #hp{height:26px}#st{height:7px;width:78%;margin:3px 0 0 6px;background:#140c08d8;box-shadow:0 0 0 1px #000a,0 0 0 2px #6a4a2088;opacity:0}#st i{display:block;height:100%;width:100%;background:linear-gradient(#f6e0a0 0 35%,#c99a3c 35%)}#st.lo i{background:linear-gradient(#ff9a7a 0 35%,#c23a22 35%)}#bD.lo{opacity:.6;filter:saturate(.25)}#wm{height:20px;padding:6px 8px;margin-top:2px;width:82%}
 #hp i,#wm i{display:block;height:100%;width:100%;background:linear-gradient(#e8614a 0 30%,#b0241d 30% 72%,#741210 72%);transition:width .12s}#wm i{background:linear-gradient(#bfe6f8 0 40%,#4f8fb8 40%)}
 #frz,#hurt{position:absolute;inset:0;pointer-events:none;opacity:0}#frz{background:radial-gradient(ellipse at center,transparent 42%,#bfe2f5aa 118%)}#hurt{background:radial-gradient(ellipse at center,transparent 45%,#7a0a08cc 115%)}
+#fps{position:absolute;left:0;right:0;bottom:calc(2px + env(safe-area-inset-bottom,0px));text-align:center;font:600 11px/1.3 system-ui,sans-serif;color:#d9cfae;text-shadow:0 1px 2px #000,0 0 3px #000;pointer-events:none;z-index:40}
 #info{flex:1;font:700 17px/1.5 'Gotika',Piazzolla,Georgia,serif;color:#e9d7ae;text-shadow:0 1px 2px #000,0 0 6px #000}
 #hud button{pointer-events:auto;flex:none;width:50px;height:50px;position:relative;margin-top:-4px}#hud button canvas{display:block;width:100%;height:100%}#hud button:hover{filter:brightness(1.35)}
 #eat b{position:absolute;right:2px;bottom:-3px;font-size:17px;line-height:1;text-shadow:0 0 3px #000,0 1px 2px #000}#eat.hot{filter:drop-shadow(0 0 7px #ff5a34) brightness(1.25)}
@@ -286,7 +287,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 <div id="w">
 <canvas id="c" aria-label="Поле боя"></canvas>
 <div id="hurt"></div><div id="frz"></div>
-<div id="hud" hidden><div class="bars"><div id="hp"><i></i></div><div id="st"><i></i></div><div id="wm" hidden><i></i></div><div id="fr"><p id="boon" hidden></p></div></div><div id="info"></div>
+<div id="fps" hidden></div><div id="hud" hidden><div class="bars"><div id="hp"><i></i></div><div id="st"><i></i></div><div id="wm" hidden><i></i></div><div id="fr"><p id="boon" hidden></p></div></div><div id="info"></div>
 <button id="eat" aria-label="Съесть мясо" hidden><canvas></canvas><b id="mt_"></b></button>
 <button id="hrs" aria-label="Свистнуть коню" hidden><canvas></canvas></button>
 <button id="bagb" aria-label="Вещи"><canvas></canvas><i id="nb" hidden></i></button>
@@ -1902,13 +1903,26 @@ function sim(dt){time+=dt;readInput(dt);stepHero(dt);{const z=zoneOf(h);for(cons
   const la=h.mt?14+(h.rs||0)*.26:14,lx=h.st==='dead'?h.rag.p[C][0]:h.x+Math.cos(h.a)*la,ly=(h.st==='dead'?h.rag.p[C][1]*KY:h.y*KY-14+Math.sin(h.a)*la*.64)+(vh>vw?vh*.06:0);cam[0]+=(lx-cam[0])*Math.min(1,dt*5);cam[1]+=(ly-cam[1])*Math.min(1,dt*5);
   let f=0;for(const q of FIRES)f=Math.max(f,1-Math.hypot(q.x-h.x,q.y-h.y*KY)/170);SND.fire(Math.min(1.6,f+BURN.length*.02));
   if(h.st==='dead'&&h.t>2.2&&mode==='play'){mode='over';show('Ты пал',stat()+(COIN>4?(WLD.pur?' Монеты останутся здесь, а прежний узел пропадёт.':' Монеты останутся здесь, за ними можно вернуться.'):'')+' Вещи и освобождённые места с тобой.','Подняться')}}
-function loop(ms){requestAnimationFrame(loop);const dt=last?Math.min(.05,(ms-last)/1000):.016;last=ms;
+/* Экран бывает быстрее мира: мир шагает 60 раз в секунду, а экран на 90 или 120 герц просит кадр чаще. Кадр, в котором ничего не шагнуло, не рисуем: на стекле остаётся прежний.
+   На обычном экране каждый кадр рисуется, как раньше. Частоту узнаём по самим промежуткам. */
+const HZF_={f:0,d:[],med:16.7,b:99,fast:0,rd:0,ra:0,st:0,on:0,t:0,n:0,s:0,r:0,g:0,q:0};
+function kdrTick(ms){const g=last?ms-last:0;if(g>1&&g<60){HZF_.d.push(g);if(HZF_.d.length>=40){HZF_.med=HZF_.d.sort((a,b)=>a-b)[20];HZF_.d=[];HZF_.fast=HZF_.med<12.6?1:0;/* под нагрузкой промежутки растут, а экран всё тот же: помним лучший */HZF_.b=Math.min(HZF_.b,HZF_.med)}}}
+/* рисовать ли сейчас: шагнул мир, замер на ударе (там дрожит камера) или пора по часам */
+function kdrDue(dt){HZF_.rd+=dt;/* размер сменился, полотно чистое: рисуем сразу */if(HZF_.f){HZF_.f=0;HZF_.ra=0;return true}if(!HZF_.fast){HZF_.ra=0;return true}if(mode==='play')return HZF_.st>0||hs>0||HZF_.rd>=.0166;HZF_.ra+=dt;if(HZF_.ra<.0166)return false;HZF_.ra=Math.min(HZF_.ra-1/60,1/60);return true}
+/* счётчик: сколько кадров, сколько занял процессор и кто не успевает */
+function kdrShow(ms){if(!HZF_.t)HZF_.t=ms;const w=ms-HZF_.t;if(w<1000)return;const f=HZF_.n*1000/w,hz=Math.round(1000/Math.min(HZF_.b,HZF_.b>98?16.7:99)),k=Math.max(1,HZF_.n),cpu=(HZF_.s+HZF_.r-HZF_.g)/k,gl_=HZF_.g/k,want=Math.min(60,hz);$('fps').textContent=!HZF_.n||mode!=='play'&&mode!=='camp'?'':`${Math.round(f)} к/с, процессор ${cpu.toFixed(1)} мс, видео ${gl_.toFixed(1)} мс, экран ${hz} Гц, чёткость ${SC}. `+(f>want*.92?'Успевает':cpu>800/want?'Не успевает процессор':'Не успевает видеокарта');HZF_.t=ms;HZF_.n=HZF_.s=HZF_.r=HZF_.g=0}
+function kdrSet(v){HZF_.on=v?1:0;HZF_.t=0;HZF_.n=HZF_.s=HZF_.r=HZF_.g=0;$('fps').hidden=!v;$('fps').textContent='';try{localStorage.setItem('rubka.fps',HZF_.on)}catch{}}
+{const r0=resize;resize=function(){r0();HZF_.f=1}}
+{const e0=endFrame;endFrame=function(...a){if(!HZF_.on)return e0(...a);const t=performance.now();e0(...a);HZF_.g+=performance.now()-t}}
+function loop(ms){requestAnimationFrame(loop);kdrTick(ms);HZF_.st=0;const T0_=HZF_.on?performance.now():0;const dt=last?Math.min(.05,(ms-last)/1000):.016;last=ms;
   if(mode==='play'){avg=avg*.97+dt*1000*.03;if(avg>22&&Q>13)Q-=.06;tuneRes(dt);
-    MUS.step(dt);const sl=stepCine(dt);{/* пауза на ударе отнимает ровно своё время, а не целый кадр: на медленном телефоне из-за этого бой еле шёл */acc+=dt*sl;let n=0;while(n++<5){if(hs>0){const q=Math.min(hs,acc);hs-=q;acc-=q;if(hs>1e-4)break;hs=0}if(acc<1/60||n>4)break;acc-=1/60;sim(1/60)}if(acc>.1)acc=0}
+    MUS.step(dt);const sl=stepCine(dt);{/* пауза на ударе отнимает ровно своё время, а не целый кадр: на медленном телефоне из-за этого бой еле шёл */acc+=dt*sl;let n=0;while(n++<5){if(hs>0){const q=Math.min(hs,acc);hs-=q;acc-=q;if(hs>1e-4)break;hs=0}if(acc<1/60||n>4)break;acc-=1/60;HZF_.st++;sim(1/60)}if(acc>.1)acc=0}
     trauma=Math.max(0,trauma-dt*2.1);stepSky(dt);hurtV=Math.max(0,hurtV-dt*2);flashL=Math.max(0,flashL-dt*2.5);/* мелкими шагами: на редких кадрах пружина толчка разлеталась и уводила камеру */for(let n=Math.ceil(dt/.008),q=dt/n;n--;)for(const i of[0,1]){kick[i+2]+=(-kick[i]*260-kick[i+2]*24)*q;kick[i]=cl(kick[i]+kick[i+2]*q*9,-16,16)}
     $('hurt').style.opacity=Math.max(hurtV*.8,h.hp<30?.35:0);$('hp').firstElementChild.style.width=h.hp+'%';const s=hudText();arrow();bossBar();hudRpg();talkTick(dt);if(TOUCH)btnState();if(s!==hud)$('info').textContent=hud=s}
   else if(mode==='bag')UI.tick(dt);else if(mode==='camp'){campTick(dt);MUS.step(dt)}else if(mode==='shop')UI.shopTick(dt);else if(mode==='dlg')dlgTick(dt);else if(mode==='start'){time+=dt;MUS.step(dt);stepFx(dt);h.pv=IDLE;heroPose();stepCloak(dt)}
-  if(mode!=='pause'&&mode!=='over'&&mode!=='bag'&&mode!=='shop'&&mode!=='fade'){const t=performance.now();render(dt);rC=rC*.95+(performance.now()-t)*.05}UI.aim(dt)}
+  if(HZF_.on)HZF_.s+=performance.now()-T0_;
+  if(mode!=='pause'&&mode!=='over'&&mode!=='bag'&&mode!=='shop'&&mode!=='fade'){if(kdrDue(dt)){const t=performance.now();render(HZF_.rd);HZF_.rd=0;const q=performance.now()-t;rC=rC*.95+q*.05;HZF_.r+=q;HZF_.n++}}else HZF_.rd=0;if(HZF_.on)kdrShow(ms);UI.aim(dt)}
+try{if(localStorage.getItem('rubka.fps')==='1')kdrSet(1)}catch{}
 let CLEAN;if(coarse)touchOn();
 /* видеокарту отобрали посреди игры: сохраняемся и поднимаемся заново, а не висим с чёрным экраном */
 if(gl)cv.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if((mode==='play'||mode==='bag')&&h&&h.st!=='dead')save()}catch{}mode='gone';let t=0;try{t=+sessionStorage.getItem('rubka.gl')||0;sessionStorage.setItem('rubka.gl',Date.now())}catch{}if(Date.now()-t>60000)setTimeout(()=>location.reload(),700);else alert('Телефону не хватило памяти на видеокарте. Игра сохранена. Закрой браузер полностью и открой снова.')});
@@ -5839,8 +5853,8 @@ function act_(a,to){const i=sel;if(a==='fire'){closeBag();buildFire();return}if(
 
 /* ───────── настройки ───────── */
 let ask=0;
-function drawOpt(){const full=!!fsEl(),row=(id,n,v)=>`<button class="op" data-o="${id}"><span>${n}</span><b>${v}</b></button>`;$('opts').innerHTML='<h4>Игра</h4>'+row('df','Сложность',DF(0))+row('fs','Полный экран',full?'есть':'нет')+(TOUCH?row('rt','Разворот по горизонтали',rotOn?'да':'нет'):row('am','Прицел',UI.aimName()))+row('cm','Камера',CAMR[camK][2])+row('rs','Графика',{auto:'авто',hi:'красивая',md:'проще',lo:'самая простая'}[resMode])+row('sn','Звук',SND.on?'есть':'нет')+row('mu','Музыка',['нет','тихо','средне','громко'][MUS.vol])+row('vb','Вибрация',['нет','мягкая','полная'][VBL])+`<button class="op" data-o="dv" role="checkbox" aria-checked="${devOn}"><span>Режим разработчика</span><i class="ck${devOn?' on':''}"></i></button>`+'<h4>Путь</h4>'+`<button class="op bad" data-o="new"><span>${ask?'Точно начать заново?':'Начать заново'}</span><b>${ask?'Стереть всё':''}</b></button>`}
-function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='dv')setDev(!devOn);else if(o==='fs')toggleFull();else if(o==='am')UI.aimNext();else if(o==='cm'){camK={n:'m',m:'f',f:'n'}[camK];try{localStorage.setItem('rubka.cam',camK)}catch{}resize();render(0)}else if(o==='rt'){rotOn=!rotOn;if(rotOn)enterFull();else{try{screen.orientation.unlock()}catch{}}relayout()}else if(o==='rs'){resMode={auto:'hi',hi:'md',md:'lo',lo:'auto'}[resMode];try{localStorage.setItem('rubka.gfx',resMode)}catch{}noUp=0;SC=0;setRes(resMode==='lo'?1:resMode==='hi'?3:2);render(0)}
+function drawOpt(){const full=!!fsEl(),row=(id,n,v)=>`<button class="op" data-o="${id}"><span>${n}</span><b>${v}</b></button>`;$('opts').innerHTML='<h4>Игра</h4>'+row('df','Сложность',DF(0))+row('fs','Полный экран',full?'есть':'нет')+(TOUCH?row('rt','Разворот по горизонтали',rotOn?'да':'нет'):row('am','Прицел',UI.aimName()))+row('cm','Камера',CAMR[camK][2])+row('rs','Графика',{auto:'авто',hi:'красивая',md:'проще',lo:'самая простая'}[resMode])+row('fp','Счётчик кадров',HZF_.on?'есть':'нет')+row('sn','Звук',SND.on?'есть':'нет')+row('mu','Музыка',['нет','тихо','средне','громко'][MUS.vol])+row('vb','Вибрация',['нет','мягкая','полная'][VBL])+`<button class="op" data-o="dv" role="checkbox" aria-checked="${devOn}"><span>Режим разработчика</span><i class="ck${devOn?' on':''}"></i></button>`+'<h4>Путь</h4>'+`<button class="op bad" data-o="new"><span>${ask?'Точно начать заново?':'Начать заново'}</span><b>${ask?'Стереть всё':''}</b></button>`}
+function optTap(b){const o=b.dataset.o;if(!o)return;if(o!=='new')ask=0;if(o==='dv')setDev(!devOn);else if(o==='fs')toggleFull();else if(o==='fp')kdrSet(!HZF_.on);else if(o==='am')UI.aimNext();else if(o==='cm'){camK={n:'m',m:'f',f:'n'}[camK];try{localStorage.setItem('rubka.cam',camK)}catch{}resize();render(0)}else if(o==='rt'){rotOn=!rotOn;if(rotOn)enterFull();else{try{screen.orientation.unlock()}catch{}}relayout()}else if(o==='rs'){resMode={auto:'hi',hi:'md',md:'lo',lo:'auto'}[resMode];try{localStorage.setItem('rubka.gfx',resMode)}catch{}noUp=0;SC=0;setRes(resMode==='lo'?1:resMode==='hi'?3:2);render(0)}
   else if(o==='sn')SND.set(!SND.on);else if(o==='df')setDif({e:'n',n:'h',h:'e'}[difK]);else if(o==='mu')MUS.setVol((MUS.vol+1)%4);else if(o==='vb')vbNext();else if(o==='new'){newGameAsk(()=>{keepH=null;$('bag').hidden=true});return}drawOpt()}
 document.addEventListener('fullscreenchange',()=>mode==='bag'&&page==='o'&&drawOpt());
 
@@ -9365,7 +9379,7 @@ const see=()=>{if(/^#s=/.test(location.hash))take(location.hash)};/* после 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.1-12282256',NAME='0.99.1';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.2-12282345',NAME='0.99.2';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
