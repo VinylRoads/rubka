@@ -2149,7 +2149,7 @@ function scrap(x,y,q=0){const r=R();if(q&&r<.3+q*.15)dropTro(x,y,1);else if(r<.8
 /* ───────── приёмы: у каждого побеждённого свой, носишь три ───────── */
 const TEC={
  r1:{n:'Четвёртый удар',d:'После трёх ударов четвёртый бьёт сверху',i:'axe',b:'bu'},c2:{n:'Раскрутка',d:'Кого тянешь крюком, тот сбивает всех на пути',i:'hook',b:'gr'},c1:{n:'Двойной крюк',d:'Крюк прихватывает и второго врага рядом',i:'hook',b:'dr'},r2:{n:'Кровавый азарт',d:'После убийства три секунды бьёшь быстрее',i:'sword',b:'kn'},r3:{n:'Вихрь',d:'Полный замах становится долгим вращением',i:'axe',b:'ki'},
- c3:{n:'Гарпун',d:'Крюк держится за деревья, камни и стены',i:'hook',b:'hu'},k1:{n:'Поступь великана',d:'Пинок раскидывает всех вокруг',i:'boot',b:'og'},i1:{n:'Стылая кровь',d:'Тяжёлый удар замораживает',i:'drop',b:'wi'},f2:{n:'Горючая кровь',d:'Горящий враг взрывается, когда гибнет',i:'flame',b:'mi'},
+ c3:{n:'Гарпун',d:'Крюк держится за деревья, камни и стены',i:'hook',b:'hu'},k1:{n:'Поступь великана',d:'Пинок раскидывает всех вокруг',i:'boot',b:'og'},i1:{n:'Стылая кровь',d:'Тяжёлый удар замораживает',i:'drop',b:'wi'},f2:{n:'Горючая кровь',d:'Отрубил руку или ногу, и враг вспыхивает',i:'flame',b:'mi'},
  b1:{n:'Ярость',d:'С каждым убийством бьёшь больнее, до пяти раз',i:'tusk',b:'vp'},b2:{n:'Напарник',d:'С тобой ходит волк и рвёт врагов',i:'wolf',b:'mo'},f3:{n:'Огненный след',d:'Кувырок оставляет за собой пламя',i:'flame',b:'zh'},
  n1:{n:'Шаг Стоящего',d:'Кувырок сквозь врага оглушает его',i:'boot',b:'sx'},n2:{n:'Голову долой',d:'Снял голову, и следующий удар двойной',i:'skull',b:'rd'},n3:{n:'Зеркало',d:'Точный отбив сам бьёт в ответ',i:'mask',b:'me'}};
 const TPAGE=[['Поле',['r1','c2','c1','r2','r3'],'mill'],['Перевал',['c3','k1','i1','f2'],'mount'],['Глушь',['b1','b2','f3'],'wolf'],['Ночь',['n1','n2','n3'],'skull'],['Город',['w1','w2','w3','w4'],'boat'],['Небо',['x1','x2','x3'],'star'],['Бор',['y1','y2','y3','y4'],'paw']],BNAME={sx:'Стоящего в круге',rd:'всадника без головы',vp:'Вепря-пращура',mo:'Белой Матери',me:'своего отражения',zh:'Жницы',bu:'Мясника',gr:'Могильщика',dr:'Утопленницы',kn:'Знаменосца',ki:'Костяного князя',hu:'Охотника',og:'великана',wi:'Вьюги',mi:'Рудокопа'};
@@ -2159,14 +2159,14 @@ const KN=[
  {s:'u',k:['r1'],n:'Четвёртый удар',d:['Три удара подряд, и четвёртый проламывает землю: всех вокруг валит с ног']},
  {s:'u',k:['r2','b1','y1'],n:'Кровавый азарт',d:['Убил, и четыре секунды бьёшь быстрее. Вокруг тебя красное пламя','Каждое убийство ещё и прибавляет силы, до пяти раз','После кувырка азарт вспыхивает сам']},
  {s:'u',k:['n2'],n:'Голову долой',d:['Снял голову, и следующий удар тройной: лезвие золотое, бьёт и по соседям']},
- {s:'u',k:['y3','f2'],n:'Прижечь',d:['Отрубил руку или ногу, и враг вспыхивает','Горящий взрывается, когда гибнет, и поджигает остальных']},
- {s:'u',k:['r3'],n:'Вихрь',d:['Полный замах становится долгим вращением и втягивает врагов под удар. Собственный полный замах оружия при этом молчит']},
+ {s:'u',k:['f2','y3'],n:'Прижечь',d:['Отрубил врагу руку, ногу или голову, и огонь занимается: на нём самом или на том, кто рядом','Горящий взрывается, когда гибнет, и поджигает остальных']},
+ {s:'u',k:['r3'],n:'Вихрь',d:['Полный замах становится долгим вращением и втягивает врагов под удар, а под конец бьёт полным замахом твоего оружия']},
  {s:'u',k:['i1'],n:'Стылая кровь',d:['Тяжёлый удар гонит вперёд ледяной гребень: кто попал, тот застыл']},
  {s:'u',k:['w4'],n:'Кипяток',d:['Тяжёлый удар обдаёт паром: ошпаренные бегут от тебя']},
  {s:'u',k:['x1'],n:'Падающая звезда',d:['Удар с полного замаха роняет три звезды на врагов рядом']},
  {s:'d',k:['f3'],n:'Огненный след',d:['Кувырок оставляет за собой стену огня']},
  {s:'d',k:['n1'],n:'Шаг Стоящего',d:['Сквозь врага: он оглушён и ранен, а за тобой остаются тени']},
- {s:'d',k:['w1'],n:'Водоворот',d:['Кувырок стягивает к тебе всех рядом и бьёт их друг о друга']},
+ {s:'d',k:['w1'],n:'Водоворот',d:['Кувырок стягивает к тебе всех рядом и бьёт их друг о друга. Набирает силу раз в несколько секунд, готов, когда у ног плеснёт']},
  {s:'d',k:['x2'],n:'Лёгкий шаг',d:['Два кувырка подряд без передышки. Над водой и пропастью держишься дольше']},
  {s:'h',k:['c1','c2'],n:'Двойной крюк',d:['Крюк прихватывает и второго врага рядом','Кого тянешь, тот сбивает всех на пути']},
  {s:'h',k:['c3'],n:'Гарпун',d:['Крюк держится за деревья, камни и стены. Прилетел, и всех вокруг отбросило']},
@@ -2176,7 +2176,7 @@ const KN=[
  {s:'g',k:['w2','x3'],n:'Гул',d:['Отбил удар, и оглушило всех вокруг','Вспышка ещё и слепит: они бросаются прочь']},
  {s:'g',k:['k1'],n:'Поступь великана',d:['Пинок раскидывает всех вокруг и раскалывает землю']},
  {s:'p',k:['b2'],n:'Напарник',d:['С тобой ходит волк и рвёт врагов']},
- {s:'p',k:['y4'],n:'Кощеев долг',d:['Каждый убитый в зверином облике возвращает пять здоровья']}];
+ {s:'p',k:['y4'],n:'Кощеев долг',d:['Каждый убитый возвращает немного здоровья, а в зверином облике вдвое']}];
 const KNS=[['u','Удар','axe'],['d','Кувырок','boot'],['h','Крюк','hook'],['g','Защита','mask'],['p','Всегда с тобой','wolf']],KOF={};KN.forEach((g,i)=>{g.i=i;for(const k of g.k)KOF[k]=g});
 /* TON хранит по одному известному ключу на место */
 const knOn=g=>g.s==='p'?g.k.some(k=>TK[k]):g.k.some(k=>TON.includes(k)),sk=(k,n)=>{const q=k+n;return!!TK[q]&&knOn(KOF[q])};
@@ -2364,7 +2364,7 @@ const XPV={};
 /* убийство: что оно даёт сейчас */
 function gainXP(e){gearKill(e);
   if(sk('r',2)||sk('y',1))FRENZY=4;if(sk('b',1)){RAGE=Math.min(5,RAGE+1);RAGEt=6}
-  if(sk('f',2)&&e.burn>0&&!K[e.kind].boss){const x=e.x,y=e.y;setTimeout(()=>mode==='play'&&boom(x,y,40,{e:34,h:0,fire:1}),90)}}
+  if(sk('y',3)&&e.burn>0&&!K[e.kind].boss){const x=e.x,y=e.y;setTimeout(()=>mode==='play'&&boom(x,y,40,{e:34,h:0,fire:1}),90)}}
 function skDash(){if(fl('spark'))fdash=1.6}
 function stepSkills(dt){fdash-=dt;FRENZY-=dt;if((RAGEt-=dt)<=0&&RAGE>0){RAGE--;RAGEt=1.2}
   if(h.st==='dash'&&sk('f',3)&&(h.flt=(h.flt||0)-dt)<=0){h.flt=.035;FLM.push({x:h.x,y:h.y,t:2.6,s:R()*9});ignite(h.x,h.y*KY,7)}
@@ -4901,7 +4901,7 @@ ARMR.zmey={n:'Змеиная чешуя',v:29,look:['fur','horn'],col:['scaleG',
 CHRM.rog={n:'Рог лешего',i:'horn',fl:['rog','wolfs'],d:'Рядом с деревьями раны затягиваются. Волки и кабаны идут мимо.'};
 CHRM.fern={n:'Цвет папоротника',i:'fernc',fl:['fern'],d:'Клады в бору видно и без волчьего носа. Ночью светит под ноги.'};
 for(const[s,T_,id]of[['w',WEAP,'solov'],['a',ARMR,'zmey'],['c',CHRM,'rog'],['c',CHRM,'fern']])GEAR[id]={s,id,...T_[id]};
-Object.assign(TEC,{y1:{n:'Волчья прыть',d:'После кувырка полторы секунды бьёшь быстрее',i:'boot',b:'iz'},y2:{n:'Посвист',d:'Крюк зацепил врага, и остальные рядом глохнут',i:'hook',b:'so'},y3:{n:'Прижечь',d:'Отрубил руку или ногу, и враг вспыхивает',i:'flame',b:'zm'}});
+Object.assign(TEC,{y1:{n:'Волчья прыть',d:'После кувырка полторы секунды бьёшь быстрее',i:'boot',b:'iz'},y2:{n:'Посвист',d:'Крюк зацепил врага, и остальные рядом глохнут',i:'hook',b:'so'},y3:{n:'Прижечь',d:'Горящий взрывается, когда гибнет, и поджигает остальных',i:'flame',b:'zm'}});
 {const v={up:'sh',vk:'hd',kk:'sh',ls:'br',lh:'br',bn:'sh',iz:'og',so:'gr',zm:'og'},g=SND.growl,d=SND.die;SND.growl=(k,...a)=>g(v[k]||k,...a);SND.die=(k,...a)=>d(v[k]||k,...a)}
 const BBASE={sky:[.066,.092,.092],moon:[.15,.215,.225],fog:[.56,.7,.6],fd:1.35},BDAY={sky:[.235,.27,.21],moon:[.46,.43,.29],fog:[.86,.95,.78]},BMOOD=[{sky:[.12,.1,.07],moon:[.27,.22,.16],fog:[.8,.7,.5],fd:1.1},{sky:[.075,.115,.09],moon:[.19,.29,.24],fog:[.64,.8,.62],fd:1.3},{sky:[.15,.062,.05],moon:[.33,.15,.11],fog:[.86,.5,.38],fd:1.5}];
 Object.assign(DISH,{par:['Лёгкий пар','Здоровье возвращается, шаг легче, лёгкие удары не сбивают',['regen','light','tough1']]});
@@ -4964,7 +4964,7 @@ hitProps=function(f){hp0(f);if(REG!==4||zoneOf(h))return;const s=SITES[1],e=s&&s
 kill=function(e,k,a,p,o){if(e.dead)return;const x=e.x,y=e.y,kd=e.kind;k0(e,k,a,p,o);if(!e.dead)return;if(kd==='lh'){prize('lh',x,y);WRG().gt.ld=1;say('Лес отпустил');save()}if(kd==='bn'){WRG().gt.bk=1;dropTro(x,y,2);dropCoin(x+8,y,20);say('Банник уступил полок');save()}if(kd==='zm')zReset()};
 /* посвист: крюк зацепил, соседи глохнут */
 stepHook=function(dt){const p=h.hk&&h.hk.ph;sh(dt);const q=h.hk;if(q&&!p&&(q.ph===1||q.ph===2)&&q.e&&q.e.hp&&sk('y',2)){SND.whistle();for(const o of EN)if(o!==q.e&&!o.dead&&!o.hid&&!K_HEAVY(o)&&Math.hypot(o.x-q.e.x,o.y-q.e.y)<84){o.st='stag';o.t=1.1;o.sa=Math.atan2(o.y-q.e.y,o.x-q.e.x)}}};
-sever=function(e,part,a,p){sv(e,part,a,p);if(sk('y',3)&&!e.dead&&!e.boss)burnE(e)};
+sever=function(e,part,a,p){sv(e,part,a,p);};
 skDash=function(){sd0();if(sk('y',1))FRENZY=Math.max(FRENZY,1.5)};
 fell=function(t,a){fl0(t,a);if(REG===4&&!h.fm&&!FO.nc){const G=WRG().gt;G.cn=(G.cn|0)+1;if(G.cn===5&&!G.ld)toast('Лес притих','#a9c98a');if(G.cn>=9&&!G.ld&&!EN.some(e=>e.kind==='lh')&&!SITES.some(s=>s.st===1)){G.cn=0;let p=null;for(let i=0;i<40&&!p;i++){const q=R()*TAU,l=120+R()*60,x=h.x+Math.cos(q)*l,y=h.y+Math.sin(q)*l;if(!blockedAt(x,y))p=[x,y]}if(p){const e=spawn('lh',p[0],p[1]);Object.assign(e,{own:1,theme:'dr',awake:1,idle:0,st:'rise',z:-44,t:0,hp:K.lh.hp+power()*70});e.mh=e.hp;say('Леший осерчал');SND.growl('lh',pan(e.x),1.6);SND.horn();shake(.6)}}}};
 shootA=function(e,a,v,d){if(e.kind!=='kk'){sa(e,a,v,d);return}const l=Math.hypot(h.x-e.x,h.y-e.y);FALL.push({x:h.x+h.vx*.5,y:h.y+h.vy*.5,t:-.85,d:12,mud:1});SND.whoosh(0,pan(e.x));if(l>90)FALL.push({x:h.x+(R()-.5)*50,y:h.y+(R()-.5)*40,t:-1.05,d:12,mud:1})};
@@ -5029,7 +5029,7 @@ Object.assign(DUN_DEF[4],{x:76*16,y:FLD+13*16,boss:'kz',free:'Кощея бол�
 Object.assign(K,{kz:{...BD,name:'Кощей Бессмертный',mn:'Кощей',k:1.62,hp:1900,spd:60,r:12,dmg:25,part:bp(9999,9999),sw:6.2}});
 Object.assign(MV,{drain:{w:.9,s:1.6},fade:{w:.35,s:.25}});Object.assign(FROM,{kz:'kladen'});Object.assign(BNAME,{kz:'Кощея'});
 WEAP.kladen={k:'sword',n:'Меч-кладенец',v:47,fl:['klad'],d:'Тяжёлый удар с полного замаха срывается с клинка и летит вперёд.',alt:[['Рубит дважды','Волна возвращается назад.',{fl:'klad2'}],['Закалить заново','Урон выше на четверть.',{dmg:1.25}]]};GEAR.kladen={s:'w',id:'kladen',...WEAP.kladen};
-Object.assign(TEC,{y4:{n:'Кощеев долг',d:'Каждый убитый в зверином облике возвращает пять здоровья',i:'heart',b:'kz'}});
+Object.assign(TEC,{y4:{n:'Кощеев долг',d:'Каждый убитый возвращает немного здоровья, а в зверином облике вдвое',i:'heart',b:'kz'}});
 {const g=SND.growl,d=SND.die;SND.growl=(k,...a)=>g(k==='kz'?'gr':k==='ya'?'sh':k==='bg'?'br':k,...a);SND.die=(k,...a)=>d(k==='kz'?'gr':k==='ya'?'sh':k==='bg'?'br':k,...a)}
 const CRYK={sky:[.052,.05,.062],moon:[0,0,0],fog:[.82,.74,.56],fd:1.25,bolt:0};
 
@@ -5080,7 +5080,7 @@ stepMon=function(e,dt){if(e.kind!=='kz'||e.dead)return s0(e,dt);const G=GB();
   if(e.st==='strike'&&e.mv==='drain'){const d=Math.hypot(h.x-e.x,h.y-e.y);if(d<165&&sees(e)&&h.st!=='dead'){const a=Math.atan2(h.y-e.y,h.x-e.x);h.vx-=Math.cos(a)*170*dt;h.vy-=Math.sin(a)*170*dt;for(let i=0;i<2;i++)PT.push({k:0,x:h.x,y:h.y,z:20,vx:(e.x-h.x)*2.2,vy:(e.y-h.y)*2.2,vz:26,l:.42,s:1});if((e.bt-=dt)<=0){e.bt=.25;if(h.st!=='dash'&&h.inv<=0){h.hp=Math.max(1,h.hp-2.6*(1-(ST.def||0)*.6));hurtV=Math.max(hurtV,.5);e.hp=Math.min(e.mh,e.hp+16)}}}}
   s0(e,dt)};
 hitEnemy=function(e,k,a,d){if(e.kind==='kz'&&!e.dead&&e.dn>0){SND.bone(pan(e.x));sparks([e.x,e.y,14],a,4);return}if(e.kind!=='kz'){he(e,k,a,d);return}const B0=bloodAt;bloodAt=(p,q,n,pw)=>bits(p,q,2+n/9|0,pw,'bone');try{he(e,k,a,d)}finally{bloodAt=B0}};
-kill=function(e,k,a,p,o){if(e.kind==='kz'&&!e.dead&&(GB().nz|0)<6){e.hp=1;e.dn=5;e.st='walk';e.hk=null;e.mv='';e.J&&bits(e.J[C],a,14,140,'bone');SND.bone(pan(e.x));SND.slam(pan(e.x));stop(.12);shake(.8);if((GB().nz|0)===5)say('Ломай иглу');else if(!WLD.kz1){WLD.kz1=1;say('Рассыпался и собирается');setTimeout(()=>toast('Смерть его не здесь. Кот на дубу что-то знает','#ffd080'),1800)}else say('Опять собирается');return}const f=h.fm;kl(e,k,a,p,o);if(e.dead&&f&&f!=='i'&&sk('y',4)&&h.st!=='dead')h.hp=Math.min(ST.hpm,h.hp+5)};
+kill=function(e,k,a,p,o){if(e.kind==='kz'&&!e.dead&&(GB().nz|0)<6){e.hp=1;e.dn=5;e.st='walk';e.hk=null;e.mv='';e.J&&bits(e.J[C],a,14,140,'bone');SND.bone(pan(e.x));SND.slam(pan(e.x));stop(.12);shake(.8);if((GB().nz|0)===5)say('Ломай иглу');else if(!WLD.kz1){WLD.kz1=1;say('Рассыпался и собирается');setTimeout(()=>toast('Смерть его не здесь. Кот на дубу что-то знает','#ffd080'),1800)}else say('Опять собирается');return}kl(e,k,a,p,o)};
 /* волна с кладенца */
 gearHeavy=function(f){gh(f);if(fl('klad')&&h.pow>1){KWV.push({x:h.x,y:h.y,a:h.a,t:0,d:(ST.w?.v||40)*1.5,h:new Set(),b:0});SND.whoosh(1,0);SND.ice?.(0)}};
 }
@@ -10349,10 +10349,31 @@ stepBoss=function(e,dt){if(h.st==='atk'&&e.bsw!==h.at0&&h.t<.16&&h.atk!=='ki'&&e
 /* предохранитель: сколько бы врагов ни рычало разом, больше шести голосов за полсекунды не бывает, а один и тот же вид не чаще восьми раз в секунду */
 {const g0=SND.growl,W=[],L={};SND.growl=function(k,...a){if(K[k]?.boss)return g0(k,...a);const t=performance.now();while(W.length&&t-W[0]>500)W.shift();if(W.length>=6||t-(L[k]||-1e9)<120)return;W.push(t);L[k]=t;return g0(k,...a)}}
 
+</script><script>
+/* Приёмы, поправленные по замерам: Водоворот с передышкой, Вихрь кончается ударом оружия, Прижечь поджигает сам */
+'use strict';
+const WVT={t:0,CD:4.5};
+{const gd=skDash,sa=startAtk,ts=stepLife,dp=drawPlaces,sv=sever,k0=kill,sr=setupRegion;
+/* Водоворот: набрал силу раз в четыре с половиной секунды; пока не набрал, кувырок обычный */
+skDash=function(){if(!sk('w',1)){gd();return}const ok=time>=WVT.t;if(ok){WVT.t=time+WVT.CD;WVT.r=0;gd();return}const v=TK.w1;TK.w1=0;try{gd()}finally{TK.w1=v}};
+/* Вихрь: в конце топор врубается в землю, и срабатывает полный замах самого оружия */
+let whN=-9;stepLife=function(dt){ts(dt);
+  if(h.st==='atk'&&h.atk==='wh'&&h.t>=1.34&&whN!==h.at0&&!h.fm){whN=h.at0;const p0=h.pow;h.pow=1.55;const f=[h.x+Math.cos(h.a)*22,h.y+Math.sin(h.a)*22];try{onHeavy(f)}finally{h.pow=p0}SND.slam(0);SND.thud(1,0);shake(.65,PI/2,6);stop(.06);vib([40,12,60],1);crack(f[0],f[1],20);dust(f[0],f[1],24,110);WV.push({x:f[0],y:f[1],r0:8,r1:74,t:0,l:.4,s:R()*99|0,k:3,c:[[236,230,216],[150,140,128]]});
+    for(const e of EN.slice()){if(e.dead||e.hid||e.sleep||e.idle||e.ally||e.sur||zoneOf(e)!==zoneOf(h)||e.boss&&e.s?.st!==1)continue;const d=Math.hypot(e.x-f[0],e.y-f[1]);if(d>58+ENEMY_R(e))continue;const a=Math.atan2(e.y-h.y,e.x-h.x);hitEnemy(e,'hv',a,20*dmgMul());if(!e.dead&&!K_HEAVY(e)){e.vx+=Math.cos(a)*170;e.vy+=Math.sin(a)*170}}}
+  /* Водоворот готов: у ног раз расходится водяное кольцо */
+  if(sk('w',1)&&!WVT.r&&time>=WVT.t){WVT.r=1;if(WVT.t>0&&h.st!=='dead'){WV.push({x:h.x,y:h.y,r0:4,r1:26,t:0,l:.45,s:R()*99|0,k:1.6,c:[[170,222,232],[70,130,150]]});SND.splash(0,.25)}}};
+/* Прижечь: отрубил что угодно, и рана занимается; убил срубом, и пламя перекидывается на ближнего */
+const near1=(e,r)=>{let b=null,m=r;for(const o of EN){if(o===e||o.dead||o.hid||o.sleep||o.idle||o.ally||o.sur||o.boss||K[o.kind]?.wild||o.burn>0||zoneOf(o)!==zoneOf(e))continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d<m){m=d;b=o}}return b};
+const leap=(e,o)=>{burnE(o);for(let i=0;i<14;i++){const u=i/14;PT.push({k:4,x:mix(e.x,o.x,u)+(R()-.5)*5,y:mix(e.y,o.y,u)+(R()-.5)*3,z:16+Math.sin(u*PI)*14,vx:0,vy:0,vz:14+R()*20,l:.3+u*.3,s:1})}flash([o.x,o.y,18],.6)};
+let sT=-9;sever=function(e,part,a,p){const d0=e.dead,m0=e.mask;sv(e,part,a,p);if(!sk('f',2)||m0===e.mask||e.boss||K[e.kind]?.wild||HSW)return;if(!e.dead&&!d0&&!K_HEAVY(e))burnE(e);else if(time-sT>.5){const o=near1(e,64);if(o){sT=time;leap(e,o)}}};
+kill=function(e,...a){const d=e.dead,b=e.burn>0;k0(e,...a);if(d||!e.dead)return;
+  /* Кощеев долг: платит каждый, а в зверином облике вдвое */if(sk('y',4)&&!K[e.kind]?.wild&&!e.ally&&h.st!=='dead'&&h.hp<ST.hpm){h.hp=Math.min(ST.hpm,h.hp+(h.fm?6:3));for(let i=0;i<6;i++)PT.push({k:1,m:'gold',x:h.x+(R()-.5)*16,y:h.y,z:8+R()*20,vx:0,vy:0,vz:30+R()*20,l:.5,s:1,b:0})}};
+setupRegion=function(...a){WVT.t=0;WVT.r=1;return sr(...a)}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.26-12291458',NAME='0.99.26';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.27-12291517',NAME='0.99.27';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
