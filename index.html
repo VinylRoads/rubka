@@ -3988,7 +3988,7 @@ function genCity(){T=S;const L=LY.c,B=L.by,E=L.e,g=rngOf(LY.s+1907),dry=PROG[2].
   for(let x=0;x<WW;x++){let l=-99,k=0,hu=0;for(let y=0;y<FLD;y++){const i=y*WW+x,j=i*4,v=m[i],n=h2(x,y),f=F1(x,y),e=F2(x,y);let r,q,b,sp=.08,nx=0,ny=-.7,em=0;
     const cob=(s,o)=>{const row=y/s|0,c=x+(row%2)*(s+1)+o,w=s*2-1;return[h2(c/w|0,row+o),c%w<1||y%s<1]};
     if(v){l=y;k=v;hu=HU[i];const up=y>0?m[i-WW]:0,lf=x?m[i-1]:0,rt=x<WW-1?m[i+1]:0,dn=y<FLD-1?m[i+WW]:0;
-      if(v===1){const[id,gr]=cob(8,0);let z=.72+id*.34+n*.08;if(gr)z*=.5;if(h2(id*977,3)>.86)z*=.74;z*=.8+f*.42;r=71*z;q=71*z;b=75*z;if(e>.54){const a=Math.min(.72,(e-.54)*3.4)*(gr?1.25:1);r=mix(r,40,a);q=mix(q,55,a);b=mix(b,40,a)}else if(f<.4){const a=(.4-f)*2.6;r=mix(r,58*z,a);q=mix(q,49*z,a);b=mix(b,41*z,a)}if(!up||!lf||!rt||!dn){const ed=(x+(y>>3)*5)%19<1?.6:1;r=94*(.8+n*.2)*ed;q=94*(.8+n*.2)*ed;b=94*(.8+n*.2)*ed}else if(e<.32&&!gr){sp=.75;r*=.62;q*=.66;b*=.7}nx=gr?.3:0}
+      if(v===1){const[id,gr]=cob(8,0);let z=.72+id*.34+n*.08;if(gr)z*=.5;if(h2(id*977,3)>.86)z*=.74;z*=.8+f*.42;r=71*z;q=71*z;b=75*z;const pv=paveC(x,y,B);if(pv){const w=.86+f*.26;r=pv[0]*w;q=pv[1]*w;b=pv[2]*w}if(e>(pv?.62:.54)){const a=Math.min(.72,(e-(pv?.62:.54))*3.4)*((pv?pv[3]:gr)?1.25:1);r=mix(r,40,a);q=mix(q,55,a);b=mix(b,40,a)}else if(f<.4){const a=(.4-f)*2.6;r=mix(r,58*z,a);q=mix(q,49*z,a);b=mix(b,41*z,a)}if(!up||!lf||!rt||!dn){const ed=(x+(y>>3)*5)%19<1?.6:1;r=94*(.8+n*.2)*ed;q=94*(.8+n*.2)*ed;b=94*(.8+n*.2)*ed}else if(e<.32&&!gr){sp=.75;r*=.62;q*=.66;b*=.7}nx=gr?.3:0;if(pv){nx=pv[4];ny=pv[5];if(sp<.7)sp=pv[6]}}
       else if(v===2||v===3||v===6){const t=v===2?x:y,s=v===2?7:v===3?5:8,id=h2(t/s|0,v*7+(v===6?x/64|0:0)),ln=t%s<1||v===6&&(x+(t/s|0)*23)%64<1;let z=.7+id*.42+vq(x*(v===2?.6:.07),y*(v===2?.07:.6))*.28-.1;if(ln)z*=.42;r=88*z;q=68*z;b=51*z;if(e>.66){r*=.8;b*=.84}if(!dn||!up&&v!==2)z*=.8;ny=v===2?-.7:-.7+(t%s===1?-.25:0);if((!up||!dn)&&v===2&&id>.62&&(dn?1:1)){}}
       else if(v===4){const t=e*.6+vq(x*.2,y*.26)*.4;r=52+t*20;q=50+t*22;b=39+t*13;if(n>.996){r=96;q=92;b=86}ny=-.7+(vq(x*.3,y*.4)-.5)*.5}
       else{const c=CTIL[hu],row=y/5|0,o=(x+(row%2)*4)%8,id=h2((x+(row%2)*4)/8|0,row);let z=(.62+id*.42)*(y%5<1?.5:1)*(o<1?.72:1);r=c[0]*z;q=c[1]*z;b=c[2]*z;if(e>.56&&id>.25){const a=Math.min(1,(e-.56)*5);r=mix(r,58*z,a);q=mix(q,86*z,a);b=mix(b,56*z,a)}ny=y%5<2?-.9:-.6;nx=o<2?-.2:.08;sp=.16;if(!up||!lf||!rt||!dn){r=78*(.8+n*.3);q=66*(.8+n*.3);b=58*(.8+n*.3)}}}
@@ -4046,14 +4046,7 @@ function genCity(){T=S;const L=LY.c,B=L.by,E=L.e,g=rngOf(LY.s+1907),dry=PROG[2].
 function genCist(){const MD_=carveCist(),COL=MD_.COL,at=(x,y)=>x<0||y<0||x>=CW||y>=CH?0:CELL[y*CW+x];
   /* вода стоит в середине залов, мелкая */
   const pools=[[71,8,81,23]],dp=(X,Y)=>{let m=-9;for(const r of MD_.rooms)if(r.o){const[a,b,c,d]=r.o,k=(1-Math.hypot((X-a-.5)/(c-1.6),(Y-b-.5)/(d-1.4)))*3;m=Math.max(m,k)}return m},PD=(x,y)=>{let m=-9;for(const p of pools)m=Math.max(m,Math.min(x-p[0],p[2]+1-x,y-p[1],p[3]+1-y));return m};
-  for(let y=0;y<CH*16;y++)for(let x=0;x<WW;x++){const Y=FLD+y,c=at(x>>4,y>>4),j=(Y*WW+x)*4;let r=5,g=6,b=8,nx=0,ny=-.7,sp=.02,em=0;
-    if(c){const row=y/9|0,o=x+(row%2)*9,cx=o%18,id=h2(o/18|0,row),n=h2(x,y),m=vn(x*.05,y*.07);let k=.66+id*.28+n*.09;if(cx<1||y%9<1)k*=.45;r=70*k;g=78*k;b=78*k;if(m>.55){const q=(m-.55)*2;r=mix(r,42,q);g=mix(g,68,q);b=mix(b,52,q)}sp=.3;
-      const dw=at(x>>4,y>>4)===3,p=dw?2:Math.max(PD(x/16,y/16),dp(x/16,y/16))+(vn(x*.06,y*.09)-.5)*.7;if(p>.25){WATER[Y*WW+x]=1;sp=1;const q=cl(p*.5,0,1);r=mix(26,14,q)*(cx<1||y%9<1?.8:1);g=mix(52,40,q)*(cx<1||y%9<1?.8:1);b=mix(54,46,q);if(n>.9975){r=80;g=190;b=170;em=.5}}}
-    S.alb[j]=r;S.alb[j+1]=g;S.alb[j+2]=b;S.alb[j+3]=em*255;S.nrm[j]=128+nx*127;S.nrm[j+1]=128+ny*127;S.nrm[j+3]=sp*255}
-  const isC=new Set(COL.map(q=>q[0]+q[1]*CW));
-  for(let ty=0;ty<CH;ty++)for(let tx=0;tx<CW;tx++){if(at(tx,ty)||isC.has(tx+ty*CW))continue;let nb=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)nb|=at(tx+u,ty+v);if(!nb)continue;const X=tx*16,Y=FLD+ty*16;blockR(X,Y,X+15,Y+15,46);
-    if(at(tx,ty+1)){const B=Y+16;for(let q=0;q<16;q++)for(let h_=0;h_<44;h_++){const x=X+q;if(h_>=30&&(at(tx-1,ty)||at(tx-2,ty))&&(at(tx+1,ty)||at(tx+2,ty))){pillTop(x,B-h_,q,h_,B,[104,112,112]);continue}if(h_>=30){pc(x,B-h_,[40,46,50],0,-.75,B,.05,0,(h_===30?1.5:.7)*(.85+.25*h2(x,h_)));continue}const row=h_/6|0,o=x+(row%2)*6,id=h2(o/12|0,row+ty*9);let k=(.66+id*.42)*(h_<5?.62:1);if(o%12<1||h_%6<1)k*=.45;const wl=h_<9,ms=vn(x*.1,h_*.1+tx)>.6;pc(x,B-h_,wl?[44,66,56]:ms?[56,80,64]:[92,90,88],0,h_%6<2?.3:-.2,B,.2,0,k)}}
-    else for(let v=0;v<16;v++)for(let q=0;q<16;q++)tint(X+q,Y+v,28,33,37,.9*(v<5&&at(tx,ty-1)?1:.7),.02)}
+  cistBake(at,new Set(COL.map(q=>q[0]+q[1]*CW)),MD_.rooms,pools);
   /* колонны */
   for(const[x,y]of COL){const cx=x*16+8,cy=FLD+y*16+15;for(let q=0;q<58;q++){const w=q<6?9:q>50?9-(56-q)*.2:6.4;for(let u=-w|0;u<=w;u++){const a=u/w;let k=.7+vn((cx+u)*.2,q*.13+y)*.45;if(q>6&&q<50&&(u+20)%4<1)k*=.7;pc(cx+u,cy-q,q<9?[52,74,62]:[122,122,118],a*.85,q===6||q===50?-.8:-.1,cy,.2,0,k)}}blockR(cx-7,cy-12,cx+7,cy-2,50)}
   for(const q of DCH)dPr('chest',...q);
@@ -10036,10 +10029,86 @@ stepWild=function(e,dt){if(e.kind!=='wo'||e.big||e.dead||e.own||e.full>time||e.s
   poseMon(e,dt)};
 drawPlaces=function(vis){dp(vis);for(const b of EN){const u=b.etn;if(!u||b.dead||!b.J||!vis(b.x,b.y*KY,30))continue;const A=b.J[C],B=b.J[MI],L=[],m=(t,z)=>[mix(A[0],B[0],t),mix(A[1],B[1],t)+2.5,mix(A[2],B[2],t)+z];L.push([...m(.3,1),...m(1,1),1.6+u*2.2,1.4+u*1.8,'raw']);if(u>.3)L.push([...m(.4,1.6),...m(.9,1.4),1+u,1+u,'gut']);if(u>.5)for(let i=0;i<4;i++){const p=m(.1+i*.27,3.6);L.push([p[0],p[1]-3,p[2]+.6,p[0]+.6,p[1]+1,p[2]-2.6,.6,.5,'bone'])}sculpt(L,Math.round(b.y*KY)+3)}}}
 
+</script><script>
+/* Камень города и цистерны: у каждой площади своя мостовая, в цистерне круговая кладка, бортики бассейнов, глухие арки и потёки. */
+'use strict';
+/* мостовая: цвет, шов и наклон; null значит обычная улица */
+const PVO=[0,0,0,0,0,0,0];
+function paveC(x,y,B){const O=PVO,out=(c,k,j,nx,ny,sp)=>{O[0]=c[0]*k;O[1]=c[1]*k;O[2]=c[2]*k;O[3]=j;O[4]=nx;O[5]=ny;O[6]=sp||.08;return O},IN=(q,hx,hy)=>Math.abs(x-q.x)<hx&&Math.abs(y-q.y)<hy;
+  /* рынок: камень уложен рыбьей чешуёй */
+  if(IN(B.m,234,138)){const R_=34,W=60,H=17;for(let j=Math.floor((y+R_)/H);j>=Math.floor((y-R_)/H);j--){const o=(j&1)*W/2,i=Math.round((x-o)/W),cx=i*W+o,cy=j*H,dx=x-cx,dy=(y-cy)*1.25,d=Math.hypot(dx,dy);if(d>=R_||dy>3)continue;const g=d/6.8|0,n=3+g*2,a=(Math.atan2(dy,dx)+PI)/TAU*n*2,s=a|0,id=h2(s+g*31,i*7+j*13),jn=d%6.8<1||a%1<.7/(d*.33+3)||d>R_-1.2;const c=g===4?[74,74,82]:g===2?[98,88,76]:[88,85,82];return out(c,(.86+id*.2)*(jn?.55:1),jn,jn?0:Math.cos(a)*.18,-.72+(jn?.2:0))}}
+  /* соборная площадь: косая шахматка и мозаика перед колокольней */
+  if(IN(B.c,201,146)){const mx=x-B.c.x,my=(y-B.c.y-26)*1.45,d=Math.hypot(mx,my);if(d<62){const a=Math.atan2(my,mx),t=h2(x/3|0,(y/2.2|0)+3),jn=x%3===0||(y*10|0)%22<6,p=Math.cos(a*6),q=d/62;let c=q>.93?[70,66,72]:q>.84?(((a+PI)/TAU*36|0)%2?[124,106,68]:[60,62,74]):q>.8?[150,142,128]:q>.36?(p>q*1.5-.75?[104,56,50]:p<-.35?[62,76,92]:[126,120,108]):q>.31?[128,110,72]:q>.1?(((a+PI)/TAU*12|0)%2?[122,106,72]:[72,52,54]):[140,128,92];if(vn(x*.07+3,y*.1)>.6&&t>.2)c=[78,76,76];return out(c,(.72+t*.34)*(jn?.72:1),jn,0,-.75,.22)}
+    const u=(x+y*1.45)/27,v=(x-y*1.45)/27,a=Math.floor(u),b=Math.floor(v),fu=u-a,fv=v-b,jn=fu<.045||fv<.045,id=h2(a+90,b+40),cr=Math.abs(vn(x*.045+a,y*.06+b)-.5)<.012&&id>.5;return out((a+b)&1?[94,91,89]:[68,67,73],(.78+id*.26+vn(x*.2,y*.25)*.12)*(jn?.45:cr?.5:1),jn||cr,(id-.5)*.12,-.72,.16)}
+  /* верфь: настил из досок, по краю каменный борт */
+  if(IN(B.d,236,118)){const ex=236-Math.abs(x-B.d.x),ey=118-Math.abs(y-B.d.y);if(Math.min(ex,ey)>17){const r=y/7|0,o=x+(h2(r,5)*60|0),b=o/58|0,q=o%58,id=h2(b,r),g=vn(x*.05+id*40,y*.7),jn=y%7<1||q<1,nl=(q===3||q===55)&&y%7===3;if(id>.985)return out([22,26,28],.9,1,0,.2,.4);const c=id>.7?[104,84,62]:id<.25?[70,60,52]:[88,68,51];return out(nl?[40,40,44]:c,(.66+id*.28+g*.34)*(jn?.38:1),jn,0,-.7+(y%7===1?-.22:0),.08)}
+    const r=y/12|0,o=x+(r&1)*14,id=h2(o/28|0,r),jn=o%28<1||y%12<1;return out([92,90,92],(.76+id*.32)*(jn?.45:1),jn,0,-.72)}
+  /* у шлюза: мокрые плиты, мох в швах */
+  if(IN(B.n,134,88)){const r=y/15|0,o=x+(r%3)*11,id=h2(o/31|0,r),jn=o%31<1.5||y%15<1.5;return out(jn?[50,60,46]:id>.8?[76,84,88]:[84,90,90],(.74+id*.3+vn(x*.15,y*.2)*.14)*(jn?.62:1),jn,0,-.74,jn?.05:.5)}
+  /* посередине города: круги от каменного человека */
+  {const dx=x-CX,dy=(y-CYs+30)*1.4,d=Math.hypot(dx,dy);if(d<150&&Math.abs(x-CX)<130&&Math.abs(y-CYs-10)<82){const g=d/10|0,n=8+g*6,a=(Math.atan2(dy,dx)+PI)/TAU*n+g*.37,id=h2(a|0,g*5+1),jn=d%10<1||a%1<.5/(g+2),c=g%4===3?[122,104,78]:id>.85?[70,70,80]:[92,88,86];return out(c,(.76+id*.34)*(jn?.46:1),jn,jn?0:(id-.5)*.2,-.72)}}
+  return null}
+
+/* ───────── цистерна ───────── */
+function cistBake(at,isC,rooms,pools){const H_=CH*16,sd=(LY.s%89)+3,wl=(x,y)=>at(x,y)?0:1,
+  fld=(x,y)=>{const X=x/16-.5,Y=y/16-.5,a=Math.floor(X),b=Math.floor(Y),u=X-a,v=Y-b;return(wl(a,b)*(1-u)+wl(a+1,b)*u)*(1-v)+(wl(a,b+1)*(1-u)+wl(a+1,b+1)*u)*v},
+  near=new Uint8Array(CW*CH);for(let y=0;y<CH;y++)for(let x=0;x<CW;x++)for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)if(at(x+u,y+v))near[y*CW+x]=1;
+  const RO=rooms.filter(r=>r.o).map(r=>r.o);
+  for(let y=0;y<H_;y++)for(let x=0;x<WW;x++){const Y=FLD+y,j=(Y*WW+x)*4,tx=x>>4,ty=y>>4;let r=5,g=6,b=8,nx=0,ny=-.7,sp=.02,em=0;
+    if(tx<CW&&near[ty*CW+tx]){const f=fld(x,y),c=at(tx,ty),n=h2(x,y);
+      if(f>.5&&!c){/* верх кладки: тёсаный край и темнота */const e=(f-.5)*2,o=(x+(y/7|0)%2*6)%13,k=Math.max(0,1-e*2.1)*(.7+h2((x+(y/7|0)%2*6)/13|0,y/7|0)*.4)*(o<1||y%7<1?.5:1)*(e<.14?1.45:1);r=7+88*k;g=8+92*k;b=10+90*k;ny=-.75}
+      else{const X=x/16,Y_=y/16;let m=9,ox=0,oy=0,q=null,dp=-9;for(const o of RO){const k=Math.hypot((X-o[0]-.5)/o[2],(Y_-o[1]-.5)/o[3]);if(k<m){m=k;q=o}dp=Math.max(dp,(1-Math.hypot((X-o[0]-.5)/(o[2]-1.6),(Y_-o[1]-.5)/(o[3]-1.4)))*3)}for(const p of pools)dp=Math.max(dp,Math.min(X-p[0],p[2]+1-X,Y_-p[1],p[3]+1-Y_));if(c===3)dp=2;
+        let id,jn,kx=0;const round=m<1.06&&q&&c!==3;if(round){/* кладка кругами вокруг бассейна */const R_=m*q[2]*16,g_=R_/11|0,N_=Math.max(6,R_*.24|0),a=(Math.atan2((Y_-q[1]-.5)/q[3],(X-q[0]-.5)/q[2])+PI)/TAU*N_+(g_&1)*.5;id=h2(a|0,g_*7+sd);jn=R_%11<1||a%1<3.6/Math.max(20,R_)}else{const row=y/12|0,o=x+(row&1)*13;id=h2(o/26|0,row);jn=o%26<1||y%12<1;}
+        const big=vn(x*.035+sd,y*.05),dt=vn(x*.32,y*.38);let k=(.72+id*.34+(dt-.5)*.16)*(jn?.42:1);r=(id>.84?92:80)*k;g=88*k;b=86*k;ny=-.72+(jn?.2:(id-.5)*.12);nx=(id-.5)*.12;sp=.26;
+        /* мох растёт из швов и пятнами с чётким краем */const ms=big+(jn?.09:0)+(dt-.5)*.12;if(ms>.63){const z=.75+dt*.55;r=50*z;g=74*z;b=42*z;sp=.06;ny=-.6;nx=(dt-.5)*.6}else if(big<.33&&!jn&&dp<0){/* лужица */const w=.33-big;if(w>.012){r*=.42;g*=.5;b*=.54;sp=.92}else{r*=1.15;g*=1.15;b*=1.15}}
+        if(dp>-.12&&c!==3&&dp<.2){/* бортик: светлый тёсаный камень */const z=dp<-.04?.72:dp>.13?.62:1.12,a=(Math.atan2(Y_-(q?q[1]:15)-.5,X-(q?q[0]:76)-.5)+PI)*9;r=112*z*(a%1<.08?.5:1)*(.9+n*.12);g=116*z*(a%1<.08?.5:1)*(.9+n*.12);b=110*z*(a%1<.08?.5:1)*(.9+n*.12);sp=.2;ny=dp<0?-.9:-.45}
+        else if(dp>=.2){WATER[Y*WW+x]=1;sp=1;nx=0;ny=-.7;/* первая ступень видна под водой, дальше глубина */const s1=dp<.62,s2=dp<1.05,k2=(jn?.84:1)*(s1?1:s2?.72:.5)*(.86+id*.24),ed=dp>.58&&dp<.62||dp>1.01&&dp<1.05;r=(s1?34:s2?22:13)*k2;g=(s1?78:s2?60:44)*k2;b=(s1?76:s2?64:54)*k2;if(ed){r*=.5;g*=.55;b*=.6}const ca=Math.abs(vn(x*.075,y*.11+sd)-.5);if(ca<.02&&!ed){r+=10;g+=26;b+=24}if(vn(x*.05+60,y*.07)>.7&&dp<.95){r=mix(r,44,.6);g=mix(g,82,.6);b=mix(b,38,.6);sp=.7}if(n>.9982){r=90;g=200;b=170;em=.45}}
+        const ao=1-Math.max(0,f-.1)*.95;r*=ao;g*=ao;b*=ao}}
+    S.alb[j]=r;S.alb[j+1]=g;S.alb[j+2]=b;S.alb[j+3]=em*255;S.nrm[j]=128+cl(nx,-1,1)*127;S.nrm[j+1]=128+cl(ny,-1,1)*127;S.nrm[j+3]=sp*255}
+  for(let ty=0;ty<CH;ty++)for(let tx=0;tx<CW;tx++){if(at(tx,ty)||isC.has(tx+ty*CW)||!near[ty*CW+tx])continue;const X=tx*16,Y=FLD+ty*16;blockR(X,Y,X+15,Y+15,46);if(!at(tx,ty+1))continue;
+    const oL=at(tx-1,ty),oR=at(tx+1,ty),lone=(oL||at(tx-2,ty))&&(oR||at(tx+2,ty)),B0=Y+16,/* глухая арка через каждые три клетки, если стена ровная */fl=[-1,0,1].every(u=>!at(tx+u,ty)&&at(tx+u,ty+1)),ph=((tx%3)+3)%3,ac=ph===1&&fl,out_=h2(tx*3+sd,ty)>.8&&ac;
+    for(let q=0;q<16;q++){const x=X+q,cL=oL?Math.max(0,1-q/6):0,cR=oR?Math.max(0,1-(15-q)/6):0,cv=cL*cL+cR*cR,B=Math.round(B0-cv*5);for(let z=0;z<44-cv*8;z++){const y=B-z;
+        if(z>=31){const d=(z-31)/13,o=(x+(z/5|0)%2*7)%14,k=(z<33?1.5:1-d*(lone?.4:.95))*(.7+h2((x+(z/5|0)%2*7)/14|0,z/5|0)*.35)*(o<1||z%5===0?.55:1);pc(x,y,[100,106,104],0,-.75,B,.08,0,k);continue}
+        const row=z/7|0,o=x+(row&1)*8,id=h2(o/16|0,row+ty*9),jn=o%16<1||z%7<1,wet_=vn(x*.21+sd,ty+z*.012),ar=ac?Math.hypot(q-7.5,Math.max(0,z-15)*1.05):99;let c=[98,98,94],k=(.68+id*.4)*(jn?.42:1),nx=(id-.5)*.2,ny=z%7===1?.3:z%7===6?-.35:-.1,sp=.18,em=0;
+        if(z===29||z===30){c=[124,124,116];k=z===30?1.1:.6;ny=-.6}else if(ar<6.4&&z>1){/* ниша */if(out_&&Math.hypot(q-7.5,z-14)<3.6){c=Math.hypot(q-7.5,z-14)<2.4?[8,12,14]:[70,66,60];k=1}else if(out_&&Math.abs(q-7.5)<1.6+Math.sin(z*.9)*.5&&z<13){c=[120,176,180];k=.8+h2(q,z)*.4;sp=.9;em=.05}else{c=[40,50,50];k=(.5+id*.4)*(jn?.6:1)*(ar>5.2?.6:1)}}else if(ar<8.4&&z>1){/* клинья арки */const a=(Math.atan2(z-15,q-7.5)+PI)*3.2;c=[126,122,112];k=(z<15?(z%7<1?.55:.95):(a%1<.16?.5:1))*(.86+h2(a|0,tx)*.25);nx=(q-7.5)*.04}
+        /* потёки сверху вниз, тина у воды с чёткой чертой */if(wet_>.68&&z<29&&ar>6.4){const s=cl((wet_-.68)*6,0,1);c=[mix(c[0],52,s),mix(c[1],70,s),mix(c[2],56,s)];sp=.7}const wlh=8+vn(x*.12,ty*3)*4;if(z<wlh){c=[mix(c[0],44,.75),mix(c[1],72,.75),mix(c[2],44,.75)];k*=z>wlh-1.2?1.35:.88}if(z<3)k*=.6;if(h2(x,ty*7)>.93&&z>20&&z<29&&ar>8.4)c=[66,92,52];
+        pc(x,y,c,cl(nx-(cL-cR)*.6,-1,1),ny,B,sp,em,k)}}
+    /* цепь с кольцом */if(h2(tx+sd,ty*5)>.9&&!ac)sc2([[8,24,8,25,1.6,1.6,'iron',3],[8,22,8.6,12,.7,.7,'iron',4],[8.6,11,8.6,9,1.8,1.6,'steelD',4]],X,B0+1)}}
+/* капель: круги по воде там, где капает со свода */
+{let t=0;const ts=stepLife;stepLife=function(dt){ts(dt);if(REG!==2||!zoneOf(h)||(t-=dt)>0)return;t=.35+Math.random()*.9;for(let i=0;i<8;i++){const x=cam[0]+(Math.random()-.5)*vw*.9|0,y=cam[1]+(Math.random()-.5)*vh*.9|0;if(y<=FLD||y>=WH||x<0||x>=WW||WATER[y*WW+x]!==1)continue;WV.push({x,y:y/KY,r0:1,r1:11,t:0,l:1.1,s:Math.random()*99|0,k:.4,c:[[120,176,176],[50,92,96]]});PT.push({k:1,m:'ice',x,y:y/KY,z:46,vx:0,vy:0,vz:-60,l:.5,s:1,b:0});break}}}
+
+</script><script>
+/* Приметы у гиблых мест: сосед скажет, если спросишь, а у края лежит вещь того, кто пробовал раньше. Ни стрелок, ни заданий. */
+'use strict';
+let primAt=null;
+{const live=()=>REG===0?gnLive():msLive(),
+HN={pa:[0,'Лес за дорогой сгнил, корнем держится. Рубил я тот корень. Наутро опять целый. Жечь надо, вот что.'],
+ sy:[1,'В Стылой балке три наших кострища. Дрова сухие лежат, огня нет. С головнёй туда иди, не с топором.'],
+ ti:[1,'Там тур во льду ходит! Топором лёд не взять. А через костёр пробежал, так с него пар валил!'],
+ us:[2,'В Чёрной заводи рак сидит, с избу. Как разгонится, свернуть уже не может. А столбы на том плоту крепкие.'],
+ io:[3,'На Слепом острове сова звёзды со столпа сняла. Света не терпит. Уронит звезду, так верни на место.'],
+ ev:[4,'Шатуна топор не берёт, в плесени весь. Я там брёвна на верёвках повесил. Приманку к колышку, и ждать.'],
+ ag:[4,'Косолапый на мёд идёт. На мясо, на рыбу. Только возле него не топай.']},
+SG=[['Корень перерублен и прижжён. Этот не отрос.'],['Обгоревшая головня. Кто-то нёс сюда огонь и не донёс.'],['Столб переломлен пополам. В щепках застрял кусок панциря.'],['Серое перо длиной в локоть. Рядом осколок, ещё тёплый.'],['Бревно с обрывком верёвки. На торце вмятина, в ней бурая шерсть.']];
+let SP=null;
+const sp=speak,fd=flushDung,fa=findAct;
+speak=function(n,t){const q=!t&&n&&HN[n.lid];if(q&&q[0]===REG&&!AMB&&!GIV&&!zoneOf(h)&&!postE()&&live()&&!want(n)&&WLD['l'+n.lid+'a']&&Math.hypot(n.x-h.x,n.y-h.y)<100){const k='pm'+n.lid;n.pmc=(n.pmc|0)+1;if(!WLD[k]||n.pmc%5===0){if(!WLD[k]){WLD[k]=1;save()}n.lin=1;sp(n,q[1]);return}}sp(n,t)};
+/* место для вещи: у самого края, со стороны дороги */
+function spot(){if(!live())return null;const b=(REG===2||REG===3)&&MS.B?.[0];if(b){const d=Math.hypot(b.x1-b.x0,b.y1-b.y0)||1,c=(b.x1-b.x0)/d,s=(b.y1-b.y0)/d;for(const[f,w]of[[42,0],[38,18],[38,-18],[30,32],[30,-32],[50,10],[50,-10],[24,40],[24,-40]]){const x=b.x1+c*f-s*w|0,y=b.y1+s*f+c*w|0;if(DPW[y*WW+x]!==1&&!WATER[y*WW+x]&&!blockedAt(x,y/KY))return{x,y}}return null}
+  const M_=REG?MS:GN,L=LYR();let v=null,m=1e9;for(let i=0;i<72;i++){const a=i/72*TAU;for(const k of[1.12,1.24]){const x=M_.x+Math.cos(a)*M_.R*k|0,y=M_.y+Math.sin(a)*M_.R*k*KY|0;if(inField(x,y)>.86||WATER[y*WW+x]||blockedAt(x,y/KY)||[-16,16].some(u=>blockedAt(x+u,y/KY))||TREES.some(t=>Math.abs(t.x-x)<34&&t.y-y>-6&&t.y-y<54))continue;const d=lineD(L.roads||[],x,y);if(d<20)continue;if(d<m){m=d;v={x,y}}}}return v}
+function put(){const{x,y}=SP,T0=T;T=S;try{if(REG===0){for(let i=0;i<90;i++){const a=h2(i,x)*TAU,l=Math.sqrt(h2(x,i))*17;tint(x+Math.cos(a)*l,y+Math.sin(a)*l*.6,24,20,22,.6,.05)}sc2([[-20,2,-9,5,2.4,3.2,'gnl',2],[-9,5,-2,4,3.2,3.4,'gnlD',2],[-1.4,4,-.6,4,3.5,3.3,'char',2.4],[5,3,14,1.4,2.6,1,'char',4],[-14,4,-17,10,1.3,.4,'gnlD',1]],x,y)}
+   else if(REG===1){for(let i=0;i<60;i++){const a=h2(i,x)*TAU,l=Math.sqrt(h2(x,i))*11;tint(x+Math.cos(a)*l,y+Math.sin(a)*l*.6,46,44,50,.55,.05)}sc2([[-13,1.6,4,2.4,1.7,1.9,'woodD',2],[4,2.4,13,3,2.5,2,'char',2],[-7,2.6,-3,2.8,2.1,2.1,'rag',2.4]],x,y)}
+   else if(REG===2)sc2([[0,0,0,17,4.4,4.2,'hullW'],[-2,17,-3,23,1.6,.4,'wood'],[1.6,17,2.6,21,1.4,.4,'wood'],[8,3,24,3,4,3.8,'hullW',4],[2,14,7,16,3.4,1.6,'rakR',4],[7,16,10,14,1.4,.5,'rakD',4]],x,y);
+   else if(REG===3)sc2([[-10,1.4,9,2.2,1.9,.5,'sovL',3],[-10,1.4,9,2.2,.5,.4,'sovW',3.6],[12,2,12.4,2.4,2.1,1.6,'starM',5]],x,y);
+   else sc2([[-17,4.4,15,4.4,4.6,4.4,'bark',1],[15,4.4,15.8,4.4,3.7,3.4,'birch',1],[-6,8.6,-5,.8,1.5,1.5,'rope',4],[-5,8,-9,11,1.1,.8,'rope',4],[-9,11,-14,7.4,.8,.4,'rope',4],[15.6,5.4,17.4,3,1.2,.7,'shtF',3]],x,y);if(REG===2)ob(x,y,4)}finally{T=T0}}
+flushDung=function(...a){fd(...a);SP=null;try{SP=spot();if(SP)put()}catch(e){console.error(e);SP=null}};
+findAct=function(){const a=fa();if(!SP||a&&!/^(Погладить|Поднять|Сесть в седло)/.test(a.t)||zoneOf(h)||h.mt||h.car||h.fm||h.bt||h.st!=='free'||!live()||Math.hypot(SP.x-h.x,(SP.y+5)/KY-h.y)>30||!calm())return a;return{t:'Осмотреть',f:()=>{hush();h.a=Math.atan2(SP.y/KY-h.y,SP.x-h.x);SND.step(.5,0);tell(SG[REG][0]);if(!WLD['ps'+REG]){WLD['ps'+REG]=1;save()}}}};
+primAt=()=>SP}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.19-12291127',NAME='0.99.19';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.20-12291158',NAME='0.99.20';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
