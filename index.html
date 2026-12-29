@@ -2452,6 +2452,7 @@ let hrtT=-9,lhp=100;const calm=()=>{if(h.hp<lhp-.4)hrtT=time;lhp=h.hp;if(time-hr
 function findAct(){const ys=h.y*KY,nr=(x,y,r)=>Math.hypot(x-h.x,(y-ys)*1.4)<r;for(const p of PORTAL)if(nr(p.x,p.y,p.reg?46:24)&&(!p.boss||DUN.done))if(!p.reg||calm())return{t:p.t,f:()=>p.reg?travel(...p.reg):p.dun?enterCrypt(...p.to):leaveCrypt(p.out)};
   if(HOLE&&nr(HOLE.x,HOLE.y,20))return{t:'Спрыгнуть в лаз',f:()=>enterCrypt(...HOLX)};for(const p of PROP)if(p.k==='chest'&&!p.open&&nr(p.x,p.y*KY,24))return{t:'Открыть сундук',f:()=>openChest(p)};
   if(!inCrypt())for(const f of FIRES)if(nr(f.x,f.y,40)&&calm())return{t:'Сесть у костра',f:()=>openCamp(f)};return null}
+/* подпись одна на всех, и переписывается, только если изменилась: иначе кнопка дрожит */function actLbl(){const t=ACT.t+(PADON?`  [${PADN[5]}]`:TOUCH?'':'  [E]'),b=$('act');if(b.textContent!==t)b.textContent=t}
 function doAct(){if(ACT&&mode==='play'){const a=ACT;ACT=null;$('act').hidden=true;a.f()}}
 function openChest(p){p.open=1;OPENED.add(REG+':'+p.i);SND.wood(pan(p.x));SND.loot(2);vib([14,70,14,60,46]);shake(.2);chestLoot(p.x,p.y+10)}
 
@@ -2481,7 +2482,7 @@ let actT=0;
 function stepDeep(dt){
   CLK=(CLK+dt/620)%1;if(COLD)for(const p of PROP)if(p.k==='stat'&&!p.dead&&p.i%4===0&&Math.hypot(p.x-h.x,p.y-h.y)<46){p.dead=1;const c=[p.x,p.y,18];bits(c,0,30,150,'ice');SND.ice(pan(p.x));shake(.3);const e=spawn('sh',p.x,p.y);e.st='stag';e.t=.35;e.sa=e.a+PI;SND.growl('fr',pan(p.x),1.3)}const cr=inCrypt();if(cr){flT-=dt;if(flT<=0){flT=.25;flowField()}}
   else{wildT-=dt;if(wildT<=0){wildT=1.4;if(phase!=='intro')spawnWild()}}
-  if((actT-=dt)<=0){actT=.12;ACT=h.st==='dead'?null:findAct();const b=$('act');b.hidden=!ACT;if(ACT)b.textContent=ACT.t+(TOUCH?'':'  [E]')}
+  if((actT-=dt)<=0){actT=.12;ACT=h.st==='dead'?null:findAct();const b=$('act');if(b.hidden!==!ACT)b.hidden=!ACT;if(ACT)actLbl()}
   /* шипы: щёлкнули под ногой и бьют всех */
   if(cr)for(const t of TRAP){t.t-=dt;if(t.s===0){if(h.st!=='dash'&&h.st!=='dead'&&Math.hypot(h.x-t.x,(h.y*KY-t.y)*1.3)<9||EN.some(e=>!e.dead&&!e.sleep&&!e.boss&&zoneOf(e)&&Math.hypot(e.x-t.x,(e.y*KY-t.y)*1.3)<9)){t.s=1;t.t=.45;SND.tick(pan(t.x))}}
     else if(t.s===1&&t.t<=0&&COLD){t.s=3;t.t=4;for(let i=0;i<3;i++)FALL.push({x:t.x+(R()-.5)*26,y:t.y/KY+(R()-.5)*22,t:-.45-i*.12,d:16});SND.thud(.6,pan(t.x))}
@@ -9468,7 +9469,7 @@ speak=function(n,t){const b=TALK;sp(n,t);const T_=TALK;if(!T_||T_===b||!T_.n||ty
 'use strict';
 let padStep=null;
 {const NB=17,P_={d:new Array(NB).fill(false),rx:0,ry:0,nt:0,nd:'',f:null,sg:'',c:null,on:0,was:0,id:''},
- mk=document.createElement('style');mk.textContent='.gpf{outline:3px solid #f0c978!important;outline-offset:2px;border-radius:8px}.gp #touch{display:none!important}.gp #act{left:50%!important;right:auto!important;bottom:calc(var(--sb,0px) + 22px)!important;transform:translateX(-50%)!important}#gpx{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #b3261e;border-radius:50%;pointer-events:none;z-index:2}#gpx:before,#gpx:after{content:"";position:absolute;background:#b3261e}#gpx:before{left:10px;top:-6px;width:2px;height:34px}#gpx:after{top:10px;left:-6px;height:2px;width:34px}';document.head.append(mk);
+ mk=document.createElement('style');mk.textContent='.gpf{outline:3px solid #f0c978!important;outline-offset:2px;border-radius:8px}.gp #touch{display:none!important}.gp #w #act{left:50%!important;right:auto!important;bottom:calc(var(--sb,0px) + 14px)!important;transform:translateX(-50%)!important}#gpx{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #b3261e;border-radius:50%;pointer-events:none;z-index:2}#gpx:before,#gpx:after{content:"";position:absolute;background:#b3261e}#gpx:before{left:10px;top:-6px;width:2px;height:34px}#gpx:after{top:10px;left:-6px;height:2px;width:34px}';document.head.append(mk);
 /* ───────── кто сейчас управляет ───────── */
 HELP.pad=[['Левый стик','Бег. Правым можно целиться'],['X или RT','Серия из трёх. Держи и отпусти: тяжёлый. В миг вражеского удара: отбив'],['A','Кувырок. Удар из кувырка рубит ноги'],['B','Пинок в костёр, на колья, по бочке. Ползущего добивает и лечит'],['Y','Крюк: дёргает врага, срывает щит, с коня тащит бревно'],['RB, LB','Поднять, взять, поговорить; съесть мясо'],['LT','Свистнуть коню или слезть'],['Start, Back','Карта, вещи. Крестовина делает то же самое'],['В книге','LB и RB листают, правый стик крутит, X надевает, B закрывает']];
 const use=v=>{if(P_.on===v)return;P_.on=v;PADON=v;document.body.classList.toggle('gp',!!v);if(v){lastTouch=true;help('pad');$('turn').hidden=true}else{unf();help(TOUCH?'tel':'pc')}},
@@ -9520,10 +9521,10 @@ padStep=ms=>{const g=pad();if(!g){if(P_.on&&P_.was){P_.was=0}return}P_.was=1;
   if(RSV){if((D(0)||D(1)||D(9))&&RSV.ph===1&&RSV.t>1.2)RSV.sk=1;return}
   if(atk&&!wasA){lastTouch=true;pressA(1);P_.at=1}if(!atk&&wasA&&P_.at){pressA(0);P_.at=0}
   if(D(0)){I.press.d=1;I.dH=1}if(U(0))I.dH=0;if(D(1))I.press.k=1;if(D(3))I.press.h=1;
-  if(D(5)){if(ACT)doAct();else if(h.fish){pressA(1);P_.at=1}}if(U(5)&&h.fish&&P_.at){pressA(0);P_.at=0}
+  if(D(5)){P_.ac=0;if(ACT)doAct();else if(h.fish){pressA(1);P_.at=1}else P_.ac=ms+260}/* нажал чуть раньше, чем кнопка появилась */else if(P_.ac&&ACT){if(ms<P_.ac)doAct();P_.ac=0}if(U(5)&&h.fish&&P_.at){pressA(0);P_.at=0}
   if(D(4)||D(13))eat();if(D(6)||D(15))h.mt?dismount():whistle();
   if(D(9)||D(12))pause();else if(D(8)||D(14))openBag();
-  /* подпись на кнопке дела */if(ACT&&!$('act').hidden){const t=ACT.t+`  [${PADN[5]}]`,b=$('act');if(b.textContent!==t)b.textContent=t}};
+  /* подпись на кнопке дела */if(ACT&&!$('act').hidden)actLbl()};
 /* стики */const ri=readInput;readInput=function(dt){ri(dt);if(!P_.on||!pad())return;const l=Math.hypot(P_.X||0,P_.Y||0);if(l>0){I.x=P_.X;I.y=P_.Y}if(Math.hypot(P_.RX||0,P_.RY||0)>.35)I.aim=Math.atan2(P_.RY/KY,P_.RX);else I.aim=null};
 }
 
@@ -9724,10 +9725,34 @@ const dO=drawOpt,oT=optTap;drawOpt=function(){dO();const g=padRaw();if(!g)return
 optTap=function(b,e){const o=b.dataset.o;if(o==='pm'){SND.latch(0);start();return}if(o==='ku'){SND.latch(0);dsAsk();return}oT(b,e)};
 const ps=padStep;padStep=ms=>{if(PM.on){step();return}if(PM.lk){const g=padRaw();if(g&&!idle(g))return;PM.lk=0}ps(ms);dsStep(ms)}}
 
+</script><script>
+/* Люди ходят в обход, а не в стену: если прямой дороги нет, ищут её по клеткам один раз и идут по точкам. */
+'use strict';
+{const Q=12,bad=(x,y)=>blockedAt(x,y)||FIRES.some(f=>{const u=f.x-x,v=f.y/KY-y;return u*u+v*v<784}),
+ clear=(ax,ay,bx,by)=>{const d=Math.hypot(bx-ax,by-ay),n=Math.ceil(d/8);for(let i=1;i<n;i++)if(bad(ax+(bx-ax)*i/n,ay+(by-ay)*i/n))return false;return true},
+ /* внутри преграды, а не просто рядом с ней */inside=(x,y)=>obs(x,y*KY).some(o=>Math.hypot(o.x-x,o.y/KY-y)<o.r-1),
+ near=(x,y,R_=60)=>{for(let r=0;r<=R_;r+=6)for(let i=0,n=r?Math.max(8,r/3|0):1;i<n;i++){const a=i/n*TAU,X=x+Math.cos(a)*r,Y=y+Math.sin(a)*r;if(!bad(X,Y))return[X,Y]}return null};
+/* волна от цели; клетки считаются по одному разу. Возвращает точки, null нет дороги */
+const find=(sx,sy,tx,ty)=>{const P=210,x0=Math.min(sx,tx)-P,y0=Math.min(sy,ty)-P,W=Math.ceil((Math.abs(sx-tx)+P*2)/Q),H_=Math.ceil((Math.abs(sy-ty)+P*2)/Q);if(W*H_>14000)return 0;
+  const S_=new Uint8Array(W*H_),D_=new Int32Array(W*H_).fill(-1),ok=i=>{if(!S_[i])S_[i]=bad(x0+(i%W+.5)*Q,y0+((i/W|0)+.5)*Q)?2:1;return S_[i]===1},c=(x,y)=>((y-y0)/Q|0)*W+((x-x0)/Q|0),s=c(sx,sy),t=c(tx,ty);S_[s]=S_[t]=1;
+  const L=[[s,0]],G=new Float32Array(W*H_).fill(1e9),T=[t%W,t/W|0],hh=i=>Math.hypot(i%W-T[0],(i/W|0)-T[1]);G[s]=0;const B=new Map,put=(i,f)=>{const k=f|0;let b=B.get(k);if(!b)B.set(k,b=[]);b.push(i)};put(s,hh(s));let lo=hh(s)|0,n=0,hit=0;
+  while(B.size&&n<9000){let b=B.get(lo);if(!b){lo++;if(lo>900)break;continue}const i=b.pop();if(!b.length)B.delete(lo);n++;if(i===t){hit=1;break}const x=i%W,y=i/W|0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){if(!u&&!v)continue;const X=x+u,Y=y+v;if(X<0||Y<0||X>=W||Y>=H_)continue;const j=Y*W+X;if(!ok(j))continue;if(u&&v&&(!ok(y*W+X)||!ok(Y*W+x)))continue;const g=G[i]+(u&&v?1.414:1);if(g<G[j]-.001){G[j]=g;D_[j]=i;const f=g+hh(j);put(j,f);if((f|0)<lo)lo=f|0}}}
+  if(!hit)return null;const A=[];for(let i=t;i!==s&&i>=0;i=D_[i])A.push([x0+(i%W+.5)*Q,y0+((i/W|0)+.5)*Q]);A.reverse();if(A.length)A[A.length-1]=[tx,ty];
+  /* лишние точки прочь: идём туда, что видно напрямую */const O=[];let a=[sx,sy],k=0;while(k<A.length){let m=k;for(let j=Math.min(A.length-1,k+26);j>k;j--)if(clear(a[0],a[1],A[j][0],A[j][1])){m=j;break}O.push(A[m]);a=A[m];k=m+1}return O};
+let bud=0;
+const gt=goTo;goTo=function(n,x,y,then,t){/* место назначения не внутри забора */if(then!=='in'&&!n.pup&&n.npc&&bad(x,y/KY)){const p=near(x,y/KY);if(p){x=p[0];y=p[1]*KY}}gt(n,x,y,then,t);n.tr=null;n.trw=0;n.trT=0;n.trp=null;/* два шага ради того же дела не ходят */if(then!=='in'&&then!=='idle'&&n.npc&&Math.hypot(x-n.x,y/KY-n.y)<18){n.act=then;n.at=t||2;n.t=0;n.to=null;n.run=0}};
+const s0=stepPerson;stepPerson=function(n,dt){if(n.pup||n.in||n.st==='down'||zoneOf(n)||Math.abs(n.x-h.x)>700||Math.abs(n.y-h.y)>560){s0(n,dt);return}
+  const R0=n.to;if(!(n.act==='walk'&&R0)||n.foe||n.scare>0||n.wait>0){s0(n,dt);n.inT=inside(n.x,n.y)?(n.inT||0)+dt:0;if(n.inT>.6&&!n.foe){const p=near(n.x,n.y,48);if(p){const d=Math.hypot(p[0]-n.x,p[1]-n.y)||1,k=Math.min(d,46*dt);n.x+=(p[0]-n.x)/d*k;n.y+=(p[1]-n.y)/d*k}}return}
+  if(!n.trp)n.trp=[n.x,n.y,0];n.trp[2]+=dt;if(n.trp[2]>1.5){const m=Math.hypot(n.x-n.trp[0],n.y-n.trp[1]);n.trp=[n.x,n.y,0];if(m<14){n.trw=(n.trw||0)+1;n.tr=null;n.trT=1;/* трижды не вышло: остаёмся здесь и живём дальше */if(n.trw>2){n.trw=0;n.wt=99}}else if(m>30)n.trw=0}
+  if(!n.tr&&n.wt<46&&bud>0){if(!n.trT&&clear(n.x,n.y,R0[0],R0[1]/KY))n.tr=[[R0[0],R0[1]/KY]];else{bud--;const A=find(n.x,n.y,R0[0],R0[1]/KY);if(A)n.tr=A;else if(A===null)n.wt=99;else n.tr=[[R0[0],R0[1]/KY]]}n.tri=0}
+  const T=n.tr;if(T){while(n.tri<T.length-1&&Math.hypot(T[n.tri][0]-n.x,T[n.tri][1]-n.y)<(n.run?15:10))n.tri++;n.dv=0;if(n.tri<T.length-1){const w=[T[n.tri][0],T[n.tri][1]*KY];n.to=w;s0(n,dt);if(n.to===w)n.to=R0;return}}
+  s0(n,dt)};
+const sl=stepLife;stepLife=function(dt){bud=2;sl(dt)}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.12-12290938',NAME='0.99.12';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.13-12291010',NAME='0.99.13';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
