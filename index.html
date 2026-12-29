@@ -1055,7 +1055,7 @@ function sustain(m,vo,form,tilt,air){const L=2,N=SR*L,o=new Float32Array(N),f0=m
   let r=0;for(let i=0;i<N;i++)r+=o[i]*o[i];r=.17/Math.sqrt(r/N);for(let i=0;i<N;i++)o[i]*=r;return o}
 function bell(m,len){const N=SR*len,o=new Float32Array(N),f=mtof(m);for(const[k,a,d]of[[.5,.5,1],[1,.8,.8],[1.19,.55,.62],[1.5,.35,.5],[2,.5,.42],[2.51,.24,.3],[2.67,.2,.26],[3.01,.18,.2],[4.17,.12,.12],[5.43,.07,.08]])for(const e of[0,.0016]){const w=TAU_*f*k*(1+e)/SR;for(let i=0;i<N;i++)o[i]+=Math.sin(w*i)*a*.4*Math.exp(-i/(SR*len*d*.32))}for(let i=0;i<N;i++)o[i]*=.42*Math.min(1,i/40)*Math.min(1,(N-i)/4000);return o}
 function drum(f0,f1,len,nz){const N=SR*len|0,o=new Float32Array(N);let p=0,l=0;for(let i=0;i<N;i++){const t=i/SR,f=f1+(f0-f1)*Math.exp(-t*26);p+=TAU_*f/SR;l+=((rn()*2-1)-l)*(.16+.4*Math.exp(-t*70));o[i]=Math.tanh((Math.sin(p)*Math.exp(-t*(3.2/len))*1.15+l*nz*Math.exp(-t*17)*1.6+Math.sin(p*1.58)*.25*Math.exp(-t*11))*1.5)*.72*Math.min(1,i/20)*Math.min(1,(N-i)/2000)}return o}
-/* мужской голос: открытое «о» */const MUJ=[[430,90,1],[760,130,.6],[2450,260,.22],[2900,260,.16]];
+/* рожок пастуха: берестяной, гнусавый; мужской голос: открытое «о» */const JAL=[[780,220,1],[1500,320,.75],[2500,450,.35]],MUJ=[[430,90,1],[760,130,.6],[2450,260,.22],[2900,260,.16]];
 /* флейта: почти чистый тон и много воздуха */const FLU=[[600,500,1],[1500,500,.35]];
 const CELLO=[[235,90,1],[430,130,.8],[700,190,.55],[1250,380,.3],[2300,600,.14]],AH=[[620,130,1],[1040,170,.7],[2500,400,.16],[320,120,.35]],OO=[[320,110,1],[720,170,.42],[2400,400,.05]];
 /* гусли: металлическая струна без глушения, звонкая, долго гаснет; дощатый короб лёгкий, низа почти нет */
@@ -1073,7 +1073,7 @@ function bala(m,D){const S4=44100,N=S4*(D*1.35+1.3)|0,cos=Math.cos,sin=Math.sin,
 /* список заготовок: делаем по одной за раз, чтобы игра не дёргалась */
 const REC=[];for(let m=38;m<=80;m+=6)for(const q of[0,1])REC.push(['g',m,()=>pluck(m,m<55?4.6:3.6,q?1750:2050,q?.27:.21,q?4.4:4.9)]);for(let m=58;m<=94;m+=6)REC.push(['i',m,()=>pluck(m,3.4,2700,.38,4.6)]);
 for(const m of[31,38,45,52,59,66])REC.push(['c',m,()=>sustain(m,3,CELLO,.95,.05)]);for(const m of[43,50,57,64,71,78])REC.push(['a',m,()=>sustain(m,5,AH,1,.16)]);for(const m of[38,45,52,59,66,73])REC.push(['o',m,()=>sustain(m,5,OO,1.05,.2)]);
-for(const m of[62,67,72,77,82])REC.push(['f',m,()=>sustain(m,1,FLU,2.1,.42)]);for(let m=45;m<=85;m+=5)REC.push(['u',m,()=>gusli(m)]);for(const m of[43,48,53,58,63])REC.push(['v',m,()=>sustain(m,3,MUJ,1,.1)]);REC.push(['b',62,()=>bell(62,6)],['s',0,()=>drum(240,118,.5,1.5)],['r',0,()=>drum(120,55,2.1,.6)]);
+for(const m of[62,67,72,77,82])REC.push(['f',m,()=>sustain(m,1,FLU,2.1,.42)]);for(let m=45;m<=85;m+=5)REC.push(['u',m,()=>gusli(m)]);for(const m of[62,68,74])REC.push(['j',m,()=>sustain(m,1,JAL,.75,.1)]);for(const m of[43,48,53,58,63])REC.push(['v',m,()=>sustain(m,3,MUJ,1,.1)]);REC.push(['b',62,()=>bell(62,6)],['s',0,()=>drum(240,118,.5,1.5)],['r',0,()=>drum(120,55,2.1,.6)]);
 /* балалайка: сперва для заставки, остальное досчитывается, пока музыка уже играет */for(const[m,d]of[[65,2],[66,2],[68,1],[68,2],[69,1],[69,2],[69,4],[71,1],[71,2],[73,1],[73,2],[73,4],[74,1],[74,2],[76,1],[76,2],[76,3],[77,2],[78,2]])REC.push(['l'+d,m,()=>bala(m,d*60/54)]);REC.nr=REC.length;for(const[m,d]of[[69,2],[72,1],[71,1],[74,2],[69,3],[65,1],[69,1],[67,2],[64,1],[67,1]])if(!REC.some(q=>q[0]==='l'+d&&q[1]===m))REC.push(['l'+d,m,()=>bala(m,d*60/54)]);for(const[m,d]of[[79,1],[78,1],[74,1],[76,1],[71,1],[69,1],[76,2],[74,2],[81,2],[79,2],[71,3],[76,5]])REC.push(['l'+d,m,()=>bala(m,d*60/54)]);
 
 /* для четырёх концов */for(const[m,d]of[[72,2],[64,4],[80,1],[81,1]])REC.push(['l'+d,m,()=>bala(m,d*60/54)]);
@@ -1274,25 +1274,37 @@ piece('kon4',{wet:.55,rub:.075,bpm:76,bar:4,bars:34,phr:[4,16,16,16,16,16,16,18,
   orc(e,84,HB,LMP,{g:.36,i:.18,c:.24,o:.18,a:.15,u:.3});mel(e,84,B_,'a',.25,-.15);mel(e,84,B_,'f',.3,.3);mel(e,84,B_,'c',.3,.05,-12);mel(e,84,[[69,4],[69,4],[71,2],[71,2],[69,4]],'l',.42,.2);stp(84,12,.17);e(0,84,'b',62,1,.13,0);
   /* лампа в окне */orc(e,101,[['A',4],['Cs',4],['D',4],['A',4]],LMP,{g:.32,i:.1,c:.12});mel(e,101,M,'l',.52,.12);mel(e,109,[[66,2],[69,2],[73,4]],'f',.2,-.3);
   wav(e,118,[...LMP.A.slice(1),81],.32,.17);e(0,118,'c',45,8,.16,0);e(0,118,'o',61,7,.09,.3);e(0,120,'l1',76,2,.36,.12);e(0,122,'l1',81,4,.34,.12);e(0,124,'i',88,4,.14,.4)}});
+/* ───── напев в самой игре: у строя, по ветру, у костра ───── */
+/* строй гудит: сколько вспомнил имён, столько и голосов */
+piece('hum',{once:1,rub:.12,bpm:56,bar:4,get bars(){return MUS.full?9:5},phr:[16,16,4],rest:[9,9],vol:2.9,f(e){const n=MUS.nv|0,go=(q,L,T)=>{at(e,q,L,'v',.3,-.05,-12);if(n>=4)at(e,q,L,'v',.2,-.45,-12,.05);if(n>=9)e(0,q,'o',38,16,.17,.15);if(n>=15)at(e,q,T,'v',.2,.42,-12,.03);if(n>=22)at(e,q,L,'o',.17,.3,-12,.02);if(n>=29)at(e,q,L,'c',.2,0,-12);if(n>=35)at(e,q,L,'a',.13,-.25,0,.02)};go(0,WA,TA);if(MUS.full)go(16,WC,TC)}});
+/* обрывок по ветру */
+piece('veter',{once:1,wet:1.6,rub:.14,bpm:52,bar:4,bars:3,rest:[9,9],vol:2.6,f(e){const L=rn()<.6?WA.slice(0,7):WC.slice(7);at(e,0,L,'v',.2,0,-12);at(e,0,L,'o',.16,0,-12,.06)}});
+/* рожок с дальнего выпаса */
+piece('rog',{once:1,wet:1.2,rub:.14,bpm:58,bar:4,bars:5,rest:[9,9],vol:4.2,f(e){const F=[[[71,1.5],[74,.5],[76,3.5]],[[76,1],[74,.5],[71,.5],[69,1],[71,4]],[[67,1],[69,1],[71,.5],[69,.5],[67,1],[64,5]],[[64,.5],[67,.5],[69,2],[67,.5],[69,.5],[71,4]]];let q=0;const a=rn()*4|0;for(const k of[a,(a+1+(rn()*2|0))%4]){for(const[m,d]of F[k]){if(d>=2)e(0,q,'j',m-2,.12,.26,0);e(0,q+(d>=2?.1:0),'j',m,d,.36,0);q+=d}q+=1.5}}});
+/* игрец у деревенского огня: одна балалайка, свой наигрыш */
+piece('igrec',{wet:.3,rub:.05,bpm:92,bar:4,bars:17,rest:[5,11],vol:5,f(e){const A=[[76,.5],[76,.5],[74,.5],[72,.5],[74,1],[71,1],[72,.5],[72,.5],[71,.5],[69,.5],[71,1],[67,1],[69,.5],[71,.5],[72,.5],[74,.5],[76,1],[79,1],[77,.5],[76,.5],[74,.5],[71,.5],[69,2]],B=[[79,1],[79,.5],[77,.5],[76,1],[72,1],[77,1],[77,.5],[76,.5],[74,1],[71,1],[76,.5],[77,.5],[76,.5],[74,.5],[72,1],[74,1],[71,.5],[72,.5],[71,.5],[67,.5],[69,2]];
+  let q=0;[A,A,B,A].forEach((L,r)=>{for(const[m,d]of L){const v=.5*(q%2?.88:1)*(.9+rn()*.15);if(d>=1&&rn()<(r?.5:.25)){for(let k=0;k<4;k++)e(0,q+k*d/4,'l1',m,.4,v*(k?.62:1),0)}else e(0,q,'l1',m,d,v,0);if(q%1===0&&rn()<.75)e(0,q+.5,'l1',64,.4,.2,0);if(q%2===0)e(0,q,'l1',(q%8)<6?69:67,.6,.2,0);q+=d}});e(0,q,'l1',69,2,.4,0);e(0,q+.06,'l1',76,2,.32,0)}});
+for(let i=0;i<4;i++)piece('otz'+i,{once:1,wet:1.3,rub:.1,bpm:58,bar:4,bars:3,rest:[9,9],vol:1.7,f(e){const L=[WA.slice(0,7),WA.slice(7),WC.slice(0,7),WC.slice(7)][i];at(e,0,L,'v',.24,-.2,-12);at(e,0,L,'o',.15,.3,-12,.05)}});
 /* ───────── оркестр: одинаково играет вживую и при записи в файл ───────── */
 MUS.make=(C,dest)=>{const bank={},mk=d=>{const b=C.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);return b};
   const master=C.createGain(),cp=C.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=3;cp.attack.value=.012;cp.release.value=.25;{const hp=C.createBiquadFilter();hp.type='highpass';hp.frequency.value=42;hp.Q.value=.6;const mu=C.createBiquadFilter();mu.type='peaking';mu.frequency.value=230;mu.Q.value=.8;mu.gain.value=-2.5;const sh=C.createBiquadFilter();sh.type='highshelf';sh.frequency.value=1700;sh.gain.value=.4;master.connect(hp);hp.connect(mu);mu.connect(sh);sh.connect(cp);cp.connect(dest)}
   const ir=C.createBuffer(2,C.sampleRate*3.4|0,C.sampleRate);for(let c=0;c<2;c++){const q=ir.getChannelData(c);let l=0;for(let i=0;i<q.length;i++){const t=i/C.sampleRate,k=.42*Math.exp(-t*1.1)+.03;l+=((rn()*2-1)-l)*k;q[i]=l*Math.exp(-t*1.75)*Math.min(1,t/.018)}}const rv=C.createConvolver();rv.buffer=ir;const rg=C.createGain();rg.gain.value=1.05;rv.connect(rg);rg.connect(master);
   const O={bank,master,rv,put(i,d){const[k,m]=REC[i];(bank[k]=bank[k]||[]).push([m,mk(d)])},load(i){O.put(i,REC[i][2]())},n:REC.length,nr:REC.nr||REC.length};
-  const WET={v:.85,u:.8,l5:1.15,l1:1.15,l2:1.15,l3:1.15,l4:1.15,f:.62,g:.34,i:.6,c:.34,a:.62,o:.7,b:.7,t:.22,s:.3,r:.5},LV={v:.5,u:.36,l5:.36,l1:.36,l2:.36,l3:.36,l4:.36,f:.4,g:.42,i:.5,c:.5,a:.42,o:.42,b:.6,t:.27,s:.5,r:.36};
-  O.track=(name,tr=0,rate=1)=>{const P=S_[name],g=C.createGain();g.gain.value=0;const dry=C.createGain(),wet=C.createGain();g.connect(dry);dry.connect(master);const w2=C.createGain();w2.gain.value=0;w2.connect(rv);const T={P,name,g,w2,t0:0,ev:null,i:0,beat:60/P.bpm/rate,tr,done:false};
+  const WET={j:.75,v:.85,u:.8,l5:1.15,l1:1.15,l2:1.15,l3:1.15,l4:1.15,f:.62,g:.34,i:.6,c:.34,a:.62,o:.7,b:.7,t:.22,s:.3,r:.5},LV={j:.3,v:.5,u:.36,l5:.36,l1:.36,l2:.36,l3:.36,l4:.36,f:.4,g:.42,i:.5,c:.5,a:.42,o:.42,b:.6,t:.27,s:.5,r:.36};
+  O.track=(name,tr=0,rate=1)=>{const P=S_[name],g=C.createGain();g.gain.value=0;const dry=C.createGain(),wet=C.createGain();g.connect(dry);const pn=C.createStereoPanner?C.createStereoPanner():null;if(pn){dry.connect(pn);pn.connect(master)}else dry.connect(master);const w2=C.createGain();w2.gain.value=0;w2.connect(rv);const T={P,name,g,w2,t0:0,ev:null,i:0,beat:60/P.bpm/rate,tr,done:false};
     const roll=()=>{const fz=u=>{if(!P.phr)return[(u%PL)/PL,(u/PL|0)%2];let a=0,i=0;while(i<P.phr.length-1&&u>=a+P.phr[i])a+=P.phr[i++];return[Math.min(.999,(u-a)/P.phr[i]),i%2]};const L=[],bt=T.beat,rb=P.rub||0,NB=P.bars*P.bar,PL=4*P.bar,tm=[0];/* темп: к середине фразы подгоняет, в конце оттягивает, сверху медленное блуждание */{let w=0;for(let i=0;i<(NB+8)*4;i++){const b=i/4,[x,big]=fz(b);w=w*.93+(rn()-.5)*.26;tm.push(tm[i]+bt/4/(1+rb*(Math.sin(Math.PI*Math.min(1,x*1.15))*.95-.3+w*.8-(x>.82?(x-.82)/.18*(big?2.6:1.5):0)-(b>NB-P.bar?1.5:0))))}}
       const at=b=>{const i=Math.max(0,Math.min(tm.length-2,b*4|0));return tm[i]+(tm[i+1]-tm[i])*(b*4-i)},J=rb>.05?1:rb>.02?.5:.35;P.f((b,q,ins,m,d,v,p,o=0)=>{const u=b*P.bar+q,x=fz(u)[0],t=at(u),sw=.88+.24*Math.sin(Math.PI*x);L.push([Math.max(0,t+o+(rn()+rn()-1)*(ins==='g'||ins==='i'?.02:ins==='c'||ins==='a'||ins==='o'||ins==='f'?.014:.01)*J),ins,m,Math.max(.05,at(u+d)-t),v*(rb>.02?sw:1)*(.88+rn()*.24),p])},rn);L.sort((a,b)=>a[0]-b[0]);T.ev=L;T.i=0;T.len=at(NB)};
     T.start=(t,fade=2.4)=>{roll();T.t0=t;for(const x of[g,w2]){x.gain.cancelScheduledValues(t);x.gain.setValueAtTime(.0001,t);x.gain.linearRampToValueAtTime(P.vol*(x===w2?P.wet??1:1),t+fade)}};
     T.stop=(t,fade=2.6)=>{T.done=true;for(const x of[g,w2]){x.gain.cancelScheduledValues(t);x.gain.setTargetAtTime(0,t,fade/3)}setTimeout(()=>{try{g.disconnect();dry.disconnect();w2.disconnect()}catch{}},fade*1000+6000)};
+    /* звук из места: громкость по расстоянию и сторона */T.near=(v,p=0,wet=.6)=>{const t=C.currentTime;dry.gain.setTargetAtTime(v,t,.25);if(pn)pn.pan.setTargetAtTime(p,t,.25);w2.gain.setTargetAtTime(P.vol*v*wet,t,.3)};
     T.run=until=>{if(T.done)return;for(;;){if(T.i>=T.ev.length){if(P.once||T.one){T.end=T.t0+T.len;return}const r=P.rest,nt=T.t0+T.len+r[0]+rn()*(r[1]-r[0]);if(nt>until+1)return;roll();T.t0=nt;continue}const e=T.ev[T.i];if(T.t0+e[0]>until)return;T.i++;/* после заминки пропущенное не догоняет пачкой */if(T.t0+e[0]>C.currentTime-.12)note(T,T.t0+e[0],e)}};
     return T};
   function note(T,t,[,k,m0,d,v,p]){const B=bank[k];if(!B)return;const dr=k==='t'||k==='s'||k==='r',m=dr?0:m0+T.tr;let b=B[0];for(const q of B)if(Math.abs(q[0]-m)<Math.abs(b[0]-m)||q[0]===b[0]&&rn()<.5)b=q;if(t<C.currentTime)t=C.currentTime;
     const s=C.createBufferSource();s.buffer=b[1];s.playbackRate.value=dr?1+(rn()-.5)*.05:Math.pow(2,(m-b[0])/12);const g=C.createGain(),V=v*LV[k];let end;
-    if(k==='c'||k==='a'||k==='o'||k==='f'||k==='v'){s.loop=true;const sh=d<.5,at=sh?(k==='v'?.06:.02):k==='v'?Math.min(.22,d*.25):k==='f'?Math.min(.16,d*.2):k==='c'?Math.min(.32,d*.25):Math.min(.9,d*.35),rl=sh?.09:k==='c'?.5:k==='v'?.5:k==='f'?.38:1.1;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(V,t+at);if(!sh)g.gain.linearRampToValueAtTime(V*.82,t+Math.max(at+.01,d*.8));g.gain.setTargetAtTime(.0001,t+Math.max(at,d-.05),rl/3);end=t+d+rl*1.5;
+    if(k==='c'||k==='a'||k==='o'||k==='f'||k==='v'||k==='j'){s.loop=true;const sh=d<.5,at=sh?(k==='v'?.06:.02):k==='j'?Math.min(.07,d*.15):k==='v'?Math.min(.22,d*.25):k==='f'?Math.min(.16,d*.2):k==='c'?Math.min(.32,d*.25):Math.min(.9,d*.35),rl=sh?.09:k==='c'?.5:k==='j'?.2:k==='v'?.5:k==='f'?.38:1.1;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(V,t+at);if(!sh)g.gain.linearRampToValueAtTime(V*.82,t+Math.max(at+.01,d*.8));g.gain.setTargetAtTime(.0001,t+Math.max(at,d-.05),rl/3);end=t+d+rl*1.5;
       if(k==='c'&&!sh&&rn()<.6){const R0=s.playbackRate.value;s.playbackRate.setValueAtTime(R0*(1-.012-rn()*.012),t);s.playbackRate.exponentialRampToValueAtTime(R0,t+.1+rn()*.07)}
-      if((k==='c'||(k==='f'||k==='v')&&d>1.2)&&!sh){const l=C.createOscillator(),lg=C.createGain();l.frequency.value=5.1+rn()*.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(s.playbackRate.value*.0042,t+Math.min(1,d*.5));l.connect(lg);lg.connect(s.playbackRate);l.start(t);l.stop(end)}
-      const f=C.createBiquadFilter();f.type='lowpass';f.Q.value=.4;const top=k==='c'?(sh?2600:2100):k==='a'?3600:k==='f'?3000:k==='v'?2300:1700;f.frequency.setValueAtTime(top*.45,t);f.frequency.linearRampToValueAtTime(top*(.7+V*1.4),t+at*1.4);s.connect(f);f.connect(g);s.start(t,rn()*1.8)}
+      if((k==='c'||(k==='f'||k==='v'||k==='j')&&d>1.2)&&!sh){const l=C.createOscillator(),lg=C.createGain();l.frequency.value=5.1+rn()*.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(s.playbackRate.value*.0042,t+Math.min(1,d*.5));l.connect(lg);lg.connect(s.playbackRate);l.start(t);l.stop(end)}
+      const f=C.createBiquadFilter();f.type='lowpass';f.Q.value=.4;const top=k==='c'?(sh?2600:2100):k==='a'?3600:k==='f'?3000:k==='v'?2300:k==='j'?2400:1700;f.frequency.setValueAtTime(top*.45,t);f.frequency.linearRampToValueAtTime(top*(.7+V*1.4),t+at*1.4);s.connect(f);f.connect(g);s.start(t,rn()*1.8)}
     else if(k[0]==='l'){/* балалайка доигрывает свою ноту и отпускает струну */end=t+Math.min(b[1].duration/s.playbackRate.value,d+1.3);g.gain.setValueAtTime(V,t);g.gain.setTargetAtTime(.0001,t+d-.04,.16);const f=C.createBiquadFilter();f.type='lowpass';f.Q.value=.3;f.frequency.value=1500+v*3300;g.gain.setValueAtTime(V*.25,t);g.gain.linearRampToValueAtTime(V,t+.009);s.connect(f);f.connect(g);s.start(t)}
     else{end=t+Math.min(b[1].duration/s.playbackRate.value,k==='g'||k==='i'?d+1.6:k==='u'?d+2.6:9);g.gain.setValueAtTime(V,t);if(k==='g'||k==='i')g.gain.setTargetAtTime(.0001,t+Math.max(.12,d),.5);else if(k==='u')g.gain.setTargetAtTime(.0001,t+Math.max(.4,d),.85);if(k==='u'){g.gain.setValueAtTime(V*.25,t);g.gain.linearRampToValueAtTime(V,t+.008)}if(k==='g'||k==='i'||k==='u'){/* тихая нота глуше громкой */const f=C.createBiquadFilter();f.type='lowpass';f.Q.value=.3;f.frequency.value=k==='g'?1300+v*5200:k==='u'?1300+v*4200:1800+v*5200;s.connect(f);f.connect(g)}else s.connect(g);s.start(t)}
     s.stop(end);let n=g;if(C.createStereoPanner){const q=C.createStereoPanner();q.pan.value=Math.max(-.9,Math.min(.9,p||0));g.connect(q);n=q}n.connect(T.g);const w=C.createGain();w.gain.value=WET[k];n.connect(w);w.connect(T.w2)}
@@ -1304,7 +1316,7 @@ try{const v=localStorage.getItem('rubka.mus');if(v!=null&&VOL[+v]!=null)MUS.vol=
 MUS.setVol=v=>{MUS.vol=v;try{localStorage.setItem('rubka.mus',v)}catch{}if(O)O.master.gain.setTargetAtTime(VOL[v],SND.ctx.currentTime,.2)};
 MUS.init=()=>{const C=SND.ctx;if(!C||O)return;O=MUS.make(C,SND.m);O.master.gain.value=VOL[MUS.vol];let i=0;const nx=()=>{O.load(i++);if(i>=O.nr)MUS.ready=true;if(i<O.n)setTimeout(nx,60)};
   try{const u=URL.createObjectURL(new Blob(['const REC=('+SYN.toString()+')();let i=0;const f=()=>{const d=REC[i][2]();postMessage([i,d],[d.buffer]);if(++i<REC.length)setTimeout(f,4)};f()'],{type:'text/javascript'})),W=new Worker(u);let ok=0;const back=()=>{if(ok<0)return;ok=-1;W.terminate();i=0;for(const k in O.bank)delete O.bank[k];nx()};W.onmessage=e=>{if(ok<0)return;ok++;O.put(e.data[0],e.data[1]);if(e.data[0]>=O.nr-1)MUS.ready=true;if(e.data[0]===O.n-1)W.terminate()};W.onerror=back;setTimeout(()=>{if(!ok)back()},9000)}catch{setTimeout(nx,500)}
-  timer=setInterval(()=>{if(A&&C.state==='running'&&SND.on&&MUS.vol)A.run(C.currentTime+(A.fin?7:1.1))},220)};
+  timer=setInterval(()=>{if(A&&C.state==='running'&&SND.on&&MUS.vol)A.run(C.currentTime+(A.fin?7:1.1));if(XT.length&&C.state==='running')for(let i=XT.length;i--;){const T=XT[i];if(T.done||T.end&&C.currentTime>T.end+3){if(!T.done)T.stop(C.currentTime,.5);XT.splice(i,1)}else T.run(C.currentTime+1.1)}},220)};
 const play=(n,tr,rate,fade)=>{const C=SND.ctx,t=C.currentTime+.08;if(A)A.stop(t,5);A=n?O.track(n,tr,rate):null;if(A){A.start(t,fade??2.4);A.run(t+1)}MUS.cur=n};
 /* что звучит где: у каждого места несколько пьес, они сменяют друг друга с тишиной между ними. Бой ничего не прерывает */
 const POOL={field:['field','river','mist'],night:['night','deep','mist'],pass:['pass','snow'],crypt:['crypt','stone'],camp:['camp','ash'],village:['village','dusk'],city:['tide','veil','gondola'],sky:['fallen','lamp','deep'],bor:['bor','bayun','deep'],kosh:['kosh','stone','veil'],cist:['veil','stone','crypt'],title:['lampb','snow']},last={title:'snow'};let gap=0,cand='',candT=0;
@@ -1314,6 +1326,17 @@ MUS.lute=(m,v)=>{const C=SND.ctx;if(!O||!SND.on||!C||C.state!=='running')return;
 MUS.dawn=()=>{if(!O||!MUS.ready||!MUS.vol)return;play('dawn',0,1,1.5);if(A)A.one=1;hold=time+20};
 /* конец истории: одна песня через все сцены, место музыку уже не меняет */let finK=0;MUS.fin=k=>{finK=0;if(!S_['kon'+k])return;if(!O||!MUS.ready){finK=k;return}play('kon'+k,0,1,1.2);if(A){A.one=1;A.fin=1;A.run(SND.ctx.currentTime+7)}hold=1e12};
 MUS.finOff=()=>{finK=0;if(!O||hold<1e11)return;if(A&&!A.done)A.stop(SND.ctx.currentTime,3);A=null;MUS.cur=null;want='';cand='';gap=0;hold=time+4};
+/* второй слой поверх края: гул строя, рожок, игрец. solo: основная тема уступает и потом возвращается */
+const XT=[];let HT=null;
+MUS.ok=()=>!!(O&&MUS.ready&&MUS.vol&&SND.on&&SND.ctx.state==='running');
+MUS.quiet=()=>MUS.ok()&&hold<=time&&(!A||!!A.end&&SND.ctx.currentTime>A.end+1);
+MUS.key=()=>MUS.cur==='snow'?-3:2;
+MUS.over=(n,o={})=>{if(!MUS.ok()||hold>1e11)return null;const C=SND.ctx,T=O.track(n,o.tr||0),t=C.currentTime+(o.wait||.08);if(o.solo){if(A&&!A.done)A.stop(C.currentTime,o.fade||3.5);A=null;want='';cand=''}T.one=!o.loop;T.start(t,.4);if(o.near)T.near(...o.near);T.run(C.currentTime+1.2);if(o.solo)hold=Math.max(hold,time+(t-C.currentTime)+T.len+(o.after??5));XT.push(T);return T};
+MUS.drop=(T,f=2)=>{if(T&&!T.done)T.stop(SND.ctx.currentTime,f);const i=XT.indexOf(T);if(i>=0)XT.splice(i,1)};
+/* одна нота вне пьес */
+MUS.one=(k,m,d,v,p=0,w=0)=>{if(!MUS.ok())return;const C=SND.ctx;if(!HT){const g=C.createGain(),q=C.createGain();g.gain.value=1.6;q.gain.value=1.3;g.connect(O.master);q.connect(O.rv);HT={g,w2:q,tr:0}}O.note(HT,C.currentTime+.01+w,[0,k,m,d,v,p])};
+/* помолчать: тема уходит и не возвращается, пока не выйдет срок */
+MUS.mute=(s,f=2.5)=>{if(!O||hold>1e11)return;if(A){if(!A.done)A.stop(SND.ctx.currentTime,f);A=null}want='';cand='';gap=0;hold=Math.max(hold,time+s)};
 MUS.step=dt=>{if(finK&&O&&MUS.ready)MUS.fin(finK);if(!O||!MUS.ready||!MUS.vol||hold>time)return;const w=mode==='start'?'title':mode==='camp'?'camp':inCrypt()?(REG===2?'cist':REG===4?'kosh':'crypt'):typeof townNear==='function'&&townNear()?'village':REG===4?'bor':REG===3?'sky':REG===2?'city':COLD?'pass':gnIn()||msIn()?'bor':dayL()<.18?'night':'field',C=SND.ctx,far=(a,b)=>a!==b&&!(a+b==='fieldnight'||a+b==='nightfield');
   /* место сменилось всерьёз, а не на пару шагов: одна тема медленно уступает другой */
   if(far(w,want)){if(cand!==w){cand=w;candT=0}candT+=dt;if(!A||candT>(w==='camp'||w==='crypt'||w==='cist'||w==='kosh'||want==='cist'||want==='kosh'||want==='crypt'||want==='camp'?1:5)){cand='';put_(w,want?4:3)}return}cand='';
@@ -7201,9 +7224,9 @@ const finMark=k=>{try{if(k!==3&&rollN()>=35)localStorage.setItem('rubka.all','1'
 /* кого не позвали, те стоят и после */
 xRank=function(x,y){xr(x,y);if(!armyGone())return;const g=rngOf(LY.s+6007);let n=0;for(let j=0;j<4;j++)for(let i=0;i<9;i++){const X=x-128+i*32+((g()-.5)*3|0),Y=y-66+j*34+((g()-.5)*3|0);if(j===3&&i===5)continue;const g2=rngOf(n*77+5);g();g();if(!seatOk(n))soldier(X,Y,i+j,g2);n++}};
 /* ───────── позвать по именам ───────── */
-const CN=[],pinS=(x,y)=>`translate(${((x-D.fx/D.s)*css).toFixed(1)}px,${((y-D.fy/D.s)*css).toFixed(1)}px) translate(-50%,-100%)`;let box=null;pinL=pinS;
+const CN=MUS.cn=[],pinS=(x,y)=>`translate(${((x-D.fx/D.s)*css).toFixed(1)}px,${((y-D.fy/D.s)*css).toFixed(1)}px) translate(-50%,-100%)`;let box=null;pinL=pinS;
 const seatXY=i=>ranks()[i];
-function callOut(){hush();const Q=toCall();Q.forEach((i,j)=>CN.push({i,t:-.3-j*.62,n:SEAT[i].n}));for(const i of Q)markN(SEAT[i]);save();const gone=armyGone();setTimeout(()=>{if(mode!=='play')return;tell(gone?'Выдохнули. Пойдут догонять своих.':rollN()>=35?'Все на месте. Все тридцать пять.':'Снег с плеч осыпался. Ждут.');setTimeout(newPage,4000)},Q.length*620+900)}
+function callOut(){hush();const Q=toCall(),b_=rollN();Q.forEach((i,j)=>CN.push({i,t:-.3-j*.62,n:SEAT[i].n}));for(const i of Q)markN(SEAT[i]);MUS.called?.(b_,Q.length);save();const gone=armyGone();setTimeout(()=>{if(mode!=='play')return;tell(gone?'Выдохнули. Пойдут догонять своих.':rollN()>=35?'Все на месте. Все тридцать пять.':'Снег с плеч осыпался. Ждут.');setTimeout(newPage,4000)},Q.length*620+900)}
 function stepCall(dt){if(!CN.length)return;if(!box){box=$('cnb');if(!box){box=document.createElement('div');box.id='cnb';$('talk').after(box)}}for(const c of CN){const a=c.t;c.t+=dt;if(a<0&&c.t>=0){const p=c.p=seatXY(c.i);SND.whoosh(0,pan(p[0]));SND.thud(.18,pan(p[0]));for(let k=0;k<16;k++)PT.push({k:1,m:'snow',x:p[0]+(R()-.5)*13,y:p[1]+2,z:28+R()*12,vx:(R()-.5)*26,vy:R()*14,vz:10+R()*20,l:1.2,s:1+(R()<.3)});c.el=document.createElement('span');c.el.textContent=c.n;box.append(c.el)}
     if(c.el){const u=c.t/2.1;c.el.style.opacity=mode==='play'?cl(u*8,0,1)*cl((1-u)*3,0,1):0}}
   for(let i=CN.length;i--;)if(CN[i].t>2.1){CN[i].el?.remove();CN.splice(i,1)}}
@@ -10568,10 +10591,55 @@ stepPlaces=function(dt){sp(dt);if(REG!==4||zoneOf(h)||h.st==='dead'||!lsPeace()|
 spawnWild=function(){if(REG===4&&lsDead()&&R()<.75)return;sw()};
 setupRegion=function(){sr();sync();lsH=30;lsG=90;if(REG===4&&lsDead())CROW=CROW.filter((c,i)=>c.mk||i%5===0)}}
 
+</script><script>
+/* Напев войска в игре: строй гудит, имена складываются в мелодию, лютня вспоминает строчки. Рядом живые музыканты и барабан хозяев. */
+'use strict';
+let IGR=null;
+{const NPV=[62,64,65,67,69,67,65,67,65,64,60,62,69,69,72,70,69,67,65,67,64,65,64,60,62],free_=()=>mode==='play'&&!END.now&&!RSV&&!zoneOf(h)&&h.st!=='dead';
+/* ───────── у строя и по ветру ───────── */
+let stT=7,veT=110,roT=60;
+MUS.called=(b,n)=>{if(!n)return;const k=MUS.key?.()||0;MUS.mute?.(n*.62+4,1.5);
+  /* каждый откликается своей нотой, все вместе поют */for(let j=0;j<n;j++){const m=NPV[(b+j)%NPV.length]+k,w=.3+j*.62;MUS.one?.('v',m-12,j===n-1?2.4:.72,.42,((j*7)%9-4)*.13,w);if(b+j>8)MUS.one?.('o',m-12,.8,.2,-((j*5)%9-4)*.13,w)}stT=n*.62+4.5};
+const pass=dt=>{if(REG!==1||armyGone()||!free_())return;const q=LYR().by.x9;if(!q)return;const d=Math.hypot(q.x-h.x,(q.y-h.y*KY)/KY),n=rollN();
+  if(d<300&&n&&!MUS.cn.length&&!rkT&&calm()){if((stT-=dt)<=0){MUS.nv=n;MUS.full=n>=35||!!WLD.npf;const T=MUS.over('hum',{solo:1,wait:2.4,tr:MUS.key(),after:6});stT=T?190+R()*90:5;if(T)T.near(cl(1.15-d/420,.3,1),cl((q.x-h.x)/400,-.6,.6),.9)}}
+  else if((veT-=dt)<=0){veT=3;if(d>420&&MUS.quiet()&&calm()){veT=260+R()*200;const s=(q.x>h.x?1:-1)*(.3+R()*.4);MUS.over('veter',{tr:MUS.key(),solo:1,after:5,near:[.45,s,1.2]});SND.wind?.(0)}}};
+/* ───────── рожок пастуха ───────── */
+const horn=dt=>{if(REG!==1||!free_()||(roT-=dt)>0)return;roT=2;const T_=TOWNS[1]?.find(t=>t.k==='c');if(!T_?.on||dayL()<.45||!MUS.quiet()||!calm())return;const c=nodeOf('c'),x=c.x+260,y=c.y-120,d=Math.hypot(x-h.x,(y-h.y*KY)/KY);if(d>1500)return;roT=150+R()*160;MUS.over('rog',{solo:1,after:6,tr:MUS.key()===2?0:-5,near:[cl(.75-d/2200,.12,.7),cl((x-h.x)/500,-.75,.75),1]})};
+/* ───────── игрец у огня ───────── */
+let igT=0,igX=null;const igF=()=>{const V=nodeOf('v');return V&&FIRES.filter(f=>Math.hypot(f.x-V.x,f.y-V.y)<380).sort((a,b)=>Math.hypot(a.x-V.x,a.y-V.y)-Math.hypot(b.x-V.x,b.y-V.y))[0]},
+ igOn=()=>!REG&&CLK>.6&&CLK<.82&&TOWNS[0][0].on&&!mob().length&&RAIN<.25&&!END.now,pf=planFolk;
+planFolk=function(n){if(n===IGR&&igX){goTo(n,igX[0],igX[1],'sit',40);n.face=[igX[2],igX[3]];return}pf(n)};
+const igOff=()=>{if(IGR){IGR.at=Math.min(IGR.at||0,1)}IGR=null;igX=null;if(igOff.T){MUS.drop(igOff.T,2.5);igOff.T=null}};
+const player=dt=>{if((igT-=dt)<=0){igT=.4;if(!igOn()){if(IGR)igOff()}else if(!IGR||!FOLK.includes(IGR)||IGR.st==='down'){igOff();const f=igF();if(f){const L=FOLK.filter(n=>n.town?.k==='v'&&n.role==='folk'&&!n.who&&!n.lid&&!n.nid&&!n.sv_&&n.st!=='down');IGR=L.find(n=>n.beard)||L[0]||null;if(IGR){const p=freeSpot(f.x+40,f.y+10,26);igX=[p[0],p[1],f.x,f.y];IGR.in=0;planFolk(IGR)}}}
+   const n=IGR;if(n&&igX){if(n.act!=='sit'&&!n.to&&!(TALK&&TALK.n===n))planFolk(n);const sit=n.act==='sit'&&!n.in,d=Math.hypot(n.x-h.x,n.y-h.y),T=igOff.T;if(sit&&d<620&&mode==='play'&&!zoneOf(h)&&!(TALK&&TALK.n===n)){const v=cl(1.12-d/520,0,1),p=cl((n.x-h.x)/420,-.7,.7);if(!T||T.done)igOff.T=MUS.over('igrec',{loop:1,near:[v*v,p,.3]});else T.near(v*v,p,.3);if(v>.3)MUS.mute(4,3)}else if(T){MUS.drop(T,1.6);igOff.T=null}}}};
+const dp=drawPlaces;drawPlaces=function(vis){dp(vis);const n=IGR;if(!n||n.in||n.act!=='sit'||!n.J||!vis(n.x,n.y*KY,40))return;const c=n.J[C],s=Math.cos(n.a)<0?-1:1,b=Math.sin(time*11)*(igOff.T?.5:0),x=c[0]+s*2,y=c[1]+5,z=c[2]-4.5;
+  /* треугольный корпус из светлой ели, гриф вверх, колки */sculpt([[x-s*6.4,y,z-4.8,x-s*6.4,y,z+4.6,1.7,1.7,'cutW'],[x-s*4.2,y,z-3.6,x-s*4.2,y,z+3.8,1.7,1.7,'cutW'],[x-s*2,y,z-2,x-s*2,y,z+2.8,1.7,1.7,'cutW'],[x+s*.2,y,z-.4,x+s*1.8,y,z+1.6,1.6,1.3,'cutW'],[x-s*3.8,y+2,z+.3,x-s*3.6,y+2,z+.4,1.1,1.1,'hole'],[x+s*1.6,y+.6,z+1.4,x+s*14,y+.6,z+6.6,.9,.8,'woodD'],[x+s*14,y+.6,z+6.6,x+s*16,y+.6,z+7.6,1.6,1.4,'wood'],[x-s*4+b,y+3,z+2.8+b,x-s*3+b,y+3,z+1.2+b,1.5,1.2,'pale']],Math.round(n.y*KY)+5)};
+/* ───────── хозяева: только низкий барабан ───────── */
+let bsE=null,bsT=0,bsS=0,bsK=0;const boss_=()=>{const s=SITES.find(s=>s.st===1&&s.e&&!s.e.dead)||(DUN.s?.st===1&&DUN.s.e&&!DUN.s.e.dead?DUN.s:null);return s?s.e:null};
+const drum=dt=>{if(END.now)return;const e=mode==='play'?boss_():bsE;if(e){if(bsE!==e){bsE=e;bsT=1.2;bsK=0}MUS.mute(3,2);if(mode!=='play'||h.st==='dead')return;const f=e.p2===2,P=f?1.12:2.3;bsT+=dt;const s=Math.sin(e.wp||0)>0,st=s!==bsS&&e.sp>12;bsS=s;
+    /* бьёт под шаг, а если хозяин стоит или летит, то сам по себе */if(bsT>P*1.25||st&&bsT>P*.8){bsT=0;bsK++;const p=cl((e.x-h.x)/500,-.4,.4);MUS.one('r',0,1,f?.62:.5,p);if(f)MUS.one('r',0,1,.3,p,.24);else if(bsK%4===0)MUS.one('r',0,1,.26,p,.36)}return}
+  if(bsE){const w=bsE;bsE=null;if(w.dead&&h.st!=='dead'){/* тишина, потом один колокол */MUS.mute(11,1);MUS.one('b',50,1,.75,0,4.2)}}};
+const ts=stepLife;stepLife=function(dt){ts(dt);if(!MUS.ok?.())return;pass(dt);horn(dt);player(dt);drum(dt)};
+const sr=setupRegion;setupRegion=function(){igOff();bsE=null;stT=7;roT=Math.max(roT,40);sr()};
+/* ───────── лютня вспоминает ───────── */
+LADS.push(['Натуральный',[0,2,3,5,7,8,10],0]);
+/* струны строчек; минус: любая, нижней седьмой на лютне нет */const NL=[[2,3,4,5,6,5,4],[5,4,3,-8,2],[6,6,8,7,6,5,4],[5,3,4,3,-8,2]],NEED=[1,8,17,26];
+let nB=[],nC=0,nCt=0,nG=0,nH=null;const pl=pluckL,lk=luteTick,pg=pages,known=i=>!!((WLD.np|0)&1<<i),nextL=()=>NL.findIndex((_,i)=>!known(i)&&rollN()>=NEED[i]);
+const hush_=()=>{if(nH){for(const t of nH)clearTimeout(t);nH=null}document.querySelectorAll('#lut .np').forEach(b=>b.classList.remove('np'))},
+ hint=()=>{const i=nextL();if(i<0)return;nH=[];NL[i].forEach((k,j)=>nH.push(setTimeout(()=>{const b=$('lut')?.children[Math.abs(k)];if(!b||mode!=='camp')return;b.classList.add('np');setTimeout(()=>b.classList.remove('np'),620)},j*520)))};
+{const st=document.createElement('style');st.textContent='#lut .np s{background:#ffe2a0!important;box-shadow:0 0 9px 2px #f0b85a!important}#lut .np em{color:#ffe9b8!important}#lut button em,#lut button s{transition:box-shadow .35s,background .35s,color .35s}';document.head.append(st)}
+pluckL=function(i){const cf0=cfMsg;pl(i);if(!(i>=0&&i<9)||mode!=='camp')return;hush_();nG=0;const t=performance.now();nB=nB.filter(q=>t-q[1]<3000||q===nB[nB.length-1]&&t-q[1]<3000);if(nB.length&&t-nB[nB.length-1][1]>2800)nB=[];nB.push([i,t]);if(nB.length>9)nB.shift();
+  const hit=NL.findIndex(L=>nB.length>=L.length&&L.every((k,j)=>k<0||nB[nB.length-L.length+j][0]===k));if(hit<0)return;nB=[];const tr=TONS[tonK],nw=!known(hit);WLD.np=(WLD.np|0)|1<<hit;
+  nC=hit===0?1:nC===hit&&t-nCt<16000?hit+1:0;nCt=t;const say_=s=>{cfMsg=s;$('cs').textContent=s};
+  if(nC===4){nC=0;const f1=!WLD.npf;WLD.npf=1;WLD.np=15;MUS.nv=Math.max(12,rollN());MUS.full=1;MUS.over('hum',{solo:1,wait:1.1,tr,after:4});if(f1)say_('И все замолчали. Вот откуда ты её знаешь.');const up=armyGone()?'Ты допел. Кажется, кто-то ещё помнит слова.':'Далеко наверху подхватили.';setTimeout(()=>mode==='camp'&&say_(up),f1?3600:300);if(f1){setTimeout(newPage,5000)}save()}
+  else if(nw){MUS.over('otz'+hit,{solo:1,wait:.9,tr,after:3});say_(['Это пели, пока было светло.','Дальше шло вот так.','Рыжий всегда вступал раньше времени.','И все замолчали. Вот откуда ты её знаешь.'][hit]);save()}};
+luteTick=function(dt){lk(dt);if(cfT!=='l'||mode!=='camp')return;if(nextL()<0)return;const was=nG;nG+=dt;if(was<1.4&&nG>=1.4||nG>13&&(nG=2)){hush_();hint();if(!WLD.nph){WLD.nph=1;cfMsg='Пальцы сами тянутся к струнам.';$('cs').textContent=cfMsg}}};
+pages=function(){const A=pg();if(WLD.npf)A.push('Вспомнил напев целиком. Его пели на перевале, все тридцать шесть.');else if(WLD.np)A.push('Пальцы вспоминают чью-то песню. Пока по строчке.');return A}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.34-12292025',NAME='0.99.34';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.35-12292100',NAME='0.99.35';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
