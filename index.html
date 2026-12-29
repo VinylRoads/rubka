@@ -818,8 +818,9 @@ function rainLoop(sr,sec){const n=sr*sec|0,O=[new Float32Array(n),new Float32Arr
   for(let k=0,N=sec*9|0;k<N;k++){const g=.03+Math.pow(r(),2)*.075,len=sr*(.035+r()*.05)|0,f0=380+r()*620;add(r()*n|0,.12+r()*.76,p=>{let ph=0;for(let i=0;i<len;i++){const u=i/len;ph+=f0*(1+u*.75)/sr*TA;p(i,g*Math.sin(ph)*Math.min(1,i/26)*Math.pow(1-u,2.4))}})}
   return O}
 let C,bus,rev,nb,fireG,rainG,PB=[],LIVE=null;const PHN=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),MAXV=PHN?18:34;
-SND.init=()=>{if(C){if(C.state!=='running')C.resume();return}try{C=new(window.AudioContext||window.webkitAudioContext)({latencyHint:PHN?'balanced':'interactive'})}catch{return}
-  SND.ctx=C;const cp=C.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=5;cp.attack.value=.002;cp.release.value=.14;
+let LATE=0;try{LATE=localStorage.getItem('rubka.late')==='1'?1:0}catch{}
+SND.init=()=>{if(C){if(C.state!=='running')C.resume();return}try{C=new(window.AudioContext||window.webkitAudioContext)({latencyHint:PHN?'balanced':LATE?.18:/OPR\/|Opera/.test(navigator.userAgent)?.1:.045})}catch{return}
+  SND.ctx=C;/* звук не поспевал: в следующий раз берём запас побольше */{const S=C.playbackStats||C.playoutStats;let n0=0,c=0;if(S&&!LATE)setInterval(()=>{const n=S.underrunEvents??S.fallbackFramesEvents??0;if(n>n0&&!document.hidden&&++c===6)try{localStorage.setItem('rubka.late','1')}catch{}n0=n},2000)}const cp=C.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=5;cp.attack.value=.002;cp.release.value=.14;
   SND.m=C.createGain();SND.m.gain.value=vlG();bus=C.createGain();bus.gain.value=.86;bus.connect(cp);cp.connect(SND.m);
   /* последний рубеж: ограничитель и мягкий потолок, чтобы сумма ударов не хрустела */{const lm=C.createDynamicsCompressor();lm.threshold.value=-7;lm.knee.value=3;lm.ratio.value=20;lm.attack.value=.001;lm.release.value=.11;const ws=C.createWaveShaper(),cu=new Float32Array(1025);for(let i=0;i<1025;i++){const x=i/512-1,a=Math.abs(x);cu[i]=Math.sign(x)*(a<.7?a:.7+.27*Math.tanh((a-.7)/.27))}ws.curve=cu;SND.m.connect(lm);lm.connect(ws);ws.connect(C.destination)}
   /* семь общих мест по ширине вместо отдельного на каждый шорох */PB=[-.8,-.5,-.25,0,.25,.5,.8].map(v=>{const g=C.createGain();if(C.createStereoPanner){const p=C.createStereoPanner();p.pan.value=v;g.connect(p);p.connect(bus)}else g.connect(bus);return g});LIVE=C;
@@ -1322,12 +1323,12 @@ const play=(n,tr,rate,fade)=>{const C=SND.ctx,t=C.currentTime+.08;if(A)A.stop(t,
 const POOL={field:['field','river','mist'],night:['night','deep','mist'],pass:['pass','snow'],crypt:['crypt','stone'],camp:['camp','ash'],village:['village','dusk'],city:['tide','veil','gondola'],sky:['fallen','lamp','deep'],bor:['bor','bayun','deep'],kosh:['kosh','stone','veil'],cist:['veil','stone','crypt'],title:['lampb','snow']},last={title:'snow'};let gap=0,cand='',candT=0;
 const next=w=>{const L=POOL[w].filter(n=>n!==last[w]&&n!==MUS.cur),n=L[rn()*L.length|0]||POOL[w][0];last[w]=n;return n},put_=(w,f)=>{want=w;gap=0;play(next(w),0,1,f);if(A)A.one=1};
 /* живая лютня: каждая струна сама по себе, тема при этом уступает */
-MUS.lute=(m,v)=>{const C=SND.ctx;if(!O||!SND.on||!C||C.state!=='running')return;if(!MUS.lt){const g=C.createGain(),w=C.createGain();g.gain.value=.95;w.gain.value=.8;g.connect(SND.m);w.connect(O.rv);const lw=C.createGain();MUS.lt={g,w2:w,tr:0}}if(A&&!A.done){A.stop(C.currentTime,1.6);A=null}hold=time+9;want='';O.note(MUS.lt,C.currentTime+.005,[0,'g',m,2.6,v,(m-62)*.02])};
+MUS.lute=(m,v)=>{const C=SND.ctx;if(!O||!SND.on||!C||C.state!=='running')return;if(!MUS.lt){const g=C.createGain(),w=C.createGain();g.gain.value=.95;w.gain.value=.8;g.connect(SND.m);w.connect(O.rv);const lw=C.createGain();MUS.lt={g,w2:w,tr:0}}if(A&&!A.done){A.stop(C.currentTime,1.6);A=null}hold=Math.max(hold,time+9);want='';O.note(MUS.lt,C.currentTime+.005,[0,'g',m,2.6,v,(m-62)*.02])};
 MUS.dawn=()=>{if(!O||!MUS.ready||!MUS.vol)return;play('dawn',0,1,1.5);if(A)A.one=1;hold=time+20};
-/* конец истории: одна песня через все сцены, место музыку уже не меняет */let finK=0;MUS.fin=k=>{finK=0;if(!S_['kon'+k])return;if(!O||!MUS.ready){finK=k;return}play('kon'+k,0,1,1.2);if(A){A.one=1;A.fin=1;A.run(SND.ctx.currentTime+7)}hold=1e12};
+/* конец истории: одна песня через все сцены, место музыку уже не меняет */let finK=0;MUS.fin=k=>{finK=0;if(!S_['kon'+k])return;if(!O||!MUS.ready){finK=k;return}MUS.dropAll(1.2);play('kon'+k,0,1,1.2);if(A){A.one=1;A.fin=1;A.run(SND.ctx.currentTime+7)}hold=1e12};
 MUS.finOff=()=>{finK=0;if(!O||hold<1e11)return;if(A&&!A.done)A.stop(SND.ctx.currentTime,3);A=null;MUS.cur=null;want='';cand='';gap=0;hold=time+4};
 /* второй слой поверх края: гул строя, рожок, игрец. solo: основная тема уступает и потом возвращается */
-const XT=[];let HT=null;
+const XT=[];let HT=null;MUS.dropAll=(f=1.5)=>{for(const T of XT.splice(0))if(!T.done)T.stop(SND.ctx.currentTime,f)};
 MUS.ok=()=>!!(O&&MUS.ready&&MUS.vol&&SND.on&&SND.ctx.state==='running');
 MUS.quiet=()=>MUS.ok()&&hold<=time&&(!A||!!A.end&&SND.ctx.currentTime>A.end+1);
 MUS.key=()=>MUS.cur==='snow'?-3:2;
@@ -1992,7 +1993,7 @@ function render(dt){
 /* ───────── ввод ───────── */
 let TOUCH=false,rotOn=true,resMode='auto';try{rotOn=localStorage.getItem('rubka.rot')!=='0'}catch{}
 const I={x:0,y:0,a:0,aT:0,aim:null,press:{a:0,d:0,k:0,h:0},key:{},mouse:null,js:null},st=$('stick'),kn=st.firstElementChild;
-/* если геймпадов несколько, слушаем тот, на котором нажали */let padFix=null,padRum=null,kurok=null,padI=-1,PADN=['A','B','X','Y','LB','RB','LT','RT','Back','Start'];const padRaw=()=>{try{const L=[...(navigator.getGamepads?.()||[])].filter(g=>g&&g.connected);if(L.length<2)return L[0];const p=L.find(g=>g.index!==padI&&g.buttons.some(b=>b.pressed)),c=L.find(g=>g.index===padI);if(p&&!(c&&c.buttons.some(b=>b.pressed)))padI=p.index;return L.find(g=>g.index===padI)||L.find(g=>g.mapping==='standard')||L[0]}catch{return null}},pad=()=>{const g=padRaw();return g&&padFix?padFix(g):g};let PADON=0;
+/* если геймпадов несколько, слушаем тот, на котором нажали */let padHid=null,padFix=null,padRum=null,kurok=null,padI=-1,PADN=['A','B','X','Y','LB','RB','LT','RT','Back','Start'];const padRaw=()=>{try{const hp=padHid&&padHid();if(hp){const o=[...(navigator.getGamepads?.()||[])].find(g=>g&&g.connected&&!/0ce6|0df2|dualsense|054c|^wireless controller/i.test(g.id)&&g.buttons.some(b=>b.pressed));return o||hp}const L=[...(navigator.getGamepads?.()||[])].filter(g=>g&&g.connected);if(L.length<2)return L[0];const p=L.find(g=>g.index!==padI&&g.buttons.some(b=>b.pressed)),c=L.find(g=>g.index===padI);if(p&&!(c&&c.buttons.some(b=>b.pressed)))padI=p.index;return L.find(g=>g.index===padI)||L.find(g=>g.mapping==='standard')||L[0]}catch{return null}},pad=()=>{const g=padRaw();return g&&padFix?padFix(g):g};let PADON=0;
 const pressA=v=>{if(v&&!I.a){I.press.a=1;I.aT=0}I.a=v?1:0};
 function readInput(dt){
   let x=0,y=0;const k=I.key;if(k.KeyW||k.ArrowUp)y--;if(k.KeyS||k.ArrowDown)y++;if(k.KeyA||k.ArrowLeft)x--;if(k.KeyD||k.ArrowRight)x++;if(I.js){x=I.js.x;y=I.js.y}
@@ -9821,24 +9822,31 @@ const step=()=>{const g=padRaw();if(g){/* что браузер видит пр�
 $('pmk').onclick=()=>{$('pms').textContent='';next()};$('pmx').onclick=stop;$('pmr').onclick=()=>{const g=padRaw();if(g){LS.s(key(g),null);mpK=null}stop();toast('Обычная раскладка','#f0dfbf')};
 addEventListener('keydown',e=>{if(!PM.on||e.code==='Tab'||e.code==='Enter'||e.code==='Space')return;e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape')stop()},true);
 /* ───────── DualSense: упругие курки. Только Chrome и Edge на компьютере, с разрешения игрока ───────── */
-const DS={d:null,bt:0,n:0,k:'',t:0,len:47},FLT=[{vendorId:0x054c,productId:0x0ce6},{vendorId:0x054c,productId:0x0df2}],hid=navigator.hid,
+const DS={d:null,on:0,rm:[0,0],pad:null,pt:-1e9,bt:0,n:0,k:'',t:0,len:47},FLT=[{vendorId:0x054c,productId:0x0ce6},{vendorId:0x054c,productId:0x0df2}],hid=navigator.hid,
  crc=A=>{let c=-1;for(const v of A){c^=v;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}return(c^-1)>>>0},
  OFF=[5],fb=(z,s)=>{s=cl(Math.round(s),1,8);let a=0,f=0;for(let i=z;i<10;i++){a|=1<<i;f+=(s-1)*2**(3*i)}return[0x21,a&255,a>>8,f&255,f>>>8&255,f>>>16&255,f>>>24&255]},
  sn=(a,b,s)=>{const q=1<<a|1<<b;return[0x25,q&255,q>>8,cl(s,1,8)-1]},vb=(z,s,hz)=>{const q=fb(z,s);q[0]=0x26;q[9]=hz;return q};
-const send=R=>{const d=DS.d;if(!d?.opened)return;const c=new Uint8Array(DS.bt?77:Math.max(47,DS.len)),o=DS.bt?2:0;if(DS.bt){c[0]=(DS.n=(DS.n+1)&15)<<4;c[1]=0x10}c[o]=0x0c;for(let i=0;i<11;i++){c[o+10+i]=R[i]||0;c[o+21+i]=i?0:5}
+/* Команда на курки по Bluetooth переводит DualSense в расширенный режим, и браузер перестаёт понимать его кнопки. Поэтому, пока устройство открыто, читаем его сами. */
+const RD={dp:[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]]},mkPad=()=>({id:'DualSense Wireless Controller',index:0,mapping:'standard',connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0})),vibrationActuator:{effects:['dual-rumble'],playEffect:(t,o)=>{rumble(o.strongMagnitude||0,o.weakMagnitude||0,o.duration||60);return Promise.resolve('complete')}}}),
+ onRep=e=>{const v=e.data,n=v.byteLength;let o,b,l;if(e.reportId===0x31&&n>=11){o=1;b=8;l=5}else if(e.reportId===1&&n>=20){o=0;b=7;l=4}else if(e.reportId===1&&n>=9){/* простой режим */o=0;b=4;l=7}else return;
+  const P=DS.pad||(DS.pad=mkPad()),ax=i=>{const q=(v.getUint8(o+i)-127.5)/127.5;return Math.abs(q)<.02?0:q},B0=v.getUint8(b),B1=v.getUint8(b+1),B2=v.getUint8(b+2),L2=v.getUint8(l)/255,R2=v.getUint8(l+1)/255,D=RD.dp[B0&15],S=(i,p,q)=>{const x=P.buttons[i];x.pressed=!!p;x.value=q??(p?1:0)};
+  for(let i=0;i<4;i++)P.axes[i]=ax(i);S(0,B0&32);S(1,B0&64);S(2,B0&16);S(3,B0&128);S(4,B1&1);S(5,B1&2);S(6,B1&4||L2>.12,L2);S(7,B1&8||R2>.12,R2);S(8,B1&16);S(9,B1&32);S(10,B1&64);S(11,B1&128);S(12,D&&D[1]>0);S(13,D&&D[1]<0);S(14,D&&D[0]<0);S(15,D&&D[0]>0);S(16,B2&1);DS.pt=performance.now()};
+let rmT=0;const rumble=(s,w,ms)=>{clearTimeout(rmT);DS.rm=[Math.round(cl(w,0,1)*255),Math.round(cl(s,0,1)*255)];send(DS.on?kurok():OFF);rmT=setTimeout(()=>{DS.rm=[0,0];send(DS.on?kurok():OFF)},Math.max(30,ms))};
+padHid=()=>DS.d?.opened&&DS.pad&&performance.now()-DS.pt<2500?DS.pad:null;
+const send=R=>{const d=DS.d;if(!d?.opened)return;const c=new Uint8Array(DS.bt?77:Math.max(47,DS.len)),o=DS.bt?2:0;if(DS.bt){c[0]=(DS.n=(DS.n+1)&15)<<4;c[1]=0x10}c[o]=0x0f;c[o+2]=DS.rm[0];c[o+3]=DS.rm[1];for(let i=0;i<11;i++){c[o+10+i]=R[i]||0;c[o+21+i]=i?0:5}
   if(DS.bt){const q=crc([0xa2,0x31,...c.subarray(0,73)]);for(let i=0;i<4;i++)c[73+i]=q>>>8*i&255}d.sendReport(DS.bt?0x31:2,c).catch(()=>{DS.k=''})};
 const WS={sword:2,spear:3,axe:4,flail:4,scythe:5,club:6,hammer:8};
 kurok=()=>{if(mode!=='play'||!PADON||document.hidden||!h||h.st==='dead'||PM.on)return OFF;const f=h.fish;if(f){if(f.ph===1)return vb(1,5,14);if(f.ph===2)return f.run?vb(1,3+f.te*5,26):fb(1,2+f.te*6);return OFF}
   if(h.st==='chg')return h.chg>=.5?vb(2,3,22):fb(4,3+h.chg*9);if(h.wd)return fb(1,8);return sn(3,5,WS[ST.type]||4)};
-const dsStep=ms=>{if(!DS.d||ms-DS.t<35)return;const R=kurok(),k=R.join();if(k===DS.k)return;DS.k=k;DS.t=ms;send(R)},
- dsOpen=async d=>{try{if(!d.opened)await d.open();const O=[];const go=c=>{for(const r of c.outputReports||[])O.push(r);for(const x of c.children||[])go(x)};d.collections.forEach(go);const ids=O.map(r=>r.reportId);if(!ids.includes(2)&&!ids.includes(0x31))return false;DS.bt=ids.includes(2)?0:1;const u=O.find(r=>r.reportId===2);DS.len=u?Math.min(63,Math.round((u.items||[]).reduce((a,i)=>a+i.reportSize*i.reportCount,0)/8))||47:47;DS.d=d;DS.k='';return true}catch{return false}},
- dsOff=()=>{send(OFF);DS.d=null;DS.k=''};
-async function dsAuto(){if(!hid||DS.d||LS.g('rubka.kur')!=='1')return;try{for(const d of await hid.getDevices())if(FLT.some(f=>f.productId===d.productId&&f.vendorId===d.vendorId)&&await dsOpen(d))return}catch{}}
-if(hid){dsAuto();hid.addEventListener?.('disconnect',e=>{if(e.device===DS.d){DS.d=null;DS.k=''}});hid.addEventListener?.('connect',()=>dsAuto());addEventListener('pagehide',()=>send(OFF));document.addEventListener('visibilitychange',()=>{if(document.hidden){send(OFF);DS.k=''}})}
-const dsAsk=async()=>{if(DS.d){dsOff();LS.s('rubka.kur',null);drawOpt();return}let L;try{L=await hid.requestDevice({filters:FLT})}catch(e){const deny=e?.name==='SecurityError'&&/polic|disallow/i.test(e.message||'');toast(deny?'Здесь браузер не даёт. Открой игру по ссылке с GitHub':'Нажми это мышью: браузер так требует','#d08a6a');return}
-  if(!L?.length)return;let ok=0;for(const d of L)if(await dsOpen(d)){ok=1;break}if(ok)LS.s('rubka.kur','1');toast(ok?'Курки отвечают':'Не вышло подключить курки',ok?'#a9c98a':'#d08a6a');if(mode==='bag'&&page==='o')drawOpt()};
+const dsStep=ms=>{if(!DS.d||!DS.on||ms-DS.t<35)return;const R=kurok(),k=R.join();if(k===DS.k)return;DS.k=k;DS.t=ms;send(R)},
+ dsOpen=async d=>{try{if(!d.opened)await d.open();const O=[];const go=c=>{for(const r of c.outputReports||[])O.push(r);for(const x of c.children||[])go(x)};d.collections.forEach(go);const ids=O.map(r=>r.reportId);if(!ids.includes(2)&&!ids.includes(0x31))return false;DS.bt=ids.includes(2)?0:1;const u=O.find(r=>r.reportId===2);DS.len=u?Math.min(63,Math.round((u.items||[]).reduce((a,i)=>a+i.reportSize*i.reportCount,0)/8))||47:47;if(DS.d!==d){d.addEventListener?.('inputreport',onRep)}DS.d=d;DS.k='';return true}catch{return false}},
+ /* курки отпускаем, а читать продолжаем: режим у геймпада уже не вернуть */dsOff=()=>{DS.on=0;send(OFF);DS.k=''};
+async function dsAuto(){if(!hid||DS.d)return;DS.on=LS.g('rubka.kur')==='1'?1:0;try{for(const d of await hid.getDevices())if(FLT.some(f=>f.productId===d.productId&&f.vendorId===d.vendorId)&&await dsOpen(d))return}catch{}}
+if(hid){dsAuto();hid.addEventListener?.('disconnect',e=>{if(e.device===DS.d){DS.d=null;DS.pad=null;DS.k=''}});hid.addEventListener?.('connect',()=>dsAuto());addEventListener('pagehide',()=>send(OFF));document.addEventListener('visibilitychange',()=>{if(document.hidden){send(OFF);DS.k=''}})}
+const dsAsk=async()=>{if(DS.d&&!DS.on){DS.on=1;DS.k='';LS.s('rubka.kur','1');toast('Курки отвечают','#a9c98a');drawOpt();return}if(DS.d){dsOff();LS.s('rubka.kur',null);drawOpt();return}let L;try{L=await hid.requestDevice({filters:FLT})}catch(e){const deny=e?.name==='SecurityError'&&/polic|disallow/i.test(e.message||'');toast(deny?'Здесь браузер не даёт. Открой игру по ссылке с GitHub':'Нажми это мышью: браузер так требует','#d08a6a');return}
+  if(!L?.length)return;let ok=0;for(const d of L)if(await dsOpen(d)){ok=1;break}if(ok){DS.on=1;LS.s('rubka.kur','1')}toast(ok?'Курки отвечают':'Не вышло подключить курки',ok?'#a9c98a':'#d08a6a');if(mode==='bag'&&page==='o')drawOpt()};
 /* ───────── в настройках ───────── */
-const dO=drawOpt,oT=optTap;drawOpt=function(){dO();const g=padRaw();if(!g)return;const n=$('opts').querySelector('[data-o="vb"]');if(!n)return;const row=(o,a,b)=>{const e=document.createElement('button');e.className='op';e.dataset.o=o;e.innerHTML=`<span>${a}</span><b>${b}</b>`;return e},L=[row('pm','Кнопки геймпада',mapOf(g)?'свои':'обычные')];if(hid&&isDS(g))L.push(row('ku','Упругие курки',DS.d?'есть':'нет'));n.after(...L)};
+const dO=drawOpt,oT=optTap;drawOpt=function(){dO();const g=padRaw();if(!g)return;const n=$('opts').querySelector('[data-o="vb"]');if(!n)return;const row=(o,a,b)=>{const e=document.createElement('button');e.className='op';e.dataset.o=o;e.innerHTML=`<span>${a}</span><b>${b}</b>`;return e},L=[row('pm','Кнопки геймпада',mapOf(g)?'свои':'обычные')];if(hid&&isDS(g))L.push(row('ku','Упругие курки',DS.on?'есть':'нет'));n.after(...L)};
 optTap=function(b,e){const o=b.dataset.o;if(o==='pm'){SND.latch(0);start();return}if(o==='ku'){SND.latch(0);dsAsk();return}oT(b,e)};
 const ps=padStep;padStep=ms=>{if(PM.on){step();return}if(PM.lk){const g=padRaw();if(g&&!idle(g))return;PM.lk=0}ps(ms);dsStep(ms)}}
 
@@ -10601,17 +10609,17 @@ let stT=7,veT=110,roT=60;
 MUS.called=(b,n)=>{if(!n)return;const k=MUS.key?.()||0;MUS.mute?.(n*.62+4,1.5);
   /* каждый откликается своей нотой, все вместе поют */for(let j=0;j<n;j++){const m=NPV[(b+j)%NPV.length]+k,w=.3+j*.62;MUS.one?.('v',m-12,j===n-1?2.4:.72,.42,((j*7)%9-4)*.13,w);if(b+j>8)MUS.one?.('o',m-12,.8,.2,-((j*5)%9-4)*.13,w)}stT=n*.62+4.5};
 const pass=dt=>{if(REG!==1||armyGone()||!free_())return;const q=LYR().by.x9;if(!q)return;const d=Math.hypot(q.x-h.x,(q.y-h.y*KY)/KY),n=rollN();
-  if(d<300&&n&&!MUS.cn.length&&!rkT&&calm()){if((stT-=dt)<=0){MUS.nv=n;MUS.full=n>=35||!!WLD.npf;const T=MUS.over('hum',{solo:1,wait:2.4,tr:MUS.key(),after:6});stT=T?190+R()*90:5;if(T)T.near(cl(1.15-d/420,.3,1),cl((q.x-h.x)/400,-.6,.6),.9)}}
+  if(d<300&&n&&!MUS.cn.length&&!rkT&&calm()){if((stT-=dt)<=0){MUS.nv=n;MUS.full=n>=35||!!WLD.npf;const T=MUS.over('hum',{solo:1,wait:2.4,tr:MUS.key(),after:6});/* впервые услышал: записал лад, чтобы подобрать у огня */if(T&&!WLD.nzp&&!WLD.npf){WLD.nzp=1;save();setTimeout(()=>{if(mode==='play'&&h.st!=='dead')tell('Строй гудит что-то знакомое. Подобрать бы на лютне.','',0,1);setTimeout(newPage,5500)},9000)}stT=T?190+R()*90:5;if(T)T.near(cl(1.15-d/420,.3,1),cl((q.x-h.x)/400,-.6,.6),.9)}}
   else if((veT-=dt)<=0){veT=3;if(d>420&&MUS.quiet()&&calm()){veT=260+R()*200;const s=(q.x>h.x?1:-1)*(.3+R()*.4);MUS.over('veter',{tr:MUS.key(),solo:1,after:5,near:[.45,s,1.2]});SND.wind?.(0)}}};
 /* ───────── рожок пастуха ───────── */
 const horn=dt=>{if(REG!==1||!free_()||(roT-=dt)>0)return;roT=2;const T_=TOWNS[1]?.find(t=>t.k==='c');if(!T_?.on||dayL()<.45||!MUS.quiet()||!calm())return;const c=nodeOf('c'),x=c.x+260,y=c.y-120,d=Math.hypot(x-h.x,(y-h.y*KY)/KY);if(d>1500)return;roT=150+R()*160;MUS.over('rog',{solo:1,after:6,tr:MUS.key()===2?0:-5,near:[cl(.75-d/2200,.12,.7),cl((x-h.x)/500,-.75,.75),1]})};
 /* ───────── игрец у огня ───────── */
-let igT=0,igX=null;const igF=()=>{const V=nodeOf('v');return V&&FIRES.filter(f=>Math.hypot(f.x-V.x,f.y-V.y)<380).sort((a,b)=>Math.hypot(a.x-V.x,a.y-V.y)-Math.hypot(b.x-V.x,b.y-V.y))[0]},
+let igT=0,igX=null,igG=0;const igF=()=>{const V=nodeOf('v');return V&&FIRES.filter(f=>Math.hypot(f.x-V.x,f.y-V.y)<380).sort((a,b)=>Math.hypot(a.x-V.x,a.y-V.y)-Math.hypot(b.x-V.x,b.y-V.y))[0]},
  igOn=()=>!REG&&CLK>.6&&CLK<.82&&TOWNS[0][0].on&&!mob().length&&RAIN<.25&&!END.now,pf=planFolk;
 planFolk=function(n){if(n===IGR&&igX){goTo(n,igX[0],igX[1],'sit',40);n.face=[igX[2],igX[3]];return}pf(n)};
 const igOff=()=>{if(IGR){IGR.at=Math.min(IGR.at||0,1)}IGR=null;igX=null;if(igOff.T){MUS.drop(igOff.T,2.5);igOff.T=null}};
 const player=dt=>{if((igT-=dt)<=0){igT=.4;if(!igOn()){if(IGR)igOff()}else if(!IGR||!FOLK.includes(IGR)||IGR.st==='down'){igOff();const f=igF();if(f){const L=FOLK.filter(n=>n.town?.k==='v'&&n.role==='folk'&&!n.who&&!n.lid&&!n.nid&&!n.sv_&&n.st!=='down');IGR=L.find(n=>n.beard)||L[0]||null;if(IGR){const p=freeSpot(f.x+40,f.y+10,26);igX=[p[0],p[1],f.x,f.y];IGR.in=0;planFolk(IGR)}}}
-   const n=IGR;if(n&&igX){if(n.act!=='sit'&&!n.to&&!(TALK&&TALK.n===n))planFolk(n);const sit=n.act==='sit'&&!n.in,d=Math.hypot(n.x-h.x,n.y-h.y),T=igOff.T;if(sit&&d<620&&mode==='play'&&!zoneOf(h)&&!(TALK&&TALK.n===n)){const v=cl(1.12-d/520,0,1),p=cl((n.x-h.x)/420,-.7,.7);if(!T||T.done)igOff.T=MUS.over('igrec',{loop:1,near:[v*v,p,.3]});else T.near(v*v,p,.3);if(v>.3)MUS.mute(4,3)}else if(T){MUS.drop(T,1.6);igOff.T=null}}}};
+   const n=IGR;if(n&&igX){if(n.act==='sit'&&Math.hypot(n.x-igX[0],n.y-igX[1]/KY)<40)n.at=Math.max(n.at,3);else if(!n.to&&!(TALK&&TALK.n===n))planFolk(n);/* пересел или поправил струну: наигрыш не обрывается */if(n.act==='sit'&&!n.in)igG=time+3.5;const sit=igG>time&&!n.in,d=Math.hypot(n.x-h.x,n.y-h.y),T=igOff.T;if(sit&&d<620&&mode==='play'&&!zoneOf(h)&&!(TALK&&TALK.n===n)){const v=cl(1.12-d/520,0,1),p=cl((n.x-h.x)/420,-.7,.7);if(!T||T.done)igOff.T=MUS.over('igrec',{loop:1,near:[v*v,p,.3]});else T.near(v*v,p,.3);if(v>.3)MUS.mute(4,3)}else if(T){MUS.drop(T,1.6);igOff.T=null}}}};
 const dp=drawPlaces;drawPlaces=function(vis){dp(vis);const n=IGR;if(!n||n.in||n.act!=='sit'||!n.J||!vis(n.x,n.y*KY,40))return;const c=n.J[C],s=Math.cos(n.a)<0?-1:1,b=Math.sin(time*11)*(igOff.T?.5:0),x=c[0]+s*2,y=c[1]+5,z=c[2]-4.5;
   /* треугольный корпус из светлой ели, гриф вверх, колки */sculpt([[x-s*6.4,y,z-4.8,x-s*6.4,y,z+4.6,1.7,1.7,'cutW'],[x-s*4.2,y,z-3.6,x-s*4.2,y,z+3.8,1.7,1.7,'cutW'],[x-s*2,y,z-2,x-s*2,y,z+2.8,1.7,1.7,'cutW'],[x+s*.2,y,z-.4,x+s*1.8,y,z+1.6,1.6,1.3,'cutW'],[x-s*3.8,y+2,z+.3,x-s*3.6,y+2,z+.4,1.1,1.1,'hole'],[x+s*1.6,y+.6,z+1.4,x+s*14,y+.6,z+6.6,.9,.8,'woodD'],[x+s*14,y+.6,z+6.6,x+s*16,y+.6,z+7.6,1.6,1.4,'wood'],[x-s*4+b,y+3,z+2.8+b,x-s*3+b,y+3,z+1.2+b,1.5,1.2,'pale']],Math.round(n.y*KY)+5)};
 /* ───────── хозяева: только низкий барабан ───────── */
@@ -10620,26 +10628,28 @@ const drum=dt=>{if(END.now)return;const e=mode==='play'?boss_():bsE;if(e){if(bsE
     /* бьёт под шаг, а если хозяин стоит или летит, то сам по себе */if(bsT>P*1.25||st&&bsT>P*.8){bsT=0;bsK++;const p=cl((e.x-h.x)/500,-.4,.4);MUS.one('r',0,1,f?.62:.5,p);if(f)MUS.one('r',0,1,.3,p,.24);else if(bsK%4===0)MUS.one('r',0,1,.26,p,.36)}return}
   if(bsE){const w=bsE;bsE=null;if(w.dead&&h.st!=='dead'){/* тишина, потом один колокол */MUS.mute(11,1);MUS.one('b',50,1,.75,0,4.2)}}};
 const ts=stepLife;stepLife=function(dt){ts(dt);if(!MUS.ok?.())return;pass(dt);horn(dt);player(dt);drum(dt)};
-const sr=setupRegion;setupRegion=function(){igOff();bsE=null;stT=7;roT=Math.max(roT,40);sr()};
+const sr=setupRegion;setupRegion=function(){igOff();MUS.dropAll?.(1.2);bsE=null;stT=7;roT=Math.max(roT,40);sr()};
 /* ───────── лютня вспоминает ───────── */
-LADS.push(['Натуральный',[0,2,3,5,7,8,10],0]);
+LADS.push(['Натуральный',[0,2,3,5,7,8,10],0]);try{if((localStorage.getItem('rubka.lad')||'').split(',')[0]==='9')ladK=9}catch{}
 /* струны строчек; минус: любая, нижней седьмой на лютне нет */const NL=[[2,3,4,5,6,5,4],[5,4,3,-8,2],[6,6,8,7,6,5,4],[5,3,4,3,-8,2]],NEED=[1,8,17,26];
 let nB=[],nC=0,nCt=0,nG=0,nH=null;const pl=pluckL,lk=luteTick,pg=pages,known=i=>!!((WLD.np|0)&1<<i),nextL=()=>NL.findIndex((_,i)=>!known(i)&&rollN()>=NEED[i]);
 const hush_=()=>{if(nH){for(const t of nH)clearTimeout(t);nH=null}document.querySelectorAll('#lut .np').forEach(b=>b.classList.remove('np'))},
  hint=()=>{const i=nextL();if(i<0)return;nH=[];NL[i].forEach((k,j)=>nH.push(setTimeout(()=>{const b=$('lut')?.children[Math.abs(k)];if(!b||mode!=='camp')return;b.classList.add('np');setTimeout(()=>b.classList.remove('np'),620)},j*520)))};
 {const st=document.createElement('style');st.textContent='#lut .np s{background:#ffe2a0!important;box-shadow:0 0 9px 2px #f0b85a!important}#lut .np em{color:#ffe9b8!important}#lut button em,#lut button s{transition:box-shadow .35s,background .35s,color .35s}';document.head.append(st)}
-pluckL=function(i){const cf0=cfMsg;pl(i);if(!(i>=0&&i<9)||mode!=='camp')return;hush_();nG=0;const t=performance.now();nB=nB.filter(q=>t-q[1]<3000||q===nB[nB.length-1]&&t-q[1]<3000);if(nB.length&&t-nB[nB.length-1][1]>2800)nB=[];nB.push([i,t]);if(nB.length>9)nB.shift();
+pluckL=function(i){const cf0=cfMsg;pl(i);if(!(i>=0&&i<9)||mode!=='camp')return;hush_();nG=0;if(igOff.T){MUS.drop(igOff.T,1.2);igOff.T=null}const t=performance.now();nB=nB.filter(q=>t-q[1]<3000||q===nB[nB.length-1]&&t-q[1]<3000);if(nB.length&&t-nB[nB.length-1][1]>2800)nB=[];nB.push([i,t]);if(nB.length>9)nB.shift();
   const hit=NL.findIndex(L=>nB.length>=L.length&&L.every((k,j)=>k<0||nB[nB.length-L.length+j][0]===k));if(hit<0)return;nB=[];const tr=TONS[tonK],nw=!known(hit);WLD.np=(WLD.np|0)|1<<hit;
   nC=hit===0?1:nC===hit&&t-nCt<16000?hit+1:0;nCt=t;const say_=s=>{cfMsg=s;$('cs').textContent=s};
   if(nC===4){nC=0;const f1=!WLD.npf;WLD.npf=1;WLD.np=15;MUS.nv=Math.max(12,rollN());MUS.full=1;MUS.over('hum',{solo:1,wait:1.1,tr,after:4});if(f1)say_('И все замолчали. Вот откуда ты её знаешь.');const up=armyGone()?'Ты допел. Кажется, кто-то ещё помнит слова.':'Далеко наверху подхватили.';setTimeout(()=>mode==='camp'&&say_(up),f1?3600:300);if(f1){setTimeout(newPage,5000)}save()}
   else if(nw){MUS.over('otz'+hit,{solo:1,wait:.9,tr,after:3});say_(['Это пели, пока было светло.','Дальше шло вот так.','Рыжий всегда вступал раньше времени.','И все замолчали. Вот откуда ты её знаешь.'][hit]);save()}};
-luteTick=function(dt){lk(dt);if(cfT!=='l'||mode!=='camp')return;if(nextL()<0)return;const was=nG;nG+=dt;if(was<1.4&&nG>=1.4||nG>13&&(nG=2)){hush_();hint();if(!WLD.nph){WLD.nph=1;cfMsg='Пальцы сами тянутся к струнам.';$('cs').textContent=cfMsg}}};
-pages=function(){const A=pg();if(WLD.npf)A.push('Вспомнил напев целиком. Его пели на перевале, все тридцать шесть.');else if(WLD.np)A.push('Пальцы вспоминают чью-то песню. Пока по строчке.');return A}}
+/* сел к его огню: он играет дальше, пока сам не возьмёшься за струны */const ctk=campTick;campTick=function(dt){ctk(dt);if(igOff.T&&!igOff.T.done)MUS.mute(3,2)};
+luteTick=function(dt){lk(dt);if(cfT!=='l'||mode!=='camp')return;if(nextL()<0)return;const was=nG;nG+=dt;if(was<1.4&&nG>=1.4||nG>13&&(nG=2)){hush_();hint();if(!WLD.nph){WLD.nph=1;cfMsg='Пальцы сами тянутся к струнам. Лад натуральный, от ре.';$('cs').textContent=cfMsg}}};
+pages=function(){const A=pg();if(WLD.npf)A.push('Вспомнил напев целиком. Его пели на перевале, все тридцать шесть.');else if(WLD.np)A.push('Пальцы вспоминают песню строя, по строчке. Лад натуральный, от ре. '+(WLD.np===15?'Все строчки знаю. Осталось спеть подряд.':nextL()<0?'Дальше вспомню, когда позову ещё кого-то.':'Кажется, помню и дальше.'));else if(WLD.nzp)A.push('Строй гудит одну и ту же песню. Лад натуральный, от ре. Подберу на лютне у огня.');return A};
+const dd=deeds;deeds=function(){const A=dd();if(WLD.nzp&&!WLD.npf&&(!WLD.np||nextL()>=0||WLD.np===15))A.push(WLD.np===15?'Сыграть песню строя целиком, без остановки. Лад натуральный, от ре.':'Подобрать на лютне песню строя. Лад натуральный, от ре.');return A}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.35-12292100',NAME='0.99.35';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.36-12292135',NAME='0.99.36';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
