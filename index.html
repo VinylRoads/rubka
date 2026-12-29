@@ -310,6 +310,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 .kv .it{border-radius:4px}.kv .it.sel{box-shadow:none;background:radial-gradient(closest-side,#ffc86a4a,#0000003d 92%)}.kv .it.sel:before{content:'';position:absolute;inset:-1px;pointer-events:none;border:12px solid #0000;border-image:var(--kb) 10% / 12px round;filter:brightness(1.5) sepia(.35)}
 .kv .clo h4{border-bottom:0;background:linear-gradient(90deg,#9a7540aa 60%,#0000 0) 0 100%/8px 1px repeat-x,linear-gradient(#0008,#0008) 0 100%/100% .5px no-repeat}
 /* строка не прячется под кнопкой действия */.gp #w #sub:not(.imp){bottom:calc(var(--sb,0px) + 74px)!important}@media (max-height:520px){html:not(.t) body:not(.t) #w:not(.t) #sub:not(.imp){bottom:calc(var(--sb,0px) + 74px)}}
+/* длинная строка слева не уходит под кнопки, на узких экранах полосы и клич не лезут друг на друга */#w #toast{max-width:min(620px,calc(100% - 250px))}#w #toast div{line-height:1.22}@media (orientation:landscape) and (max-width:760px),(orientation:portrait) and (max-height:760px){#w #bb{width:33%!important;margin-left:3.5%!important}#w #say{font-size:26px!important;padding-left:14%}}
 </style>
 </head>
 <body>
@@ -818,6 +819,7 @@ function rainLoop(sr,sec){const n=sr*sec|0,O=[new Float32Array(n),new Float32Arr
   for(let k=0,N=sec*9|0;k<N;k++){const g=.03+Math.pow(r(),2)*.075,len=sr*(.035+r()*.05)|0,f0=380+r()*620;add(r()*n|0,.12+r()*.76,p=>{let ph=0;for(let i=0;i<len;i++){const u=i/len;ph+=f0*(1+u*.75)/sr*TA;p(i,g*Math.sin(ph)*Math.min(1,i/26)*Math.pow(1-u,2.4))}})}
   return O}
 let C,bus,rev,nb,fireG,rainG,PB=[],LIVE=null;const PHN=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent),MAXV=PHN?18:34;
+/* за краем экрана тише, далеко не слышно вовсе */const farK=p=>{const d=Math.max(Math.abs(p),SND.dy||0);return d<=1?1:Math.pow(Math.max(0,1-(d-1)/1.3),1.4)};
 let LATE=0;try{LATE=localStorage.getItem('rubka.late')==='1'?1:0}catch{}
 SND.init=()=>{if(C){if(C.state!=='running')C.resume();return}try{C=new(window.AudioContext||window.webkitAudioContext)({latencyHint:PHN?'balanced':LATE?.18:/OPR\/|Opera/.test(navigator.userAgent)?.1:.045})}catch{return}
   SND.ctx=C;/* звук не поспевал: в следующий раз берём запас побольше */{const S=C.playbackStats||C.playoutStats;let n0=0,c=0;if(S&&!LATE)setInterval(()=>{const n=S.underrunEvents??S.fallbackFramesEvents??0;if(n>n0&&!document.hidden&&++c===6)try{localStorage.setItem('rubka.late','1')}catch{}n0=n},2000)}const cp=C.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=5;cp.attack.value=.002;cp.release.value=.14;
@@ -904,13 +906,13 @@ function play_(n,a){const q=PREP[n];if(!C||!SND.on||C.state!=='running')return;l
   /* одинаковые звуки в один миг сливаются, а в большой свалке второстепенные уступают место */
   const l=LAST[id];if(l&&t-l[0]<q[6]&&g<=l[1]*1.3)return;for(let i=VO.length;i--;)if(VO[i]<t)VO.splice(i,1);const full=VO.length/MAXV;if(full>=1&&q[5]<2||full>.6&&q[5]<1||full>1.4)return;LAST[id]=[t,g];
   if(!B){if(full>.5&&q[5]<2)return;VO.push(t+.3,t+.3,t+.3);LV[n](...a);return}
-  const b=B[Math.random()*B.length|0],s=C.createBufferSource();s.buffer=b;const r=.95+Math.random()*.1;s.playbackRate.value=r;const p=Math.max(-1,Math.min(1,q[0]!=null?a[q[0]]||0:0)),bs=PB[Math.round((p+1)*3)]||bus,G=g*(1-.35*Math.min(1,full));let e=s;if(Math.abs(G-1)>.03){e=C.createGain();e.gain.value=G;s.connect(e)}e.connect(bs);/* эхо зала одно на всех */if(!SW){SW=[.13,.42].map(v=>{const w=C.createGain();w.gain.value=v;w.connect(rev);return w})}e.connect(SW[FAR.has(n)?1:0]);s.start(t);VO.push(t+Math.min(b.duration/r,.5))}
+  const b=B[Math.random()*B.length|0],s=C.createBufferSource();s.buffer=b;const r=.95+Math.random()*.1;s.playbackRate.value=r;const p0=q[0]!=null?a[q[0]]||0:0,p=Math.max(-1,Math.min(1,p0)),bs=PB[Math.round((p+1)*3)]||bus,G=g*(1-.35*Math.min(1,full))*farK(p0);if(G<g*.05)return true;let e=s;if(Math.abs(G-1)>.03){e=C.createGain();e.gain.value=G;s.connect(e)}e.connect(bs);/* эхо зала одно на всех */if(!SW){SW=[.13,.42].map(v=>{const w=C.createGain();w.gain.value=v;w.connect(rev);return w})}e.connect(SW[FAR.has(n)?1:0]);s.start(t);VO.push(t+Math.min(b.duration/r,.5))}
 for(const n in PREP){LV[n]=SND[n];SND[n]=(...a)=>play_(n,a)}
 {const t0=SND.thunder;SND.thunder=d=>{if(VO.length<MAXV*.7)t0(d)}}
 /* готовый отрезок (голоса): те же общие места, эхо и уступка в свалке */
 SND.buf=(a,sr)=>{const c=LIVE||C;if(!c)return null;const b=c.createBuffer(1,a.length,sr);b.getChannelData(0).set(a);return b};
 SND.playB=(id,b,pn,g,r,pri,gap,far)=>{if(!C||!SND.on||C.state!=='running'||g<.02)return false;const t=C.currentTime,l=LAST[id];if(l&&t-l[0]<gap)return false;for(let i=VO.length;i--;)if(VO[i]<t)VO.splice(i,1);const full=VO.length/MAXV;if(full>=1&&pri<2||full>.6&&pri<1||full>1.4)return false;LAST[id]=[t,g];
-  const s=C.createBufferSource();s.buffer=b;s.playbackRate.value=r;const e=C.createGain();e.gain.value=g*(1-.35*Math.min(1,full));s.connect(e);e.connect(PB[Math.round((Math.max(-1,Math.min(1,pn||0))+1)*3)]||bus);if(!SW)SW=[.13,.42].map(v=>{const w=C.createGain();w.gain.value=v;w.connect(rev);return w});e.connect(SW[far?1:0]);s.start(t);VO.push(t+Math.min(b.duration/r,.7));return true};
+  const s=C.createBufferSource();s.buffer=b;s.playbackRate.value=r;const fk=farK(pn||0);if(fk<.05)return true;const e=C.createGain();e.gain.value=g*(1-.35*Math.min(1,full))*fk;s.connect(e);e.connect(PB[Math.round((Math.max(-1,Math.min(1,pn||0))+1)*3)]||bus);if(!SW)SW=[.13,.42].map(v=>{const w=C.createGain();w.gain.value=v;w.connect(rev);return w});e.connect(SW[far?1:0]);s.start(t);VO.push(t+Math.min(b.duration/r,.7));return true};
 SND.stat=()=>[READY,VO.length,Object.keys(BNK).length];SND.bank=BNK;
 /* телефон может усыпить звук: будим при любом касании */
 for(const e of['pointerdown','touchend','keydown'])addEventListener(e,()=>{if(LIVE&&LIVE.state!=='running'&&!document.hidden)LIVE.resume?.()},true);
@@ -10647,12 +10649,14 @@ pluckL=function(i){const cf0=cfMsg;pl(i);if(!(i>=0&&i<9)||mode!=='camp')return;h
 /* сел к его огню: он играет дальше, пока сам не возьмёшься за струны */const ctk=campTick;campTick=function(dt){ctk(dt);if(igOff.T&&!igOff.T.done)MUS.mute(3,2)};
 luteTick=function(dt){lk(dt);if(cfT!=='l'||mode!=='camp')return;if(nextL()<0)return;const was=nG;nG+=dt;if(was<1.4&&nG>=1.4||nG>12&&(nG=2)){hush_();hint();if(!WLD.nph){WLD.nph=1;cfMsg='Пальцы сами тянутся к струнам. Лад натуральный, от ре.';$('cs').textContent=cfMsg}}};
 pages=function(){const A=pg();if(WLD.npf)A.push('Вспомнил напев целиком. Его пели на перевале, все тридцать шесть.');else if(WLD.np)A.push('Пальцы вспоминают песню строя, по строчке. Лад натуральный, от ре. '+(WLD.np===15?'Все строчки знаю. Осталось спеть подряд.':nextL()<0?'Дальше вспомню, когда позову ещё кого-то.':'Кажется, помню и дальше.'));else if(WLD.nzp)A.push('Строй гудит одну и ту же песню. Лад натуральный, от ре. Подберу на лютне у огня.');return A};
-const dd=deeds;deeds=function(){const A=dd();if(WLD.nzp&&!WLD.npf&&(!WLD.np||nextL()>=0||WLD.np===15))A.push(WLD.np===15?'Сыграть песню строя целиком, без остановки. Лад натуральный, от ре.':'Подобрать на лютне песню строя. Лад натуральный, от ре.');return A}}
+const dd=deeds;deeds=function(){const A=dd();if(WLD.nzp&&!WLD.npf&&(!WLD.np||nextL()>=0||WLD.np===15))A.push(WLD.np===15?'Сыграть песню строя целиком, без остановки. Лад натуральный, от ре.':'Подобрать на лютне песню строя. Лад натуральный, от ре.');return A}
+/* высота тоже считается: чья очередь двигаться, с того и спрос */
+const vd=e=>Math.abs(e.y*KY-cam[1])/(vh*.62),sm_=stepMon,sp_=stepPerson;stepMon=function(e,dt){SND.dy=e.boss?0:vd(e);try{return sm_(e,dt)}finally{SND.dy=0}};stepPerson=function(n,dt){SND.dy=vd(n);try{return sp_(n,dt)}finally{SND.dy=0}}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.38-12292208',NAME='0.99.38';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.39-12292239',NAME='0.99.39';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
