@@ -1866,7 +1866,7 @@ function render(dt){
 /* ───────── ввод ───────── */
 let TOUCH=false,rotOn=true,resMode='auto';try{rotOn=localStorage.getItem('rubka.rot')!=='0'}catch{}
 const I={x:0,y:0,a:0,aT:0,aim:null,press:{a:0,d:0,k:0,h:0},key:{},mouse:null,js:null},st=$('stick'),kn=st.firstElementChild;
-const pad=()=>{try{return[...(navigator.getGamepads?.()||[])].find(g=>g&&g.connected)}catch{return null}};let PADON=0;
+/* если геймпадов несколько, слушаем тот, на котором нажали */let padFix=null,padRum=null,kurok=null,padI=-1,PADN=['A','B','X','Y','LB','RB','LT','RT','Back','Start'];const padRaw=()=>{try{const L=[...(navigator.getGamepads?.()||[])].filter(g=>g&&g.connected);if(L.length<2)return L[0];const p=L.find(g=>g.index!==padI&&g.buttons.some(b=>b.pressed)),c=L.find(g=>g.index===padI);if(p&&!(c&&c.buttons.some(b=>b.pressed)))padI=p.index;return L.find(g=>g.index===padI)||L.find(g=>g.mapping==='standard')||L[0]}catch{return null}},pad=()=>{const g=padRaw();return g&&padFix?padFix(g):g};let PADON=0;
 const pressA=v=>{if(v&&!I.a){I.press.a=1;I.aT=0}I.a=v?1:0};
 function readInput(dt){
   let x=0,y=0;const k=I.key;if(k.KeyW||k.ArrowUp)y--;if(k.KeyS||k.ArrowDown)y++;if(k.KeyA||k.ArrowLeft)x--;if(k.KeyD||k.ArrowRight)x++;if(I.js){x=I.js.x;y=I.js.y}
@@ -8368,7 +8368,7 @@ vib=function(p,str=.7,force){if(!VBL||mode!=='play'&&!force)return false;let L=(
   /* пока звучит сильный рисунок, мелочь его не обрывает */if(now<vbE-25&&on<vbW*.8||on<=22&&now-vbL<70)return false;
   if(VBL===1)L=L.map((v,i)=>i&1?v:Math.max(6,Math.round(v*.55)));vbE=now+all;vbW=on;vbL=now;
   try{if(PADON){}else if(navigator.vibrate)navigator.vibrate(L);else if(iOS){/* айфон умеет только щелчки: до трёх, по самым заметным местам */let t=0,n=0;L.forEach((v,i)=>{if(!(i&1)&&n<3){n++;t?setTimeout(()=>{try{$('hapl').click()}catch{}},t):$('hapl').click()}t+=v})}}catch{}
-  const g=PADON&&pad();if(g&&g.vibrationActuator)g.vibrationActuator.playEffect('dual-rumble',{duration:Math.min(700,all),strongMagnitude:str,weakMagnitude:Math.min(1,str+.2)}).catch(()=>{});return true};
+  if(PADON&&padRum)padRum(L,VBL===1?str*.6:str);return true};
 /* фон: только в «полной» и только когда ничего не звучит */
 const hum=(p,s=.2)=>{if(VBL===2&&performance.now()>vbE+20)vib(p,s)};
 function vbNext(){VBL=(VBL+2)%3;vibOn=VBL>0;try{localStorage.setItem('rubka.vib',VBL)}catch{}vbE=0;vib([14,60,40],.6,1)}
@@ -9523,7 +9523,7 @@ padStep=ms=>{const g=pad();if(!g){if(P_.on&&P_.was){P_.was=0}return}P_.was=1;
   if(D(5)){if(ACT)doAct();else if(h.fish){pressA(1);P_.at=1}}if(U(5)&&h.fish&&P_.at){pressA(0);P_.at=0}
   if(D(4)||D(13))eat();if(D(6)||D(15))h.mt?dismount():whistle();
   if(D(9)||D(12))pause();else if(D(8)||D(14))openBag();
-  /* подпись на кнопке дела */if(ACT&&!$('act').hidden){const t=ACT.t+'  [RB]',b=$('act');if(b.textContent!==t)b.textContent=t}};
+  /* подпись на кнопке дела */if(ACT&&!$('act').hidden){const t=ACT.t+`  [${PADN[5]}]`,b=$('act');if(b.textContent!==t)b.textContent=t}};
 /* стики */const ri=readInput;readInput=function(dt){ri(dt);if(!P_.on||!pad())return;const l=Math.hypot(P_.X||0,P_.Y||0);if(l>0){I.x=P_.X;I.y=P_.Y}if(Math.hypot(P_.RX||0,P_.RY||0)>.35)I.aim=Math.atan2(P_.RY/KY,P_.RX);else I.aim=null};
 }
 
@@ -9666,10 +9666,68 @@ const ts=stepLife;stepLife=function(dt){ts(dt);if(!VBL||mode!=='play'||h.st==='d
 /* ушёл кувырком от удара, который попал бы: чёткий щелчок, один на кувырок */
 const hh=hurtHero;hurtHero=function(d,a,hv,src){if(!HSW&&h.st==='dash'&&h.inv>0&&d>0&&dg!==dshT&&time-dshT<.4){dg=dshT;vbE=0;vbL=0;vib(hv?[7,16,24]:[7,16,15],.7)}return hh(d,a,hv,src)}}
 
+</script><script>
+/* Геймпады: названия кнопок под свой геймпад, своя раскладка, вибрация рисунком и упругие курки DualSense. */
+'use strict';
+const PM={on:0,i:0,T:null,used:null,base:null,wait:0,lk:0};
+{const LS={g:k=>{try{return localStorage.getItem(k)}catch{return null}},s:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}},
+ XB=['A','B','X','Y','LB','RB','LT','RT','Back','Start'],PS=['✕','○','□','△','L1','R1','L2','R2','Create','Options'],
+ isPS=g=>!!g&&/054c|dualsense|dualshock|playstation|^wireless controller/i.test(g.id),isDS=g=>!!g&&/0ce6|0df2|dualsense/i.test(g.id),
+ key=g=>'rubka.pad.'+g.id.replace(/\s+/g,' ').slice(0,80);
+let mpK=null,mp=null;const mapOf=g=>{const k=key(g);if(k!==mpK){mpK=k;mp=null;try{const q=JSON.parse(LS.g(k)||'null');if(q&&typeof q==='object'&&q.b&&q.a)mp=q}catch{}}return mp};
+/* источник: номер кнопки или ось с направлением; у курка на оси бывает покой в минус единице */
+const val=(g,q)=>{if(typeof q==='number'){const b=g.buttons[q];return b?Math.max(b.value||0,b.pressed?1:0):0}const v=g.axes[q.a]||0;return cl((v-q.r)*q.s/(Math.abs(q.r)>.5?2:1),0,1)};
+padFix=g=>{const m=mapOf(g);if(!m)return g;const cl_=new Set(Object.values(m.b).filter(q=>typeof q==='number')),B=[];for(let i=0;i<17;i++){const q=m.b[i]??(cl_.has(i)?null:i),v=q==null?0:val(g,q);B.push({value:v,pressed:v>.45})}
+  const A=[0,1,2,3].map(i=>{const q=m.a[i];return q?(g.axes[q.a]||0)*q.s:g.axes[i]||0});return{id:g.id,mapping:g.mapping,connected:true,buttons:B,axes:A,vibrationActuator:g.vibrationActuator,hapticActuators:g.hapticActuators}};
+/* ───────── названия ───────── */
+let nmK='';const names=()=>{const g=padRaw(),m=g&&mapOf(g),N=isPS(g)?PS:XB,std=!g||g.mapping==='standard';PADN=N.map((n,i)=>{const q=m?.b[i];if(m&&typeof q==='number')return std&&N[q]?N[q]:'№'+(q+1);if(q)return'курок';return std?n:'№'+(i+1)});
+  const P=PADN,k=P.join();if(k===nmK)return;nmK=k;HELP.pad=[['Левый стик','Бег. Правым можно целиться'],[P[2]===P[7]?P[2]:P[2]+' или '+P[7],'Серия из трёх. Держи и отпусти: тяжёлый. В миг вражеского удара: отбив'],[P[0],'Кувырок. Удар из кувырка рубит ноги'],[P[1],'Пинок в костёр, на колья, по бочке. Ползущего добивает и лечит'],[P[3],'Крюк: дёргает врага, срывает щит, с коня тащит бревно'],[P[5]+', '+P[4],'Поднять, взять, поговорить; съесть мясо'],[P[6],'Свистнуть коню или слезть'],[P[9]+', '+P[8],'Карта, вещи. Крестовина делает то же самое'],['В книге',`${P[4]} и ${P[5]} листают, правый стик крутит, ${P[2]} надевает, ${P[1]} закрывает`]];if(PADON)help('pad')};
+addEventListener('gamepadconnected',e=>{names();const g=e.gamepad;if(g&&g.mapping!=='standard'&&!mapOf(g))setTimeout(()=>toast('Незнакомый геймпад. Перепутаны кнопки? Настройки, «Кнопки геймпада»','#f0dfbf'),2600);dsAuto()});names();
+/* ───────── вибрация: рисунок толчками, а не сплошным гулом ───────── */
+let rT=[];padRum=(L,str)=>{const g=padRaw();if(!g)return;for(const t of rT)clearTimeout(t);rT=[];const A=g.vibrationActuator,S=[];let t=0;L.forEach((v,i)=>{if(!(i&1)){const s={t,d:v,v},p=S[S.length-1];/* мотор не успевает на короткие паузы: их сливаем */if(p&&t-(p.t+p.d)<38){p.v=Math.max(p.v,v);p.d=t+v-p.t}else S.push(s)}t+=v});
+  const one=s=>{const k=Math.min(1,str*(.45+Math.min(1,s.v/60)*.75)),d=Math.max(42,Math.min(700,s.d*1.25)),hv=s.v>=24;try{if(A?.playEffect){const tr=A.effects?.includes?.('trigger-rumble')&&(I.a||h.st==='atk'||h.st==='chg');A.playEffect(tr?'trigger-rumble':'dual-rumble',{duration:d,strongMagnitude:hv?k:k*.35,weakMagnitude:hv?k*.6:Math.min(1,k+.1),...(tr?{leftTrigger:0,rightTrigger:k*.7}:{})})?.catch?.(()=>{})}else(g.hapticActuators?.[0]||A)?.pulse?.(k,d)?.catch?.(()=>{})}catch{}};
+  for(const s of S.slice(0,8))s.t<8?one(s):rT.push(setTimeout(()=>one(s),s.t))};
+/* ───────── своя раскладка ───────── */
+const ST_=[['b',2,'Удар'],['b',0,'Кувырок'],['b',1,'Пинок'],['b',3,'Крюк'],['b',5,'Взять, поговорить'],['b',4,'Съесть мясо'],['b',6,'Свистнуть коню'],['b',9,'Карта'],['b',8,'Вещи'],['a',0,'Левый стик вправо'],['a',1,'Левый стик вниз'],['a',2,'Правый стик вправо'],['a',3,'Правый стик вниз']],
+ W=document.createElement('div');W.id='pm';W.className='ov';W.hidden=true;W.innerHTML='<div class="box" data-tex="wood"><h2>Кнопки геймпада</h2><p id="pmt"></p><p id="pmq"></p><p id="pms" role="status"></p><div class="db"><button class="bt" id="pmk">Пропустить</button><button class="bt" id="pmr">Как было</button><button class="bt" id="pmx">Закрыть</button></div></div>';$('ask').before(W);
+const cs=document.createElement('style');cs.textContent='#pm{z-index:6}#pm .box{max-width:560px;gap:8px;padding:20px 26px}#pm h2{font-size:30px}#pmt{opacity:.75;font-size:16px!important}#pmq{font:700 30px/1.15 Gotika,Piazzolla,serif!important;color:#f0c978;min-height:36px}#pms{min-height:20px;font-size:15px!important;color:#d08a6a}#pm .db{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pm .bt{min-width:0;padding-left:6px;padding-right:6px;font-size:18px}';document.head.append(cs);UI.watch();
+const show=()=>{const q=ST_[PM.i];$('pmt').textContent=`Шаг ${PM.i+1} из ${ST_.length}. ${q[0]==='b'?'Нажми на геймпаде кнопку':'Отведи до упора'}`;$('pmq').textContent=q[2]},
+ snap=g=>PM.base=[...g.axes].map(v=>Math.abs(v)>.8?Math.sign(v):0),idle=g=>!g.buttons.some(b=>b.pressed||b.value>.3)&&g.axes.every((v,i)=>i>9||Math.abs(v-(PM.base[i]||0))<.35),
+ stop=()=>{PM.on=0;PM.lk=1;W.hidden=true;names();if(mode==='bag'&&page==='o')drawOpt()},
+ start=()=>{const g=padRaw();if(!g){toast('Сначала подключи геймпад и нажми любую кнопку','#d08a6a');return}PM.on=1;PM.i=0;PM.T={b:{},a:{}};PM.used=new Set;PM.id=g.id;snap(g);PM.wait=1;W.hidden=false;$('pms').textContent='';show()},
+ next=()=>{PM.i++;PM.wait=1;if(PM.i<ST_.length){show();return}const g=padRaw();if(g&&(Object.keys(PM.T.b).length||Object.keys(PM.T.a).length)){LS.s(key(g),JSON.stringify(PM.T));mpK=null}stop();toast('Запомнил этот геймпад','#a9c98a')};
+const step=()=>{const g=padRaw();if(!g||g.id!==PM.id){$('pms').textContent='Геймпад отключился';return}if(PM.wait){if(idle(g))PM.wait=0;return}const q=ST_[PM.i],hitA=()=>{for(let i=0;i<Math.min(10,g.axes.length);i++){const r=PM.base[i]||0,d=g.axes[i]-r;if(Math.abs(d)>(Math.abs(r)>.5?1.1:.65))return{a:i,s:Math.sign(d),r}}return null};
+  if(q[0]==='b'){let s=g.buttons.findIndex(b=>b.pressed||b.value>.6),k='b'+s;if(s<0){const a=hitA();if(!a)return;s=a;k='a'+a.a+a.s}if(PM.used.has(k)){$('pms').textContent='Эта уже занята, нажми другую';PM.wait=1;return}PM.used.add(k);PM.T.b[q[1]]=s}
+  else{const a=hitA();if(!a)return;if(PM.used.has('x'+a.a)||PM.used.has('a'+a.a+a.s)){$('pms').textContent='Эта ось уже занята';PM.wait=1;return}PM.used.add('x'+a.a);PM.T.a[q[1]]={a:a.a,s:a.s}}
+  $('pms').textContent='';SND.latch(0);padRum([40],.5);next()};
+$('pmk').onclick=()=>{$('pms').textContent='';next()};$('pmx').onclick=stop;$('pmr').onclick=()=>{const g=padRaw();if(g){LS.s(key(g),null);mpK=null}stop();toast('Обычная раскладка','#f0dfbf')};
+addEventListener('keydown',e=>{if(!PM.on||e.code==='Tab'||e.code==='Enter'||e.code==='Space')return;e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape')stop()},true);
+/* ───────── DualSense: упругие курки. Только Chrome и Edge на компьютере, с разрешения игрока ───────── */
+const DS={d:null,bt:0,n:0,k:'',t:0,len:47},FLT=[{vendorId:0x054c,productId:0x0ce6},{vendorId:0x054c,productId:0x0df2}],hid=navigator.hid,
+ crc=A=>{let c=-1;for(const v of A){c^=v;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}return(c^-1)>>>0},
+ OFF=[5],fb=(z,s)=>{s=cl(Math.round(s),1,8);let a=0,f=0;for(let i=z;i<10;i++){a|=1<<i;f+=(s-1)*2**(3*i)}return[0x21,a&255,a>>8,f&255,f>>>8&255,f>>>16&255,f>>>24&255]},
+ sn=(a,b,s)=>{const q=1<<a|1<<b;return[0x25,q&255,q>>8,cl(s,1,8)-1]},vb=(z,s,hz)=>{const q=fb(z,s);q[0]=0x26;q[9]=hz;return q};
+const send=R=>{const d=DS.d;if(!d?.opened)return;const c=new Uint8Array(DS.bt?77:Math.max(47,DS.len)),o=DS.bt?2:0;if(DS.bt){c[0]=(DS.n=(DS.n+1)&15)<<4;c[1]=0x10}c[o]=0x0c;for(let i=0;i<11;i++){c[o+10+i]=R[i]||0;c[o+21+i]=i?0:5}
+  if(DS.bt){const q=crc([0xa2,0x31,...c.subarray(0,73)]);for(let i=0;i<4;i++)c[73+i]=q>>>8*i&255}d.sendReport(DS.bt?0x31:2,c).catch(()=>{DS.k=''})};
+const WS={sword:2,spear:3,axe:4,flail:4,scythe:5,club:6,hammer:8};
+kurok=()=>{if(mode!=='play'||!PADON||document.hidden||!h||h.st==='dead'||PM.on)return OFF;const f=h.fish;if(f){if(f.ph===1)return vb(1,5,14);if(f.ph===2)return f.run?vb(1,3+f.te*5,26):fb(1,2+f.te*6);return OFF}
+  if(h.st==='chg')return h.chg>=.5?vb(2,3,22):fb(4,3+h.chg*9);if(h.wd)return fb(1,8);return sn(3,5,WS[ST.type]||4)};
+const dsStep=ms=>{if(!DS.d||ms-DS.t<35)return;const R=kurok(),k=R.join();if(k===DS.k)return;DS.k=k;DS.t=ms;send(R)},
+ dsOpen=async d=>{try{if(!d.opened)await d.open();const O=[];const go=c=>{for(const r of c.outputReports||[])O.push(r);for(const x of c.children||[])go(x)};d.collections.forEach(go);const ids=O.map(r=>r.reportId);if(!ids.includes(2)&&!ids.includes(0x31))return false;DS.bt=ids.includes(2)?0:1;const u=O.find(r=>r.reportId===2);DS.len=u?Math.min(63,Math.round((u.items||[]).reduce((a,i)=>a+i.reportSize*i.reportCount,0)/8))||47:47;DS.d=d;DS.k='';return true}catch{return false}},
+ dsOff=()=>{send(OFF);DS.d=null;DS.k=''};
+async function dsAuto(){if(!hid||DS.d||LS.g('rubka.kur')!=='1')return;try{for(const d of await hid.getDevices())if(FLT.some(f=>f.productId===d.productId&&f.vendorId===d.vendorId)&&await dsOpen(d))return}catch{}}
+if(hid){dsAuto();hid.addEventListener?.('disconnect',e=>{if(e.device===DS.d){DS.d=null;DS.k=''}});hid.addEventListener?.('connect',()=>dsAuto());addEventListener('pagehide',()=>send(OFF));document.addEventListener('visibilitychange',()=>{if(document.hidden){send(OFF);DS.k=''}})}
+const dsAsk=async()=>{if(DS.d){dsOff();LS.s('rubka.kur',null);drawOpt();return}let L;try{L=await hid.requestDevice({filters:FLT})}catch(e){const deny=e?.name==='SecurityError'&&/polic|disallow/i.test(e.message||'');toast(deny?'Здесь браузер не даёт. Открой игру по ссылке с GitHub':'Нажми это мышью: браузер так требует','#d08a6a');return}
+  if(!L?.length)return;let ok=0;for(const d of L)if(await dsOpen(d)){ok=1;break}if(ok)LS.s('rubka.kur','1');toast(ok?'Курки отвечают':'Не вышло подключить курки',ok?'#a9c98a':'#d08a6a');if(mode==='bag'&&page==='o')drawOpt()};
+/* ───────── в настройках ───────── */
+const dO=drawOpt,oT=optTap;drawOpt=function(){dO();const g=padRaw();if(!g)return;const n=$('opts').querySelector('[data-o="vb"]');if(!n)return;const row=(o,a,b)=>{const e=document.createElement('button');e.className='op';e.dataset.o=o;e.innerHTML=`<span>${a}</span><b>${b}</b>`;return e},L=[row('pm','Кнопки геймпада',mapOf(g)?'свои':'обычные')];if(hid&&isDS(g))L.push(row('ku','Упругие курки',DS.d?'есть':'нет'));n.after(...L)};
+optTap=function(b,e){const o=b.dataset.o;if(o==='pm'){SND.latch(0);start();return}if(o==='ku'){SND.latch(0);dsAsk();return}oT(b,e)};
+const ps=padStep;padStep=ms=>{if(PM.on){step();return}if(PM.lk){const g=padRaw();if(g&&!idle(g))return;PM.lk=0}ps(ms);dsStep(ms)}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.11-12290929',NAME='0.99.11';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.12-12290938',NAME='0.99.12';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
