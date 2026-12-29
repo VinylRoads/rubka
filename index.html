@@ -9644,11 +9644,24 @@ const ac=act_;act_=function(a,to){const i=sel,e=typeof i==='object'&&i&&isOn(i);
 const ms_=mkSet;mkSet=function(...a){const r=ms_(...a);tv([8,24,14],.3);return r};const mg=mapGo;mapGo=function(L){mg(L);if(L?.length){const k=plc_.ph;setTimeout(()=>{if(plc_.ph===k&&mode==='bag'&&page==='m')now_(L.length>1?[10,40,10]:18,.35)},430)}};
 /* струны: низкая гудит дольше, высокая тонкая */const pl=pluckL;pluckL=function(i){pl(i);if(mode==='camp'&&i>=0&&i<9)now_(20-i*1.7|0,.45-i*.03)};
 /* вопрос, на котором можно потерять игру */const ng=window.newGameAsk;window.newGameAsk=function(...a){const r=ng(...a);now_([26,60,26],.6);return r}}
+/* ───────── мир на ощупь ───────── */
+{let hT=0,hO=null,hN=0,gI=0,gT=0,wd=0,dg=-9;const tk=new WeakMap();
+/* спрятанное: неоткрытый сундук, слабая стена, зарытое, если можешь копать */
+const hid=()=>{const z=!!zoneOf(h);let b=null,m=250;const t=(o,x,y)=>{const d=Math.hypot(x-h.x,y-h.y);if(d<m){m=d;b=[o,d]}};for(const p of PROP)if((p.k==='chest'&&!p.open||p.k==='wall'&&!p.dead)&&p.y*KY>=FLD===z)t(p,p.x,p.y);
+  if(!z&&REG===4&&canDig())for(const k of KLD)if(!WRG().gt['k'+k.i]&&(GUIDE&&GUIDE.k===k||fl('fern')))t(k,k.x,k.y);return b};
+const ts=stepLife;stepLife=function(dt){ts(dt);if(!VBL||mode!=='play'||h.st==='dead'||RSV)return;
+  /* выдохся: два слабых толчка */if(h.wd&&!wd)vib([20,85,13],.4);wd=h.wd;
+  /* замах за спиной: за миг до удара. Того, кто перед тобой, и так видно */for(const e of EN){if(e.dead||e.hid||e.st!=='wind'){if(tk.has(e))tk.delete(e);continue}if(!e.tick||tk.get(e))continue;tk.set(e,1);const dx=e.x-h.x,dy=e.y-h.y;if(Math.hypot(dx,dy)<(e.boss?150:78)&&Math.abs(wrap(Math.atan2(dy,dx)-h.a))>1.75){vbE=0;vbL=0;vib([11,22,17],.6)}}
+  /* стрела в спину */for(const s of SHOT)if(s.k==='arrow'&&!tk.get(s)){const dx=s.x-h.x,dy=s.y-h.y,d=Math.hypot(dx,dy),v=Math.hypot(s.vx,s.vy)||1;if(d<v*.3&&d>12&&(-dx*s.vx-dy*s.vy)/(d*v)>.95&&Math.abs(wrap(Math.atan2(dy,dx)-h.a))>1.75){tk.set(s,1);vbE=0;vbL=0;vib([9,18,12],.5)}}
+  /* гиблое место: сердце спотыкается */const g=gnIn()||msIn();if(g){if(!gI){gT=3.2;vib([26,95,18,310,38],.5)}else if((gT-=dt)<=0){const q=Math.random();hum(q<.4?[17,85,12]:q<.7?[17,85,12,520,24]:[13,190,9,60,21],.25);gT=1.1+Math.random()*2.6+(calm()?0:3)}}gI=g?1:0;
+  /* рядом спрятано: чем ближе, тем чаще. Долго не пристаёт: отойди и вернись */if((hT-=dt)<=0){hT=.4;if(VBL===2&&calm()&&!h.mt&&!h.bt&&!g){const q=hid();if(!q){hO=null;hN=0}else{if(q[0]!==hO){hO=q[0];hN=0}if(q[1]>30&&h.spd>6&&hN<26){hN++;hum(9+(1-q[1]/250)*8|0,.15);hT=.32+q[1]/250*1.7}}}}};
+/* ушёл кувырком от удара, который попал бы: чёткий щелчок, один на кувырок */
+const hh=hurtHero;hurtHero=function(d,a,hv,src){if(!HSW&&h.st==='dash'&&h.inv>0&&d>0&&dg!==dshT&&time-dshT<.4){dg=dshT;vbE=0;vbL=0;vib(hv?[7,16,24]:[7,16,15],.7)}return hh(d,a,hv,src)}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.9-12290903',NAME='0.99.9';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.10-12290916',NAME='0.99.10';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
