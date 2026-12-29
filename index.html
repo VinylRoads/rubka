@@ -6913,9 +6913,17 @@ stepLife=function(dt){ts(dt);for(const q of ICR)q.t+=dt;if(ICR.length)ICR=ICR.fi
   if(h.st==='dash'&&!h.fm&&!h.mt&&(sk('n',1)||sk('x',2))&&(h.gsT=(h.gsT||0)-dt)<=0){h.gsT=.055;if(GHS.length<6)GHS.push({J:h.J.map(p=>p&&p.slice()),y:h.y,x:h.x,t:0,c:sk('n',1)?.95:-.8})}
   /* вихрь тянет под топор */if(h.atk==='wh'&&h.st==='atk'){if(h.tn!==h.tnr){h.tnr=h.tn;ring(h.x,h.y,66,[232,226,214],[140,132,124],.32);dust(h.x,h.y,6,90)}near(h.x,h.y,112,(e,a,d)=>{if(!K_HEAVY(e)&&d>24){e.vx-=Math.cos(a)*520*dt;e.vy-=Math.sin(a)*520*dt}})}else h.tnr=null;
   /* угли азарта и золота */if(h.st!=='dead'&&!h.fm){if(FRENZY>0&&R()<dt*24)PT.push({k:1,m:'flag',x:h.x+(R()-.5)*14,y:h.y+(R()-.5)*8,z:4+R()*20,vx:0,vy:0,vz:40+R()*40,l:.4+R()*.3,s:1,b:0});if(DBL>0&&h.J&&R()<dt*30)PT.push({k:1,m:'gold',x:h.J[WR][0]+(R()-.5)*8,y:h.J[WR][1],z:h.J[WR][2]+R()*14,vx:0,vy:0,vz:24+R()*30,l:.35,s:1,b:0})}};
+/* след кувырка: не слепок тела, а тень. Силуэт снимается один раз, потом тает мелкой рябью снизу вверх */
+let ecN=0;
+function echo_(g){const S_=T.s;if(g.ms!==S_){g.ms=S_;const L=capsHero(g.J);let a=1e9,b=1e9,c=-1e9,d=-1e9;const Q=L.map(p=>{const r1=p[6]*S_,r2=p[7]*S_,x1=p[0]*S_,y1=(p[1]*KY-p[2]*KZ)*S_,x2=p[3]*S_,y2=(p[4]*KY-p[5]*KZ)*S_;a=Math.min(a,x1-r1,x2-r2);c=Math.max(c,x1+r1,x2+r2);b=Math.min(b,y1-r1,y2-r2);d=Math.max(d,y1+r1,y2+r2);return[x1,y1,x2-x1,y2-y1,r1,r2]});if(!L.length){g.M=null;return}
+   a=Math.floor(a)-1;b=Math.floor(b)-1;const w=Math.ceil(c)-a+2,H_=Math.ceil(d)-b+2,m=new Uint8Array(w*H_);for(const[x1,y1,ex,ey,r1,r2]of Q){const l=ex*ex+ey*ey||1e-6,R_=Math.max(r1,r2,.6),xa=Math.max(0,Math.floor(Math.min(x1,x1+ex)-R_)-a),xb=Math.min(w-1,Math.ceil(Math.max(x1,x1+ex)+R_)-a),ya=Math.max(0,Math.floor(Math.min(y1,y1+ey)-R_)-b),yb=Math.min(H_-1,Math.ceil(Math.max(y1,y1+ey)+R_)-b);for(let y=ya;y<=yb;y++)for(let x=xa;x<=xb;x++){if(m[y*w+x])continue;const u=x+a-x1,v=y+b-y1;let t=(u*ex+v*ey)/l;t=t<0?0:t>1?1:t;const r=Math.max(.6,r1+(r2-r1)*t),p=u-ex*t,q=v-ey*t;if(p*p+q*q<=r*r)m[y*w+x]=1}}
+   /* кромка держится дольше середины */const n=Math.max(1,S_|0);for(let y=0;y<H_;y++)for(let x=0;x<w;x++){const i=y*w+x;if(m[i]&&(x<n||y<n||x>=w-n||y>=H_-n||!m[i-n]||!m[i+n]||!m[i-n*w]||!m[i+n*w]))m[i]|=2}g.M=m;g.w=w;g.H=H_;g.a=a;g.b=b}
+  if(!g.M)return;const{M:m,w,H:H_,a,b}=g,lt=g.c<0,u=cl(g.t/.42,0,1),k=(1-u)*(1-u*.35),B=Math.round((Math.round(g.y*KY)-1)*S_),up=Math.round(u*u*9*S_),[r,gg,bb]=lt?[168,206,232]:[20,15,28],e=lt?.35*k:0;
+  /* рвётся на пряди вдоль хода; зерно каждый кадр другое, глаз сводит его в полупрозрачное */ecN=(ecN+1)%64;const oy=ecN*5.588238,sd=g.x*.13;
+  for(let y=0;y<H_;y++){const f=1-y/H_,ay=y/S_,row=k*(.45+.7*f)*(lt?.55:.95),sx=Math.round(Math.sin(ay*.3+g.x+u*5)*u*4*S_),Y=y+b-up;for(let x=0;x<w;x++){const v=m[y*w+x];if(!v)continue;const ax=(x/S_|0),n=vq(ax*.085+sd,(ay|0)*.42+u*1.5),q=row*(v&2?1.05:.8)*cl((n-.18-u*.42)*3.2+.35,0,1);if(q<=.02)continue;const X=x+a+sx,t=.06711056*(X+oy)+.00583715*(Y+oy),z=52.9829189*(t-Math.floor(t));if(z-Math.floor(z)<q)raw(X,Y,r,gg,bb,0,0,B,0,e)}}}
 const azart=()=>h.st==='dead'||h.fm||h.mt?0:Math.max(FRENZY>0?Math.min(1,FRENZY)*.55:0,RAGE*.17),gold=()=>h.st!=='dead'&&!h.fm&&DBL>0&&(sk('n',2)||sk('w',3)||fl('hang'));
 drawPlaces=function(vis){dp(vis);if(MIR!==null)return;const F=D.s,Y=h.y*KY;
-  for(const g of GHS)if(g.t>.03&&Math.hypot(g.x-h.x,g.y-h.y)>9){const L=capsHero(g.J),o=[];for(let i=0;i<L.length;i++)if(h2(i,g.x|0)>g.t*1.9)o.push(L[i]);sculpt(o,Math.round(g.y*KY)-1,0,g.c)}
+  for(const g of GHS)if(g.t>.03&&Math.hypot(g.x-h.x,g.y-h.y)>9)echo_(g);
   const z=azart();if(z>.05)flame(h.x,Y+1,.42+z*.62,Math.round((Y-1)*F),5,4,AZF);if(gold()&&h.J)bladeFire(1,2,GLF)
   for(const q of ICR)if(q.t>0&&vis(q.x,q.y*KY,30)){const b=Math.min(1,q.t*11)*Math.min(1,((q.l||1.5)-q.t)*4)*q.k,m=q.m||'ice',e=q.m?0:.4;sculpt([[q.x,q.y,0,q.x+(q.s-.5)*5,q.y,26*b+1,3.4,.5,m,e],[q.x-4,q.y+2,0,q.x-7,q.y+2,14*b+1,2.4,.4,m,e*.6],[q.x+4,q.y+1,0,q.x+7,q.y+1,17*b+1,2.4,.4,m,e*.6]],q.y*KY+3)}};
 placeLight=function(all){pl(all);const P=[],z=azart();if(z>.05)P.push([h.x,h.y*KY+4,16,2*z*flick(9),.4*z,.36*z,110]);if(gold())P.push([h.x,h.y*KY+4,24,1.7,1.25,.5,110]);const q=ICR.find(q=>!q.m&&q.t>0&&q.t<1.2);if(q)P.push([h.x+Math.cos(h.a)*50,(h.y+Math.sin(h.a)*50)*KY,14,.5,1,1.7,130]);{let w=null;for(const q of WV)if(q.k&&(!w||q.t<w.t))w=q;if(w){const u=1-w.t/w.l,c=w.c[0];P.unshift([w.x,w.y*KY+3,16,c[0]/115*u,c[1]/115*u,c[2]/115*u,w.r1*1.5+30])}}if(P.length)all.splice(Math.min(1,all.length),0,...P.slice(0,2))};
@@ -9661,7 +9669,7 @@ const hh=hurtHero;hurtHero=function(d,a,hv,src){if(!HSW&&h.st==='dash'&&h.inv>0&
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.10-12290916',NAME='0.99.10';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.11-12290929',NAME='0.99.11';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
