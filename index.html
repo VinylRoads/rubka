@@ -7084,7 +7084,7 @@ drawPlaces=function(vis){dp(vis);
 </script><script>
 /* Перекличка: имена солдат остались у хозяев. Огонь находит тело сам, а встаёт тот, кого позвали. И строю нужны знамя, барабан, слово старшего и переправа. */
 'use strict';
-const CALL={bu:['Фрол','Гурьян','Сбоку другой рукой, ещё с осени: мясо в дорогу брали Фрол и Гурьян.'],gr:['Савва','Осип','На обороте, кому копал впрок: Савва, Осип.'],dr:['Ванька','Петруха','На палочке ножом: Ванька. И ниже, криво: Петруха тоже умеет.'],
+let pinL=null;const CALL={bu:['Фрол','Гурьян','Сбоку другой рукой, ещё с осени: мясо в дорогу брали Фрол и Гурьян.'],gr:['Савва','Осип','На обороте, кому копал впрок: Савва, Осип.'],dr:['Ванька','Петруха','На палочке ножом: Ванька. И ниже, криво: Петруха тоже умеет.'],
  kn:['Лука','Ермолай','По краю полотна вышито, кто носил его раньше: Лука, Ермолай.'],ki:['Матвей','Захар','Внутри перстня десятники: Матвей, Захар. Ты снял его. Слово снялось вместе с ним.'],hu:['Тимофей','Кузьма','На полозе углём, кого везти следом: Тимофей, Кузьма.'],
  og:['Емеля','Нестор','Двоих он запомнил по голосам: рыжий Емеля и Нестор. Они пели.'],wi:['Федот','Прохор','Под ней ещё две, чужие. Внутри вышито: Федот, Прохор.'],mi:['Антип','Клим','У самого пола царапины другие, буквами: Антип, Клим. Он стучал им.'],bo:['Игнат','Ерёма'],
  ne:['Степан','Аким','В ячеях застряли два нательных крестика: Степан, Аким.'],zv:['Гаврила','Илья','У двух зарубок буквы: Гаврила, Илья. Крестники его.'],sl:['Сидор','Назар','Двое заплатили вперёд, за всех: Сидор, Назар. Под ними ты вписал остальных. Лодка качнулась.'],as:['Архип','Влас'],
@@ -7112,15 +7112,15 @@ const finMark=k=>{try{if(k!==3&&rollN()>=35)localStorage.setItem('rubka.all','1'
 /* кого не позвали, те стоят и после */
 xRank=function(x,y){xr(x,y);if(!armyGone())return;const g=rngOf(LY.s+6007);let n=0;for(let j=0;j<4;j++)for(let i=0;i<9;i++){const X=x-128+i*32+((g()-.5)*3|0),Y=y-66+j*34+((g()-.5)*3|0);if(j===3&&i===5)continue;const g2=rngOf(n*77+5);g();g();if(!seatOk(n))soldier(X,Y,i+j,g2);n++}};
 /* ───────── позвать по именам ───────── */
-const CN=[];let box=null;
+const CN=[],pinS=(x,y)=>`translate(${((x-D.fx/D.s)*css).toFixed(1)}px,${((y-D.fy/D.s)*css).toFixed(1)}px) translate(-50%,-100%)`;let box=null;pinL=pinS;
 const seatXY=i=>ranks()[i];
 function callOut(){hush();const Q=toCall();Q.forEach((i,j)=>CN.push({i,t:-.3-j*.62,n:SEAT[i].n}));for(const i of Q)markN(SEAT[i]);save();const gone=armyGone();setTimeout(()=>{if(mode!=='play')return;tell(gone?'Выдохнули. Пойдут догонять своих.':rollN()>=35?'Все на месте. Все тридцать пять.':'Снег с плеч осыпался. Ждут.');setTimeout(newPage,4000)},Q.length*620+900)}
 function stepCall(dt){if(!CN.length)return;if(!box){box=$('cnb');if(!box){box=document.createElement('div');box.id='cnb';$('talk').after(box)}}for(const c of CN){const a=c.t;c.t+=dt;if(a<0&&c.t>=0){const p=c.p=seatXY(c.i);SND.whoosh(0,pan(p[0]));SND.thud(.18,pan(p[0]));for(let k=0;k<16;k++)PT.push({k:1,m:'snow',x:p[0]+(R()-.5)*13,y:p[1]+2,z:28+R()*12,vx:(R()-.5)*26,vy:R()*14,vz:10+R()*20,l:1.2,s:1+(R()<.3)});c.el=document.createElement('span');c.el.textContent=c.n;box.append(c.el)}
-    if(c.el){const u=c.t/2.1;c.el.style.opacity=mode==='play'?cl(u*8,0,1)*cl((1-u)*3,0,1):0;c.el.style.transform=`translate(${(c.p[0]-D.ox)*css|0}px,${(c.p[1]*KY-(52+u*7)*KZ-D.oy)*css|0}px) translate(-50%,-100%)`}}
+    if(c.el){const u=c.t/2.1;c.el.style.opacity=mode==='play'?cl(u*8,0,1)*cl((1-u)*3,0,1):0}}
   for(let i=CN.length;i--;)if(CN[i].t>2.1){CN[i].el?.remove();CN.splice(i,1)}}
 stepLife=function(dt){ts(dt);stepCall(dt)};
 setupRegion=function(){for(const c of CN)c.el?.remove();CN.length=0;sr()};
-drawPlaces=function(vis){dp(vis);if(REG!==1||zoneOf(h)||END.gone)return;const q=LYR().by.x9;if(!q||Math.abs(q.x-cam[0])>vw*.6+160||Math.abs(q.y-cam[1])>vh*.6+120)return;
+drawPlaces=function(vis){dp(vis);/* имена ставим в том же кадре, что и людей: иначе дрожат на ходу */for(const c of CN)if(c.el&&c.p)c.el.style.transform=pinS(c.p[0],c.p[1]*KY-(52+c.t/2.1*7)*KZ);if(REG!==1||zoneOf(h)||END.gone)return;const q=LYR().by.x9;if(!q||Math.abs(q.x-cam[0])>vw*.6+160||Math.abs(q.y-cam[1])>vh*.6+120)return;
   ranks().forEach((p,i)=>{const c=CN.find(c=>c.i===i),ok=seatOk(i),kn=!ok&&!c&&hasN(SEAT[i]),a=c?cl(c.t,0,1):ok?1:kn?.72:0;if(!a||armyGone())return;const H_=rkHead(i),X=p[0]+H_[0],Y=p[1]+H_[1],by=p[1]*KY+13;/* глаза теплятся, изо рта пар */
     if(Math.sin(time*.8+i*2.3)>-.96)for(const s of[-1.5,1.5])for(let u=0;u<2;u+=.5)for(let w=0;w<2;w+=.5)px(X+s+w*.6,Y+4,36.6+H_[2]+u,kn?[236,150,70]:[255,176,84],a*.85,a*.85,by);if(kn)return;
     const u=(time*.3+h2(i,3))%1;if(u<.62){const n=7,k=(1-u/.62)*a;for(let j=0;j<n;j++)if(h2(i*9+j,u*9|0)<k+.15)px(X+2+u*9+Math.cos(j*2.4+i)*(1+u*5),Y+5,33+u*13+Math.sin(j*2.4)*(1+u*4),[196,206,224],.75,.35*k,by+1)}})};
@@ -7637,7 +7637,7 @@ soldier=function(x,y,i,g){const l=(g()-.5)*1.2,q=(g()-.5)*2,o={x,y,l,q,sp:i%3?1:
 const wave_=(a,b,o,d,l)=>CER?.k===a?cl((CER.t-d)/l,0,1):seenC(b)?1:0,eas=u=>u<=0?0:u>=1?1:1-Math.pow(1-u,3)*Math.cos(u*4.2);
 const upO=o=>eas(wave_('kzn','wza',o,.5+(POLE?Math.abs(o.x-POLE.x)/110:0),1.3)),rowO=o=>POLE?cl((POLE.y+2-o.y)/34,0,3):0,thO=o=>wave_('kki','wkd',o,.5+rowO(o)*.5,.7);
 /* куда ушла голова: нужно и глазам */
-const rkHead=i=>{const o=RKS.find(o=>o.i===i);if(!o)return[0,0,0];const u=upO(o),b=u*(bL<.12?-.5:0)+Math.sin(time*1.1+i)*.25*u,lk=calledN(SEAT[i]||{k:'',n:''})?cl((h.x-o.x)/90,-1,1)*1.3*u:0;return[lk+(1-u)*o.q*.6,(1-u)*4,-(1-u)*3.4+u*.6+b]};
+const rkHead=i=>{const o=RKS.find(o=>o.i===i);if(!o)return[0,0,0];const u=upO(o),b=0,lk=(o.lk||0)*u;return[lk+(1-u)*o.q*.6,(1-u)*4,-(1-u)*3.4+u*.6+b]};
 {const xr=xRank,fd=flushDung,dp=drawPlaces,pl=placeLight,ts=stepLife,sr=setupRegion;
 xRank=function(x,y){RKS=[];xr(x,y);const A=ranks();for(const o of RKS)o.i=A.findIndex(p=>p[0]===o.x&&Math.abs((p[1]-2)*KY-o.y)<.6)};
 /* полынья и лодка за строем */
@@ -7647,7 +7647,7 @@ flushDung=function(){fd();FBT=null;if(REG!==1||armyGone())return;FBT=boatAt();if
 setupRegion=function(){sr();CER=null;DRT=0};
 const chip=(o,m,n)=>{for(let k=0;k<n;k++)PT.push({k:1,m,x:o.x+(R()-.5)*13,y:o.y/KY+2,z:20+R()*22,vx:(R()-.5)*34,vy:R()*16,vz:8+R()*26,l:1.2,s:1+(R()<.3)})};
 const TXT={kzn:'Снег посыпался с шапок. Головы поднялись, ряд за рядом.',kdm:'В строю отбивают такт. Рука детская, а не сбивается.',kki:'Лёд треснул и осыпался. Копья встали ровно.',ksl:'За строем огонёк. Там чёрная вода и лодка.'};
-stepLife=function(dt){ts(dt);if(REG!==1||zoneOf(h)||!RKS.length)return;const q=LYR().by.x9,d=Math.hypot(h.x-q.x,h.y*KY-q.y);
+stepLife=function(dt){ts(dt);if(REG!==1||zoneOf(h)||!RKS.length)return;/* голова поворачивается за тобой спокойно: влево, прямо, вправо, без дрожи на полпути */for(const o of RKS){const w=(h.x-o.x)/90,t0=o.lt||0;o.lt=w>(t0>0?.3:.55)?1:w<-(t0<0?.3:.55)?-1:0;const t=calledN(SEAT[o.i]||{k:'',n:''})?o.lt:0,v=o.lr||0;o.lr=v<t?Math.min(t,v+dt*5):Math.max(t,v-dt*5);o.lk=Math.round(o.lr*2)/2}const q=LYR().by.x9,d=Math.hypot(h.x-q.x,h.y*KY-q.y);
   if(DRT>0&&(DRT-=dt)<=0){const p=ARP.find(p=>p.k==='qab');if(p){chip(p,'snow',26);SND.whoosh(0,pan(p.x))}}
   if(armyGone()||END.now)return;
   /* встал на место раньше, чем они договорили: всё принесённое срабатывает разом */if(HOLD&&!CER){const L=CERS.filter(c=>WLD[c[0]]&&!WLD[c[1]]);if(L.length){for(const c of L)WLD[c[1]]=1;const T0=T;T=S;if(L.some(c=>c[0]==='kki'))for(const o of RKS){bodyS(o,1);pTile(Math.max(0,o.x-18),Math.max(0,o.y-40),o.x+18,o.y+6)}if(FBT&&L.some(c=>c[0]==='ksl')){boatS();pTile(Math.max(0,FBT.x-44),Math.max(0,FBT.y-18),FBT.x+44,FBT.y+18)}T=T0;for(const o of RKS)chip(o,'snow',6);save()}return}
@@ -9911,25 +9911,26 @@ move=function(e,dt,r){if(e===h||!e.kind||!heavy(e)||zoneOf(e)||r<13||e.y*KY>FLD)
 </script><script>
 /* Лица строя: тридцать пять разных людей. У каждого своя шапка, борода и вещь, о которой про него рассказывают. Кому несёшь весть, тот сам поднимет руку. */
 'use strict';
-/* h шапка: f мех, k колпак, b без шапки, w повязка, s шлем, d капюшон; [шапка, её цвет, волосы, борода 0..3, вещь] */
+/* h шапка: f мех, k колпак, b без шапки, s шлем, d капюшон; [шапка, её цвет, волосы, борода 0..3, вещь] */
 const LIK={'Фрол':['k','dr2','hairB',2,'spoon'],'Гурьян':['f','bearF','hairB',3,'roll'],'Савва':['k','ocher','hairG',1,'sleeve'],'Осип':['d','plum','hairB',1,'lamp'],'Ванька':['f','foxA','straw',0,''],'Петруха':['k','moss3','straw',0,'sticks'],
  'Лука':['b','','straw',1,'flag'],'Ермолай':['s','steelD','hairG',2,'cloths'],'Матвей':['s','gold','hairB',2,'bread'],'Захар':['f','furWd','hairG',3,'tally'],'Тимофей':['f','furWd','hairB',2,'mouse'],'Кузьма':['b','','hair',2,'shoe'],
  'Емеля':['b','','foxA',2,'red'],'Нестор':['k','blueD','hairG',2,'gusli'],'Федот':['d','rust2','hairB',1,'bare'],'Прохор':['f','bearF','hair',2,'boots'],'Антип':['f','ash2','hairB',0,'mute'],'Клим':['k','mourn','hairG',1,'paper'],
  'Игнат':['b','','hair',1,'sulk'],'Ерёма':['f','cloth','hair',1,'twohat'],'Степан':['d','sea','hairB',2,'rod'],'Аким':['b','','hairG',3,'cross'],'Гаврила':['s','brass','hairB',2,'bell'],'Илья':['k','rust','straw',0,'lost'],
- 'Сидор':['f','deer','hairB',1,'cow'],'Назар':['k','moss2','hairG',2,'purse'],'Архип':['d','blueD','hairG',3,'star'],'Влас':['f','boar','hair',3,'charm'],'Лазарь':['w','linen','hairG',1,'ill'],'Демьян':['s','steelD','straw',2,'sacks'],
- 'Тарас':['k','cloth','hair',0,'whistle'],'Касьян':['k','scarfY','straw',0,'horse'],'Филипп':['w','clay','hairB',2,'brick'],'Глеб':['d','mourn','straw',0,'moth'],'Яков':['s','steel','hairB',1,'horn']};
+ 'Сидор':['f','deer','hairB',1,'cow'],'Назар':['k','moss2','hairG',2,'purse'],'Архип':['d','blueD','hairG',3,'star'],'Влас':['f','boar','hair',3,'charm'],'Лазарь':['d','dr5','hairG',1,'ill'],'Демьян':['s','steelD','straw',2,'sacks'],
+ 'Тарас':['k','cloth','hair',0,'whistle'],'Касьян':['k','scarfY','straw',0,'horse'],'Филипп':['k','clay','hairB',2,'brick'],'Глеб':['d','mourn','straw',0,'moth'],'Яков':['s','steel','hairB',1,'horn']};
 /* ждёт вестей: рука поднимается, когда подходишь к строю с чужими словами */
 const waitsV=i=>{const q=SEAT[i];return!!q&&calledN(q)&&vstUp(vstOf(q.n))};
 {const UPH={};let LB=null,lbN='',lbA=0;
+const TUL={bearF:'dr0',furWd:'dr1',foxA:'moss2',ash2:'dr4',cloth:'leatherD',deer:'dr2',boar:'rust2'};
 const face=(P,X,Y,z,L,nm)=>{const p=(a,b,c,d,e,f,r,s,m,g=0)=>P.push([X+a,Y+b,z+c,X+d,Y+e,z+f,r,s,m,g]),[k,m,hr,bd]=L;
   if(hr&&k!=='s')p(-3,-1,1,-3.4,-1,-3,1.6,1.4,hr),p(3,-1,1,3.4,-1,-3,1.6,1.4,hr);
   if(bd)p(-1.6,3,-2,1.6,3,-2,1.5+bd*.2,1.5+bd*.2,hr),p(0,3.2,-2.6,0,3.8,-3-bd*2.1,2+bd*.35,1+bd*.25,hr);
-  if(k==='f')p(-2.6,.6,3,2.6,.6,3,2.5,2.5,m),p(-.6,-.6,5.4,.6,-.6,6.4,3.2,2.5,m),p(-4,0,2,-4.4,.4,-2.6,1.5,1.2,m),p(4,0,2,4.4,.4,-2.6,1.5,1.2,m);
-  else if(k==='k')p(-2.4,.4,3.2,2.4,.4,3.2,1.9,1.9,'wolfL'),p(0,-.4,5,0,-.4,6,3.2,2.6,m),p(0,-.4,7,2.6,-.2,10,2,.9,m);
-  else if(k==='b')p(-1.4,-.8,3.6,1.4,-.8,3.8,3.2,3,hr),p(-2,1.6,4.2,1.8,1.6,4.6,1.4,1.2,hr);
-  else if(k==='w')p(-1,-.8,4,1,-.8,4,3,2.8,hr),p(-3,2,2.4,3,2,3,1.3,1.3,m);
-  else if(k==='d')p(-1,-1,3.6,1,-1,3.8,3.8,3.6,m),p(-3.6,.6,2,-4,.6,-3.4,1.7,1.9,m),p(3.6,.6,2,4,.6,-3.4,1.7,1.9,m),p(-3.6,1,-5,3.6,1,-5,1.8,1.8,m);
-  else p(-.6,-.4,3.6,0,-.4,4.2,3.6,3.2,m),p(0,2.8,2.6,0,3,-.4,.8,.6,m),p(0,-.4,6.4,0,-.4,8.4,1,.5,m)};
+  /* шапка с тульёй и узкой опушкой; ни одного валика поперёк головы */const band=(c,r=1.05)=>{p(-3.1,1.4,2.3,0,2.9,2.1,r,r,c);p(0,2.9,2.1,3.1,1.4,2.3,r,r,c)};
+  if(k==='f')p(0,-.5,2.8,0,-.7,6,3.9,3.3,TUL[m]||'leatherD'),band(m,1.35),p(-3.9,.2,1.8,-4,.6,-3.2,1.3,1,m),p(3.9,.2,1.8,4,.6,-3.2,1.3,1,m),p(-4,.7,-3.4,-3.6,1,-6,.35,.3,'rope'),p(4,.7,-3.4,3.6,1,-6,.35,.3,'rope');
+  else if(k==='k')p(0,-.5,2.6,0,-.6,5,3.8,3.1,m),p(0,-.6,5,1.2,-.6,10,2.9,.9,m),p(1.2,-.6,10,2.6,-.4,9.4,.9,.8,m),band('wolfL',.95);
+  else if(k==='b'){p(0,-.9,1.6,0,-1.1,4.8,4,3,hr);for(let i=-2;i<3;i++)p(i*1.1,1.2-Math.abs(i)*.4,6.4-Math.abs(i)*.4,i*1.75,2.7-Math.abs(i)*.75,2.9-Math.abs(i)*.9,1,.7,hr);for(const s of[-1,1])p(s*3.4,-.4,2.6,s*3.9,-.2,-3.6,1.5,1,hr)}
+  else if(k==='d')p(0,-1,2.6,0,-1.4,5.2,4.4,2.6,m),p(-3.8,.4,2,-4,.6,-3.4,1.5,1.7,m),p(3.8,.4,2,4,.6,-3.4,1.5,1.7,m),p(-3.4,1,-5,3.4,1,-5,1.6,1.6,m);
+  else p(0,-.4,2.8,0,-.4,5,3.8,2.9,m),p(0,-.4,5,0,-.4,10,2.6,.6,m),p(0,-.4,10,0,-.4,12.4,.45,.35,m),band('steelD',.7),p(0,3.1,2.2,0,3.3,-.6,.7,.5,m)};
 const thing=(o,P,Y,nm,id,u)=>{const s=o.sp?-1:1,x=o.x+o.l,g=o.y/KY+5,p=(a,b,c,d,e,f,r,q,m,em=0)=>P.push([x+a,g+b,c,x+d,g+e,f,r,q,m,em]),hx=s*7.4,t=time;/* свободная рука */const H=(a,b,c,d,e,f,r,q,m,em=0)=>p(hx+a*s,b,c,hx+d*s,e,f,r,q,m,em);
   switch(id){
   case'spoon':H(0,1,19,1,1,28,.7,.7,'birch');H(1,1,29,1.2,1,31,1.7,1.3,'birch');for(const a of[-3,0])p(a,1,20,a+.4,1,14,.6,1.2,'birch');break;
@@ -9966,7 +9967,7 @@ const thing=(o,P,Y,nm,id,u)=>{const s=o.sp?-1:1,x=o.x+o.l,g=o.y/KY+5,p=(a,b,c,d,
   case'moth':{H(0,1,19.6,0,1,21,1.4,1.2,'skinF');const a=t*1.4+o.i,f=Math.abs(Math.sin(t*9))*1.4,X=5*Math.cos(a)*.4,Z=25+Math.sin(a*1.7)*1.6;H(X-.4,2,Z,X-2,2,Z+f,.9,.7,'mothE',.2);H(X+.4,2,Z,X+2,2,Z+f,.9,.7,'mothE',.2);break}
   case'horn':p(-5,.6,30,4,1.2,18,.8,.8,'leather');p(2,1.6,17,5,2,18,2,1.4,'bone');p(5,2,18,7,2,21,1.4,.7,'bone');break}};
 /* вместо одинакового шлема; зовёт строй, когда рисует */
-lookS=function(o,P,X,Y,z,u){const q=SEAT[o.i],L=q&&LIK[q.n];if(!L||u<=.35)return false;face(P,X,Y,z,L);if(L[4]==='twohat')P.push([X-1,Y-.6,z+9,X+1.4,Y-.6,z+10,2.7,2.2,'moss3',0]);
+lookS=function(o,P,X,Y,z,u){const q=SEAT[o.i],L=q&&LIK[q.n];if(!L||u<=.35)return false;face(P,X,Y,z,L);if(L[4]==='twohat')P.push([X+.4,Y-.6,z+8,X+.8,Y-.6,z+10.4,3.3,2.5,'dr3',0],[X-2.4,Y+1.6,z+7.4,X+2.8,Y+1.6,z+7.6,1,1,'wolfL',0]);
   const T_=[],w=UPH[o.i]||0,s=o.sp?-1:1,x=o.x+o.l,g=o.y/KY+4;if(!(w>.05&&/^(spoon|bread|mouse|shoe|cow|horse|brick|tally|paper|whistle|bell|lamp|moth|rod)$/.test(L[4])&&w<0))thing(o,T_,Y,q.n,L[4],u);
   if(w>.02){/* другая рука вверх, помахивает */const e=eas(w),k=-s,b=Math.sin(time*3.2+o.i)*2.2*w,A=[x+k*5.4,g-1,29],B=[x+k*(7.4+e*2),g+.6,20+e*13],C=[x+k*(7+e*2.4)+b*k,g+1.6,17+e*29];T_.push([...A,...B,2.5,2.1,'gamb',0],[...B,...C,2.1,1.7,'gamb',0],[C[0],C[1],C[2]+1.4,C[0]+b*.2,C[1],C[2]+3.6,1.8,1.5,'skinF',0])}
   if(T_.length)sculpt(T_,o.y+(o.i===drI?8:5));return true};
@@ -9975,7 +9976,8 @@ const ts=stepLife,pl=placeLight,dp=drawPlaces,sr=setupRegion;
 setupRegion=function(...a){for(const k in UPH)delete UPH[k];return sr(...a)};
 stepLife=function(dt){ts(dt);const on=REG===1&&!zoneOf(h)&&RKS.length&&!armyGone(),q=on&&LYR().by.x9,cl_=on&&Math.hypot(h.x-q.x,h.y*KY-q.y)<300;if(on)for(const o of RKS){const a=UPH[o.i]||0,t=cl_&&waitsV(o.i)&&upO(o)>.5?1:0;if(a||t)UPH[o.i]=cl(a+(t?1:-1)*dt*1.1,0,1)}
   /* имя над тем, к кому подошёл */const o=on?nearR():null,n=o?SEAT[o.i].n:'';if(o||LB){if(!LB){LB=document.createElement('span');LB.className='lik';let c=$('cnb');if(!c){c=document.createElement('div');c.id='cnb';$('talk').after(c);}c.append(LB)}
-    if(n&&n!==lbN){if(lbA>.05)lbA=Math.max(0,lbA-dt*9);else{lbN=n;LB.textContent=n}}else lbA=cl(lbA+(n?dt*6:-dt*4),0,1);const r=RKS.find(r=>r.i>=0&&SEAT[r.i].n===lbN);if(r){const w=waitsV(r.i);LB.classList.toggle('w',w);LB.style.opacity=mode==='play'?lbA:0;LB.style.transform=`translate(${(r.x-D.ox)*css|0}px,${(r.y-(w?56:47)*KZ-D.oy)*css|0}px) translate(-50%,-100%)`}}};
+    if(n&&n!==lbN){if(lbA>.05)lbA=Math.max(0,lbA-dt*9);else{lbN=n;LB.textContent=n}}else lbA=cl(lbA+(n?dt*6:-dt*4),0,1);const r=RKS.find(r=>r.i>=0&&SEAT[r.i].n===lbN);if(r){const w=waitsV(r.i);LB.classList.toggle('w',w);LB.style.opacity=mode==='play'?lbA:0;LB.pin=[r.x,r.y-(w?56:47)*KZ]}}};
+drawPlaces=function(vis){dp(vis);if(LB&&LB.pin&&lbA>0)LB.style.transform=pinL(LB.pin[0],LB.pin[1])};
 placeLight=function(all){pl(all);if(REG!==1||zoneOf(h))return;for(const o of RKS){const w=UPH[o.i];if(w>.05&&Math.abs(o.x-cam[0])<vw*.6&&Math.abs(o.y-cam[1])<vh*.7){const f=(1.1+.25*Math.sin(time*2.6))*w;all.splice(Math.min(1,all.length),0,[o.x,o.y+9,30,1.5*f,1*f,.45*f,62])}}}}
 
 </script><script>
@@ -10037,7 +10039,7 @@ drawPlaces=function(vis){dp(vis);for(const b of EN){const u=b.etn;if(!u||b.dead|
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.18-12291113',NAME='0.99.18';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.19-12291127',NAME='0.99.19';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
