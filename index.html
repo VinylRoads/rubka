@@ -5954,7 +5954,7 @@ const url=c=>`url(${c.toDataURL()})`,V=(n,c)=>document.documentElement.style.set
 V('--b0',nine([48,32,24],[20,13,11],[96,70,38]));V('--b1',nine([72,48,32],[34,22,16],[200,156,82]));V('--g0',nine([112,20,18],[44,7,9],[172,130,64]));V('--g1',nine([148,34,28],[70,12,13],[222,182,104]));
 V('--s0',nine([9,7,8],[26,20,19],[74,58,40]));V('--s1',nine([8,16,25],[22,38,54],[74,112,146]));V('--s2',nine([25,13,6],[58,33,13],[184,136,60]));
 const cache=new Map;
-UI.paint=el=>{const k=el.dataset.tex,u_=k==='niche'?.8:.5,W=el.offsetWidth*u_|0,H=el.offsetHeight*u_|0;if(W<12||H<12)return;const id=k+W+'x'+H;if(el._t===id)return;el._t=id;let u=cache.get(id);if(!u){u=url(TEX[k](W,H,(W*7+H)%50));if(cache.size>24)cache.clear();cache.set(id,u)}if(k==='cloth'){el.style.backgroundImage='var(--kw,none),'+u;el.style.backgroundSize='48px 48px,100% 100%'}else el.style.backgroundImage=u};
+UI.TEX=TEX;UI.paint=el=>{const k=el.dataset.tex;if(!TEX[k])return;const u_=k==='niche'?.8:.5,W=el.offsetWidth*u_|0,H=el.offsetHeight*u_|0;if(W<12||H<12)return;const id=k+W+'x'+H;if(el._t===id)return;el._t=id;let u=cache.get(id);if(!u){u=url(TEX[k](W,H,(W*7+H)%50));if(cache.size>24)cache.clear();cache.set(id,u)}if(k==='cloth'){el.style.backgroundImage='var(--kw,none),'+u;el.style.backgroundSize='48px 48px,100% 100%'}else el.style.backgroundImage=u};
 const ro=new ResizeObserver(l=>{for(const e of l)UI.paint(e.target)});UI.watch=()=>{for(const e of document.querySelectorAll('[data-tex]'))ro.observe(e)};
 /* щит с гербом */
 UI.shield=(cv,k,n0,on)=>{const n=Math.round(n0*1.7);cv.width=cv.height=n;cv.style.imageRendering='auto';const g=cv.getContext('2d'),t=document.createElement('canvas'),S=n/48;ICONS.item(t,k,Math.round(n*.8));
@@ -10666,10 +10666,119 @@ const vd=e=>Math.abs(e.y*KY-cam[1])/(vh*.62),sm_=stepMon,sp_=stepPerson;stepMon=
 /* ───────── чья игра ───────── */
 {const dO=drawOpt;drawOpt=function(){dO();const p=document.createElement('p');p.id='avt';p.innerHTML='Тридцать пять душ<br>© 2026 Павел, VinylRoads. Все права защищены.<br>Шрифты: Piazzolla и Готика на основе KJV1611, SIL OFL 1.1';$('opts').append(p)};try{console.log('%cТридцать пять душ','font-size:18px;color:#c9a25c','\n© 2026 Павел, VinylRoads. Все права защищены.')}catch{}}
 
+</script><script>
+/* Приёмы на кованых бляхах: взятый раскалён, известный из светлого железа, чужой только намечен.
+   Знак рисуется контуром, из него лепится высота, высоту освещает свет сверху слева. Печётся раз, в игре не стоит ничего. */
+'use strict';
+let skSel=null;
+{const{N,H:R_}=IRON,cl_=(v,a,b)=>v<a?a:v>b?b:v,F='M24 2C27 11 37 17 37 29A13 13 0 0 1 11 29C11 22 16 19 18 12C21 15 22 17 22 20C25 15 25 9 24 2Z',HK='M20 5V30A8 8 0 0 1 4 30V24';
+/* [контур, толщина линии или 0 для заливки, 'x' вырезать, [поворот, масштаб, x, y]] */
+const G_={
+ r1:[['M10 11V38M21 11V38M32 11V38',5],['M3 36L46 9',9,'x'],['M3 36L46 9',5.4]],
+ r2:[[F+'M24 25C27 29 30 31 30 35A6 6 0 0 1 18 35C18 31 21 29 24 25Z',0,0,[0,1.12,-3,-1]]],
+ n2:[['M24 3C13 3 8 11 8 19C8 25 11 28 14 30V37H34V30C37 28 40 25 40 19C40 11 35 3 24 3Z',0],['M17 16A4.4 4.4 0 1 0 17.01 16ZM31 16A4.4 4.4 0 1 0 31.01 16ZM24 24L21.5 29H26.500Z',0,'x'],['M20 32V38M24 32V38M28 32V38',1.6,'x'],['M2 45L46 41',4.4]],
+ f2:[[F,0,0,[0,.86,9,-1]],['M8 41L22 29',9,'x'],['M7 42L21 30',6],['M3.500 38A4 4 0 1 0 3.510 38ZM9 43.500A4 4 0 1 0 9.010 43.500Z',0]],
+ r3:[0,120,240].map(a=>['M24 25C22 13 31 4 46 8C37 11 31 16 30 27Z',0,0,[a,1,0,0]]).concat([['M24 21A3.200 3.200 0 1 0 24.010 21Z',0,'x']]),
+ i1:[['M2 43L10 23L15 34L23 3L31 31L36 17L46 43Z',0],['M23 12L25 41M10 29L12 42M36 24L38 42',2.2,'x']],
+ w4:[['M5 28H43C43 39 35 45 24 45C13 45 5 39 5 28Z',0],['M14 22C9 16 18 12 13 5M25 22C20 16 29 11 24 3M36 22C31 16 40 12 35 5',4.2]],
+ x1:[['M18 14L22.700 24.500L34 25.800L25.600 33.400L28 44.500L18 38.800L8 44.500L10.400 33.400L2 25.800L13.300 24.500Z',0],['M27 17L45 3M33 23L46 13M22 9L31 2',3.6]],
+ f3:[[F,0,0,[0,.42,-1,22]],[F,0,0,[0,.62,10,13]],[F,0,0,[0,.86,17,1]]],
+ n1:[['M24 3C17 3 14 9 14 16L9 45H39L34 16C34 9 31 3 24 3Z',0],['M24 9C20.500 9 19 12 19 16C19 20 21 23 24 23C27 23 29 20 29 16C29 12 27.500 9 24 9Z',0,'x'],['M8 12L3 44M40 12L45 44',3]],
+ w1:[['M24 25C23 20 31 19 32 26C33 35 18 37 15 26C12 13 31 7 40 18C49 32 35 47 18 44',5],['M5 18C6 11 11 6 18 4',4]],
+ x2:[['M5 36C2 18 17 7 46 4C44 11 39 14 34 15C40 16 37 22 30 23C35 24 31 30 24 30C27 32 23 36 17 36C13 36 9 39 8 45Z',0],['M12 32C15 24 23 17 33 13M14 34C18 30 23 27 28 25',1.7,'x']],
+ c1:[[HK,5],[HK,5,0,[0,-1,48,0]],['M4 17L0 27H10ZM44 17L38 27H48Z',0],['M16 5H32',4.6]],
+ c3:[['M5 44L33 15',4.400],['M46 2L42 25L35 19L36 26L28 18L22 12L29 13L23 6Z',0],['M9 32C1 24 8 14 16 19C24 24 17 31 13 26',2.4]],
+ w3:[['M24 3.500A4 4 0 1 0 24.010 3.500Z',3.4],['M24 12V43M14 18H34',4.8],['M6 28C8 38 15 43 24 43C33 43 40 38 42 28',5],['M5 21L0 32L12 31ZM43 21L36 31L48 32Z',0]],
+ y2:[['M9 19A5 5 0 1 0 9.010 19Z',0],['M18 14A13 13 0 0 1 18 34M26 8A21 21 0 0 1 26 40M34 2A30 30 0 0 1 34 46',4.4]],
+ n3:[['M24 3A13 15.500 0 1 0 24.010 3Z',0],['M24 34V46M18 38H30',5],['M22 17L13 6M22 17L36 11M22 17L16 33M22 17L33 30M27 14L29 3',2.2,'x']],
+ w2:[['M24 4C15 4 14 14 13 23C12 29 9 31 8 35H40C39 31 36 29 35 23C34 14 33 4 24 4Z',0],['M24 37A4 4 0 1 0 24.010 37Z',0],['M6 9C1 15 1 22 3 28M42 9C47 15 47 22 45 28',3.4]],
+ k1:[['M15 2H31V21C36 25 45 25 45 33H15Z',0],['M15 14H31M36 33V28',1.8,'x'],['M3 39L14 38L18 44L25 37L31 45L36 38L46 40',3.6]],
+ b2:[['M5 2L16 11H32L43 2L42 23L32 33L24 46L16 33L6 23Z',0],['M12 20L21 24L20 27L13 24ZM36 20L27 24L28 27L35 24ZM21 37H27L24 41Z',0,'x']],
+ y4:[['M24 4C34 4 40 18 40 28C40 38 33 44 24 44C15 44 8 38 8 28C8 18 14 4 24 4Z',0],['M24 9C31 9 35.500 20 35.500 28C35.500 35 31 39.500 24 39.500C17 39.500 12.500 35 12.500 28C12.500 20 17 9 24 9Z',0,'x'],['M24 12L25.600 18L24.800 37H23.200L22.400 18Z',0],['M24 12V37',2.6]]};
+const S=148,KEEP=new Map,blur=(A,r)=>{const B=new Float32Array(S*S),w=r*2+1;for(let k=0;k<2;k++){for(let y=0;y<S;y++){let s=0;for(let x=-r;x<=r;x++)s+=A[y*S+cl_(x,0,S-1)];for(let x=0;x<S;x++){B[y*S+x]=s/w;s+=A[y*S+cl_(x+r+1,0,S-1)]-A[y*S+cl_(x-r,0,S-1)]}}for(let x=0;x<S;x++){let s=0;for(let y=-r;y<=r;y++)s+=B[cl_(y,0,S-1)*S+x];for(let y=0;y<S;y++){A[y*S+x]=s/w;s+=B[cl_(y+r+1,0,S-1)*S+x]-B[cl_(y-r,0,S-1)*S+x]}}}return A};
+const mask=k=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true}),q=S/48*.66;g.lineCap='round';g.lineJoin='round';
+  for(const[d,w,x,t]of G_[k]||[]){g.setTransform(q,0,0,q,S*.17,S*.17);if(t){if(t[0]){g.translate(24,24);g.rotate(t[0]*Math.PI/180);g.translate(-24,-24)}else{g.translate(t[2],t[3]);g.scale(t[1],Math.abs(t[1]))}}g.globalCompositeOperation=x==='x'?'destination-out':'source-over';const p=new Path2D(d);if(w){g.lineWidth=w;g.stroke(p)}else g.fill(p,'evenodd')}
+  const D=g.getImageData(0,0,S,S).data,A=new Float32Array(S*S);for(let i=0;i<A.length;i++)A[i]=D[i*4+3]/255;return A};
+/* бляха: восьмиугольник с мятым краем, поднятый обод, четыре заклёпки, вдавленное поле */
+const badge=(k,st)=>{const id=k+st;let c=KEEP.get(id);if(c)return c;const M=mask(k),E=blur(M.slice(),2),W=blur(M.slice(),6),Z=blur(M.slice(),12),sd=k.charCodeAt(0)*7+k.charCodeAt(1),A=new Float32Array(S*S),V=new Float32Array(S*S),Q=S/2,rim=S*.088,RV=[[.17,.17],[.83,.17],[.17,.83],[.83,.83]].map(q=>[q[0]*S,q[1]*S]);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x,u=Math.abs(x+.5-Q),v=Math.abs(y+.5-Q),n=(N(x*.07,y*.07,sd)-.5)*3.4,d=Math.min(Q-3-u,Q-3-v,(Q*1.56-u-v)*.72)+n;V[i]=cl_(d+.5,0,1);if(d<-1)continue;
+    let h=Math.min(1,d/3.4)*4.2;const inn=d-rim;if(inn>0)h-=Math.min(1,inn/2.6)*4.4;h+=(N(x*.085,y*.095,sd+3)-.5)*(inn>0?3:2.4)+(N(x*.4,y*.4,sd+4)-.5)*.55;
+    for(const[a,b]of RV){const r=Math.hypot(x-a,y-b);if(r<7.5)h=r<5.6?3+Math.sqrt(31.4-r*r)*1.1:h-1.6}
+    /* знак: выпуклый у известного, прорублен у взятого и чужого */if(inn>1){const e=E[i];h+=st==='can'?e*6.2+W[i]*1.5:st==='on'?-e*4.5:-e*3.6}A[i]=h}
+  c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),im=g.createImageData(S,S),D=im.data;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;if(V[i]<=0)continue;const x0=x?i-1:i,x1=x<S-1?i+1:i,y0=y?i-S:i,y1=y<S-1?i+S:i,dx=(A[x1]-A[x0])*.62,dy=(A[y1]-A[y0])*.62,l=Math.hypot(dx,dy,1.15),L=cl_((dx*.42+dy*.8+.5)/l,0,1),u=Math.abs(x+.5-Q),v=Math.abs(y+.5-Q),fld=Math.min(Q-3-u,Q-3-v,(Q*1.56-u-v)*.72)>rim+1,gr=.82+N(x*.3+sd,y*.3,sd+6)*.26+(R_(x,y,sd)-.5)*.16,rs=Math.max(0,N(x*.05,y*.05,sd+8)-.58)*1.7,m=M[i];
+    let b=(fld?9+L*46:16+L*88+Math.pow(L,7)*95)*gr*(1-.25*y/S),r_=b*(1.08+rs*.5),g_=b*(.96+rs*.06),b_=b*(.86-rs*.2);
+    if(st==='can'&&fld){/* начищенное железо знака */const p=(34+L*128+Math.pow(L,6)*110)*gr,q=cl_(E[i]*1.5-.2,0,1),a=1-(W[i]-m*W[i])*.55;r_=r_*a*(1-q)+p*1.02*q;g_=g_*a*(1-q)+p*.97*q;b_=b_*a*(1-q)+p*.9*q}
+    else if(st==='on'){/* раскалено: белое в толще, жёлтое, рыжее, у краёв вишнёвое */const w=cl_(W[i]*1.18+(N(x*.12,y*.12,sd+9)-.5)*.3,0,1),q=cl_(E[i]*1.6-.25,0,1),hr=255,hg=w<.5?70+w*2*110:180+(w-.5)*2*68,hb=w<.55?16+w*40:40+(w-.55)*330;const G=Math.max(0,Z[i])*1.05,rm=fld?1:.55;r_=(r_+G*235*rm)*(1-q)+hr*q;g_=(g_+G*78*rm)*(1-q)+hg*q;b_=(b_+G*18*rm)*(1-q)+hb*q}
+    else if(st==='no'){/* намечен зубилом: тёмный след, нижняя кромка ловит свет */const q=cl_(E[i]*1.4-.2,0,1),p=30+L*34;r_=r_*.7*(1-q)+p*1.05*q;g_=g_*.69*(1-q)+p*.9*q;b_=b_*.68*(1-q)+p*.78*q;const e=cl_((E[y1]-E[y0])*-3.2,0,1),f=cl_((E[y1]-E[y0])*2.6,0,1);r_=r_*(1-f*.75)+e*62;g_=g_*(1-f*.75)+e*52;b_=b_*(1-f*.75)+e*43}
+    D[i*4]=r_;D[i*4+1]=g_;D[i*4+2]=b_;D[i*4+3]=255*V[i]}
+  g.putImageData(im,0,0);KEEP.set(id,c);return c};
+/* лист железа под бляхи: крупные вмятины от молота, снизу отсвет горна */
+UI.TEX.kuz=(W,H,s)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H),D=im.data,h=(x,y)=>{/* каждая вмятина от своего удара */const a=11,b=9,cx=Math.floor(x/a),cy=Math.floor(y/b);let m=9;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const px_=(cx+i+.2+R_(cx+i,cy+j,s)*.6)*a,py=(cy+j+.2+R_(cx+i,cy+j,s+1)*.6)*b,d=Math.hypot((x-px_)/a,(y-py)/b);if(d<m)m=d}return Math.min(1,m*m*1.3)*2.1+N(x*.05,y*.05,s+2)*3+N(x*.5,y*.5,s+3)*.5};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const e=h(x,y),dx=h(x+1,y)-e,dy=h(x,y+1)-e,L=cl_((dx*.42+dy*.8+.42)/Math.hypot(dx,dy,1.1),0,1),i=(y*W+x)*4,t=y/H,q=Math.max(0,t-.45)*1.8,v=.55+.45*Math.min(1,Math.min(x,W-x,y,H-y)/22),b=(9+L*40)*(.88+R_(x,y,s+4)*.24)*v,rs=Math.max(0,N(x*.03,y*.04,s+5)-.55);D[i]=b*(1.1+rs*.8)+q*q*30*L;D[i+1]=b*(.95+rs*.1)+q*q*8*L;D[i+2]=b*.86;D[i+3]=255}g.putImageData(im,0,0);return c};
+const css=document.createElement('style');css.textContent=`
+#w #pg_s{background:none!important;box-shadow:none;padding:0!important;display:grid;gap:10px;grid-template-rows:minmax(0,1fr) auto}#w #pg_s[hidden]{display:none}#skh{display:none!important}
+#w.land #pg_s{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-content:stretch}
+#w #skl,#w #skd{position:relative;border-radius:4px;border:1px solid #0000;border-image:var(--kt) 10.53% / 16px / 1px round;background-size:100% 100%;box-shadow:inset 0 0 34px 6px #0008,0 5px 14px #0009;min-height:0}
+#w #skl{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;grid-auto-rows:auto;gap:3px 5px;padding:12px 16px;align-content:center;overflow:auto;text-shadow:none}
+#w #skl section{display:contents}
+#w #skl h3{grid-column:span 4;font-size:22px;line-height:1;padding:3px 2px 2px;margin:0;border:0;color:#d9b877;text-shadow:0 2px 0 #000,0 0 14px #0009;display:block;white-space:nowrap}#w #skl h3.w{grid-column:1/-1}
+#w .kz{position:relative;padding:0;border:0;background:none;display:block;width:100%;aspect-ratio:1;min-width:0;min-height:0;cursor:pointer}
+#w .kz canvas{width:100%;height:100%;display:block;image-rendering:auto;filter:drop-shadow(0 3px 3px #000c)}
+#w .kz:before{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:9px;margin-top:-4.500px;background:linear-gradient(#0d0908,#6a594b 22%,#3a2e27 55%,#0a0706);z-index:-1}#w #skl{isolation:isolate}
+#w .kz.on canvas{animation:kzh 3.2s ease-in-out infinite;filter:drop-shadow(0 0 9px #ff6a1ecc) drop-shadow(0 3px 3px #000c)}#w .kz.hit canvas{animation:kzb .7s ease-out}
+#w .kz.sel:after{content:'';position:absolute;inset:-3px;border:12px solid #0000;border-image:var(--kb) 10% / 12px round;filter:brightness(2.1) sepia(.6) saturate(1.5);pointer-events:none}
+#w .kz:hover:not(.on) canvas{filter:brightness(1.18) drop-shadow(0 3px 3px #000c)}
+@keyframes kzh{50%{filter:drop-shadow(0 0 5px #ff5a1488) drop-shadow(0 3px 3px #000c) brightness(.93)}}@keyframes kzb{0%{filter:brightness(3) drop-shadow(0 0 22px #ffb050);transform:scale(.9)}35%{transform:scale(1.05)}100%{filter:brightness(1) drop-shadow(0 0 9px #ff6a1ecc);transform:none}}
+#w #skd{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:16px 16px 14px;color:#ecd9b8}
+#skd header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid #7a5a2c;padding-bottom:9px}#skd header canvas{width:92px;height:92px;filter:drop-shadow(0 3px 4px #000c)}
+#skd h3{font-size:26px;line-height:1.02;color:#eccb88;margin:0;text-shadow:0 2px 3px #000}#skd header small{display:block;font-size:16px;color:#c9ae84;margin-top:4px}
+#skd .scr{overflow:auto;min-height:0}#skd p{margin:0 0 9px;padding-left:17px;position:relative;font-size:18px;line-height:1.24}#skd p:before{content:'';position:absolute;left:1px;top:.42em;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe9a8,#ff8a24 45%,#8d1f0c);box-shadow:0 0 6px #ff6a1e99}
+#skd p.no{color:#c4a98a;font-style:italic}#skd p.no:before{background:radial-gradient(circle at 36% 30%,#8b7a6c,#3a2e27 60%,#120c0a);box-shadow:0 1px 2px #000}#w #skd .bt{width:100%;margin:0}
+#w:not(.land) #skl h3{font-size:20px}
+@media(max-height:460px),(max-width:460px){#w #pg_s{gap:7px}#w #skl{padding:7px 12px 9px;gap:1px 4px}#w #skl h3{font-size:18px;padding:8px 2px 2px}#w #skl h3.w{padding-top:0}#w #skd{padding:10px 12px 10px;gap:6px}#skd header{gap:8px;padding-bottom:6px}#skd header canvas{width:60px;height:60px}#skd h3{font-size:20px}#skd header small{font-size:14px;margin-top:2px}#skd p{font-size:15.500px;line-height:1.2;margin-bottom:6px;padding-left:15px}#w #skd .bt{min-height:42px;font-size:18px;padding:4px 8px 6px}}
+@media(min-height:600px) and (min-width:600px){#w.land #skl{padding:20px 24px;gap:6px 9px}#w.land #skl h3{font-size:29px;padding:24px 2px 7px}#w.land #skl h3.w{padding-top:0}#skd header canvas{width:128px;height:128px}#skd h3{font-size:32px}#w #skd{padding:22px 22px 18px;gap:12px}#skd p{font-size:21px}#skd header small{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#w .kz canvas{animation:none!important}}`;document.head.append(css);
+const pg=$('pg_s');pg.removeAttribute('data-tex');pg.style.backgroundImage='';pg.classList.remove('pp');$('skl').dataset.tex='kuz';const dt=document.createElement('div');dt.id='skd';dt.dataset.tex='cloth';pg.append(dt);UI.watch();
+const st=g=>g.k.some(k=>TK[k])?knOn(g)?'on':'can':'no',put=(c,g)=>{const b=badge(g.k[0],st(g));c.width=c.height=S;c.getContext('2d').drawImage(b,0,0)};let hitK=-1;
+drawSkillsUI=function(){if(skSel==null||!KN[skSel])skSel=(KN.find(g=>g.s!=='p'&&knOn(g))||KN.find(g=>g.k.some(k=>TK[k]))||KN[0]).i;const L=$('skl'),sc=L.scrollTop,B=g=>`<button class="kz ${st(g)}${g.i===skSel?' sel':''}${g.i===hitK?' hit':''}" data-k="${g.i}" aria-label="${g.n}${st(g)==='on'?', с собой':st(g)==='no'?', не знаешь':''}"><canvas></canvas></button>`,of=s=>KN.filter(g=>g.s===s),T=s=>KNS.find(q=>q[0]===s)[1],pad=n=>'<i></i>'.repeat(Math.max(0,n));
+  L.innerHTML=`<h3 class="w">${T('u')}</h3>${of('u').map(B).join('')}<h3>${T('d')}</h3><h3>${T('h')}</h3>${of('d').map(B).join('')}${pad(4-of('d').length)}${of('h').map(B).join('')}${pad(4-of('h').length)}<h3>${T('g')}</h3><h3>${T('p')}</h3>${of('g').map(B).join('')}${pad(4-of('g').length)}${of('p').map(B).join('')}${pad(4-of('p').length)}`;
+  for(const b of L.querySelectorAll('.kz'))put(b.firstChild,KN[+b.dataset.k]);L.scrollTop=sc;hitK=-1;
+  const g=KN[skSel],s=st(g),W=k=>BNAME[TEC[k].b],D=$('skd');D.innerHTML=`<header><canvas></canvas><div><h3>${g.n}</h3><small>${g.s==='p'?s==='no'?'Не знаешь':'Всегда с тобой':T(g.s)+(s==='on'?', с собой':s==='no'?', не знаешь':'')}</small></div></header><div class="scr">${s==='no'?`<p class="no">Отними у ${g.k.map(W).join(' или ')}</p>`:g.k.map((k,i)=>TK[k]?`<p>${g.d[i]}</p>`:'').join('')+g.k.filter(k=>!TK[k]).map(k=>`<p class="no">Станет сильнее: отними у ${W(k)}</p>`).join('')}</div>${s==='no'||g.s==='p'?'<i></i>':`<button class="bt${s==='on'?'':' go'}" data-tk="${g.i}">${s==='on'?'Оставить':'Взять с собой'}</button>`}`;put(D.querySelector('canvas'),g)};
+const s0=skClick;skClick=function(b){const w=b.dataset.tk??(+b.dataset.k===skSel?b.dataset.k:null);if(w!=null){const g=KN[+w],s=st(g);if(s==='no'||g.s==='p')return;if(s==='can')hitK=g.i;const l=SND.loot;SND.loot=()=>{};try{s0({dataset:{k:g.i}})}finally{SND.loot=l}s==='can'?SND.anvil(1,0):SND.latch(0);return}if(b.dataset.k==null)return;skSel=+b.dataset.k;SND.tick(0);drawSkillsUI()}}
+/* закрытое тише, но читается */
+{const c=document.createElement('style');c.textContent='.bk.no{opacity:1}.bk.no b{color:#7b2a20}.bk.no span,.bk.no .ic i{color:#3a2614}.ing button:disabled{opacity:.68}#crf .rw:disabled,.alt:disabled{opacity:.8}.nch>div{opacity:.88}#cs:empty{display:none!important}@media(max-height:460px){.land #camp .cp:has(#cs:empty){grid-template-rows:minmax(0,1fr) auto!important}}';document.head.append(c);
+/* подсказка у костра звучит один раз на вкладку, потом место отдано делу; что сварилось и сгорело, костёр говорит всегда */
+const oc=openCamp,ct=campTap,seen=k=>{const q='cf_'+k;if(WLD[q])return true;WLD[q]=1;return false};
+openCamp=function(f){const s=WLD.cf_f;oc(f);if(s){if(/^Огонь берёт всё/.test(cfMsg))cfMsg='';drawCamp()}else seen('f')};
+campTap=function(b){const t=b.dataset.t,m=cfMsg;ct(b);if(!t||slp)return;if(seen(t)||cfMsg===m&&t!=='f')cfMsg='';drawCamp()}}
+
+</script><script>
+/* Двойной крюк сшибает двоих лбами, Гарпун проносит сквозь толпу, Азарт держится, пока попадаешь */
+'use strict';
+{const sh=stepHook,he=hitEnemy,gx=gainXP,hh=hurtHero,ss=stepSkills,near=(x,y,r,f)=>{for(const e of EN.slice())if(!e.dead&&!e.hid&&!e.sleep&&!e.idle&&!e.ally&&!e.sur&&e.kind!=='de'&&zoneOf(e)===zoneOf(h)&&!(e.boss&&(e.s?.st!==1||e.p2===1))){const d=Math.hypot(e.x-x,e.y-y);if(d<r+ENEMY_R(e))f(e,Math.atan2(e.y-y,e.x-x),d)}};
+const hurt=(e,d,a,k='l3')=>{e.hp-=d*dmgMul()*(e.boss?.6:1);e.fl=1;if(e.hp<=0)kill(e,k,a,170)},ring=(x,y,r,c1,c2,l=.4)=>WV.push({x,y,r0:8,r1:r,t:0,l,s:R()*99|0,k:3,c:[c1,c2]});
+stepHook=function(dt){const k=h.hk,a=k&&k.ph;let e=k&&k.e;
+  /* гарпун несёт: кто на дороге, того сшибает */if(a===2&&sk('c',3)){k.rm=k.rm||new Set;near(h.x,h.y,13,(o,q)=>{if(o===k.e||k.rm.has(o))return;k.rm.add(o);const s=wrap(q-k.d)>=0?1:-1,t=k.d+s*1.1;hurt(o,18,k.d);SND.thud(1,pan(o.x));shake(.35,k.d,4);stop(.04);vib(24);if(o.dead||K_HEAVY(o))return;if(o.sh>0)dropShield(o,k.d);o.vx+=Math.cos(t)*230;o.vy+=Math.sin(t)*230;o.st='stag';o.t=1;o.sa=t;o.open=1;o.kicked=.35})}
+  sh(dt);if(!k)return;
+  /* второй крюк ищет цель дальше прежнего: всякого, кто стоит по ту же сторону */if(a===0&&k.ph===1&&sk('c',1)&&!k.e2){let b=null,m=1e9;near(h.x,h.y,hookL(),(o,q,d)=>{if(o===k.e||K_HEAVY(o)||K[o.kind]?.wild||deepZ(o)||Math.abs(wrap(q-k.d))>1||d>=m||zoneOf(o)&&!clearLine(h,o))return;m=d;b=o});if(b){k.e2=b;k.seen.add(b);if(b.sh>0)dropShield(b,k.d+PI);if(b.sleep)wakeUp(b)}}
+  if(a===1&&!h.hk&&e&&!e.dead&&sk('c',1)){const b=k.e2;if(b&&!b.dead){/* лбами */const x=h.x+Math.cos(k.d)*17,y=h.y+Math.sin(k.d)*17,s=k.d+PI/2;for(const[o,q]of[[e,1],[b,-1]]){o.x=x+Math.cos(s)*q*6;o.y=y+Math.sin(s)*q*6;o.vx=Math.cos(s)*q*46;o.vy=Math.sin(s)*q*46}
+      SND.bone(0);SND.thud(1,0);stop(.12);shake(.75,k.d,6);vib([36,14,60],1);flash([x,y,24],1.2);sparks([x,y,24],k.d,16);bits([x,y,24],k.d+PI/2,6,130,'bone');bits([x,y,24],k.d-PI/2,6,130,'bone');ring(x,y,46,[240,234,220],[150,128,110]);for(const o of[e,b]){hurt(o,30,k.d,'st');if(!o.dead){o.st='stag';o.t=1.7;o.sa=k.d+PI;o.open=1.7}}}
+    else if(!K_HEAVY(e)){/* одного: рывком с ног */hurt(e,10,k.d);if(!e.dead){e.st='stag';e.t=1.35;e.sa=k.d+PI;e.open=1.35}SND.thud(1,0);dust(e.x,e.y,12,80);shake(.35)}}
+  /* прилетел: крюк снова в руке, можно лететь дальше */if(a===2&&!h.hk&&sk('c',3)){h.hcd=Math.min(h.hcd,time+.2);h.inv=Math.max(h.inv,.25)}};
+/* азарт: попал, и он не гаснет; мелкий удар не сбивает */
+const azN=()=>FRENZY>0&&(sk('r',2)||sk('b',1)||sk('y',1));let bT=-9;
+hitEnemy=function(e,k,a,d){const p=e.hp;he(e,k,a,d);if(FRENZY>0&&sk('r',2)&&e.hp<p)FRENZY=Math.min(4,Math.max(FRENZY,2.4))};
+gainXP=function(e){const r=RAGE;gx(e);/* пятая кровь выплёскивается */if(sk('b',1)&&RAGE===5&&r<5&&time-bT>6&&h.st!=='dead'){bT=time;ring(h.x,h.y,120,[255,120,84],[150,18,22],.55);ring(h.x,h.y,74,[255,196,160],[206,40,34],.4);flash([h.x,h.y,22],1.3);SND.slam(0);SND.growl('br',0,1.2);shake(.7);stop(.09);vib([50,20,80],1);for(let i=0;i<34;i++){const a=i/34*TAU;PT.push({k:1,m:'flag',x:h.x+Math.cos(a)*10,y:h.y+Math.sin(a)*10,z:8+R()*18,vx:Math.cos(a)*(90+R()*110),vy:Math.sin(a)*(90+R()*110),vz:30+R()*50,l:.4+R()*.4,s:2,b:0})}
+    near(h.x,h.y,112,(o,a)=>{hurt(o,12,a);if(o.dead)return;if(K_HEAVY(o)){if(!o.boss){o.st='stag';o.t=.9;o.sa=a}else if(o.po!=null)o.po+=50;return}o.vx+=Math.cos(a)*200;o.vy+=Math.sin(a)*200;o.fear=2.6})}};
+hurtHero=function(d,a,heavy,src){if(heavy||!azN()||!sk('r',2)||h.st!=='atk'){hh(d,a,heavy,src);return}const had=SOUPF.has('tough1');SOUPF.add('tough1');try{hh(d,a,heavy,src)}finally{if(!had)SOUPF.delete('tough1')}};
+const T=(k,...d)=>{KOF[k].d=d};T('c1','Вытягивает сразу двоих и сшибает их лбами. Одного валит к твоим ногам','Кого тянешь, тот сбивает всех на пути');T('c3','Крюк держится за деревья, камни и стены. Летишь и сносишь всех на пути, прилетел: остальных отбросило, и крюк снова в руке');
+T('r2','Убил, и бьёшь быстрее, а мелкие удары не сбивают тебя с руки. Пока попадаешь, азарт не гаснет','Каждое убийство прибавляет силы. На пятом кровь выплёскивается: мелочь бежит, громил шатает','После кувырка азарт вспыхивает сам')}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.41-12292326',NAME='0.99.41';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.42-12300006',NAME='0.99.42';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
