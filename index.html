@@ -1685,7 +1685,7 @@ function hitEnemy(e,kind,a,dmg){
   if(brute&&R()<.4&&!cut){SND.clang(p);bits(pt,a+PI,4,90,'spark')}
 }
 const ENEMY_R=e=>K[e.kind].r;
-function target(dir,max){let b=null,bs=1e9;for(const e of EN){if(e.hid||e.dead||e.ko||deepZ(e)||e.sleep&&!e.los&&!sees(e))continue;const d=Math.hypot(e.x-h.x,e.y-h.y);if(d>max+ENEMY_R(e))continue;const s=d+(e.wild?30:0)+(dir==null?0:Math.abs(wrap(Math.atan2(e.y-h.y,e.x-h.x)-dir))*26);if(s<bs){bs=s;b=e}}return b}
+function target(dir,max){let b=null,bs=1e9;for(const e of EN){if(e.hid||e.dead||e.ko||e.sur||deepZ(e)||e.sleep&&!e.los&&!sees(e))continue;const d=Math.hypot(e.x-h.x,e.y-h.y);if(d>max+ENEMY_R(e))continue;const s=d+(e.wild?30:0)+(dir==null?0:Math.abs(wrap(Math.atan2(e.y-h.y,e.x-h.x)-dir))*26);if(s<bs){bs=s;b=e}}return b}
 function startAtk(k){
   const mv=I.x||I.y;let dir=I.aim!=null?I.aim:mv?Math.atan2(I.y,I.x):h.a;const t=target(dir,k==='ki'?40:70);
   if(t&&(I.aim==null||Math.abs(wrap(Math.atan2(t.y-h.y,t.x-h.x)-dir))<.6))dir=Math.atan2(t.y-h.y,t.x-h.x);
@@ -2373,9 +2373,9 @@ function stepSkills(dt){fdash-=dt;FRENZY-=dt;if((RAGEt-=dt)<=0&&RAGE>0){RAGE--;R
 /* зверь, который на тебя не идёт: ни волк, ни пёс первыми не лезут, иначе стая мстит тебе */
 const peaceW=o=>(o.wild||K[o.kind].wild)&&!o.mad&&o.st!=='wind'&&o.st!=='leap';
 function stepPet(dt){if(!PET||PET.x==null){PET={kind:'wo',k:.94,x:h.x-20,y:h.y+14,z:0,a:h.a,vx:0,vy:0,hp:1,mask:ALL,w:{},st:'walk',t:0,cd:0,wp:0,q:null,fl:0,burn:0,side:1,ph:1,sp:0}}
-  const e=PET,D=K.wo,dh=Math.hypot(h.x-e.x,h.y-e.y);if(dh>(h.mt?560:400)||zoneOf(e)!==zoneOf(h))petBack(e);e.t+=dt;e.cd-=dt;let t=null,bd=1e9;if(h.st!=='dead'&&dh<220)for(const o of EN){if(o.dead||o.hid||o.sleep||o.kind==='de'||zoneOf(o)!==zoneOf(h)||o.boss&&o.s.st!==1||peaceW(o)||/* своего, кто уже бежит, не добивает */o.kind==='wo'&&!o.big&&o.hp<12&&!o.crawl)continue;const q=Math.hypot(o.x-e.x,o.y-e.y);if(q<bd&&(q<150||q<260&&Math.hypot(o.x-h.x,o.y-h.y)<120)){bd=q;t=o}}
+  const e=PET,D=K.wo,dh=Math.hypot(h.x-e.x,h.y-e.y);if(dh>(h.mt?560:400)||zoneOf(e)!==zoneOf(h))petBack(e);e.t+=dt;e.cd-=dt;let t=null,bd=1e9;if(h.st!=='dead'&&dh<220)for(const o of EN){if(o.dead||o.hid||o.sleep||o.kind==='de'||/* сдался или бежит без оружия: не трогает */o.sur||o.ally||o.gnt||zoneOf(o)!==zoneOf(h)||o.boss&&o.s.st!==1||peaceW(o)||/* своего, кто уже бежит, не добивает */o.kind==='wo'&&!o.big&&o.hp<12&&!o.crawl)continue;const q=Math.hypot(o.x-e.x,o.y-e.y);if(q<bd&&(q<150||q<260&&Math.hypot(o.x-h.x,o.y-h.y)<120)){bd=q;t=o}}
   let sp=0,ta=e.a,turn=8;
-  if(e.st==='leap'){turn=0;e.zv-=330*dt;e.z=Math.max(0,e.z+e.zv*dt);if(!e.hitd&&e.tg&&!e.tg.dead&&Math.hypot(e.tg.x-e.x,e.tg.y-e.y)<14+ENEMY_R(e.tg)){e.hitd=true;const o=e.tg;o.hp-=13*dmgMul();o.fl=1;bloodAt([o.x,o.y,15],e.a,8,90);SND.flesh(0,pan(o.x));if(!K_HEAVY(o)&&!(o.sh>0)){o.st='stag';o.t=.45;o.sa=e.a}if(o.hp<=0)kill(o,'da',e.a,110)}if(e.t>.42&&e.z<=0){e.st='walk';e.t=0;e.cd=.9+R()*.5}}
+  if(e.st==='leap'){turn=0;e.zv-=330*dt;e.z=Math.max(0,e.z+e.zv*dt);if(!e.hitd&&e.tg&&!e.tg.dead&&!e.tg.sur&&Math.hypot(e.tg.x-e.x,e.tg.y-e.y)<14+ENEMY_R(e.tg)){e.hitd=true;const o=e.tg;o.hp-=13*dmgMul();o.fl=1;bloodAt([o.x,o.y,15],e.a,8,90);SND.flesh(0,pan(o.x));if(!K_HEAVY(o)&&!(o.sh>0)){o.st='stag';o.t=.45;o.sa=e.a}if(o.hp<=0)kill(o,'da',e.a,110)}if(e.t>.42&&e.z<=0){e.st='walk';e.t=0;e.cd=.9+R()*.5}}
   else if(t){const q=zoneOf(e)&&!clearLine(e,t)?flow(e,Math.atan2(h.y-e.y,h.x-e.x)):Math.atan2(t.y-e.y,t.x-e.x);ta=q;if(bd<50&&e.cd<=0){e.st='leap';e.t=0;e.hitd=false;e.tg=t;e.a=Math.atan2(t.y-e.y,t.x-e.x);e.vx=Math.cos(e.a)*230;e.vy=Math.sin(e.a)*230;e.zv=80;SND.growl('dg',pan(e.x),.8)}else if(bd<44&&e.cd>0){ta+=1.4;sp=60}else sp=D.spd}
   else{/* не пёс: идёт поодаль, с другой стороны от пса, дорогу уступает заранее, гладить не даётся */
     const dn=zoneOf(e),mv=h.spd>8,sl=dn?62:h.mt?112:98,lo=dn?40:70,back=Math.atan2(e.y-h.y,e.x-h.x);
@@ -3773,7 +3773,7 @@ function stepDog(dt){const e=DOG;if(!e){if(WLD.dog.t&&!zoneOf(h)&&h.st!=='dead')
   const drop_=()=>{e.md='f';e.sn=60+R()*70;e.go=null};
   if(e.md==='s'){const w=dh<130&&h.st!=='dead';if(w)ta=Math.atan2(dy,dx);else e.lay=1;if(w&&!e.bk&&dh<100){e.bk=1;SND.bark?.(pan(e.x));say('Бродячий пёс')}if(dh>200)e.bk=0;if(dh<20&&h.spd>60){ta=Math.atan2(-dy,-dx);sp=70}}
   else{if(dh>(h.mt?620:460)){for(let i=0;i<30;i++){const a=h.a+PI+(R()-.5)*1.6,l=vw*.5+20-i*4,x=h.x+Math.cos(a)*l,y=h.y+Math.sin(a)*l;if(goodD(x,y)){e.x=x;e.y=y;break}}e.md='f'}
-    if(e.st==='leap'){turn=0;e.zv-=330*dt;e.z=Math.max(0,e.z+e.zv*dt);const o=e.tg;if(!e.hitd&&o&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<14+ENEMY_R(o)){e.hitd=true;o.hp-=8*dmgMul();o.fl=.8;bloodAt([o.x,o.y,14],e.a,6,80);SND.flesh(0,pan(o.x));if(!K_HEAVY(o)&&!(o.sh>0)){o.st='stag';o.t=.4;o.sa=e.a}if(o.idle)rouse(o);if(o.hp<=0)kill(o,'da',e.a,90)}if(e.t>.42&&e.z<=0){e.st='walk';e.t=0;e.cd=1.5+R()}}
+    if(e.st==='leap'){turn=0;e.zv-=330*dt;e.z=Math.max(0,e.z+e.zv*dt);const o=e.tg;if(!e.hitd&&o&&!o.dead&&!o.sur&&Math.hypot(o.x-e.x,o.y-e.y)<14+ENEMY_R(o)){e.hitd=true;o.hp-=8*dmgMul();o.fl=.8;bloodAt([o.x,o.y,14],e.a,6,80);SND.flesh(0,pan(o.x));if(!K_HEAVY(o)&&!(o.sh>0)){o.st='stag';o.t=.4;o.sa=e.a}if(o.idle)rouse(o);if(o.hp<=0)kill(o,'da',e.a,90)}if(e.t>.42&&e.z<=0){e.st='walk';e.t=0;e.cd=1.5+R()}}
     else{let t=null,bd=130;for(const o of EN){if(o.dead||o.hid||o.sleep||o.idle||o.kind==='de'||zoneOf(o)||o.boss||ghost(o)||deepZ(o)||peaceW(o))continue;const q=Math.hypot(o.x-e.x,o.y-e.y);if(q<bd){bd=q;t=o}}if(dh>250)t=null;
       if(t&&!h.mt){if(e.md!=='f')drop_();ta=Math.atan2(t.y-e.y,t.x-e.x);if(bd<46&&e.cd<=0){e.st='leap';e.t=0;e.hitd=false;e.tg=t;e.a=ta;e.vx=Math.cos(ta)*220;e.vy=Math.sin(ta)*220;e.zv=80;SND.bark?.(pan(e.x))}else if(bd<44)ta+=1.5,sp=70;else sp=112}
       else if(e.md==='go'){const g=e.go,gx=g[0]-e.x,gy=g[1]-e.y,d=Math.hypot(gx,gy);e.gt+=dt;ta=Math.atan2(gy,gx);if(e.gt>14||dh>430)drop_();else if(d>9){sp=dh>170?0:120;if(dh>170){ta=Math.atan2(dy,dx);if(e.cd<=0){e.cd=1.4;SND.bark?.(pan(e.x))}}if(e.stk>.5){drop_()}}else{e.md='dig';e.t=0;SND.bark?.(pan(e.x))}}
@@ -10202,10 +10202,45 @@ stepLife=function(dt){ts(dt);if(!ECO.oc)seen()};
 drawPlaces=function(vis){dp(vis);if(zoneOf(h)||!ECO.oc)return;for(const f of FIRES){if(!f.och||!vis(f.x,f.y,110))continue;const k=keyOf(f);if(!k||!ECO.oc[k])continue;for(let i=0;i<7;i++){const u=(time*.22+h2(i,f.x))%1,a=u*7+i*2.1,z=22+u*66;px(f.x+Math.sin(a)*(3+u*5),f.y/KY,z,[255,190+u*40,96],1,(1-u)*.95,f.y+6)}}};
 speak=function(n,t){if(!t&&n?.lid==='zo'&&REG===2&&!WLD.ocz&&WLD.lzoa&&!AMB&&!GIV&&!zoneOf(h)&&!postE()&&!busy()&&!want(n)&&Math.hypot(n.x-h.x,n.y-h.y)<100){WLD.ocz=1;save();n.lin=1;sp(n,'Огонь с огнём знается. Сядь у очага, где люди живут, да погляди подольше. Он тебя уже водил однажды.');return}sp(n,t)}}
 
+</script><script>
+/* Меньше костров: горит там, где кто-то живёт или стоит, и изредка между. Остальные остыли, кострище осталось; разжечь его можно самому. */
+'use strict';
+let ASH=[];
+{const fd=flushDung,fa=findAct,sr=setupRegion,GAP_=[1050,820,900,760,1000],std=f=>Object.keys(f).every(k=>'xyshcolbig'.includes(k)||k==='och');
+flushDung=function(...a){fd(...a);ASH=[];const L=FIRES.filter(f=>f.y<FLD),keep=new Set,near=(f,q,r)=>q&&Math.hypot(f.x-q.x,(f.y-q.y)/KY)<r;
+  const camp=Array.isArray(CAMP)&&CAMP[2]===REG?{x:CAMP[0],y:CAMP[1]}:null;
+  for(const f of L)if(!std(f)||f.och||TOWNS[REG].some(T_=>near(f,nodeOf(T_.k),150))||near(f,camp,70)||POIS.some(p=>p.k===8&&near(f,p,60))||PORTAL.some(p=>p.y<FLD&&near(f,p,130)))keep.add(f);
+  /* у строя огонь нужен всегда */if(REG===1){const c=LYR().by.x9;let b=null,m=560;for(const f of L){const d=DD(c,f);if(d<m){m=d;b=f}}if(b)keep.add(b)}
+  /* между ними горит только там, где до другого огня далеко; первыми остаются те, что у больших мест */const N_=(LYR().nodes||[]),w=f=>N_.reduce((m,n)=>Math.min(m,DD(n,f)),1e9);
+  for(const f of L.filter(f=>!keep.has(f)).sort((a,b)=>w(a)-w(b)))if(![...keep].some(q=>Math.hypot(q.x-f.x,(q.y-f.y)/KY)<GAP_[REG]))keep.add(f);
+  const T0=T;T=S;try{for(const f of L)if(!keep.has(f)){FIRES.splice(FIRES.indexOf(f),1);ASH.push(f);const q=h2(f.x,f.y);sc2([[-9,1.6,2,2.6,2,1.7,'char',1],[7,1.4,-3,2.8,1.8,1.5,q>.5?'char':'bark',2],[-2,1.2,1,1.2,3.2,2.6,COLD?'snow':'ash2',-3]],f.x|0,f.y|0)}}finally{T=T0}};
+findAct=function(){const a=fa();if(!ASH.length||a&&!/^(Погладить|Поднять|Сесть в седло)/.test(a.t)||zoneOf(h)||h.mt||h.fm||h.bt||h.dig||h.fish||h.st!=='free'||!calm())return a;const f=ASH.find(f=>Math.hypot(f.x-h.x,(f.y-h.y*KY)/KY)<36);if(!f||h.car&&!TOR())return a;const t=!!TOR();if(!t&&WOODN<1)return a;
+  return{t:t?'Разжечь кострище':'Разжечь: одно полено',f:()=>{if(!t)WOODN--;ASH.splice(ASH.indexOf(f),1);FIRES.push(f);f.big=.8;SND.sizzle(0);SND.fire(1.4);flash([f.x,f.y/KY,12],.8);vib([20,40,20]);sparks([f.x,f.y/KY,10],-1.5,14);if(!WLD.ksh){WLD.ksh=1;tell('Угли были холодные. А занялось сразу.')}save()}}}}
+
+</script><script>
+/* Увёртка: кому закрыться нечем, тот уходит из-под удара. Рвач стелется вбок и бросается сбоку, стрелок отпрыгивает, безрукий шарахается, волк уклоняется.
+   Пинок и крюк ловят всегда, а после прыжка есть миг, когда он не готов. Подряд дважды никто не прыгает. */
+'use strict';
+const UVR={t:0,n:0,c:0};
+{const s0=stepMon,h0=hitEnemy,dp=drawPlaces,sr=setupRegion;
+const arm2=e=>(e.mask&bAL)&&(e.mask&bAR),kind_=e=>{const q=KND(e);if(e.kind==='wo')return e.big?0:4;if(!slyOk(e)||K_HEAVY(e)||q==='fa'||e.sh>0)return 0;return q==='hd'?1:ARK[e.kind]?2:!arm2(e)?3:0},
+ P_=[0,.68,.56,.42,.56],ok=e=>(e.st==='walk'||e.st==='wind'&&!(e.arm>0)&&e.t<(K[e.kind].wind||.4)*.7)&&!(e.uv>time)&&!(e.uvc>time)&&!(e.dg>0)&&!(e.z<0)&&!(e.kf>0)&&!(e.kicked>0)&&!(e.frz>0)&&!(e.held>0)&&!(e.slow>0)&&!(e.open>0)&&!e.play&&!e.sur&&!e.run&&!e.ny&&!e.jp&&!e.gra&&!e.thw&&!e.dg_&&!e.gs_&&!e.kr_&&!e.tv&&!(e.eat>0);
+const go=(e,k,d,th)=>{const s=e.uvs=-(e.uvs||(R()<.5?1:-1)),free=a=>!blockedAt(e.x+Math.cos(a)*22,e.y+Math.sin(a)*22)&&!(REG>1&&!zoneOf(e)&&deepC(e.x+Math.cos(a)*26,(e.y+Math.sin(a)*26)*KY));let a=th+(k===1||k===4?s*1.25:k===2?s*.35:s*.7);if(!free(a)){a=2*th-a;if(!free(a))return false}
+  const v=k===1?310:k===4?270:k===2?285:225;e.vx=Math.cos(a)*v;e.vy=Math.sin(a)*v;e.uv=time+(k===2?.26:.22);e.uva=a;e.uvk=k;e.uvc=time+1.15+R()*1.2;e.ev=Math.max(e.ev||0,1.2);e.st='walk';e.t=0;e.cd=k===1?.2:k===4?.25:Math.min(e.cd,.4);UVR.t=time+.16;UVR.n++;dust(e.x,e.y,7,60);SND.whoosh(0,pan(e.x));if(k===4)SND.growl('wo',pan(e.x),1.2);
+  if(!WLD.uvr){WLD.uvr=1;toast(TOUCH?'Увернулся. Пинок и крюк достанут':'Увернулся. Пинок и крюк достанут','#e8c98a')}return true};
+stepMon=function(e,dt){if(e.uv>time){/* летит боком, прижавшись к земле */if(e.st!=='walk'||e.dead){e.uv=0;s0(e,dt);return}e.fl=Math.max(0,e.fl-dt*8);e.vx*=Math.exp(-2.2*dt);e.vy*=Math.exp(-2.2*dt);move(e,dt,ENEMY_R(e)*.7);const an=Math.atan2(h.y-e.y,h.x-e.x);e.a+=cl(wrap(an-e.a),-9*dt,9*dt);e.sp=Math.hypot(e.vx,e.vy)*.6;e.wp+=e.sp*dt*.12;poseMon(e,dt);if(e.uv-dt<=time){e.uvl=time+.3;const d=Math.hypot(h.x-e.x,h.y-e.y);/* ушёл вбок и бросается: лёгким уже не сбить, пинок или замах собьют */if((e.uvk===1||e.uvk===4)&&d<120&&h.st!=='dead'&&!(R()<.25)){e.uv=0;e.st='wind';e.t=e.uvk===4?.06:Math.max(0,(K[e.kind].wind||.4)-.3);e.tick=0;e.cd=0;e.side=1;e.arm=.55;e.a=an;SND.growl(e.kind,pan(e.x),1.2)}}return}
+  if(h.st==='atk'&&e.uvw!==h.at0&&h.atk!=='ki'&&h.t<.2){e.uvw=h.at0;const k=!e.dead&&!e.boss&&h.st!=='dead'?kind_(e):0;if(k&&ok(e)&&time>UVR.t&&(k!==4||e.mad)){const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy),th=Math.atan2(dy,dx),lim=62+(ST.reach||0);if(d<lim&&d>10&&Math.abs(wrap(th-h.a))<1.15&&R()<(P_[k]+Math.min(.24,Math.max(0,RPT-1)*.07))*Math.min(1.1,SLY()+.1)&&go(e,k,d,th))return}}
+  const w0=e.st;s0(e,dt);/* опомнился от удара и стелется прочь, а не ждёт следующего */if(w0==='stag'&&e.st==='walk'&&!e.dead&&!e.boss&&h.st==='atk'&&time>UVR.t){const k=kind_(e);if((k===1||k===4)&&ok(e)&&(k!==4||e.mad)){const dx=e.x-h.x,dy=e.y-h.y,d=Math.hypot(dx,dy);if(d<70&&R()<.6*Math.min(1.1,SLY()+.1))go(e,k,d,Math.atan2(dy,dx))}}};
+hitEnemy=function(e,k,a,d){if(e.uv>time&&!e.dead&&/^(l|hv|da)/.test(k)){SND.whoosh(0,pan(e.x));return}
+  /* приземлился и открыт */if(e.uvl>time&&!e.dead&&/^(l|hv)/.test(k)){e.uvl=0;d*=1.35}h0(e,k,a,d)};
+/* смазанный след: видно, что ушёл сам, а не ты промазал */
+drawPlaces=function(vis){dp(vis);for(const e of EN){if(!(e.uv>time)||!e.J||!vis(e.x,e.y*KY,50))continue;const c=Math.cos(e.uva),s=Math.sin(e.uva),q=cl((e.uv-time)/.22,0,1);for(let i=0;i<26;i++){const l=8+h2(i,FRN)*20,z=5+h2(FRN,i)*22,w=(h2(i,7)-.5)*10;px(e.x-c*l-s*w,e.y-s*l+c*w,z,COLD?[214,224,238]:[176,160,136],.9,.12,e.y*KY,q*.55)}}};
+setupRegion=function(...a){UVR.t=0;return sr(...a)}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.22-12291255',NAME='0.99.22';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.23-12291316',NAME='0.99.23';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
