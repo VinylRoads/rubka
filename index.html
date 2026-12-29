@@ -5705,7 +5705,7 @@ function hold(b,w,h_){const[a,c]=zlim(b,w,h_);VW.z=cl(VW.z,a,c);const fix=(v,s,l
 /* ───────── всё, что на карте отмечено ───────── */
 function marks(cr){const M=[],a=(k,x,y,s,n,o={})=>M.push({k,x,y,s,n,...o}),RD='#7d1512',GR='#38561f',BR='#3a2212';{const p=WLD.pur;if(p&&p.r===REG&&(p.y*KY>FLD)===!!cr)a('purse',p.x,p.y*KY,22,'Твои монеты',{c:RD,fs:14,p:8})}
   if(cr){const s=DUN.s;a(DUN.done?'free':'skull',s.x,s.y,24,DUN.done?'Очищено':K[s.boss].mn||K[s.boss].name,{seal:DUN.done?2:1,c:DUN.done?GR:RD,fs:19,p:9});for(const p of PORTAL)if(p.y>FLD&&(!p.boss||DUN.done))a('stair',p.x,p.y-8,20,'Наверх',{c:BR,fs:14,p:5});if(DG.r===REG){for(const b of DG.bowls)a(b.on?'flame':'bowl',b.x,b.y*KY,18,b.on?'Чаша горит':'Чаша',{q:1});for(const v of DG.valves)a('valve',v.x,v.y*KY,19,'Вентиль',{q:1});for(const l of DG.levers)a('lever',l.x,l.y*KY,17,'Рычаг',{q:1});if(DG.cart)a('cart',DG.cart.x,DG.cart.y*KY,20,'Вагонетка',{q:1})}for(const p of PROP)if(p.k==='chest'&&p.y*KY>FLD&&!p.open&&fl('raven'))a('eye',p.x,p.y*KY,15,'Сундук',{q:1});return M}
-  gnMarks(a);vrMarks(a);msMarks(a);for(const f of FIRES)a('flame',f.x,f.y,15,'Костёр',{q:1});
+  gnMarks(a);vrMarks(a);msMarks(a);for(const f of FIRES)a('flame',f.x,f.y,f.och?22:15,f.och?'Очаг':'Костёр',{q:1});
   for(const p of PORTAL)if(p.y<FLD&&(p.dun||p.reg))a(p.dun?['chapel','gate','drop','','skull'][REG]:['mill','mount','boat','star','paw'][p.reg[0]],p.x,p.y,26,p.dun?['Склеп','Шахта','Цистерна','','Кощей'][REG]:['В поле','На перевал','К городу','К краю неба','В бор'][p.reg[0]],{c:BR,fs:16,p:7});
   if(!REG){a('mill',MILL.x,MILL.y-10,28,'Мельница',{c:BR,fs:13,p:3});for(const[p,n,k]of[[LY.f.dark,'Чёрный лес','dark'],[LY.f.mir,'Зеркальное озеро','mirror'],[LY.f.gal,'Виселичный холм','noose']])if(p)a(k,p.x,p.y-10,24,n,{c:'#3b2a50',fs:14,p:5})}
   if(fl('raven'))for(const p of POIS)if(LIF[poiKey(p)]==null&&p.k!==7&&p.k!==12&&p.k!==9)a('eye',p.x,p.y,17,'Нетронутое место',{q:1});
@@ -10165,10 +10165,47 @@ function sarDraw(s,t){const X=Math.round(s.x),B=Math.round(s.y*KY)+8,st=D.s>1.6?
   /* нутро */if(t>.03)for(let v=0;v<DP;v+=st)for(let u=-W+2;u<=W-2;u+=st){const b=v>3&&v<8&&Math.abs(u)<10&&(Math.abs(u+7)<2.4||(u*2|0)%5<2&&v>4.4&&v<6.6);pc(X+u,B-HF-v,b?[128,118,96]:[14,13,17],0,-.3,B+.3,.02,0,b?.5:1)}
   /* крышка */const dx=t*8,dy=t*9,tl=t*.16;for(let v=-2.4;v<DP+1;v+=st)for(let u=-W-1.4;u<=W+1.4;u+=st){const x=X+u+dx,y=B-HF-v+dy+u*tl,fr=v<0,n=mo(u+40,v),ed=Math.abs(u)>W-.4||v>DP-.8||v<1&&!fr,cu=u+2,cr=Math.abs(v-6)<1&&Math.abs(cu)<9||Math.abs(cu-3.4)<1.1&&v>2.2&&v<9.8,ri=Math.abs(Math.abs(u)-(W-2.6))<.5||Math.abs(v-1.9)<.4||Math.abs(v-(DP-2))<.4,ck=id>.6&&Math.abs(vn(u*.16+id*30,v*.2)-.5)<.03;let c=n>.7?[78,92,62]:[134,130,138],k=(fr?.62:.82)+n*.22;if(ed)k*=1.15;if(cr)k*=1.24;else if(ri)k*=.62;if(ck)k*=.4;pc(x,y,c,cr?(cu>0?.2:-.2):0,fr?.2:cr?-.9:-.72,B+.6+t*6,.16,0,k)}}
 
+</script><script>
+/* Очаги: огонь с огнём знается. Между кострами поселений можно пройти, если сам у них сидел. Обычный костёр в глуши остаётся привалом. */
+'use strict';
+const OCN={'0v':'Деревня','0h0':'Хутор Пахома','0h1':'Хутор Аксиньи','0h2':'Хутор Прокопа','1c':'Стоянка','1h0':'Приют Неонилы','1s':'У строя','2h0':'Плоты','2m':'Рынок','3h0':'Сторожка у края','4h0':'Хутор Агафьи'};
+let ocGo=null;
+{const pe=packE,le=loadEco,oc=openCamp,dc=drawCamp,ct=campTap,fd=flushDung,ts=stepLife,sp=speak,dp=drawPlaces;
+packE=()=>{const o=pe();if(ECO.oc)o.oc=Object.keys(ECO.oc).join();return o};
+loadEco=function(o){le(o);ECO.oc=null;if(o&&typeof o==='object'&&typeof o.oc==='string'){ECO.oc={};for(const k of o.oc.split(','))if(OCN[k])ECO.oc[k]=1}};
+/* в старом сохранении списка нет: считаем знакомыми очаги людей, с которыми уже говорил */
+const seen=()=>{if(!ECO.oc){ECO.oc={};for(const q of LUD)if(WLD['l'+q.id+'a']&&OCN[q.r+q.t])ECO.oc[q.r+q.t]=1;for(const[r,k]of[[0,'0v'],[1,'1c'],[2,'2h0'],[3,'3h0'],[4,'4h0']])if(r<2?PROG[r].sites[0]:PROG[r].sites.some(Boolean))ECO.oc[k]=1}return ECO.oc},
+ /* очаг поселения: ближний к нему костёр */fireOf=k=>{const L=FIRES.filter(f=>f.y<FLD&&!f.gnh),n=(c,m,no)=>{let b=null;for(const f of L){if(no?.(f))continue;const d=DD(c,f);if(d<m){m=d;b=f}}return b};if(k!=='s')return TOWNS[REG].some(T_=>T_.k===k)?n(nodeOf(k),135):null;return REG===1?n(LYR().by.x9,520,f=>TOWNS[1].some(T_=>fireOf(T_.k)===f)):null},
+ keyOf=f=>{if(!f||f.y>FLD)return null;for(const T_ of TOWNS[REG])if((T_.on||ECO.oc?.[REG+T_.k])&&fireOf(T_.k)===f)return REG+T_.k;return REG===1&&WLD.rk&&fireOf('s')===f?'1s':null},
+ busy=()=>ogOn()||END.now||typeof SQD!=='undefined'&&SQD||typeof RSV!=='undefined'&&RSV,
+ list=()=>{const c=keyOf(CF);return!c||busy()?[]:Object.keys(OCN).filter(k=>k!==c&&seen()[k])},
+ hops=r=>{const S_={[REG]:0},Q=[REG];while(Q.length){const a=Q.shift();for(const b of NEIG[a])if(!(b in S_)){S_[b]=S_[a]+1;Q.push(b)}}return S_[r]||0},
+ lit=()=>LAN.length?LAN.filter(l=>l.on).length/LAN.length:0,
+ hrs=k=>(+k[0]===REG?1.8:1.8+2.6*hops(+k[0]))*(1-.45*lit()),
+ when=k=>{const n=Math.max(1,Math.round(hrs(k))),c=(CLK+hrs(k)/24)%1;return(['','час','два часа','три часа','четыре часа','пять часов','шесть часов','семь часов','восемь часов','девять часов'][n]||'полдня')+' пути'+(c<.24||c>=.88?', придёшь ночью':'')};
+openCamp=function(f){oc(f);const k=keyOf(f);if(!k)return;const S_=seen();if(!S_[k]){S_[k]=1;save()}if(!WLD.ocf&&list().length){WLD.ocf=1;cfMsg='В пламени на миг мелькнуло другое место. Там тоже горит очаг.';drawCamp();save()}};
+drawCamp=function(){dc();const L=$('crf'),A=list();if(cfT==='w'){$('cftabs').querySelector('[data-t="f"]')?.setAttribute('aria-pressed','true');
+    L.innerHTML=[...A].sort((a,b)=>(+b[0]===REG)-(+a[0]===REG)||hops(+a[0])-hops(+b[0])).map(k=>`<button class="rw" data-ow="${k}"><canvas data-i="flame"></canvas><span>${OCN[k]}<small class="q">${RNAME[+k[0]]}, ${when(k)}</small></span><b></b><i></i></button>`).join('')+'<button class="rw" data-t="f"><canvas data-i="club"></canvas><span>Отвести глаза</span><b></b><i></i></button>';icons(L);return}
+  if(cfT==='f'&&A.length){const s=L.scrollTop;L.insertAdjacentHTML('afterbegin','<button class="rw" data-oc="1"><canvas data-i="flame"></canvas><span>Смотреть в огонь<small class="q">он выведет к другому очагу</small></span><b></b><i></i></button>');icons(L);L.scrollTop=s}};
+campTap=function(b){if(slp)return;if(b.dataset.oc){cfT='w';cfMsg=lit()>.5?'Фонари по дорогам горят. Дойдёшь быстрее.':'Не мигай. У какого очага сидел, к тому и выведет.';$('crf').scrollTop=0;SND.fire(.8);CF.big=.8;drawCamp();return}if(b.dataset.ow){go(b.dataset.ow);return}ct(b)};
+/* сам путь: огонь вырос, темнота, другой огонь */
+function go(k){if(slp||mode!=='camp'||!OCN[k]||!seen()[k]||busy())return;if(mob().some(e=>Math.hypot(e.x-h.x,e.y-h.y)<260)){cfMsg='Огонь мечется. Рядом кто-то дышит.';SND.sizzle(0);drawCamp();return}
+  slp=1;const f0=CF,q=$('fade'),r=+k[0],dt=hrs(k)/24;f0.big=2.2;SND.fire(1.8);SND.whoosh(0,0);vib([20,40,30]);setTimeout(()=>{q.textContent='';q.style.opacity=1},520);
+  setTimeout(()=>{try{f0.big=0;mode='fade';$('camp').hidden=true;h.sit=0;LOOP=null;if(h.fm)unshift();keepProg();const n=CLK+dt;if(n>=1)DAYN++;CLK=n%1;if(r!==REG){genRegion(r);setupRegion()}else EN=EN.filter(e=>e.boss||e.wild);dawnCheck();fillTowns(true);
+      const f=fireOf(k.slice(1));if(!f){/* очага нет, а край уже собран: хотя бы к людям */const c=k==='1s'?LYR().by.x9:nodeOf(k.slice(1)),p=freeSpot(c.x,c.y+60,60);warp(p[0],p[1]);CAMP=[p[0],p[1],r];mode='play'}else{warp(f.x+27,f.y+10);mode='play';slp=0;openCamp(f);f.big=1.4;cam[0]=f.x;cam[1]=f.y;cfMsg='Тот же огонь. Место другое.';drawCamp()}WARM=100;last=0;save();render(0)}
+    catch(e){console.error(e);mode='play';last=0}slp=0;SND.fire(1.2);setTimeout(()=>{q.style.opacity=0;say(OCN[k])},80)},1250)}
+ocGo=go;
+/* очаг поселения виднее простого костра: широкий круг камней, пламя выше */
+flushDung=function(...a){fd(...a);const T0=T;T=S;try{for(const T_ of TOWNS[REG]){const f=fireOf(T_.k);if(!f||f.och)continue;f.och=1;f.s*=1.2;for(let i=0;i<17;i++){const w=i/17*TAU+.1,x=f.x+Math.cos(w)*29|0,y=f.y+Math.sin(w)*19|0;if(WATER[y*WW+x]||DPW[y*WW+x]===1)continue;sc2([[-1.6,.7,1.6,.9,2.5+h2(i,x)*1.1,2.3+h2(x,i),i%3?'stoneD':'stone',-2]],x,y,y-3)}}}finally{T=T0}};
+stepLife=function(dt){ts(dt);if(!ECO.oc)seen()};
+/* у знакомого очага искры поднимаются столбом: он тебя помнит */
+drawPlaces=function(vis){dp(vis);if(zoneOf(h)||!ECO.oc)return;for(const f of FIRES){if(!f.och||!vis(f.x,f.y,110))continue;const k=keyOf(f);if(!k||!ECO.oc[k])continue;for(let i=0;i<7;i++){const u=(time*.22+h2(i,f.x))%1,a=u*7+i*2.1,z=22+u*66;px(f.x+Math.sin(a)*(3+u*5),f.y/KY,z,[255,190+u*40,96],1,(1-u)*.95,f.y+6)}}};
+speak=function(n,t){if(!t&&n?.lid==='zo'&&REG===2&&!WLD.ocz&&WLD.lzoa&&!AMB&&!GIV&&!zoneOf(h)&&!postE()&&!busy()&&!want(n)&&Math.hypot(n.x-h.x,n.y-h.y)<100){WLD.ocz=1;save();n.lin=1;sp(n,'Огонь с огнём знается. Сядь у очага, где люди живут, да погляди подольше. Он тебя уже водил однажды.');return}sp(n,t)}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.21-12291234',NAME='0.99.21';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.22-12291255',NAME='0.99.22';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
