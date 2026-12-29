@@ -794,13 +794,7 @@ function genCrypt(){
   const C=(a,b,c,d,v=1)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)CELL[y*CW+x]=v};
   const MD_=carveCrypt(),PO=POND_;
   const at=(x,y)=>x<0||y<0||x>=CW||y>=CH?0:CELL[y*CW+x];
-  for(let y=0;y<CH*TILE;y++)for(let x=0;x<WW;x++){const Y=FLD+y,tx=x/TILE|0,ty=y/TILE|0,c=at(tx,ty),j=(Y*WW+x)*4;let r=5,g=5,b=7,nx=0,ny=-.7,sp=.02;
-    if(c){const row=y/11|0,ox=x+(row%2)*11,cx=ox%22,cy=y%11,id=h2(ox/22|0,row),n=h2(x,y),m=vn(x*.05,y*.07);let k=.72+id*.3+n*.1;if(cx<1||cy<1)k*=.45;const cr=Math.abs(vn(x*.13+5,y*.16)-.5)<.018&&id>.5;if(cr)k*=.5;r=74*k;g=74*k;b=82*k;if(m>.6){const q=(m-.6)*2;r=mix(r,48,q);g=mix(g,62,q);b=mix(b,42,q)}ny=-.7+(cy===1?-.2:cy>9?.2:0);nx=cx===1?-.25:cx>20?.25:0;sp=.16;
-      if(PO&&ty>=PO.b&&ty<=PO.y&&tx>=PO.a&&tx<=PO.x){const w=vn(x*.04+9,y*.06)+Math.min(ty-PO.b,PO.y-ty,tx-PO.a,PO.x-tx)*.06;if(w>.62){r=16;g=22;b=24;sp=1;nx=0;ny=-.7;WATER[Y*WW+x]=1}}}
-    S.alb[j]=r;S.alb[j+1]=g;S.alb[j+2]=b;S.nrm[j]=128+nx*127;S.nrm[j+1]=128+ny*127;S.nrm[j+3]=sp*255}
-  for(let ty=0;ty<CH;ty++)for(let tx=0;tx<CW;tx++){if(at(tx,ty))continue;let nb=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)nb|=at(tx+u,ty+v);if(!nb)continue;const X=tx*TILE,Y=FLD+ty*TILE;blockR(X,Y,X+15,Y+15,46);
-    if(at(tx,ty+1)){const B=Y+16;for(let q=0;q<16;q++)for(let h=0;h<44;h++){if(h>=30&&(at(tx-1,ty)||at(tx-2,ty))&&(at(tx+1,ty)||at(tx+2,ty))){pillTop(X+q,B-h,q,h,B,[108,106,120]);continue}if(h>=30){pc(X+q,B-h,[44,44,52],0,-.75,B,.05,0,(h===30?1.5:.75)*(.85+.25*h2(X+q,h)));continue}const row=h/7|0,ox=X+q+(row%2)*7,cx=ox%14,cy=h%7,id=h2(ox/14|0,row+ty*9);let k=(.7+id*.4+h2(X+q,h)*.12)*(h<4?.6:1);if(cx<1||cy<1)k*=.42;const ms=vn((X+q)*.1,h*.12+tx)>.68;pc(X+q,B-h,ms?[58,72,50]:[92,92,104],cx<2?-.3:cx>12?.3:0,cy<2?.35:cy>5?-.35:0,B,.12,0,k)}}
-    else for(let v=0;v<16;v++)for(let q=0;q<16;q++)tint(X+q,Y+v,32,32,39,.9*(v<5&&at(tx,ty-1)?1:.7),.02)}
+  cryptBake(at,PO);
   seed=77;for(let i=0;i<70;i++){const x=(4+rnd()*80),y=(4+rnd()*24);if(at(x|0,y|0)!==1||WATER[((FLD+y*16)|0)*WW+(x*16|0)])continue;rnd()>.4?bones(x*16,FLD+y*16|0,rnd()>.5?1:-1):sc2([[0,2,.4,2.4,2.6,2.3,'bone']],x*16,FLD+y*16|0)}
   for(const q of DCH)dPr('chest',...q);
   DPROP.push({k:'wall',x:28*16,y:FLD+7*16-1});
@@ -4357,9 +4351,7 @@ function genSky(){T=S;const L=LY.k,B=L.by,E=L.e,C=L.C,g=rngOf(LY.s+2907),lit=PRO
   const F1=low((x,y)=>fbm(x*.018+NX,y*.027+NY)),F2=low((x,y)=>fbm(x*.05+9+NX,y*.07+NY)),NB=low((x,y)=>fbm(x*.0042+NX,y*.0062+NY)),N2=low((x,y)=>fbm(x*.011+30+NY,y*.016+NX));
   for(let x=0;x<WW;x++){let l=-999,k=0,F_=0;const fj=vqo(x*.045,3+NX)*.62+vqo(x*.13,9)*.3+vqo(x*.4,5)*.08;for(let y=0;y<FLD;y++){const i=y*WW+x,j=i*4,v=m[i],n=h2(x,y),e=F2(x,y);let r,q,b,sp=.08,nx=0,ny=-.7,em=0;
     if(v&&v!==3){l=y;k=v;const up=y&&m[i-WW]&&m[i-WW]!==3,lf=x&&m[i-1]&&m[i-1]!==3,rt=x<WW-1&&m[i+1]&&m[i+1]!==3;F_=(v===2?12:20)+fj*(v===2?16:44);
-      if(v===1){const dx=x>>0,row=y/10|0,o=dx+(row%2)*11,id=h2(o/22|0,row);let z=.72+id*.34+n*.07;if(o%22<1||y%10<1)z*=.48;r=78*z;q=78*z;b=94*z;if(e<.36){r*=.7;q*=.72;b*=.8;sp=.7}}
-      else if(v===2){const row=y/8|0,o=x+(row%2)*7+(h2(row,3)*9|0),id=h2(o/15|0,row);let z=.62+id*.5+n*.08;if(o%15<1||y%8<1)z*=.45;if(id<.2)z*=.62;r=72*z;q=70*z;b=80*z}
-      else{const t=F1(x,y)*.6+vq(x*.2,y*.26)*.4;if(lit){r=56+t*22;q=70+t*26;b=42+t*12;if(e>.6){r+=16;q+=14}}else{r=43+t*22;q=42+t*21;b=50+t*24;if(e>.62){r+=9;q+=9;b+=10}}if(n>.995){r=110;q=108;b=120}ny=-.7+(vq(x*.3,y*.4)-.5)*.6;nx=(vq(x*.3+5,y*.4)-.5)*.6}
+      {const w=skyLand(v,x,y,m,lit,e,F1(x,y),B,C);r=w[0];q=w[1];b=w[2];nx=w[3];ny=w[4];sp=w[5];em=w[6]}
       if(!up||!lf||!rt){r=r*1.25+10;q=q*1.25+10;b=b*1.25+14}}
     else{const d=y-l;if(v===3){DPW[i]=3;/* звёздная тропа: сама не светится, видно её только в свете */const row=y/7|0,o=x+(row%2)*8,id=h2(o/16|0,row),ed=o%16<2||y%7<1;let z=ed?.16:.75+id*.5;r=92*z;q=112*z;b=150*z;sp=ed?.1:.85;if(n>.9965){r=210;q=226;b=255;em=.8}if(id<.12){z=.1;r=q=b=8}}
       else{DPW[i]=1;if(d<=F_&&l>=0){const t=d/F_,s=vq(x*.12,y*.07)*.6+vq(x*.4,y*.24)*.5,z=(1-t)*(1-t)*.9*(.45+s*.8);r=66*z;q=62*z;b=80*z;ny=.35;nx=(vq(x*.12+.6,y*.07)-vq(x*.12,y*.07))*2}
@@ -5055,13 +5047,7 @@ function borDeep(){T=S;const L=LY.b,g=rngOf(LY.s+77031),C=L.C,yR=x=>RIV.P.reduce
 /* подземелье: чёрный камень, золотые швы, горы золота */
 function genKz(){const C=(a,b,c,d,v=1)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)CELL[y*CW+x]=v};
   const MD_=carveKosh(),at=(x,y)=>x<0||y<0||x>=CW||y>=CH?0:CELL[y*CW+x];
-  for(let y=0;y<CH*16;y++)for(let x=0;x<WW;x++){const Y=FLD+y,c=at(x>>4,y>>4),j=(Y*WW+x)*4;let r=5,g=5,b=7,nx=0,ny=-.7,sp=.02,em=0;
-    if(c){const u=x%32,v=y%24,n=h2(x,y),m=vn(x*.05,y*.07),id=h2(x>>5,y/24|0);let k=.6+id*.3+m*.25+n*.06;r=46*k;g=44*k;b=54*k;sp=.42;const ed=u<1||v<1,cr=Math.abs(u-16)+Math.abs(v-12)*1.3;if(ed){r=118*k;g=88*k;b=36*k;sp=.7}else if(id>.72&&cr<6&&cr>4){r=128*k;g=96*k;b=40*k;sp=.7}else if(vn(x*.11+9,y*.15)>.74){r*=.55;g*=.55;b*=.6;nx=(n-.5)*.8}if(n>.9985){r=210;g=170;b=80;em=.4}}
-    S.alb[j]=r;S.alb[j+1]=g;S.alb[j+2]=b;S.alb[j+3]=em*255;S.nrm[j]=128+nx*127;S.nrm[j+1]=128+ny*127;S.nrm[j+3]=sp*255}
-  const isC=new Set(KCOL.map(q=>q[0]+q[1]*CW));
-  for(let ty=0;ty<CH;ty++)for(let tx=0;tx<CW;tx++){if(at(tx,ty)||isC.has(tx+ty*CW))continue;let nb=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)nb|=at(tx+u,ty+v);if(!nb)continue;const X=tx*16,Y=FLD+ty*16;blockR(X,Y,X+15,Y+15,46);
-    if(at(tx,ty+1)){const B=Y+16;for(let q=0;q<16;q++)for(let h_=0;h_<44;h_++){const x=X+q;if(h_>=30&&(at(tx-1,ty)||at(tx-2,ty))&&(at(tx+1,ty)||at(tx+2,ty))){pillTop(x,B-h_,q,h_,B,[84,80,98]);continue}if(h_>=30){pc(x,B-h_,[36,34,42],0,-.75,B,.05,0,(h_===30?1.6:.7)*(.85+.25*h2(x,h_)));continue}const row=h_/10|0,o=x+(row%2)*8,id=h2(o>>4,row+ty*9);let k=(.6+id*.4)*(h_<4?.6:1);if(o%16<1||h_%10<1)k*=.4;const gd=h_===22||h_===24;/* в нишах черепа */const sk=tx%3===0&&h_>=8&&h_<19,su=q-8,sv=h_-14,ds=Math.hypot(su/4.6,sv/4.4);if(sk&&Math.abs(su)<7){if(ds<1){const ey=Math.hypot(Math.abs(su)-1.9,sv-.4)<1.3;pc(x,B-h_,ey?[16,12,12]:[176,164,136],su*.12,-.2,B,.1,0,ey?1:.8+h2(x,h_)*.25);continue}pc(x,B-h_,[14,13,18],0,0,B,0,0,1);continue}pc(x,B-h_,gd?[178,132,54]:[74,70,84],0,h_%10<2?.3:-.2,B,gd?.7:.25,0,k)}}
-    else for(let v=0;v<16;v++)for(let q=0;q<16;q++)tint(X+q,Y+v,24,23,30,.9*(v<5&&at(tx,ty-1)?1:.7),.02)}
+  koshBake(at,new Set(KCOL.map(q=>q[0]+q[1]*CW)));
   for(const[x,y]of KCOL){const cx=x*16+8,cy=FLD+y*16+15;for(let q=0;q<60;q++){const w=q<7?9:q>52?9-(58-q)*.2:6.2;for(let u=-w|0;u<=w;u++){const a=u/w,tw=(u+q*.5+40)%9<2&&q>6&&q<52;pc(cx+u,cy-q,tw?[188,140,58]:q<7||q>51?[142,106,48]:[66,62,76],a*.85,q===7||q===52?-.8:-.1,cy,tw?.7:.3,0,.75+vn((cx+u)*.2,q*.13+y)*.4)}}blockR(cx-7,cy-12,cx+7,cy-2,52)}
   for(const q of DCH)dPr('chest',...q);
   DPROP.push({k:'wall',x:17*16,y:FLD+15*16-1});stairs(...DG.ent.st);stairs(76*16,FLD+5*16+10);
@@ -5403,7 +5389,7 @@ function gateCaps(k,x,y,v,z){const L=[],q=(a,b,c,d,e,f,r1,r2,m,em=0)=>L.push([x+
 function drawDung(vis){const Yk=y=>Math.round(y*KY);drawVibe(vis);
   for(const e of DG.gates){if(e.t>.985)continue;const v=e.cells.length>1&&e.cells[0][0]===e.cells[1][0],z=e.t*54;for(const c of e.cells){const x=c[0]*16+8,ys=FLD+c[1]*16+8;if(!vis(x,ys,60))continue;const o=c.o||(c.o={x,y:ys/KY}),L=()=>gateCaps(e.k,x,ys/KY,v,z).filter(q=>q[2]>-6||q[5]>-6).map(q=>{q[2]=Math.max(.5,q[2]);q[5]=Math.max(.5,q[5]);return q});e.t>.01?sculpt(L(),ys+4):still(o,e.k,L,ys+4)}}
   if(DG.bowls.length){const e=DG.gates[0],c=e.cells[2],x=c[0]*16+8,ys=FLD+c[1]*16+8;if(e.t<.9&&vis(x,ys,60))sculpt(DG.bowls.flatMap((b,i)=>[[x+(DG.mx?7:-7),ys/KY+(i-1)*13,38-e.t*54,x+(DG.mx?7:-7),ys/KY+(i-1)*13,39-e.t*54,3.6,3.4,b.on?'lamp':'steelD',b.on?1:0]]).filter(q=>q[2]>0),ys+22)}
-  for(const s of DG.sar)if(vis(s.x,s.y*KY,50)){const x=s.x,y=s.y,t=s.op?s.t||0:0,f=()=>{const L=[],q=(a,b,c,d,e,g_,r1,r2,m)=>L.push([x+a,y+b,c,x+d,y+e,g_,r1,r2,m]);for(let j=0;j<2;j++)for(const v of[-6,0,6])q(-12,v,3+j*5,12,v,3+j*5,3.4,3.4,j?'stone':'stoneD');if(t>.05)for(const v of[-3,1,5])q(-10,v,10,10,v,10,2.6,2.6,'hole');const dx=t*7,dy=t*13,dz=-t*3.4;for(const v of[-6,-1,4])q(-13+dx,v+dy,13.6+dz,13+dx,v+dy,13.6+dz+t*2,3.1,3.1,'stone');q(-7+dx,-1+dy,17+dz,8+dx,-1+dy,17+dz,1.5,1.5,'stoneD');q(3+dx,-6+dy,17+dz,3+dx,4+dy,17+dz,1.5,1.5,'stoneD');return L};t>0&&t<1?sculpt(f(),Yk(y)+8):still(s,'s'+t,f,Yk(y)+8)}
+  for(const s of DG.sar)if(vis(s.x,s.y*KY,50))sarDraw(s,s.op?s.t||0:0);
   for(const b of DG.bowls)if(vis(b.x,b.y*KY,60)){still(b,'b'+b.on,()=>{const L=[],q=(a,c,d,e,f,g_,r1,r2,m,em=0)=>L.push([b.x+a,b.y+c,d,b.x+e,b.y+f,g_,r1,r2,m,em]);for(let i=0;i<3;i++){const a=i*2.09+.5;q(Math.cos(a)*9,Math.sin(a)*9,0,Math.cos(a)*3,Math.sin(a)*3,20,1.4,1.4,'iron')}q(0,0,18,0,0,25,3,9.4,'steelD');for(let i=0;i<10;i++){const a=i*.63;q(Math.cos(a)*9,Math.sin(a)*9,25.4,Math.cos(a+.63)*9,Math.sin(a+.63)*9,25.4,1.5,1.5,'iron')}q(-3,0,25,3,0,25.6,4.4,4.4,b.on?'lamp':'char',b.on?1:0);return L},Yk(b.y)+5);if(b.on)flame(b.x,b.y*KY-26*KZ+4,.95,Math.round((b.y*KY+9)*D.s),b.x|0,6)}
   for(const v of DG.valves)if(vis(v.x,v.y*KY,50)){const op=!DG['f'+v.w].sv;v.r=(v.r||0)+((op?2.6:0)-(v.r||0))*.12;const L=[[v.x,v.y-7,0,v.x,v.y-7,26,3,2.6,'iron'],[v.x-14,v.y-9,8,v.x+14,v.y-9,8,3,3,'brassD'],[v.x,v.y-6,26,v.x,v.y-1,26,2.4,2.4,'brassD']];for(let i=0;i<8;i++){const a=v.r+i*.785,b=a+.785;L.push([v.x+Math.cos(a)*9,v.y,26+Math.sin(a)*9,v.x+Math.cos(b)*9,v.y,26+Math.sin(b)*9,1.6,1.6,op?'brass':'raw']);if(i%2===0)L.push([v.x,v.y,26,v.x+Math.cos(a)*9,v.y,26+Math.sin(a)*9,1.1,1.1,'brassD'])}sculpt(L,Yk(v.y)+4)}
   for(const l of DG.levers)if(vis(l.x,l.y*KY,40)){l.p=(l.p??(l.s?1:-1));l.p+=((l.s?1:-1)-l.p)*.2;const a=l.p*.75;sculpt([[l.x-6,l.y,2,l.x+6,l.y,2,3.4,3.4,'obsid'],[l.x-6,l.y,6,l.x+6,l.y,6,2.6,2.6,'obsidD'],[l.x,l.y,7,l.x+Math.sin(a)*20,l.y,7+Math.cos(a)*20,1.7,1.4,'bone'],[l.x+Math.sin(a)*20,l.y,7+Math.cos(a)*20,l.x+Math.sin(a)*23,l.y,7+Math.cos(a)*23,3.4,3.1,'gilt']],Yk(l.y)+4)}
@@ -10105,10 +10091,84 @@ flushDung=function(...a){fd(...a);SP=null;try{SP=spot();if(SP)put()}catch(e){con
 findAct=function(){const a=fa();if(!SP||a&&!/^(Погладить|Поднять|Сесть в седло)/.test(a.t)||zoneOf(h)||h.mt||h.car||h.fm||h.bt||h.st!=='free'||!live()||Math.hypot(SP.x-h.x,(SP.y+5)/KY-h.y)>30||!calm())return a;return{t:'Осмотреть',f:()=>{hush();h.a=Math.atan2(SP.y/KY-h.y,SP.x-h.x);SND.step(.5,0);tell(SG[REG][0]);if(!WLD['ps'+REG]){WLD['ps'+REG]=1;save()}}}};
 primAt=()=>SP}
 
+</script><script>
+/* Склеп, Кощеев холм и земля Упавшего неба: общая тёсаная основа, у каждого места своя кладка и свои стены. */
+'use strict';
+/* сколы камня готовятся один раз плиткой 240x240 и складываются без швов */
+const FCT={};
+function facT(s){let T_=FCT[s];if(T_)return T_;const N=240,n=N/s|0,I=new Float32Array(N*N),E=new Float32Array(N*N),X=new Float32Array(N*N),Y=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/s,v=y/s,a=u|0,b=v|0;let d1=9,d2=9,k=0;for(let q=-1;q<2;q++)for(let p=-1;p<2;p++){const i=a+p,j=b+q,iw=(i+n)%n,jw=(j+n)%n,px=i+.15+h2(iw+s*7,jw)*.7,py=j+.15+h2(jw+s*3,iw+9)*.7,d=(px-u)*(px-u)+(py-v)*(py-v);if(d<d1){d2=d1;d1=d;k=y*N+x;I[k]=h2(iw*3+s,jw*5+1);X[k]=u-px;Y[k]=v-py}else if(d<d2)d2=d}E[y*N+x]=Math.sqrt(d2)-Math.sqrt(d1)}return FCT[s]={I,E,X,Y,N}}
+const fcAt=(T_,x,y)=>(((y|0)%240+240)%240)*240+((x|0)%240+240)%240;
+
+/* основа подземелья: гладкие края, тёмный верх стен. fl красит точку пола, wa точку стены */
+const DQ={r:0,g:0,b:0,nx:0,ny:-.7,sp:.1,em:0};
+function dunBake(at,isC,fl,wa,rim,post){const H_=CH*16,wl=(x,y)=>at(x,y)?0:1,fld=(x,y)=>{const X=x/16-.5,Y=y/16-.5,a=Math.floor(X),b=Math.floor(Y),u=X-a,v=Y-b;return(wl(a,b)*(1-u)+wl(a+1,b)*u)*(1-v)+(wl(a,b+1)*(1-u)+wl(a+1,b+1)*u)*v},near=new Uint8Array(CW*CH);for(let y=0;y<CH;y++)for(let x=0;x<CW;x++)for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)if(at(x+u,y+v))near[y*CW+x]=1;
+  for(let y=0;y<H_;y++)for(let x=0;x<WW;x++){const Y=FLD+y,j=(Y*WW+x)*4,tx=x>>4,ty=y>>4,q=DQ;q.r=5;q.g=5;q.b=7;q.nx=0;q.ny=-.7;q.sp=.02;q.em=0;
+    if(tx<CW&&near[ty*CW+tx]){const f=fld(x,y);if(f>.5&&!at(tx,ty)){const e=(f-.5)*2,w=(x+(y/7|0)%2*6),o=w%13,k=Math.max(0,1-e*2.1)*(.7+h2(w/13|0,y/7|0)*.4)*(o<1||y%7<1?.5:1)*(e<.14?1.45:1);q.r=6+rim[0]*k;q.g=6+rim[1]*k;q.b=8+rim[2]*k;q.ny=-.75}
+      else{fl(x,y,f,q);const ao=1-Math.max(0,f-.1)*.95;q.r*=ao;q.g*=ao;q.b*=ao}}
+    S.alb[j]=q.r;S.alb[j+1]=q.g;S.alb[j+2]=q.b;S.alb[j+3]=q.em*255;S.nrm[j]=128+cl(q.nx,-1,1)*127;S.nrm[j+1]=128+cl(q.ny,-1,1)*127;S.nrm[j+3]=q.sp*255}
+  for(let ty=0;ty<CH;ty++)for(let tx=0;tx<CW;tx++){if(at(tx,ty)||isC?.has(tx+ty*CW)||!near[ty*CW+tx])continue;const X=tx*16,Y=FLD+ty*16;blockR(X,Y,X+15,Y+15,46);if(!at(tx,ty+1))continue;const oL=at(tx-1,ty),oR=at(tx+1,ty),lone=(oL||at(tx-2,ty))&&(oR||at(tx+2,ty)),flat=u=>!at(tx+u,ty)&&at(tx+u,ty+1);
+    for(let u=0;u<16;u++){const x=X+u,cL=oL?Math.max(0,1-u/6):0,cR=oR?Math.max(0,1-(15-u)/6):0,cv=cL*cL+cR*cR,B=Math.round(Y+16-cv*5);for(let z=0;z<44-cv*8;z++){if(z>=31){const d=(z-31)/13,w=x+(z/5|0)%2*7;pc(x,B-z,rim,0,-.75,B,.08,0,(z<33?1.5:1-d*(lone?.4:.95))*(.7+h2(w/14|0,z/5|0)*.35)*(w%14<1||z%5===0?.55:1));continue}
+        const q=DQ;q.r=q.g=q.b=0;q.nx=0;q.ny=-.1;q.sp=.12;q.em=0;wa(tx,ty,u,z,x,q,flat);if(z<3){q.r*=.6;q.g*=.6;q.b*=.6}pc(x,B-z,[q.r,q.g,q.b],cl(q.nx-(cL-cR)*.6,-1,1),q.ny,B,q.sp,q.em,1)}}
+    post?.(tx,ty,X,Y+17,flat)}}
+const setQ=(q,c,k)=>{q.r=c[0]*k;q.g=c[1]*k;q.b=c[2]*k};
+
+/* ───────── склеп ───────── */
+function cryptBake(at,PO){const sd=(LY.s%83)+5,F_=facT(20),
+  /* надгробные плиты в полу: там, где для них есть место */GR_=new Map;for(let j=2;j<CH-3;j+=3)for(let i=2;i<CW-3;i+=4){const x=i+(h2(i,j+sd)*2|0),y=j;if(h2(i+sd,j)>.5)continue;let ok=1;for(let v=0;v<3&&ok;v++)for(let u=0;u<2;u++)if(at(x+u,y+v)!==1){ok=0;break}if(ok&&!(y+2>=15&&y<=17&&x>12))for(let v=0;v<3;v++)for(let u=0;u<2;u++)GR_.set((y+v)*CW+x+u,[x*16+5,y*16+5,h2(x,y)])}
+  dunBake(at,null,(x,y,f,q)=>{const tx=x>>4,ty=y>>4,n=h2(x,y),row=y/13|0;/* плиты разной длины */let o=x+(h2(row,sd)*40|0),b=o/34|0,c=o%34,w=14+(h2(b,row)*10|0),id,jn;if(c<w){id=h2(b*2,row);jn=c<1}else{id=h2(b*2+1,row);jn=c-w<1}jn=jn||y%13<1;
+      const m=vn(x*.045+sd,y*.065),dt=vn(x*.35,y*.4),cr=Math.abs(vn(x*.11+5,y*.14)-.5)<.016&&id>.45;let k=(.7+id*.34+(dt-.5)*.16)*(jn?.42:cr?.5:1);setQ(q,id>.82?[86,80,78]:[76,75,84],k);q.ny=-.72+(jn?.2:(id-.5)*.12);q.nx=(id-.5)*.14;q.sp=.16;
+      const g=GR_.get(ty*CW+tx);if(g){const u=x-g[0],v=y-g[1],W=21,H=37;if(u>=0&&u<=W&&v>=0&&v<=H){const ed=u<2||v<2||u>W-2||v>H-2,in_=u===3||v===3||u===W-3||v===H-3,cx=Math.abs(u-10.5),cs=cx<1.6&&v>8&&v<26||Math.abs(v-14)<1.4&&cx<5.5||Math.abs(v-20)<1.2&&cx<3&&g[2]>.25,tr=v>28&&v<34&&cx<6&&v%3===0&&h2(x>>1,y+3)>.35,br=Math.abs(vn(x*.09+g[2]*50,y*.09)-.5)<.03&&g[2]<.22;k=.92+(dt-.5)*.2;setQ(q,[104,102,108],ed?k*1.15:in_||cs||tr?k*.5:br?.3:k*.92);q.nx=ed?(u<2?-.4:u>W-2?.4:0):0;q.ny=v<2?-.95:v>H-2?-.3:-.74;q.sp=.22}}
+      /* дорожка от входа к хозяину: выцветшая, местами до камня */if(ty>=15&&ty<=17&&tx>=13&&tx<65&&(at(tx,ty)===1||at(tx,ty)===2)){const v=y-15*16,ho=vn(x*.05+3,y*.09+sd)+(dt-.5)*.16,fr=Math.abs(v-24);if(ho<.6&&fr<21+(dt-.5)*4){const bd=fr>15&&fr<18,zg=Math.abs(((x+v*.5)%16+16)%16-8)+Math.abs((v-24)%16)<4&&fr<13;k=.72+(dt-.5)*.4+(x%2?.05:-.05);setQ(q,bd?[112,90,56]:zg?[92,48,42]:[72,36,36],k*(ho>.57?.7:1));q.ny=-.7;q.nx=(dt-.5)*.4;q.sp=.03}}
+      if(m>.63&&!(ty>=15&&ty<=17&&tx>12)){const z=.72+dt*.5;q.r=mix(q.r,50*z,.8);q.g=mix(q.g,64*z,.8);q.b=mix(q.b,40*z,.8);q.sp=.05}
+      if(PO&&ty>=PO.b&&ty<=PO.y&&tx>=PO.a&&tx<=PO.x&&at(tx,ty)===1){const w=vn(x*.04+9,y*.06)+Math.min(ty-PO.b,PO.y-ty,tx-PO.a,PO.x-tx)*.06;if(w>.62){const e=w<.64;WATER[(FLD+y)*WW+x]=1;q.r=e?40:15+(jn?-4:id*7);q.g=e?52:24+(jn?-5:id*9);q.b=e?52:30+(jn?-5:id*9);q.sp=1;q.nx=0;q.ny=-.7}}
+      /* щебень и обломки у стен */const i=fcAt(F_,x*2.4,y*3);if(F_.I[i]>.955-Math.max(0,f-.16)*.75&&F_.E[i]>.16){k=.8+F_.I[i]*.4;setQ(q,[100,98,102],k);q.nx=F_.X[i]*1.4;q.ny=-.5+F_.Y[i];q.sp=.12}},
+    (tx,ty,u,z,x,q,flat)=>{const row=z/8|0,o=x+(row&1)*9,id=h2(o/18|0,row+ty*9),jn=o%18<1||z%8<1,dt=vn(x*.4,z*.4),ph=((tx%5)+5)%5,wide=ph===1||ph===2,ok2=ph===1?flat(1):flat(-1);let k=(.68+id*.36+(dt-.5)*.14)*(jn?.42:1);setQ(q,id>.84?[104,98,96]:[92,91,102],k);q.nx=(id-.5)*.2;q.ny=z%8===1?.3:z%8===7?-.35:-.1;
+      if(z>28){setQ(q,[122,118,124],z===30?1.1:.62);q.ny=-.6;return}
+      if(wide&&ok2){/* ниша на две клетки: полка, череп и кости */const U=(ph===1?0:16)+u-16,V=z-8;if(Math.abs(U)<13&&V>=0&&V<13-Math.max(0,Math.abs(U)-9)){setQ(q,[15,14,18],1);const s=h2(tx-(ph===2?1:0),ty+3),sx=s>.5?-7:7,d=Math.hypot(U-sx,(V-3.6)*1.05);if(s<.86){if(d<3.7){const ey=Math.hypot(Math.abs(U-sx)-1.5,V-3.8)<1.1;setQ(q,ey?[14,12,12]:[178,166,138],ey?1:.82+dt*.3);q.nx=(U-sx)*.14}else if(V<2&&Math.abs(U)<12||V>1&&V<6&&Math.abs(U+sx*.4)<8&&(U*2+V*3+40|0)%6<2){setQ(q,[150,138,112],.7+dt*.4)}}}else if(Math.abs(U)<15&&V>=-2&&V<15-Math.max(0,Math.abs(U)-11)){setQ(q,[124,121,128],(V<0?1.15:.9)*(.85+dt*.3));q.ny=V<0?-.7:-.1}return}
+      if(ph===4&&flat(1)&&flat(-1)){/* крест рельефом */const a=Math.abs(u-7.5);if(a<1.7&&z>6&&z<26||Math.abs(z-19)<1.6&&a<5.6||Math.abs(z-23)<1&&a<3){setQ(q,[132,128,134],.95+dt*.2);q.nx=(u-7.5)*.12;q.ny=-.3;return}}
+      if(ph===3){/* полуколонна */const a=(u-7.5)/6;if(Math.abs(a)<1){setQ(q,[108,105,114],(z<5||z>24?1.05:.86)*(.86+dt*.24)*((u%4<1&&z>5&&z<24)?.75:1));q.nx=a*.85;q.ny=z===5||z===24?-.7:-.1;return}}
+      const ms=vn(x*.1,z*.1+tx*.2);if(ms>.66&&z<16+ms*8){q.r=mix(q.r,56*k,.75);q.g=mix(q.g,74*k,.75);q.b=mix(q.b,46*k,.75)}},
+    [98,96,108],(tx,ty,X,B,flat)=>{if(h2(tx+sd,ty*7)>.82&&at(tx-1,ty+1)&&!flat(-1))for(let i=0;i<4;i++)sc2([[1+i*.4,30-i*3,11-i*2.4,30,.35,.3,'silk',3]],X,B)})}
+
+/* ───────── Кощеев холм ───────── */
+function koshBake(at,isC){const F_=facT(24),sd=(LY.s%79)+3,sx=76.5*16,sy=16.5*16;
+  dunBake(at,isC,(x,y,f,q)=>{const n=h2(x,y),i=fcAt(F_,x,y*1.3),id=F_.I[i],e=F_.E[i],dt=vn(x*.3,y*.35),mx=x-sx,my=(y-sy)*1.35,d=Math.hypot(mx,my);
+      /* чёрный полированный камень, по швам золото, но не везде */let k=.66+id*.42+(dt-.5)*.1;setQ(q,[44,42,54],k);q.nx=(id-.5)*.3;q.ny=-.74+(h2(id*999|0,2)-.5)*.2;q.sp=.5;const gl=vn(x*.02+sd,y*.028);
+      if(e<.06){if(gl>.46){setQ(q,[168,124,50],.62+dt*.6);q.sp=.75}else setQ(q,[20,19,25],1)}else if(e<.1){q.r*=.7;q.g*=.7;q.b*=.7}
+      if(Math.abs(vn(x*.035+40,y*.05+sd)-.5)<.007&&gl>.5&&d>150){setQ(q,[196,150,66],.7+dt*.5);q.sp=.8}
+      if(d<118){/* солнце, которое он забрал себе */const a=Math.atan2(my,mx),r=((a/TAU*16)%1+1)%1,ry=Math.abs(r-.5)*2,ring=(l,w)=>Math.abs(d-l)<w,on=ring(112,2)||ring(104,.9)||ring(44,1.6)||d<12&&d>9.5||d>46&&d<100&&ry<(1-(d-46)/54)*.52+.03||d>14&&d<42&&Math.abs(((a/TAU*8)%1+1)%1-.5)<.07;setQ(q,on?[190,146,64]:d<44?[60,28,34]:[34,32,44],on?.72+dt*.5:.8+dt*.35);q.nx=0;q.ny=-.76;q.sp=on?.8:.45;if(vn(x*.06+7,y*.08)>.72&&on)setQ(q,[70,60,48],1)}
+      /* россыпь монет у стен */if(f>.16&&f<.46&&n>.975-(gl>.55?.03:0)){setQ(q,[214,166,72],.7+dt*.6);q.sp=.9;q.nx=(n-.99)*20;if(n>.9965)q.em=.35}},
+    (tx,ty,u,z,x,q,flat)=>{const row=z/10|0,o=x+(row&1)*8,id=h2(o>>4,row+ty*9),jn=o%16<1||z%10<1,dt=vn(x*.4,z*.4),ph=((tx%6)+6)%6;let k=(.62+id*.42+(dt-.5)*.12)*(jn?.38:1);setQ(q,[70,66,82],k);q.nx=(id-.5)*.3;q.ny=z%10<2?.3:-.2;q.sp=.3;
+      if(z>27){const g=(x+z*2)%8<4;setQ(q,z===30||z===28?[196,148,62]:g?[150,110,46]:[40,36,46],.8+dt*.4);q.sp=.7;q.ny=-.55;return}
+      if(ph%3===0){/* череп в золотой нише */const U=u-7.5,V=z-13,ar=Math.hypot(U,Math.max(0,V-1)*1.05);if(ar<6.2&&V>-6){setQ(q,[13,12,17],1);const d=Math.hypot(U/4.7,V/4.5);if(d<1&&V>-4.6){const ey=Math.hypot(Math.abs(U)-1.9,V-.4)<1.35,ns=Math.abs(U)<.8&&V<-1&&V>-2.6;setQ(q,ey||ns?[16,12,12]:[182,168,138],ey||ns?1:.78+dt*.34);q.nx=U*.13;if(ey&&h2(tx,ty)>.75){setQ(q,[110,210,120],1);q.em=.5}}else if(V<-3.8&&V>-5.4){setQ(q,[150,138,112],.8)}}else if(ar<7.6&&V>-7){setQ(q,[184,138,58],.75+dt*.45);q.sp=.75;q.nx=U*.06}return}
+      if(ph===2||ph===4){/* гранёный столбик с золотой обвивкой */const a=(u-7.5)/5;if(Math.abs(a)<1){const tw=(u+z*.6+40)%9<2.2;setQ(q,tw?[188,140,58]:[56,52,68],.8+dt*.3);q.nx=a*.85;q.sp=tw?.75:.4;q.ny=-.1;return}}
+      if(z===22||z===6){setQ(q,[178,132,54],.8);q.sp=.7}},
+    [76,72,90],null)}
+
+/* ───────── Упавшее небо: земля ───────── */
+let skyLand=null;
+{const Q=[0,0,0,0,0,0,0];
+skyLand=function(v,x,y,m,lit,e,f,B,C){const F_=facT(20),n=h2(x,y),dt=vq(x*.2,y*.26),M_=(a,b)=>{a=cl(a,0,WW-1)|0;b=cl(b,0,FLD-1)|0;return m[b*WW+a]};let c,k,nx=0,ny=-.72,sp=.1,em=0;
+  const out=()=>{Q[0]=c[0]*k;Q[1]=c[1]*k;Q[2]=c[2]*k;Q[3]=nx;Q[4]=ny;Q[5]=sp;Q[6]=em;return Q};
+  if(v===1||v===2){/* кладка. Крайние камни выпали целиком, а не срезаны */const ox=x-B.o.x,oy=(y-B.o.y-4)*1.5,od=Math.hypot(ox,oy);let id,jn,X0,Y0,X1,Y1,p=null;
+    if(v===1&&od<182){/* обсерватория: звёздная карта кругами */const g=od/15|0,N_=6+g*5,a=(Math.atan2(oy,ox)+PI)/TAU*N_+g*.37,i=a|0,t=(i+.5-g*.37)/N_*TAU-PI,rr=(g+.5)*15;id=h2(i,g*7+3);jn=od%15<1||a%1<.9/(g*2+2)*.5;X0=X1=B.o.x+Math.cos(t)*(rr+7);Y0=Y1=B.o.y+4+Math.sin(t)*(rr+7)/1.5;const st=Math.hypot(ox-Math.cos(t)*rr,oy-Math.sin(t)*rr);p=lit?[92,98,132]:[58,60,92];if(id>.83&&(st<1.7||st<(id>.94?5.4:3.4)&&(Math.abs(ox-Math.cos(t)*rr)<.7||Math.abs(oy-Math.sin(t)*rr)<.9)))p=[214,184,112]}
+    else{const s=v===1?11:9,w=v===1?24:17,r=y/s|0,o=x+(r&1)*(w>>1)+(v===2?h2(r,3)*9|0:0),i=o/w|0;id=h2(i,r);jn=o%w<1||y%s<1;X0=x-o%w+1;X1=X0+w-2;Y0=r*s+1;Y1=Y0+s-2;p=v===1?(id>.84?[96,84,92]:[82,82,100]):(id>.8?[92,82,80]:[76,74,86])}
+    const ed=(M_(X0,Y0)===v)+(M_(X1,Y0)===v)+(M_(X0,Y1)===v)+(M_(X1,Y1)===v),gone=ed<4?id>.28*ed:v===2?id<.12:id<.035;
+    if(!gone){k=(.78+id*.34+(dt-.5)*.18)*(jn?.44:1);c=p;nx=(id-.5)*.2+(ed<4?(id-.5)*.6:0);ny=-.74+(ed<4?.12:0);sp=e<.36&&!jn?.6:.2;if(p[0]>200){sp=.8;em=lit?0:.12}if(Math.abs(vq(x*.12+9,y*.15)-.5)<.014&&id>.5)k*=.55;return out()}}
+  /* голый камень плитами и трава латками */const g=f*.62+vq(x*.09+3,y*.12)*.38,i=fcAt(F_,x+vq(x*.05,y*.05)*14,y*1.35);if(g>.53){const t=g-.53;c=lit?[74,96,50]:[56,58,58];k=(.78+dt*.42)*(t<.018?.72:1)*(h2(x,y>>1)>.86?1.25:1);if(n>.991)c=lit?[206,190,120]:[150,150,190];nx=(dt-.5)*.7;ny=-.62;sp=.05;return out()}
+  const id=F_.I[i],E_=F_.E[i];c=lit?(id>.7?[110,102,92]:[94,92,94]):(id>.7?[78,68,78]:[66,64,80]);k=(.74+id*.4+(dt-.5)*.2)*(E_<.05?.46:E_<.1?.8:1);nx=(id-.5)*.4+F_.X[i]*.25;ny=-.7+(h2(id*999|0,4)-.5)*.35;sp=.14;if(n>.9975){c=[190,196,230];k=1;sp=.8;em=lit?0:.2}
+  return out()}}
+
+/* саркофаг: тёсаный ящик с нишами, на крышке крест; сдвинешь, внутри темно */
+function sarDraw(s,t){const X=Math.round(s.x),B=Math.round(s.y*KY)+8,st=D.s>1.6?.5:1,W=15,HF=11,DP=13,id=h2(s.i+3,7),mo=(a,b)=>vn(a*.17+s.i*9,b*.2);
+  /* передняя стенка */for(let z=0;z<HF;z+=st)for(let u=-W;u<=W;u+=st){const e=z<1.6||z>HF-1.6,p=((u+W)%10)-5,ar=Math.abs(p)<3.2&&z>2.4&&z<(Math.abs(p)<1.8?8.6:7.4),cr=ar&&(Math.abs(p)<.7||Math.abs(z-6.2)<.6&&Math.abs(p)<2),n=mo(u,z);let c=[112,109,118],k=.62+n*.3;if(e)k*=1.22;else if(cr)k*=1.05;else if(ar)k*=.5;if(n>.66&&z<7)c=[70,84,58];if(z<.8)k*=.6;pc(X+u,B-z,c,Math.abs(u)>W-1.2?Math.sign(u)*.6:ar?0:p*.03,e?-.3:.15,B,.14,0,k)}
+  /* нутро */if(t>.03)for(let v=0;v<DP;v+=st)for(let u=-W+2;u<=W-2;u+=st){const b=v>3&&v<8&&Math.abs(u)<10&&(Math.abs(u+7)<2.4||(u*2|0)%5<2&&v>4.4&&v<6.6);pc(X+u,B-HF-v,b?[128,118,96]:[14,13,17],0,-.3,B+.3,.02,0,b?.5:1)}
+  /* крышка */const dx=t*8,dy=t*9,tl=t*.16;for(let v=-2.4;v<DP+1;v+=st)for(let u=-W-1.4;u<=W+1.4;u+=st){const x=X+u+dx,y=B-HF-v+dy+u*tl,fr=v<0,n=mo(u+40,v),ed=Math.abs(u)>W-.4||v>DP-.8||v<1&&!fr,cu=u+2,cr=Math.abs(v-6)<1&&Math.abs(cu)<9||Math.abs(cu-3.4)<1.1&&v>2.2&&v<9.8,ri=Math.abs(Math.abs(u)-(W-2.6))<.5||Math.abs(v-1.9)<.4||Math.abs(v-(DP-2))<.4,ck=id>.6&&Math.abs(vn(u*.16+id*30,v*.2)-.5)<.03;let c=n>.7?[78,92,62]:[134,130,138],k=(fr?.62:.82)+n*.22;if(ed)k*=1.15;if(cr)k*=1.24;else if(ri)k*=.62;if(ck)k*=.4;pc(x,y,c,cr?(cu>0?.2:-.2):0,fr?.2:cr?-.9:-.72,B+.6+t*6,.16,0,k)}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.20-12291158',NAME='0.99.20';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.21-12291234',NAME='0.99.21';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
