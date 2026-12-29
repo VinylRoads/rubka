@@ -10490,6 +10490,7 @@ stepBoss=function(e,dt){if(h.st==='atk'&&e.bsw!==h.at0&&h.t<.16&&h.atk!=='ki'&&e
         HZY.g++;e.gd=.8+R()*.3;e.gb=0;e.st='walk';e.t=0;SND.latch(pan(e.x))}}}
   s0(e,dt)}}
 /* предохранитель: сколько бы врагов ни рычало разом, больше шести голосов за полсекунды не бывает, а один и тот же вид не чаще восьми раз в секунду */
+/* одинаковые мелкие звуки не сыплются горохом: не чаще стольких за полсекунды */for(const[k,n,gap]of[['splash',4,55],['bone',5,35],['wet',4,45],['die',4,45],['tick',4,50],['flesh',6,25],['whoosh',5,35],['step',5,45]]){const f=SND[k],W=[];if(f)SND[k]=function(...a){const t=performance.now();while(W.length&&t-W[0]>500)W.shift();if(W.length>=n||W.length&&t-W[W.length-1]<gap)return;W.push(t);return f.apply(this,a)}}
 {const g0=SND.growl,W=[],L={};SND.growl=function(k,...a){if(K[k]?.boss)return g0(k,...a);const t=performance.now();while(W.length&&t-W[0]>500)W.shift();if(W.length>=6||t-(L[k]||-1e9)<120)return;W.push(t);L[k]=t;return g0(k,...a)}}
 
 </script><script>
@@ -10634,24 +10635,24 @@ const sr=setupRegion;setupRegion=function(){igOff();MUS.dropAll?.(1.2);bsE=null;
 /* ───────── лютня вспоминает ───────── */
 LADS.push(['Натуральный',[0,2,3,5,7,8,10],0]);try{if((localStorage.getItem('rubka.lad')||'').split(',')[0]==='9')ladK=9}catch{}
 /* струны строчек; минус: любая, нижней седьмой на лютне нет */const NL=[[2,3,4,5,6,5,4],[5,4,3,-8,2],[6,6,8,7,6,5,4],[5,3,4,3,-8,2]],NEED=[1,8,17,26];
-let nB=[],nC=0,nCt=0,nG=0,nH=null;const pl=pluckL,lk=luteTick,pg=pages,known=i=>!!((WLD.np|0)&1<<i),nextL=()=>NL.findIndex((_,i)=>!known(i)&&rollN()>=NEED[i]);
+let nB=[],nC=0,nCt=0,nG=0,nH=null;const pl=pluckL,lk=luteTick,pg=pages,known=i=>!!((WLD.np|0)&1<<i),nextL=()=>WLD.npf?-1:WLD.np===15?nC%4:NL.findIndex((_,i)=>!known(i)&&rollN()>=NEED[i]);
 const hush_=()=>{if(nH){for(const t of nH)clearTimeout(t);nH=null}document.querySelectorAll('#lut .np').forEach(b=>b.classList.remove('np'))},
- hint=()=>{const i=nextL();if(i<0)return;nH=[];NL[i].forEach((k,j)=>nH.push(setTimeout(()=>{const b=$('lut')?.children[Math.abs(k)];if(!b||mode!=='camp')return;b.classList.add('np');setTimeout(()=>b.classList.remove('np'),620)},j*520)))};
-{const st=document.createElement('style');st.textContent='#lut .np s{background:#ffe2a0!important;box-shadow:0 0 9px 2px #f0b85a!important}#lut .np em{color:#ffe9b8!important}#lut button em,#lut button s{transition:box-shadow .35s,background .35s,color .35s}';document.head.append(st)}
-pluckL=function(i){const cf0=cfMsg;pl(i);if(!(i>=0&&i<9)||mode!=='camp')return;hush_();nG=0;MUS.dropAll?.(1);igOff.T=null;const t=performance.now();nB=nB.filter(q=>t-q[1]<3000||q===nB[nB.length-1]&&t-q[1]<3000);if(nB.length&&t-nB[nB.length-1][1]>2800)nB=[];nB.push([i,t]);if(nB.length>9)nB.shift();
-  const hit=NL.findIndex(L=>nB.length>=L.length&&L.every((k,j)=>k<0||nB[nB.length-L.length+j][0]===k));if(hit<0)return;nB=[];const tr=TONS[tonK],nw=!known(hit);WLD.np=(WLD.np|0)|1<<hit;
-  nC=hit===0?1:nC===hit&&t-nCt<16000?hit+1:0;nCt=t;const say_=s=>{cfMsg=s;$('cs').textContent=s};
+ hint=()=>{const i=nextL();if(i<0)return;nH=[];NL[i].forEach((k,j)=>nH.push(setTimeout(()=>{const b=$('lut')?.children[Math.abs(k)];if(!b||mode!=='camp')return;b.classList.add('np');setTimeout(()=>b.classList.remove('np'),NL[i][j+1]===k?330:470)},j*520)))};
+{const st=document.createElement('style');st.textContent='#lut .np s{background:#ffe2a0!important;box-shadow:0 0 9px 2px #f0b85a!important}#lut .np em{color:#ffe9b8!important}#lut button em,#lut button s{transition:box-shadow .16s,background .16s,color .16s}';document.head.append(st)}
+pluckL=function(i){const cf0=cfMsg;pl(i);if(!(i>=0&&i<9)||mode!=='camp')return;hush_();nG=0;MUS.dropAll?.(1);igOff.T=null;const t=performance.now();/* играть можно хоть медленно: забывается только после долгой паузы */if(nB.length&&t-nB[nB.length-1][1]>5000)nB=[];nB.push([i,t]);if(nB.length>9)nB.shift();
+  /* в длинной строчке одна промашка прощается */const miss=L=>nB.length<L.length?9:L.reduce((n,k,j)=>n+(k>=0&&nB[nB.length-L.length+j][0]!==k?1:0),0);let hit=NL.findIndex(L=>!miss(L));if(hit<0&&!miss([6,8,7,6,5,4]))hit=2;if(hit<0)hit=NL.findIndex(L=>L.length>6&&miss(L)===1&&nB[nB.length-1][0]===L[L.length-1]);if(hit<0)return;nB=[];const tr=TONS[tonK],nw=!known(hit);WLD.np=(WLD.np|0)|1<<hit;
+  nC=hit===0?1:nC===hit&&t-nCt<45000?hit+1:nC===hit+1?nC:0;nCt=t;nG=-5;const say_=s=>{cfMsg=s;$('cs').textContent=s};
   if(nC===4){nC=0;const f1=!WLD.npf;WLD.npf=1;WLD.np=15;MUS.nv=Math.max(12,rollN());MUS.full=1;MUS.over('hum',{solo:1,wait:1.1,tr,after:4});if(f1)say_('И все замолчали. Вот откуда ты её знаешь.');const up=armyGone()?'Ты допел. Кажется, кто-то ещё помнит слова.':'Далеко наверху подхватили.';setTimeout(()=>mode==='camp'&&say_(up),f1?3600:300);if(f1){setTimeout(newPage,5000)}save()}
   else if(nw){MUS.over('otz'+hit,{solo:1,wait:.9,tr,after:3});say_(['Это пели, пока было светло.','Дальше шло вот так.','Рыжий всегда вступал раньше времени.','И все замолчали. Вот откуда ты её знаешь.'][hit]);save()}};
 /* сел к его огню: он играет дальше, пока сам не возьмёшься за струны */const ctk=campTick;campTick=function(dt){ctk(dt);if(igOff.T&&!igOff.T.done)MUS.mute(3,2)};
-luteTick=function(dt){lk(dt);if(cfT!=='l'||mode!=='camp')return;if(nextL()<0)return;const was=nG;nG+=dt;if(was<1.4&&nG>=1.4||nG>13&&(nG=2)){hush_();hint();if(!WLD.nph){WLD.nph=1;cfMsg='Пальцы сами тянутся к струнам. Лад натуральный, от ре.';$('cs').textContent=cfMsg}}};
+luteTick=function(dt){lk(dt);if(cfT!=='l'||mode!=='camp')return;if(nextL()<0)return;const was=nG;nG+=dt;if(was<1.4&&nG>=1.4||nG>12&&(nG=2)){hush_();hint();if(!WLD.nph){WLD.nph=1;cfMsg='Пальцы сами тянутся к струнам. Лад натуральный, от ре.';$('cs').textContent=cfMsg}}};
 pages=function(){const A=pg();if(WLD.npf)A.push('Вспомнил напев целиком. Его пели на перевале, все тридцать шесть.');else if(WLD.np)A.push('Пальцы вспоминают песню строя, по строчке. Лад натуральный, от ре. '+(WLD.np===15?'Все строчки знаю. Осталось спеть подряд.':nextL()<0?'Дальше вспомню, когда позову ещё кого-то.':'Кажется, помню и дальше.'));else if(WLD.nzp)A.push('Строй гудит одну и ту же песню. Лад натуральный, от ре. Подберу на лютне у огня.');return A};
 const dd=deeds;deeds=function(){const A=dd();if(WLD.nzp&&!WLD.npf&&(!WLD.np||nextL()>=0||WLD.np===15))A.push(WLD.np===15?'Сыграть песню строя целиком, без остановки. Лад натуральный, от ре.':'Подобрать на лютне песню строя. Лад натуральный, от ре.');return A}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.37-12292147',NAME='0.99.37';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.38-12292208',NAME='0.99.38';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
