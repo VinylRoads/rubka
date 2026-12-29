@@ -3191,7 +3191,7 @@ function poseFolk(n,dt){const s=Math.sin(n.wp),o=Math.cos(n.wp),mv=cl(n.sp/30,0,
   if(n.st==='down'){q[0]=4;q[2]=1.35;q[3]=1.1;q[5]=13;q[7]=2;q[8]=11;q[10]=2;q[11]=-14;q[14]=-12;q[13]=q[16]=1;rate=9}
   if(!n.q)n.q=q;const r=1-Math.exp(-rate*dt);for(let i=0;i<17;i++)n.q[i]+=(q[i]-n.q[i])*(i>10?Math.max(r,.35):r);n.J=build(n,n.q,FD)}
 function drawTown(vis){if(zoneOf(h))return;for(const n of FOLK)if(!n.in&&n.J&&vis(n.x,n.y*KY,50)){D.tag=1;figure(n,()=>folkCaps(n),n.x,n.y,n.z||0,Math.round(n.y*KY)+4,n.fl*.5);D.tag=0;occDisc(D.oc,n.x,n.y*KY-1,4,2,30*n.k|0)}
-  if(ANV&&vis(ANV.x,ANV.y,50)){const x=ANV.x,y=ANV.y/KY,g=.7+.3*Math.sin(time*9);sculpt([[x,y,0,x,y,8,4.4,4,'bark'],[x-5,y,11,x+6,y,11,2.4,2.2,'steelD'],[x+6,y,11.4,x+11,y,12,1.8,.6,'steelD'],[x-4,y,12.6,x+3,y+1,12.6,.8,.8,'lamp',g],[x+20,y-14,0,x+20,y-14,13,8.5,7.5,'stone'],[x+20,y-14,14,x+20,y-14,34,5.6,3.6,'stoneD'],[x+17,y-7,7,x+22,y-7,7,3,3,'lamp',g]],ANV.y+3);occDisc(D.oc,x+20,ANV.y-9,8,4,30)}}
+  if(ANV&&vis(ANV.x,ANV.y,50)){const x=ANV.x,y=ANV.y/KY,g=.7+.3*Math.sin(time*9);sculpt([[x,y,0,x,y,8,4.4,4,'bark'],[x-5,y,11,x+6,y,11,2.4,2.2,'steelD'],[x+6,y,11.4,x+11,y,12,1.8,.6,'steelD'],[x-4,y,12.6,x+3,y+1,12.6,.8,.8,'lamp',g],/* у готовой кузницы свой горн, полевая печь не нужна */...(ECO.b.forge&&SPT.forge&&FOLK.some(n=>n.role==='smith'&&!n.early)?[]:[[x+20,y-14,0,x+20,y-14,13,8.5,7.5,'stone'],[x+20,y-14,14,x+20,y-14,34,5.6,3.6,'stoneD'],[x+17,y-7,7,x+22,y-7,7,3,3,'lamp',g]])],ANV.y+3);if(!(ECO.b.forge&&SPT.forge))occDisc(D.oc,x+20,ANV.y-9,8,4,30)}}
 function townLight(all){if(zoneOf(h))return;if(ANV&&!REG&&Math.abs(ANV.x-cam[0])<vw&&Math.abs(ANV.y-cam[1])<vh)all.push([ANV.x+20,ANV.y-2,12,2*flick(3),.85,.25,96]);let n=0;for(const f of FOLK)if(f.lamp&&!f.in&&n<2&&Math.abs(f.x-cam[0])<vw*.6&&Math.abs(f.y*KY-cam[1])<vh*.7){n++;all.push([f.lamp[0],f.lamp[1]*KY,f.lamp[2],1.3,.9,.45,100])}}
 
 /* ───────── день и ночь ───────── */
@@ -9749,10 +9749,63 @@ const s0=stepPerson;stepPerson=function(n,dt){if(n.pup||n.in||n.st==='down'||zon
   s0(n,dt)};
 const sl=stepLife;stepLife=function(dt){bud=2;sl(dt)}}
 
+</script><script>
+/* У каждой постройки своё лицо: амбар на сваях под тёсом, каменная кузница с горном, длинная конюшня со стойлами, баня под дёрном. Места и преграды прежние. */
+'use strict';
+{const px_=(x,y,c,k,nx,ny,b,em=0,sp=.05)=>pc(x,y,c,nx,ny,b,sp,em,k),C_={log:[92,72,54],plank:[104,80,56],stone:[104,106,112],dark:[26,20,18]};
+/* стена: сруб, доски стоймя или камень */
+const wall=(x,b,w,h,m,o={})=>{for(let y=b-h;y<=b-(o.up||0);y++)for(let q=0;q<w;q++){if(o.hole?.(q,b-y))continue;const e=q<3||q>w-4,n=vn((x+q)*.16,y*1.7);let k,ny=0,nx=e?(q<3?-.5:.5):0,c=C_[m];
+  if(m==='log'){const t=((b-y)%6)/6;k=(.6+n*.55)*(t<.17?.42:1);ny=(.55-t)*1.1;if(e&&t>.17)k*=1.25}
+  else if(m==='plank'){const s=q%7,g=vn((q/7|0)*3.7+x,y*.09);k=(.62+g*.5)*(s===0?.42:s===6?.85:1)*(.9+h2(q,y)*.16);nx=s===1?-.35:s===5?.35:0;if((b-y)===(h*.72|0)||(b-y)===((h*.72|0)+1))k*=1.25}
+  else{const r=(b-y)/8|0,u=(q+(r&1)*7+(h2(r,x)*5|0))%14,v=(b-y)%8,j=h2(((q+(r&1)*7+(h2(r,x)*5|0))/14|0)+r*17,x);k=(u<1||v<1)?.42:.7+j*.4+n*.2;nx=u<4?-.4:u>10?.4:0;ny=v>5?-.45:v<2?.4:0;c=j>.72?[112,102,92]:c}
+  if(y>b-3)k*=.55;if(o.soot)k*=.55+.45*cl(o.soot(q,b-y),0,1);px_(x+q,y,c,k,nx,ny,b)}},
+/* крыша: ov свес, ins насколько сходится к коньку */
+roof=(x,b,w,h,hr,m,o={})=>{const ov=o.ov??6,sn_=o.snow??.7;for(let r=0;r<=hr;r++){const t=r/hr,ins=t*w*(o.ins??.13)-ov,sag=q=>Math.sin(q/w*3.14)*(o.sag??3)*(1+t*.6);for(let q=Math.round(ins);q<w-ins;q++){const y=b-h+5-r+sag(q),n=vn(q*.8,r*.12),sn=vn((x+q)*.12,r*.18+b)>sn_&&t>.25;let c,k,nx=(n-.5)*.5,ny=-.55;
+   if(m==='shingle'){const s=(q+400)%8,row=(r+((q+400)/8|0)%2*2)%12;c=[96,78,60];k=(.6+vn(((q+400)/8|0)*2.3,r*.06)*.5)*(s===0?.45:1)*(row===0?.5:row===1?1.2:1);nx=s<2?-.4:s>6?.4:0}
+   else if(m==='slate'){const R_=r/6|0,s=(q+400+(R_&1)*5)%10;c=[78,80,90];k=(.6+h2((q+400+(R_&1)*5)/10|0,R_)*.45)*(s===0||r%6===0?.48:1);nx=s<3?-.3:s>7?.3:0}
+   else if(m==='turf'){const g=vn((x+q)*.22,r*.3);c=g>.62?[82,84,46]:g<.3?[70,58,40]:[62,72,40];k=.5+n*.35+h2(q,r)*.2;if(h2(x+q,r*3)>.994)c=[196,176,96]}
+   else{const row=(r+(vn(q*.35,1)*4|0))%7;c=[124,102,64];k=row<1?.5:.62+n*.55;ny=-.6+(row<1?.5:0)}
+   if(sn){c=[132,137,148];k=.75+n*.4}if(o.soot)k*=.5+.5*cl(o.soot(q,r),0,1);if(r<2)k*=.6;px_(x+q,y,c,k,nx,ny,b+1);
+   if(r===hr)for(let e=0;e<(m==='turf'?1+(h2(q,x)*4|0):3);e++)px_(x+q,y-e,m==='turf'?[72,82,42]:[84,64,46],.7+n*.4,0,e?-.8:.2,b+1)}}},
+box=(x,b,a,z,w,h,f,l=2)=>{for(let y=0;y<h;y++)for(let q=0;q<w;q++){const c=f(q,y);if(c)px_(x+a+q,b-z-y,c[0],c[1]??1,c[3]||0,c[4]||0,b+l,c[2]||0)}},
+/* дверь из досок, с петлями */leaf=(x,b,a,w,h,o={})=>box(x,b,a,o.z||0,w,h,(q,y)=>{if(q<1||q>=w-1||y>=h-1)return[[50,38,30],.9];const s=(q-1)%5;if(o.iron&&(y===(h*.22|0)||y===(h*.75|0)))return[[96,98,106],1.05,0,0,-.4];if(o.two&&q===(w>>1))return[[30,22,18],1];if(o.two&&Math.abs(q-(w>>1))===2&&y>h*.42&&y<h*.56)return[[150,152,160],1];if(!o.two&&q===w-4&&y>h*.45&&y<h*.55)return[[150,152,160],1];return[[92,68,46],(s===0?.5:.8+.3*vn((q/5|0)*3+a,y*.2))]}),
+pane=(x,b,a,z,w,h)=>{WINL.push({x:x+a+(w>>1),y:b+7});box(x,b,a-1,z-1,w+2,h+2,(q,y)=>{if(q<1||y<1||q>w||y>h)return[[52,40,32],1];return q===(w>>1)+1||y===(h>>1)+1?[[40,28,20],1]:[[236,150,62],1,.72]})};
+const solid=(x,b,w,top)=>{blockR(x+1,b-22,x+w-2,b-3,top);for(let q=9;q<w;q+=12)ob(x+q,b-10,12)},
+ sack=(x,y,k=1)=>sc2([[-1.5*k,3.4*k,1.5*k,3.4*k,4*k,4*k,'rope'],[0,5*k,0,7*k,3.6*k,2.6*k,'rag'],[-1.6*k,9.6*k,1.6*k,10.2*k,1*k,.9*k,'rope']],x,y),
+ T_={
+ barn(x,y){const X=x-44,w=88;/* сваи и тень под полом */box(X,y,2,0,w-4,8,(q,z)=>[C_.dark,.7],0);for(let i=0;i<5;i++)sc2([[0,0,0,6,3.4,3,'bark']],X+8+i*18,y);
+  wall(X,y-7,w,30,'log');box(X,y,-5,6,w+10,3,(q,z)=>[[112,86,60],z?.95:.55,0,0,-.5],1);leaf(X,y,31,26,25,{two:1,iron:1,z:9});box(X,y,29,34,30,2,()=>[[120,92,62],1]);
+  /* узкие продухи вместо окон */for(const a of[12,70])box(X,y,a,22,8,3,(q,z)=>[z===2||q===0?[60,44,32]:[14,10,10],1]);
+  roof(X,y-7,w,32,38,'shingle',{ins:.02,ov:9,sag:1.4,snow:.76});/* охлупень с конём */const ty=y-7-32+5-38;sc2([[-52,0,52,0,2.4,2.4,'wood']],x,ty+2,y+4);for(const s of[-1,1])sc2([[s*52,0,s*58,9,2.6,2.2,'wood'],[s*58,9,s*63,8,2.1,1.3,'wood'],[s*57,11,s*56,14,.9,.5,'wood']],x,ty+2,y+4);
+  /* сход, мешки, жернов */for(let i=0;i<3;i++)sc2([[-9,7-i*3,9,7-i*3,1.5,1.5,'wood',6+i*4,6+i*4]],x,y);sack(x-31,y+9);sack(x-22,y+12,.95);sack(x-27,y+6,1.05);sc2([[0,0,0,11,4.6,4.8,'wood'],[-4.6,3,4.6,3,.8,.8,'steelD',3,3],[-4.6,8,4.6,8,.8,.8,'steelD',3,3],[0,11,0,11.6,3.8,3.8,'woodD']],x+36,y+10);solid(X,y,w,50);ob(x-27,y+8,7);ob(x+36,y+10,7)},
+ forge(x,y){const X=x-40,w=74;wall(X,y,w,30,'stone',{soot:(q,z)=>Math.hypot((q-44)/22,(z-26)/14)-.25});
+  /* устье: внутри горит горн */box(X,y,29,0,31,24,(q,z)=>{const u=(q-15)/15.5,v=z/24;if(v>1-.32*u*u*u*u-(Math.abs(u)>.8?.18:0))return null;const e=Math.abs(u)>.9||v>.93;if(e)return[[70,66,68],1];const g=Math.exp(-Math.hypot((q-19)/8,(z-7)/6)),c=[46+g*220,26+g*120,20+g*36];return[c,1,.1+g*.85]});
+  box(X,y,41,0,15,6,(q,z)=>[[88,84,86],h2(q>>2,z>>1)*.4+.6],3);box(X,y,43,6,11,4,(q,z)=>[h2(q,z)>.35?[255,170,70]:[190,60,24],1,.95],3);WINL.push({x:X+46,y:y+9});
+  leaf(X,y,8,14,23,{iron:1});/* подкова над дверью */for(let i=0;i<13;i++){const a=PI*.88+i/12*PI*1.24;px_(X+15+Math.cos(a)*4|0,y-15+Math.sin(a)*4|0,[186,190,200],1,0,-.3,y+4)}
+  roof(X,y,w,28,27,'slate',{ins:.2,ov:7,sag:2,snow:.84,soot:(q,r)=>Math.hypot((q-50)/16,(r-20)/16)-.1});
+  /* труба из камня, наверху жар */for(let z=36;z<80;z++)for(let q=-7;q<8;q++){const r=(z/6|0),u=(q+20+(r&1)*4)%8,e=Math.abs(q)>6;px_(x+22+q,y-z,[98,96,102],(u<1||z%6<1?.45:.75+h2((q+20)/8|0,r)*.35)*(z>70?.6:1),e?Math.sign(q)*.6:0,0,y+2);if(z>75)px_(x+22+q,y-z,z>77&&Math.abs(q)<5?[210,84,34]:[60,56,58],1,0,-.4,y+2,z>77&&Math.abs(q)<5?.5:0)}
+  /* уголь, мехи, полосы железа */for(let i=0;i<22;i++)sc2([[0,0,0,1+h2(i,3)*3,1.6+h2(i,1)*1.4,1.2,'char']],x+44+(h2(i,x)-.5)*17,y+6+(h2(x,i)-.5)*7);sc2([[-7,5,6,8,4.2,2.6,'leather'],[6,8,12,7,1,.8,'steelD']],x-31,y+9);for(let i=0;i<4;i++)sc2([[i*2.4,0,i*2.4+5,24+i,.8,.8,i%2?'steel':'steelD']],x+33,y+2);solid(X,y,w,48);ob(x+44,y+6,9)},
+ stab(x,y){const X=x-46,b=y-6,w=92;const S_=[8,36,64];wall(X,b,w,25,'plank');
+  /* три стойла: темнота, солома, полудверь; из среднего смотрит конь */for(const a of S_){box(X,b,a,0,21,20,(q,z)=>q<2||q>18||z>17?[[74,56,40],1]:[[20,15,13],.8+z*.01]);box(X,b,a+2,0,17,4,(q,z)=>h2(q,z)>.3?[[170,140,82],.7+h2(z,q)*.4]:null,3);box(X,b,a,0,21,10,(q,z)=>{const d=Math.abs(q/21-z/10)<.09||Math.abs(1-q/21-z/10)<.09;return[[112,84,56],d||z>8||z<1?1.15:.72+vn((q/5|0)*2+a,z*.3)*.25-(q%5===0?.25:0)]},4)}
+  {const hx=X+46;sc2([[0,8,3,17,4.4,3.4,'horse' in M?'horse':'bark'],[3,18,9,13,3,2.1,'horse' in M?'horse':'bark'],[1,21,1.4,24,1,.5,'bark'],[4,21,4.6,24,1,.5,'bark'],[-2,10,0,20,1.4,1.2,'char']],hx,b+2,b+6);px_(hx+6,b-15,[12,8,8],1,0,0,b+9);px_(hx+6,b-16,[220,210,190],1,0,0,b+9)}
+  roof(X,b,w,23,25,'straw',{ins:.05,ov:9,sag:4.5,snow:.74});/* сеновал: проём в крыше с сеном */box(X,b,37,28,19,13,(q,z)=>{const u=Math.abs(q-9)/9;if(z>12.5-u*7)return null;return u>.82||z>10.5-u*7?[[96,72,50],1]:z<5+vn(q*.4,3)*4?[[176,146,84],.6+vn(q*.7,z*.5)*.4+(z>4?.12:0)]:[[22,17,14],1]},3);
+  fence(x-50,y+22,12,8,0);/* седло на жерди, корыто, сено */sc2([[-12,0,-12,12,1.2,1.1,'wood'],[12,0,12,12,1.2,1.1,'wood'],[-14,12,14,12,1.4,1.4,'wood'],[-5,14,5,14,3.6,3.6,'leather'],[-1,10,-1,5,1,.8,'leatherD'],[-1,4,1,4,1,1,'steelD']],x-34,y+8);sc2([[-10,4,10,4,3.6,3.6,'woodD'],[-9,7,9,7,1.7,1.7,'wood'],[-8,7.4,8,7.4,1,1,'steelD']],x+2,y+10);sc2([[-8,3,8,3,4.4,3.2,'straw'],[-4,8,5,7,3.4,2.4,'straw']],x+31,y+8);solid(X,b,w,36);ob(x-34,y+8,6);ob(x+2,y+10,7)},
+ bath(x,y){const X=x-32,w=60;wall(X,y,w,23,'log');leaf(X,y,8,14,19,{});box(X,y,6,19,18,2,()=>[[118,90,60],1]);pane(X,y,38,9,9,7);
+  roof(X,y,w,21,22,'turf',{ins:.1,ov:8,sag:2.4,snow:.9});for(let i=0;i<26;i++){const q=(h2(i,x)*w)|0,r=(h2(x,i)*20)|0;for(let e=0;e<2+h2(i,i)*4;e++)px_(X+q+(e>2?1:0),y-18-r-e,[84,92,48],.6+e*.1,0,-.5,y+2)}
+  sc2([[0,34,0,58,3.6,3.2,'clay',-10,-10],[0,58,0,60,4.2,4.2,'stoneD',-10,-10]],x+15,y);
+  /* веники под стрехой, шайка, бочка, поленница */for(const a of[-6,0,24])sc2([[a,20,a,16,.6,.6,'rope'],[a,16,a+.6,8,1.3,3.1,'spr' in M?'spr':'straw']],x,y+2,y+5);logs(x+18,y+13,3);sc2([[0,0,0,12,5,5.4,'wood'],[-5,4,5,4,.9,.9,'steelD',3,3],[0,12,0,12.6,4,4,'steelD']],x-24,y+12);sc2([[0,0,0,5,3,3.6,'wood'],[-3,7,3,7,.6,.6,'wood']],x-12,y+15);sc2([[-11,4,11,4,1.5,1.5,'wood'],[-9,0,-9,4,1,1,'wood'],[9,0,9,4,1,1,'wood']],x+2,y+9);solid(X,y,w,38);ob(x-24,y+12,6)}};
+/* место, которое загородила чужая изба, меняем на открытое; остальные стоят где стояли */
+const ps_=plotSpots;plotSpots=function(){ps_();if(REG)return;const L=LYR(),V=L.by.v,g=rngOf(LY.s+9043),hidden=q=>DOORS.some(d=>Math.abs(d.x-q.x)<92&&d.y-q.y>8&&d.y-q.y<66)||Object.values(SPT).some(o=>o!==q&&Math.abs(o.x-q.x)<92&&o.y-q.y>8&&o.y-q.y<70),
+  ok=(x,y,k,me)=>DD(V,{x,y})<470*k&&DD(V,{x,y})>80&&[[-40,-18],[0,-20],[40,-18],[-42,4],[0,6],[42,4]].every(([a,b])=>okSpot(x+a,y+b,11,24,9)&&lineD(L.roads,x+a,y+b)>17)&&!DOORS.some(d=>Math.abs(d.x-x)<92&&y-d.y>-66&&y-d.y<62)&&Object.keys(SPT).every(j=>j===me||DD(SPT[j],{x,y})>130)&&Math.hypot(HPOS.x-x,HPOS.y-y)>120&&!TREES.some(t=>Math.abs(t.x-x)<40&&t.y-y>8&&t.y-y<56)&&!OB.some(o=>Math.abs(o.x-x)<62&&o.y-y>-40&&o.y-y<36);
+  for(const p of PLT){const q=SPT[p.k];if(!q||!hidden(q))continue;for(let i=0;i<5000;i++){const k=i<2500?1:1.35,a=g()*TAU,l=Math.sqrt(g())*470*k,x=V.x+Math.cos(a)*l|0,y=V.y+Math.sin(a)*l/1.35|0;if(inField(x,y)<.86&&ok(x,y,k,p.k)){SPT[p.k]={x,y};break}}}};
+const h0=house_;house_=function(k,x,y){if(!T_[k]){const r=h0(k,x,y);if(k==='watch')sc2([[0,108,0,126,1.1,.9,'wood'],[1,123,15,119,3.6,2,'cloth'],[1,118,12,115,2.6,1.4,'cloth'],[-13,72,-13,78,1.6,1.4,'steelD',5,5],[-13,69,-13,73,2,2,'lamp',5,5]],x,y,y+8);return r}
+  const D0={barn:[x-10,y],forge:[x-30,y],stab:[x-32,y-6],bath:[x-24,y]}[k],n=DOORS.length;T_[k](x,y);while(DOORS.length>n)DOORS.pop();const d={x:D0[0],y:D0[1]};DOORS.push(d);d.cln=1;return d};
+/* дым из кузницы и пар из бани */let sT=0;const ts=stepLife;stepLife=function(dt){ts(dt);if(REG||zoneOf(h)||(sT-=dt)>0)return;sT=.16;for(const[k,u,z,m]of[['forge',22,82,'char'],['bath',15,70,'sheet']]){const q=SPT[k];if(!ECO.b[k]||!q||Math.abs(q.x-cam[0])>vw*.6+40||Math.abs(q.y-cam[1])>vh*.6+90||PT.length>300)continue;if(k==='bath'&&!(dayL()<.6||h2(DAYN,3)>.4))continue;PT.push({k:1,m,x:q.x+u+(Math.random()-.5)*4,y:(q.y-(k==='bath'?10:0))/KY,z,vx:4+WIND*9+Math.random()*4,vy:0,vz:13+Math.random()*8,l:1.5+Math.random(),s:2,b:0})}}}
+
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.13-12291010',NAME='0.99.13';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.14-12291026',NAME='0.99.14';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
