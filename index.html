@@ -3663,16 +3663,22 @@ const byPost=p=>!REG&&NESTS.some(n=>n&&n.post&&Math.hypot(n.x-p.x,n.y-p.y)<330);
 /* Лес рубится: деревья падают туда, куда бьёшь, давят врагов и ложатся поперёк дороги; из лежачих получаются дрова и свой костёр. */
 'use strict';
 Object.assign(M,{spr:[40,50,45],sprD:[28,36,33],sprS:[126,134,144]});
-let TREES=[],FELL=[],LOGS=[],UND=null,CLIP=null,NOOCC=0,WOODN=0,OCCD=new Set();const COVER=new Uint8Array((WW*FLD>>3)+1);
+let CUTG=[],TREES=[],FELL=[],LOGS=[],UND=null,CLIP=null,NOOCC=0,WOODN=0,OCCD=new Set();const COVER=new Uint8Array((WW*FLD>>3)+1);
 /* запоминаем землю под деревом: только те точки, которые дерево закрыло первым */
 function undRec(i,j){if(i>=WW*FLD||COVER[i>>3]&1<<(i&7))return;COVER[i>>3]|=1<<(i&7);const A=S.alb,N=S.nrm;UND.push(i,A[j]|A[j+1]<<8|A[j+2]<<16|A[j+3]<<24,N[j]|N[j+1]<<8|N[j+2]<<16|N[j+3]<<24,S.by[i])}
 function undPut(u,x0,y0,x1,y1){const A=S.alb,N=S.nrm;for(let q=0;q<u.length;q+=4){const i=u[q],x=i%WW,y=i/WW|0;if(x<x0||x>x1||y<y0||y>y1)continue;const j=i*4,a=u[q+1],n=u[q+2];A[j]=a;A[j+1]=a>>8;A[j+2]=a>>16;A[j+3]=a>>>24;N[j]=n;N[j+1]=n>>8;N[j+2]=n>>16;N[j+3]=n>>>24;S.by[i]=u[q+3]}}
 /* посадка леса: крайняя стена просто рисуется, внутренние деревья ещё и рубятся */
-function plantAll(sp){sp.sort((a,b)=>a[1]-b[1]);for(const v of sp){if(!v[3]){spruce(v[0],v[1],v[2]);continue}const k=v[0]+','+v[1];if(WRG().cut.has(k)){obDrop(o=>o.x===v[0]&&o.y===v[1]&&o.r===5);stump(v[0],v[1]);continue}UND=[];spruce(v[0],v[1],v[2]);const t={x:v[0],y:v[1],h:v[2],hp:4+v[2]/22|0,k,u:Int32Array.from(UND)};UND=null;TREES.push(t)}}
+function plantAll(sp){sp.sort((a,b)=>a[1]-b[1]);for(const v of sp){if(!v[3]){spruce(v[0],v[1],v[2]);continue}const k=v[0]+','+v[1];if(WRG().cut.has(k)){/* место срубленного занято, пока край строится: иначе вырубка сдвинула бы дома и сундуки */for(const o of obs(v[0],v[1]))if(o.x===v[0]&&o.y===v[1]&&o.r===5)o.gh=1;CUTG.push({x:v[0],y:v[1],h:v[2]});stump(v[0],v[1]);continue}UND=[];spruce(v[0],v[1],v[2]);const t={x:v[0],y:v[1],h:v[2],hp:4+v[2]/22|0,k,u:Int32Array.from(UND)};UND=null;TREES.push(t)}}
 const treeBox=t=>{const w=Math.ceil(t.h*.26)+3;return[t.x-w,t.y-t.h-3,t.x+w,t.y+3]},boxHit=(a,b)=>a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1];
 function markBox([x0,y0,x1,y1]){for(let y=Math.max(0,y0>>5);y<=y1>>5;y++)for(let x=Math.max(0,x0>>5);x<=x1>>5;x++)dirty.add(y*TX_+x)}
 function eraseTree(t){const b=treeBox(t),nb=TREES.filter(o=>o!==t&&boxHit(treeBox(o),b));undPut(t.u,...b);for(const o of nb)undPut(o.u,...b);const T0=T,sn=SNOWY;T=S;SNOWY=!!COLD;CLIP=b;NOOCC=1;/* следующим деревьям нужно открыть покрытие заново */for(let q=0;q<t.u.length;q+=4){const i=t.u[q];COVER[i>>3]&=~(1<<(i&7))}for(const o of nb.sort((p,q)=>p.y-q.y)){UND=[];spruce(o.x,o.y,o.h);if(UND.length){const z=new Int32Array(o.u.length+UND.length);z.set(o.u);z.set(UND,o.u.length);o.u=z}UND=null}CLIP=null;NOOCC=0;
   for(let y=t.y-8;y<=t.y+6;y++)for(let x=t.x-10;x<=t.x+10;x++)if(x>=0&&y>=0&&x<WW&&y<FLD)S.occ[y*WW+x]=0;for(const o of nb)if(Math.abs(o.x-t.x)<22&&Math.abs(o.y-t.y)<16)for(let q=9;q>1;q-=2)occDisc(S,o.x,o.y-1,q,Math.ceil(q*.6),o.h*.86*(1-q/11)|0);occMark(t.x-12,t.y-12,t.x+12,t.y+8);SNOWY=sn;T=T0;markBox(b)}
+/* построенное позже леса: деревья на миг убираем, строим, сажаем обратно. Тогда под каждым запомнится стена, а не трава, и срубленная ёлка не стирает избу */
+function lateBake(b,f){b=[Math.max(0,b[0]|0),Math.max(0,b[1]|0),Math.min(WW-1,b[2]|0),Math.min(FLD-1,b[3]|0)];const nb=TREES.filter(t=>t.u&&!t.u0&&boxHit(treeBox(t),b)).sort((p,q)=>p.y-q.y);const lg=LOGS.filter(l=>l.b&&boxHit(l.b,b));if(!nb.length&&!lg.length)return f();for(const l of lg)unbakeLog(l);const U0=UND,in_=i=>{const x=i%WW,y=i/WW|0;return x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]};
+  for(const o of nb){undPut(o.u,...b);const k=[];for(let q=0;q<o.u.length;q+=4){const i=o.u[q];if(in_(i))COVER[i>>3]&=~(1<<(i&7));else k.push(i,o.u[q+1],o.u[q+2],o.u[q+3])}o.u=k}UND=null;let r;try{r=f()}finally{const T0=T,sn=SNOWY,c0=CLIP,n0=NOOCC;T=S;SNOWY=!!COLD;CLIP=b;NOOCC=1;for(const o of nb){UND=[];spruce(o.x,o.y,o.h);const z=new Int32Array(o.u.length+UND.length);z.set(o.u);z.set(UND,o.u.length);o.u=z}UND=null;CLIP=c0;NOOCC=n0;for(const l of lg)bakeLog(l);UND=U0;SNOWY=sn;T=T0}return r}
+/* недостроенное: помним чистую землю под ним, чтобы старые венцы не торчали из готового дома. Звать внутри lateBake */
+function rawSnap(b,f){const[x0,y0,x1,y1]=b.map(v=>v|0),W=x1-x0+1,H_=y1-y0+1,a=new Uint32Array(W*H_),n=new Uint32Array(W*H_),d=new S.by.constructor(W*H_),A=new Uint32Array(S.alb.buffer,S.alb.byteOffset,WW*FLD),N=new Uint32Array(S.nrm.buffer,S.nrm.byteOffset,WW*FLD);for(let y=0;y<H_;y++){const i=(y0+y)*WW+x0;a.set(A.subarray(i,i+W),y*W);n.set(N.subarray(i,i+W),y*W);d.set(S.by.subarray(i,i+W),y*W)}const o0=new Set(OB);f();return{x0,y0,W,H_,a,n,d,ob:new Set(OB.filter(o=>!o0.has(o)))}}
+function rawBack(q){if(!q)return;const A=new Uint32Array(S.alb.buffer,S.alb.byteOffset,WW*FLD),N=new Uint32Array(S.nrm.buffer,S.nrm.byteOffset,WW*FLD);for(let y=0;y<q.H_;y++){const i=(q.y0+y)*WW+q.x0,k=y*q.W;A.set(q.a.subarray(k,k+q.W),i);N.set(q.n.subarray(k,k+q.W),i);S.by.set(q.d.subarray(k,k+q.W),i)}if(q.ob.size)obDrop(o=>q.ob.has(o));const T0=T,sn=SNOWY;T=S;SNOWY=!!COLD;for(const k of WRG().cut){const[x,y]=k.split(',').map(Number);if(x>q.x0+8&&x<q.x0+q.W-8&&y>q.y0+10&&y<q.y0+q.H_-6)stump(x,y)}SNOWY=sn;T=T0}
 const occMark=(x0,y0,x1,y1)=>{for(let y=Math.max(0,y0>>5);y<=y1>>5;y++)for(let x=Math.max(0,x0>>5);x<=x1>>5;x++)OCCD.add(y*TX_+x)},OB1=new Uint8Array(1024);
 function flushOcc(){let n=0;for(const k of OCCD){if(!inWin(k)){OCCD.delete(k);continue}if(n++>12)break;OCCD.delete(k);const x=(k%TX_)*32,y=(k/TX_|0)*32;for(let r=0;r<32;r++)OB1.set(S.occ.subarray((y+r)*WW+x,(y+r)*WW+x+32),r*32);gl.activeTexture(gl.TEXTURE2);gl.texSubImage2D(gl.TEXTURE_2D,0,x&TWN-1,y&TWN-1,32,32,gl.LUMINANCE,gl.UNSIGNED_BYTE,OB1)}}
 function obDrop(f){for(let i=OB.length;i--;)if(f(OB[i])){const o=OB[i];OB.splice(i,1);for(const c of OBC){const k=c.indexOf(o);if(k>=0)c.splice(k,1)}}}
@@ -3835,7 +3841,7 @@ function unpackW(o){const W=emptyW();if(!o||typeof o!=='object')return W;if(type
 /* ───────── что добавляется к краю ───────── */
 /* деревьев тысячи, поэтому соседей ищем по клеткам */
 let TGA=null,TGN=-1;const TGM=new Map(),treeNear=(x,y,f)=>{if(TGA!==TREES||TGN!==TREES.length){TGA=TREES;TGN=TREES.length;TGM.clear();for(const t of TREES){const k=(t.y>>7)*4096+(t.x>>7);let a=TGM.get(k);if(!a)TGM.set(k,a=[]);a.push(t)}}for(let j=(y>>7)-1;j<=(y>>7)+2;j++)for(let i=(x>>7)-1;i<=(x>>7)+1;i++){const a=TGM.get(j*4096+i);if(a)for(const t of a)if(f(t))return true}return false};
-const treeHit=(x,y,w,t)=>treeNear(x|0,y|0,o=>boxHit(treeBox(o),[x-w,y-t,x+w,y+5]));
+const treeHit=(x,y,w,t)=>treeNear(x|0,y|0,o=>boxHit(treeBox(o),[x-w,y-t,x+w,y+5]))||CUTG.some(o=>Math.abs(o.x-x)<60&&boxHit(treeBox(o),[x-w,y-t,x+w,y+5]));
 const okSpot=(x,y,r,t=40,w=9)=>inField(x,y)<.9&&!WATER[(y|0)*WW+(x|0)]&&!ICE[(y|0)*WW+(x|0)]&&!DPW[(y|0)*WW+(x|0)]&&!obs(x,y).some(o=>Math.hypot(o.x-x,(o.y-y)/KY)<o.r+r)&&!FIRES.some(f=>Math.hypot(f.x-x,(f.y-y)/KY)<r+30)&&!PORTAL.some(p=>p.y<FLD&&Math.hypot(p.x-x,p.y+14-y)<62)&&(REG||Math.hypot(HPOS.x-20-x,HPOS.y-y)>66)&&Math.hypot(TPOS[REG].x-x,TPOS[REG].y+10-y)>58&&!SITES.some(s=>sd(s,x,y)<48)&&!PROP0.some(p=>p.y<FLD&&Math.hypot(p.x-x,(p.y-y)/KY)<r+12)&&!treeHit(x,y,w,t);
 /* большое на колее не стоит и в воде не горит: сдвигаем на ближайшее годное место, без случайности, чтобы остальной край не изменился */
 const offRoad=(x,y,min,far,ok)=>{const L=LYR().roads,good=(X,Y)=>X>30&&Y>30&&X<WW-30&&Y<FLD-30&&!WATER[(Y|0)*WW+(X|0)]&&!DPW[(Y|0)*WW+(X|0)]&&lineD(L,X,Y)>=min;if(REG===2||REG===3||good(x,y)||!L)return[x,y];for(let l=8;l<=far;l+=6)for(let i=0,n=Math.ceil(l*.55);i<n;i++){const a=i/n*TAU+1.1,X=x+Math.cos(a)*l|0,Y=y+Math.sin(a)*l*.75|0;if(good(X,Y)&&ok(X,Y))return[X,Y]}return[x,y]};
@@ -3859,6 +3865,8 @@ function bellPost(b){sc2([[-13,0,-11,46,2.2,1.9,'wood'],[13,0,11,46,2.2,1.9,'woo
 const graveBake=(x,y)=>{const T0=T;T=S;for(let v=-7;v<=9;v++)for(let u=-15;u<=15;u++){const r=Math.hypot(u/15,(v-1)/7.4)+(vn((x+u)*.3,(y+v)*.4)-.5)*.4;if(r<1)tint(x+u,y+v,COLD?92:50,COLD?88:41,COLD?92:33,.92,.05)}sc2([[-9,1.6,9,2,3.2,3.4,'tar',2],[-6,3.6,6,3.8,2.2,2.2,'leatherD',2]],x,y);sc2([[0,0,(h2(x,y)-.5)*3,20,1.4,1.2,'wood'],[-5,14,5,14.4,1.1,1.1,'wood',1],[-1,13,1,15,1,1,'rope',2]],x,y-5);T=T0;markBox([x-18,y-28,x+18,y+12])};
 function headOn(kind,k,x,y){const t={kind,k,x,y,z:0,a:h2(x,y)*2+.6,mask:ALL,vx:0,vy:0,hp:1,t:0,st:'walk',ph:1,wp:0,q:null,sp:0,side:1,w:{}};poseMon(t,.016);const H_=t.J[H],d=[x-H_[0],y-H_[1],23-H_[2]];const T0=T;T=S;sculpt(capsMon(kind,k,t.J.map(p=>add(p,d)),bH,{H:.4},{dead:1}),Math.round(y*KY)+7);T=T0;markBox([x-9,y*KY-40,x+9,y*KY+6].map(Math.round))}
 
+/* брёвна ложатся последними, когда всё построенное уже на своих местах */
+function logsBack(){const W=WRG(),T0=T;for(const q of W.logs){const l={x:q[0],y:q[1],a:q[2],L:cl(q[3],20,130),h:cl(q[4]|0,30,110),hp:q[5],br:q[6]};l.n=Math.max(4,Math.round(Math.abs(Math.sin(l.a)*l.L)*KY/9));bakeLog(l)}T=T0;deepRefresh()}
 function dressRegion(){const g=rngOf(LY.s*3+REG*17+5),L=LYR(),F=LY.f,W=WRG(),T0=T;T=S;SNOWY=!!COLD;LAN=[];BELLS=[];DEEPS=[];FSP=[];GATH=[];REPS=[];MLOG=[];TOW=null;FLY=[];GHO=[];GIFT=new Set();DOGH=null;
   const gift=(x,y)=>{GIFT.add(REG+':'+PROP0.length);PROP0.push({k:'chest',x,y})},trees=(P,n)=>{const sp=[],a0=g()*TAU;for(let i=0;i<30&&sp.length<n;i++){const a=a0+i*.72,d=94+g()*3,x=P.x+Math.cos(a)*d|0,y=P.y+Math.sin(a)*d*KY|0;if(okSpot(x,y,9,10,4)&&!sp.some(q=>Math.hypot(q[0]-x,q[1]-y)<44)&&!lineNear(L,x,y,24)&&!(P.bs&&Math.sign(x-P.x)===P.bs&&Math.abs(y-P.y)<34)){sp.push([x,y,82+g()*6|0,1]);ob(x,y,5)}}return sp},SP=[];
   if(!REG){const P=F.pond.map(q=>({x:q[0],y:q[1]}));
@@ -3886,7 +3894,7 @@ function dressRegion(){const g=rngOf(LY.s*3+REG*17+5),L=LYR(),F=LY.f,W=WRG(),T0=
   /* то, что ты уже сделал */
   T=T0;SNOWY=false;for(const r of REPS)if(W.rep[r.id]){if(r.p)bakeBridge(r.p);if(r.fire)signalFire(r)}
   for(const q of W.gr)graveBake(q[0]|0,q[1]|0);for(const q of W.hd)headOn(q[2],q[3]||1,q[0],q[1]);
-  for(const q of W.logs){const l={x:q[0],y:q[1],a:q[2],L:cl(q[3],20,130),h:cl(q[4]|0,30,110),hp:q[5],br:q[6]};l.n=Math.max(4,Math.round(Math.abs(Math.sin(l.a)*l.L)*KY/9));bakeLog(l)}deepRefresh();litN=LAN.filter(l=>l.on).length}
+  deepRefresh();litN=LAN.filter(l=>l.on).length}
 const lineNear=(L,x,y,d)=>lineD(L.roads,x,y)<d;
 /* мостки у воды */
 function shore(E,g,mir){const a0=g()*TAU;for(let i=0;i<26;i++){const a=a0+i*.6,c=Math.cos(a),s=Math.sin(a)*KY;let l=12,dry=0;const wet=l=>WATER[(E.y+s*l|0)*WW+(E.x+c*l|0)];while(l<290&&dry<4){l+=3;dry=wet(l)?0:dry+1}l-=9;const x=E.x+c*(l+13)|0,y=E.y+s*(l+13)|0,fx=E.x+c*(l-34),fy=E.y+s*(l-34);if(!okSpot(x,y,13,24)||!WATER[(fy|0)*WW+(fx|0)])continue;for(let q=-8;q<10;q+=6)plank(E.x+c*(l+q)|0,E.y+s*(l+q)|0,a+PI/2);sc2([[0,0,0,7,3.4,3.4,'wood'],[0,7,0,7.6,2.6,2.6,'hole']],x+s*18/KY|0,y+c*10|0);FSP.push({x:E.x+c*(l+2),y:E.y+s*(l+2),fx,fy,a:a+PI,mir});return}}
@@ -3899,7 +3907,7 @@ function roadEnd(){if(!(REG<2||REG===4))return;const R_=LYR().roads;for(const t 
   for(const[x,y,r]of LOB)ob(x,y,r);obDrop(o=>o.r<=4&&!o.wf&&!o.deep&&o.y<FLD&&lineD(R_,o.x,o.y)<9&&!LAN.some(l=>l.x===o.x&&l.y===o.y));
   if(LOB.length)for(const p of PROP0){if(p.y>=FLD||p.k==='wall'||!LOB.some(o=>Math.hypot(o[0]-p.x,(o[1]-p.y)/KY)<o[2]+7))continue;for(let l=10,k=0;l<170&&!k;l+=8)for(let a=0;a<TAU;a+=.5){const x=p.x+Math.cos(a)*l|0,y=p.y+Math.sin(a)*l*.7|0;if(!obs(x,y).some(o=>Math.hypot(o.x-x,(o.y-y)/KY)<o.r+9)&&!WATER[y*WW+x]&&lineD(R_,x,y)>16){p.x=x;p.y=y;k=1;break}}}}
 {const g0=genRegion,n0=newWorld,s0=setupRegion;
-genRegion=function(r){if(WLD.s!==LY.s){const s=readSave();WLD=s&&(s.WS|0)===LY.s&&s.WV===6?unpackW(s.WLD):carryW(s);WLD.s=LY.s}else syncLogs();LOGS=[];MLOG=[];TOW=null;GRVL=[];DEADL=[];LOB=[];OBL=null;XBF=0;HZL=[];HZF=0;if(typeof setHZ==='function')setHZ(r);g0(r);dressRegion();if(!r)borSpur();if(r===4)borDeep();fireEnd();flushDung();obDrop(o=>o.gh);roadEnd();/* хозяин не ждёт внутри камня */for(const q of SITES)obDrop(o=>o.r<=13&&Math.hypot(o.x-q.x,(o.y-q.y)/KY)<o.r+5);dirty.clear();OCCD.clear();GENR=0;BKP.clear();if(CLEAN)uploadStatic()};
+genRegion=function(r){if(WLD.s!==LY.s){const s=readSave();WLD=s&&(s.WS|0)===LY.s&&s.WV===6?unpackW(s.WLD):carryW(s);WLD.s=LY.s}else syncLogs();LOGS=[];CUTG=[];MLOG=[];TOW=null;GRVL=[];DEADL=[];LOB=[];OBL=null;XBF=0;HZL=[];HZF=0;if(typeof setHZ==='function')setHZ(r);g0(r);dressRegion();if(!r)borSpur();if(r===4)borDeep();fireEnd();flushDung();obDrop(o=>o.gh);roadEnd();CUTG=[];logsBack();/* хозяин не ждёт внутри камня */for(const q of SITES)obDrop(o=>o.r<=13&&Math.hypot(o.x-q.x,(o.y-q.y)/KY)<o.r+5);dirty.clear();OCCD.clear();GENR=0;BKP.clear();if(CLEAN)uploadStatic()};
 newWorld=function(){layout(newSeed());WLD=emptyW();WLD.s=LY.s;LOGS=[];MLOG=[];TOW=null;WRG().logs=[];genRegion(0)};
 setupRegion=function(){if(h&&h.car&&h.car.p)h.car=null;for(const m of MLOG.splice(0))bakeLog(m.l);if(TOW){bakeLog(TOW.l);TOW=null}FLY=[];GHO=[];if(h)h.dig=null;s0();dawnGifts(1)}}
 
@@ -7558,7 +7566,8 @@ nodeOf=k=>k==='_sq'?SQP||{x:0,y:0}:nd(k);
 const sqt=v=>({...v,k:'_sq'});
 stepPerson=function(n,dt){if(!n.sq&&!n.pst){pp(n,dt);return}SQP=n.pst?{x:n.pst[0],y:n.pst[1]}:{x:n.x,y:n.y*KY};try{pp(n,dt)}finally{SQP=null}};
 planFolk=function(n){if(n.sq){n.act='idle';n.at=.4;return}if(n.pst){const a=R()*TAU;goTo(n,n.pst[0]+Math.cos(a)*30,n.pst[1]+Math.sin(a)*20,R()<.5?'warm':'idle',6+R()*9);n.face=n.pst;return}pf(n)};
-function bakePost(x,y){const T0=T;T=S;try{const f={x:x|0,y:y|0,s:.9,post:1};FIRES.push(f);hearth(f,false);for(const s of[-1,1]){stakes(x+s*56|0,y-4|0,s);stakes(x+s*52|0,y+20|0,s)}sc2([[0,0,0,46,1.4,1.1,'wood'],[1,45,14,43,1.8,1.6,'flag'],[1,41,12,39,1.8,1.4,'flagD'],[1,37,8,36,1.6,1,'flag']],x-34|0,y-22|0);ob(x-34|0,y-22|0,3);logs(x+30|0,y-20|0,3)}finally{T=T0}}
+function bakePost(x,y){lateBake([x-70,y-64,x+70,y+34],()=>bakePost_(x,y))}
+function bakePost_(x,y){const T0=T;T=S;try{const f={x:x|0,y:y|0,s:.9,post:1};FIRES.push(f);hearth(f,false);for(const s of[-1,1]){stakes(x+s*56|0,y-4|0,s);stakes(x+s*52|0,y+20|0,s)}sc2([[0,0,0,46,1.4,1.1,'wood'],[1,45,14,43,1.8,1.6,'flag'],[1,41,12,39,1.8,1.4,'flagD'],[1,37,8,36,1.6,1,'flag']],x-34|0,y-22|0);ob(x-34|0,y-22|0,3);logs(x+30|0,y-20|0,3)}finally{T=T0}}
 const post=(n,b)=>{n.post=1;bakePost(n.x,n.y)};
 flushDung=function(){fd();if(!REG)for(const i of ECO.ps||[]){const n=NESTS[i];if(n&&!n.post)post(n)}};
 settleTown=function(T_,arr){st(T_,arr);if(REG||T_.k!=='v')return;for(const i of ECO.ps||[]){const n=NESTS[i];if(!n||FOLK.some(m=>m.pst&&m.pst[0]===n.x&&m.pst[1]===n.y))continue;const p=freeSpot(n.x+24,n.y+18,30);person('guard',p[0],p[1],sqt(T_),{w:false,dress:'gamb',beard:i%2===0,hp:260,pst:[n.x,n.y]})}};
@@ -8552,7 +8561,7 @@ const hRng=(k,n)=>rngOf(LY.s+REG*77+n*1009+k.charCodeAt(0)*131+k.charCodeAt(1)*1
 {const nw=newWorld,fd=flushDung,sr=setupRegion,dp=drawPlaces,pl=placeLight,ts=stepLife,pf=planFolk,sp0=stepPerson,sk=speak,md=mood,sw=stepWinter,lg=loadGame;
 newWorld=function(...a){HNEW=1;try{return nw(...a)}finally{HNEW=0}};
 loadGame=function(...a){return lg(...a)};
-flushDung=function(){fd();const T0=T;T=S;for(const k in HNODE[REG]){if(!healed(k))continue;const q=hNode(k),m=HMAKE[k];if(q&&m?.bake)m.bake(hRng(k,1),{x:q.x|0,y:q.y|0})}T=T0};
+flushDung=function(){fd();const T0=T;T=S;for(const k in HNODE[REG]){if(!healed(k))continue;const q=hNode(k),m=HMAKE[k];if(q&&m?.bake)lateBake([q.x-240,q.y-210,q.x+240,q.y+170],()=>m.bake(hRng(k,1),{x:q.x|0,y:q.y|0}))}T=T0};
 setupRegion=function(){HV=[];for(const k in HTW)delete HTW[k];sr();for(const k in HNODE[REG]){if(!healed(k))continue;const q=hNode(k);if(!q||!HMAKE[k])continue;const V={k,q:{x:q.x|0,y:q.y|0},pan(){return V.see||HMAKE[k].pan?.(V.q)}};HMAKE[k].make(hRng(k,2),V.q,V);HV.push(V)}};
 /* бочек с дёгтем на ожившем месте не осталось, а с пашни убрали всё, кроме сундуков */
 const sr2=setupRegion;setupRegion=function(){sr2();if(HZL.length)PROP=PROP.filter(p=>{if(p.k==='chest')return true;const k=HZ(p.x,p.y*KY);if(!k)return true;if(p.k==='wall'||p.k==='hay')return true;if(p.k==='tar')return false;return!(HZ(p.x,p.y*KY,'kn')&&Math.hypot(p.x-hNode('kn').x,(p.y*KY-hNode('kn').y)*1.6)<250)})};
@@ -8951,7 +8960,7 @@ const gnBox=()=>{const q=GN.R*1.24;return[Math.max(0,GN.x-q|0),Math.max(0,GN.y-q
 const ashC=(r,g,b,m,X,Y)=>{const l=r*.3+g*.5+b*.2,v=vn(X*.045,Y*.06),c=Math.abs(v-.5)<.022?.45:.78+h2(X,Y)*.3,k=m*.94;return[mix(r,(l*.34+17)*c,k),mix(g,(l*.29+13)*c,k),mix(b,(l*.33+17)*c,k)]};
 /* чаща: лишние деревья стоят и до, и после, мёртвыми или живыми */
 function gnPlant(){const g=rngOf(LY.s+4243),T0=T,sn=SNOWY,C_=WRG().cut,A=[];for(let i=0;i<2600&&A.length<96;i++){const a=g()*TAU,l=Math.sqrt(g())*GN.R*1.02,x=GN.x+Math.cos(a)*l|0,y=GN.y+Math.sin(a)*l*KY|0,h_=46+g()*44|0;if(gnE(x,y)>1.02||DD({x,y},{x:GN.heart[0],y:GN.heart[1]})<112||GN.K.some(k=>DD({x,y},{x:k[0],y:k[1]})<52)||lineD(LY.f.roads,x,y)<30||!spotOk(x,y,13)||A.some(q=>DD({x,y},{x:q[0],y:q[1]})<27))continue;A.push([x,y,h_])}
-  T=S;SNOWY=!!COLD;try{A.sort((a,b)=>a[1]-b[1]);for(const[x,y,h_]of A){const k=x+','+y;if(C_.has(k)){stump(x,y);continue}UND=[];spruce(x,y,h_);TREES.push({x,y,h:h_,hp:4+h_/22|0,k,u:Int32Array.from(UND)});UND=null;ob(x,y,5)}}finally{T=T0;SNOWY=sn;UND=null}}
+  T=S;SNOWY=!!COLD;try{A.sort((a,b)=>a[1]-b[1]);for(const[x,y,h_]of A){const k=x+','+y;if(C_.has(k)){stump(x,y);gob(x,y,5);CUTG.push({x,y,h:h_});continue}UND=[];spruce(x,y,h_);TREES.push({x,y,h:h_,hp:4+h_/22|0,k,u:Int32Array.from(UND)});UND=null;ob(x,y,5)}}finally{T=T0;SNOWY=sn;UND=null}}
 function gnBake(){const T0=T;T=S;try{const[x0,y0,x1,y1]=gnBox(),W=x1-x0+1,H_=y1-y0+1,A32=new Uint32Array(S.alb.buffer,S.alb.byteOffset,WW*FLD);GN.b=[x0,y0,W,H_];GN.A=new Uint32Array(W*H_);GN.D=new Uint8Array(W*H_);GN.tr=TREES.filter(t=>gnE(t.x,t.y)<1);
   for(let y=0;y<H_;y++)for(let x=0;x<W;x++){const X=x0+x,Y=y0+y,e=gnE(X,Y),k=y*W+x,i=Y*WW+X;GN.A[k]=A32[i];GN.D[k]=e<1.06?Math.max(1,Math.min(250,e*230)):0}
   /* под деревьями запоминаем саму землю */const near=TREES.filter(t=>boxHit(treeBox(t),[x0,y0,x1,y1])),set=new Set();for(const t of near)for(let q=0;q<t.u.length;q+=4){const i=t.u[q];if(set.has(i))continue;set.add(i);const X=i%WW-x0,Y=(i/WW|0)-y0;if(X>=0&&Y>=0&&X<W&&Y<H_)GN.A[Y*W+X]=t.u[q+1]>>>0}
@@ -8963,7 +8972,7 @@ function gnBake(){const T0=T;T=S;try{const[x0,y0,x1,y1]=gnBox(),W=x1-x0+1,H_=y1-
 function gnClear(){GN.on=0;GN.rr=9;GN.fr=-1;GN.fr0=0;GN.q=[];GN.A=GN.D=null;GN.tr=[]}
 {const fd=flushDung,g0=genRegion,lg=loadGame,sr=setupRegion;
 genRegion=function(r){if(r===0){gnPick();GN.rr=0;GN.fr=-1;GN.fr0=0;GN.hs=0;GN.seen=0;/* на заставке мир строится раньше, чем поднято сохранение: заглядываем в него сами, чтобы не строить дважды */let G=gnG();if(WLD.s!==LY.s){let q=null;try{q=readSave()}catch{}G=q&&(q.WS|0)===LY.s&&q.WLD?.r?.[0]?.gt||{}}GN.on=GN.ok&&G.gd==null?1:0}else gnClear();return g0(r)};
-flushDung=function(){fd();if(REG!==0||!GN.ok)return;GN.heart=gnFree(GN.x,GN.y);GN.K=GN.kn.map(k=>gnFree(k[0],k[1]));gnPlant();if(GN.on)gnBake();else hutBake(gnG().gh|0)};
+flushDung=function(){fd();GN.raw=null;if(REG!==0||!GN.ok)return;GN.heart=gnFree(GN.x,GN.y);GN.K=GN.kn.map(k=>gnFree(k[0],k[1]));gnPlant();if(GN.on)gnBake();else hutBake(gnG().gh|0)};
 /* поле на заставке построено раньше, чем прочитано сохранение: если судьба места другая, строим заново */
 loadGame=function(...a){lg(...a);if(REG===0&&GN.ok&&(GN.on!==(gnCured()?0:1)||gnCured()&&(GN.hs|0)!==(gnG().gh|0))){genRegion(0);setupRegion()}else if(gnLive()){EN=EN.filter(e=>e.kind!=='kr');gnRoots()}};
 setupRegion=function(...a){const kb=REG===0&&GN.burn>0&&h&&h.st!=='dead'&&gnOpen()?GN.burn:0;sr(...a);GN.jb=[];GN.burn=kb;GN.bud=16+Math.min(12,power()*2);GN.sp=1;GN.out=0;GN.wv=0;GN.qk=[];if(gnLive()){PROP=PROP.filter(p=>p.k!=='hay'||gnE(p.x,p.y*KY)>1);gnRoots()}else if(REG===0&&GN.ok)gnFolk()}}
@@ -9044,12 +9053,13 @@ placeLight=function(all){pl(all);if(!gnLive()||zoneOf(h)||!GN.heart||GN.fr>=0)re
 /* ───────── хутор ───────── */
 /* 0 колышки, 1 сруб по пояс, 2 стены, 3 крыша, двор и огонь */
 const HUTN=[['Дать брёвен: 4',4],['Дать брёвен: 5',5],['Дать брёвен: 4',4]];
-function hutBake(s){GN.hs=s;if(!GN.heart)return;const[x,y]=GN.heart,T0=T;T=S;try{const X=x-36,Y=y-6;if(!s){for(const[u,v]of[[-38,-22],[36,-22],[-38,2],[36,2]])sc2([[0,0,0,9,1.1,.9,'wood']],x+u,y+v);logs(x+58,y+8,3);return}
+function hutBake(s){GN.hs=s;if(!GN.heart)return;const[x,y]=GN.heart;const b=[x-114,y-100,x+114,y+66];lateBake(b,()=>{rawBack(GN.raw);GN.raw=rawSnap(b,()=>hutBake_(s,x,y))})}
+function hutBake_(s,x,y){const T0=T;T=S;try{const X=x-36,Y=y-6;if(!s){for(const[u,v]of[[-38,-22],[36,-22],[-38,2],[36,2]])sc2([[0,0,0,9,1.1,.9,'wood']],x+u,y+v);logs(x+58,y+8,3);return}
   if(s===1){hut(X,Y,70,9,0,{win:[]});logs(x+58,y+8,3)}else if(s===2){hut(X,Y,70,24,0,{door:28,win:[8,52]});cleanDoor(DOORS[DOORS.length-1]);logs(x+58,y+8,2)}
   else{hut(X,Y,70,24,30,{door:28,win:[8,52]});cleanDoor(DOORS[DOORS.length-1]);fence(x-92,y+30,9,8,0);const f={x:x+2,y:y+44,s:.9,gnh:1};if(!FIRES.some(q=>q.gnh)){FIRES.push(f);hearth(f,!GENR)}/* шкуры на раме */sc2([[-14,0,-14,30,1.4,1.2,'wood'],[14,0,14,30,1.4,1.2,'wood'],[-15,29,15,29,1.2,1.2,'woodD'],[-7,27,-7,10,4.4,3.4,'boar',1],[5,27,5,12,4,3,'fur',1]],x+78,y+16);ob(x+64,y+16,3);ob(x+92,y+16,3)}}finally{T=T0}}
 const HUTT=()=>({...TOWNS[0][0],k:'_sq'}),HUTP=[['Никодим',{w:false,beard:true,dress:'hide',hat:.9,k:1.05,hair:'hairB'},'chop'],['Устинья',{w:true,dress:'dr4',hat:.7,k:.97},'sweep'],['Тишка',{w:false,beard:false,dress:'ash2',hat:.2,k:.82},'idle']];
 const HUTS=[['Тут ёлка стояла, под ней отец лежал. Опять стоит.','Брёвна свежие? Клади сюда. Руки помнят.','Зверь вернулся. Первым делом олени, они всегда первые.','Я тут охотился, пока оно не почернело. Лет пять боялся глянуть.'],['Дом сперва пахнет смолой, потом хлебом. Подожди немного.','Под порог монетку положи. На всякий случай.','Земля мягкая. А весной по ней ступить было страшно.','Окно к лесу сделаем. Пусть теперь оно на нас смотрит.'],['А правда тут корень был? С дом? А ты его топором?','Я белку видел! Настоящую, рыжую!','Вырасту, тоже лес оживлю. Какой-нибудь.']];
-function gnFolk(){if(!GN.ok||REG!==0||!gnCured()||DAYN<=gnG().gd||FOLK.some(n=>n.gnh!=null))return;const s=gnG().gh|0,T_=HUTT(),[x,y]=GN.heart;for(let i=0;i<(s>2?3:2);i++){const[n,o]=HUTP[i],p=freeSpot(x+(i-1)*40+10,y+48+i*6,34);person('folk',p[0],p[1],T_,{...o,pst:[x+4,y+46],gnh:i,nmz:n})}}
+function gnFolk(){if(!GN.ok||REG!==0||!gnCured()||DAYN<=gnG().gd||FOLK.some(n=>n.gnh!=null))return;const s=gnG().gh|0,T_=HUTT(),[x,y]=GN.heart;for(let i=0;i<(s>2?3:2);i++){const[n,o]=HUTP[i],p=freeSpot(x+(i-1)*40+10,y+48+i*6,34);const m_=person('folk',p[0],p[1],T_,{...o,pst:[x+4,y+46],gnh:i,nmz:n});/* изба готова: от зверя есть куда спрятаться */if(s>2)m_.door=DOORS.filter(d=>Math.hypot(d.x-x,d.y-y)<60)[0]||null}}
 {const sp=speak,nn=nameN;speak=function(n,t){if(!t&&n?.gnh!=null){const L=HUTS[n.gnh];n.li=((n.li??(R()*L.length|0))+1)%L.length;t=L[n.li]}return sp(n,t)};nameN=n=>n?.nmz||nn(n)}
 let gnT=0;function gnLater(dt){if(!gnCured()||(gnT-=dt)>0)return;gnT=1.5;if(!FOLK.some(n=>n.gnh!=null))gnFolk()}
 function hutAct(){if(!GN.heart||!gnCured())return null;const G=gnG(),s=G.gh|0,[x,y]=GN.heart;if(DAYN<=G.gd||Math.hypot(h.x-x,(h.y*KY-y-18)*1.3)>58||!calm())return null;
@@ -10093,7 +10103,7 @@ const solid=(x,b,w,top)=>{blockR(x+1,b-22,x+w-2,b-3,top);for(let q=9;q<w;q+=12)o
   /* веники под стрехой, шайка, бочка, поленница */for(const a of[-6,0,24])sc2([[a,20,a,16,.6,.6,'rope'],[a,16,a+.6,8,1.3,3.1,'spr' in M?'spr':'straw']],x,y+2,y+5);logs(x+18,y+13,3);sc2([[0,0,0,12,5,5.4,'wood'],[-5,4,5,4,.9,.9,'steelD',3,3],[0,12,0,12.6,4,4,'steelD']],x-24,y+12);sc2([[0,0,0,5,3,3.6,'wood'],[-3,7,3,7,.6,.6,'wood']],x-12,y+15);sc2([[-11,4,11,4,1.5,1.5,'wood'],[-9,0,-9,4,1,1,'wood'],[9,0,9,4,1,1,'wood']],x+2,y+9);solid(X,y,w,38);ob(x-24,y+12,6)}};
 /* место, которое загородила чужая изба, меняем на открытое; остальные стоят где стояли */
 const ps_=plotSpots;plotSpots=function(){ps_();if(REG)return;const L=LYR(),V=L.by.v,g=rngOf(LY.s+9043),hidden=q=>DOORS.some(d=>Math.abs(d.x-q.x)<92&&d.y-q.y>8&&d.y-q.y<66)||Object.values(SPT).some(o=>o!==q&&Math.abs(o.x-q.x)<92&&o.y-q.y>8&&o.y-q.y<70),
-  ok=(x,y,k,me)=>DD(V,{x,y})<470*k&&DD(V,{x,y})>80&&[[-40,-18],[0,-20],[40,-18],[-42,4],[0,6],[42,4]].every(([a,b])=>okSpot(x+a,y+b,11,24,9)&&lineD(L.roads,x+a,y+b)>17)&&!DOORS.some(d=>Math.abs(d.x-x)<92&&y-d.y>-66&&y-d.y<62)&&Object.keys(SPT).every(j=>j===me||DD(SPT[j],{x,y})>130)&&Math.hypot(HPOS.x-x,HPOS.y-y)>120&&!TREES.some(t=>Math.abs(t.x-x)<40&&t.y-y>8&&t.y-y<56)&&!OB.some(o=>Math.abs(o.x-x)<62&&o.y-y>-40&&o.y-y<36);
+  ok=(x,y,k,me)=>DD(V,{x,y})<470*k&&DD(V,{x,y})>80&&[[-40,-18],[0,-20],[40,-18],[-42,4],[0,6],[42,4]].every(([a,b])=>okSpot(x+a,y+b,11,24,9)&&lineD(L.roads,x+a,y+b)>17)&&!DOORS.some(d=>Math.abs(d.x-x)<92&&y-d.y>-66&&y-d.y<62)&&Object.keys(SPT).every(j=>j===me||DD(SPT[j],{x,y})>130)&&Math.hypot(HPOS.x-x,HPOS.y-y)>120&&!TREES.concat(CUTG).some(t=>Math.abs(t.x-x)<40&&t.y-y>8&&t.y-y<56)&&!OB.some(o=>Math.abs(o.x-x)<62&&o.y-y>-40&&o.y-y<36);
   for(const p of PLT){const q=SPT[p.k];if(!q||!hidden(q))continue;for(let i=0;i<5000;i++){const k=i<2500?1:1.35,a=g()*TAU,l=Math.sqrt(g())*470*k,x=V.x+Math.cos(a)*l|0,y=V.y+Math.sin(a)*l/1.35|0;if(inField(x,y)<.86&&ok(x,y,k,p.k)){SPT[p.k]={x,y};break}}}};
 const h0=house_;house_=function(k,x,y){if(!T_[k]){const r=h0(k,x,y);if(k==='watch')sc2([[0,108,0,126,1.1,.9,'wood'],[1,123,15,119,3.6,2,'cloth'],[1,118,12,115,2.6,1.4,'cloth'],[-13,72,-13,78,1.6,1.4,'steelD',5,5],[-13,69,-13,73,2,2,'lamp',5,5]],x,y,y+8);return r}
   const D0={barn:[x-10,y],forge:[x-30,y],stab:[x-32,y-6],bath:[x-24,y]}[k],n=DOORS.length;T_[k](x,y);while(DOORS.length>n)DOORS.pop();const d={x:D0[0],y:D0[1]};DOORS.push(d);d.cln=1;return d};
@@ -10170,6 +10180,9 @@ tentX=function(x,y,f){const V=h2((x|0)*3+7,(y|0)+LY.s%53)*4.999|0,W=REG===1,k=f|
   /* навес: жерди, шкуры внакид, нары и узлы */for(const[a,b,c]of[[-20,30,0],[20,30,0],[-18,17,8],[18,17,8]])p(a*k,0,a*k,b,1.5,1.2,'wood',c,c);for(let j=0;j<6;j++)for(let i=0;i<6;i++){const z=30-j*2.6,Y_=j*1.7;p(-19+i*7.2,z-Math.sin(i/5*PI)*1.5,-14+i*7.2,z-Math.sin((i+.7)/5*PI)*1.5,2.3,2.2,W&&h2(i+X,j)>.62?'snow':(i+(j>>1))%3===0?'fur':(i+j)%2?'hideT':'hideT2',Y_,Y_)}
   p(-14,4,10,4,2.4,2.4,'hide',5,5);p(-14,6.4,-9,6.4,2.4,2.2,'furW',5,5);p(14,3,14,5,3.2,2.6,'rag',8,8);p(-20,30,20,30,1.4,1.4,'wood');sc2(P,x,y);return true};
 }
+{const h1=house_,r1=rawPlot,RAW=new Map(),bx=(x,y)=>[x-84,y-134,x+84,y+44],g1=genRegion;genRegion=function(...a){RAW.clear();return g1(...a)};
+rawPlot=(x,y)=>lateBake(bx(x,y),()=>{RAW.set(x+','+y,rawSnap([x-60,y-60,x+60,y+42],()=>r1(x,y)))});
+house_=(k,x,y)=>lateBake(bx(x,y),()=>{const q=RAW.get(x+','+y);if(q){rawBack(q);RAW.delete(x+','+y)}return h1(k,x,y)})}
 
 </script><script>
 /* Плоты оживают с каждым, кого сняли с крыш: фонари, бельё, стол под парусом, мачта с огнём и вечерняя лютня. */
@@ -11049,7 +11062,7 @@ const c=document.createElement('style');c.textContent='#crf .zov{animation:zov 2
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.53-12301438',NAME='0.99.53';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.54-12301508',NAME='0.99.54';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
