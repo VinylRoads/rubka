@@ -10982,14 +10982,15 @@ const OKN={k:1.65,n:0,T:null};
 const near_=()=>{let b=null,m=125;for(const e of EN)if(bossOn(e)&&!e.hid){const d=Math.hypot(e.x-h.x,e.y-h.y)-ENEMY_R(e);if(d<m){m=d;b=e}}return b};
 const bossOn=e=>e.boss&&!e.dead&&e.s?.st===1;
 /* раскрылся: трещина в груди, искры, вдох */
-OKN.open=(e,t)=>{if(!bossOn(e)||e.p2===1||e.dn>0||e.vc>time)return;e.vo=e.vT=t;e.vc=time+t+.6;e.rdy=0;e.gd=0;e.ln=0;e.pn=0;OKN.n++;const p=e.J?.[C]||[e.x,e.y,26];SND.rana(pan(e.x));flash([e.x,e.y,28],.9);for(let i=0;i<14;i++)PT.push({k:1,m:'lamp',x:p[0],y:p[1]+4,z:p[2],vx:(R()-.5)*120,vy:(R()-.5)*60,vz:20+R()*70,l:.35+R()*.35,s:1,b:0});
+OKN.open=(e,t)=>{if(!bossOn(e)||e.p2===1||e.dn>0||e.vc>time)return;e.vo=e.vT=t;e.vc=time+t+.6;e.rdy=0;e.gd=0;e.more=0;e.ln=0;e.pn=0;OKN.n++;const p=e.J?.[C]||[e.x,e.y,26];SND.rana(pan(e.x));flash([e.x,e.y,28],.9);for(let i=0;i<14;i++)PT.push({k:1,m:'lamp',x:p[0],y:p[1]+4,z:p[2],vx:(R()-.5)*120,vy:(R()-.5)*60,vz:20+R()*70,l:.35+R()*.35,s:1,b:0});
   if(!WLD.vok){WLD.vok=1;toast('Раскрылся. Бей, пока горит','#ffc56a')}};
-stepBoss=function(e,dt){if(e.vo>0){e.vo-=dt;/* ловит воздух, новый замах не начинает */if(e.st==='walk')e.cd=Math.max(e.cd,.16)}sb(e,dt)};
+stepBoss=function(e,dt){if(e.vo>0&&(!bossOn(e)||e.p2===1||e.dn>0))e.vo=0;if(e.vo>0){e.vo-=dt;/* ловит воздух, новый замах не начинает */if(e.st==='walk')e.cd=Math.max(e.cd,.16)}const p0=h.hp,w=!e.hitd;sb(e,dt);
+  /* нырнул в последний миг, и он махнул по воздуху */if(w&&e.hitd&&e.st==='strike'&&!(e.vo>0)&&dg!==dshT&&dshN<2&&time-dshT<.32&&h.hp>=p0&&h.st!=='dead'&&!h.mt&&!HSW&&Math.hypot(e.x-h.x,e.y-h.y)<105){dg=dshT;OKN.open(e,1.5)}};
 hitEnemy=function(e,k,a,d){if(!(e.vo>0)||e.dead||!e.boss){he(e,k,a,d);return}const p=e.hp;he(e,k,a,d*OKN.k);if(e.hp<p-1){const c=e.J?.[C]||[e.x,e.y,26];SND.myak(pan(e.x));sparks(c,a,7);for(let i=0;i<7;i++)PT.push({k:1,m:'lamp',x:c[0],y:c[1]+4,z:c[2],vx:Math.cos(a)*60+(R()-.5)*90,vy:Math.sin(a)*40+(R()-.5)*50,vz:30+R()*60,l:.3+R()*.3,s:1,b:0})}};
 parry=function(e){pr(e);if(e.boss)OKN.open(e,2)};
 /* нырнул под самый удар; и еда: любой удар хозяина выбивает кусок изо рта */
-hurtHero=function(d,a,hv,src){if(HSW){hh(d,a,hv,src);return}const B=src?.boss?src:near_();
-  if(B&&d>5&&h.st==='dash'&&h.inv>0&&dg!==dshT&&dshN<2){dg=dshT;if(bossOn(B)&&!(B.vo>0))OKN.open(B,1.5)}
+hurtHero=function(d,a,hv,src){if(HSW){hh(d,a,hv,src);return}/* рядовой мертвец рядом с хозяином не в счёт */const B=src?.boss&&src.s?src:src&&src.kind?null:near_();
+  if(B&&d>5&&h.st==='dash'&&h.inv>0&&dg!==dshT&&dshN<2){dg=dshT;if(bossOn(B)&&!(B.vo>0)&&(src||B.st!=='walk'||B.jp))OKN.open(B,1.5)}
   const p=h.hp,t=h.eat,t0=h.eat0||1.6;hh(d,a,hv,src);if(!(t>0))return;if(!(h.eat>0)){h.eb=0;return}if(!B||h.hp>=p||h.st==='dead'||p-h.hp<3)return;
   h.eat=0;h.eb=0;if(t>t0*.55){if(t0<1)FISH++;else if(MEAT<MEATM())MEAT++}toast(tip++<1?'Не дали доесть. Сначала отойди':'Не дали доесть','#d08a6a')};
 eat=function(){const p=h.hp,b=h.eat>0;ea();if(b||!(h.eat>0))return;h.eb=0;if(near_()&&!fl('fang')){h.eb=h.hp-p+h.eat*16*DF(4);h.hp=p}};
@@ -11030,7 +11031,7 @@ const c=document.createElement('style');c.textContent='#crf .zov{animation:zov 2
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.48-12301106',NAME='0.99.48';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.49-12301217',NAME='0.99.49';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
