@@ -3862,8 +3862,9 @@ const bridgeX=(p,f)=>{for(let u=20;u<=p.bl;u+=8)f(p.x+p.bs*u,p.y+Math.sin(u*.05)
 function bakeBridge(p){const T0=T;T=S;bridgeX(p,(x,y)=>{plank(x,y,PI/2);plank(x,y-5,PI/2)});for(const v of[-9,9])for(let u=24;u<=p.bl;u+=16)sc2([[0,-2,0,9,1.6,1.4,'wood'],[0,8,-p.bs*16,8,.7,.7,'rope']],p.x+p.bs*u,p.y+v);T=T0;p.br=p.bs;markBox([p.x-p.bl-14,p.y-26,p.x+p.bl+14,p.y+22]);deepRefresh()}
 function lanPost(l){sc2([[0,0,0,46,1.9,1.5,'wood'],[-1.5,44,l.f*10,46,1.2,1,'woodD',1],[0,36,l.f*6,44,.9,.8,'woodD'],[-3,0,3,0,2.4,2.2,COLD?'snow':'stoneD',1]],l.x,l.y);occDisc(S,l.x,l.y,1,1,44);ob(l.x,l.y,3)}
 function bellPost(b){sc2([[-13,0,-11,46,2.2,1.9,'wood'],[13,0,11,46,2.2,1.9,'wood'],[-16,47,16,47,2.3,2.3,'woodD',1],[-11,34,-5,45,1.1,1.1,'woodD'],[11,34,5,45,1.1,1.1,'woodD'],...(COLD?[[-15,50,15,50,1.6,1.6,'snow',1]]:[])],b.x,b.y);for(const s of[-12,12]){occDisc(S,b.x+s,b.y,2,1,44);ob(b.x+s,b.y,4)}}
-const graveBake=(x,y)=>{const T0=T;T=S;for(let v=-7;v<=9;v++)for(let u=-15;u<=15;u++){const r=Math.hypot(u/15,(v-1)/7.4)+(vn((x+u)*.3,(y+v)*.4)-.5)*.4;if(r<1)tint(x+u,y+v,COLD?92:50,COLD?88:41,COLD?92:33,.92,.05)}sc2([[-9,1.6,9,2,3.2,3.4,'tar',2],[-6,3.6,6,3.8,2.2,2.2,'leatherD',2]],x,y);sc2([[0,0,(h2(x,y)-.5)*3,20,1.4,1.2,'wood'],[-5,14,5,14.4,1.1,1.1,'wood',1],[-1,13,1,15,1,1,'rope',2]],x,y-5);T=T0;markBox([x-18,y-28,x+18,y+12])};
-function headOn(kind,k,x,y){const t={kind,k,x,y,z:0,a:h2(x,y)*2+.6,mask:ALL,vx:0,vy:0,hp:1,t:0,st:'walk',ph:1,wp:0,q:null,sp:0,side:1,w:{}};poseMon(t,.016);const H_=t.J[H],d=[x-H_[0],y-H_[1],23-H_[2]];const T0=T;T=S;sculpt(capsMon(kind,k,t.J.map(p=>add(p,d)),bH,{H:.4},{dead:1}),Math.round(y*KY)+7);T=T0;markBox([x-9,y*KY-40,x+9,y*KY+6].map(Math.round))}
+const graveBake=(x,y)=>lateBake([x-20,y-30,x+20,y+14],()=>graveB_(x,y)),graveB_=(x,y)=>{const T0=T;T=S;for(let v=-7;v<=9;v++)for(let u=-15;u<=15;u++){const r=Math.hypot(u/15,(v-1)/7.4)+(vn((x+u)*.3,(y+v)*.4)-.5)*.4;if(r<1)tint(x+u,y+v,COLD?92:50,COLD?88:41,COLD?92:33,.92,.05)}sc2([[-9,1.6,9,2,3.2,3.4,'tar',2],[-6,3.6,6,3.8,2.2,2.2,'leatherD',2]],x,y);sc2([[0,0,(h2(x,y)-.5)*3,20,1.4,1.2,'wood'],[-5,14,5,14.4,1.1,1.1,'wood',1],[-1,13,1,15,1,1,'rope',2]],x,y-5);T=T0;markBox([x-18,y-28,x+18,y+12])};
+function headOn(kind,k,x,y){lateBake([x-14,y*KY-46,x+14,y*KY+8],()=>headO_(kind,k,x,y))}
+function headO_(kind,k,x,y){const t={kind,k,x,y,z:0,a:h2(x,y)*2+.6,mask:ALL,vx:0,vy:0,hp:1,t:0,st:'walk',ph:1,wp:0,q:null,sp:0,side:1,w:{}};poseMon(t,.016);const H_=t.J[H],d=[x-H_[0],y-H_[1],23-H_[2]];const T0=T;T=S;sculpt(capsMon(kind,k,t.J.map(p=>add(p,d)),bH,{H:.4},{dead:1}),Math.round(y*KY)+7);T=T0;markBox([x-9,y*KY-40,x+9,y*KY+6].map(Math.round))}
 
 /* брёвна ложатся последними, когда всё построенное уже на своих местах */
 function logsBack(){const W=WRG(),T0=T;for(const q of W.logs){const l={x:q[0],y:q[1],a:q[2],L:cl(q[3],20,130),h:cl(q[4]|0,30,110),hp:q[5],br:q[6]};l.n=Math.max(4,Math.round(Math.abs(Math.sin(l.a)*l.L)*KY/9));bakeLog(l)}T=T0;deepRefresh()}
@@ -10183,6 +10184,7 @@ tentX=function(x,y,f){const V=h2((x|0)*3+7,(y|0)+LY.s%53)*4.999|0,W=REG===1,k=f|
 {const h1=house_,r1=rawPlot,RAW=new Map(),bx=(x,y)=>[x-84,y-134,x+84,y+44],g1=genRegion;genRegion=function(...a){RAW.clear();return g1(...a)};
 rawPlot=(x,y)=>lateBake(bx(x,y),()=>{RAW.set(x+','+y,rawSnap([x-60,y-60,x+60,y+42],()=>r1(x,y)))});
 house_=(k,x,y)=>lateBake(bx(x,y),()=>{const q=RAW.get(x+','+y);if(q){rawBack(q);RAW.delete(x+','+y)}return h1(k,x,y)})}
+/* свой костёр, сигнальный и на хуторе: тоже позже леса */{const h0=hearth;hearth=function(f,s){if(GENR||T!==S)return h0(f,s);return lateBake([f.x-44,f.y-34,f.x+44,f.y+32],()=>h0(f,s))}}
 
 </script><script>
 /* Плоты оживают с каждым, кого сняли с крыш: фонари, бельё, стол под парусом, мачта с огнём и вечерняя лютня. */
@@ -11062,7 +11064,7 @@ const c=document.createElement('style');c.textContent='#crf .zov{animation:zov 2
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.54-12301508',NAME='0.99.54';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.55-12301531',NAME='0.99.55';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
