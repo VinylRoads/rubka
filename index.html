@@ -10,6 +10,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.60-12301910'&&u.searchParams.get('v')!==j.v){window.VGO=1;u.searchParams.set('v',j.v);location.replace(u)}}catch{}return j});</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
@@ -667,9 +668,16 @@ const OGW=WW/64|0,OBC=Array.from({length:OGW*Math.ceil(FLD/64)},()=>[]),NOOB=[],
 function roadGrid(L){const w=(WW>>2)+2,h=(FLD>>2)+2,A=new Float32Array(w*h).fill(99);for(const P of L)for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],x0=Math.max(0,Math.min(a[0],b[0])-60>>2),x1=Math.min(w-1,Math.max(a[0],b[0])+60>>2),y0=Math.max(0,Math.min(a[1],b[1])-50>>2),y1=Math.min(h-1,Math.max(a[1],b[1])+50>>2);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const d=segD(x*4,y*4,a,b);if(d<A[y*w+x])A[y*w+x]=d}}return lowA(A,w)}
 /* медленный шум считаем на редкой сетке */
 function low(f){const w=(WW>>2)+2,h=(FLD>>2)+2,A=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)A[y*w+x]=f(x*4,y*4);return lowA(A,w)}
+/* то же, что low((x,y)=>fbm(X(x),Y(y))), но без пересчёта узлов: на строку их всего десятки. Результат совпадает до последнего знака */
+function lowF(X,Y){const w=(WW>>2)+2,h=(FLD>>2)+2,A=new Float32Array(w*h),O=[[1,0,0,.5],[2.1,7,3,.28],[4.3,1,9,.22]].map(([m,ax,ay,k])=>{const I=new Int32Array(w),U=new Float64Array(w);let i0=1e9,i1=-1e9;for(let x=0;x<w;x++){const v=m===1?X(x*4):X(x*4)*m+ax,i=Math.floor(v),u=v-i;I[x]=i;U[x]=u*u*(3-2*u);if(i<i0)i0=i;if(i>i1)i1=i}for(let x=0;x<w;x++)I[x]-=i0;const n=i1-i0+2;return{m,ay,k,I,U,i0,n,a:new Float64Array(n),b:new Float64Array(n),j:null}}),B=new Float64Array(w);
+  for(let y=0;y<h;y++){O.forEach((o,q)=>{const v0=o.m===1?Y(y*4):Y(y*4)*o.m+o.ay,j=Math.floor(v0);let v=v0-j;v=v*v*(3-2*v);if(j!==o.j){for(let i=0;i<o.n;i++){o.a[i]=h2(o.i0+i,j);o.b[i]=h2(o.i0+i,j+1)}o.j=j}const{I,U,a,b,k}=o;for(let x=0;x<w;x++){const i=I[x],u=U[x],p=a[i]+(a[i+1]-a[i])*u,s=b[i]+(b[i+1]-b[i])*u,z=(p+(s-p)*v)*k;B[x]=q?B[x]+z:z}});A.set(B,y*w)}
+  return lowA(A,w)}
+/* целая строка медленного шума разом: вдесятеро дешевле, чем спрашивать по точке */
+const hyp=(a,b)=>Math.sqrt(a*a+b*b);
+function rowsOf(g){const{A,w,s}=g,n=1<<s,B=new Float64Array(WW);let at=-1;return y=>{if(y===at)return B;at=y;const v=(y&n-1)/n,v1=1-v;let k=(y>>s)*w;for(let x=0;x<WW;k++){const a=A[k]*v1+A[k+w]*v,q=(A[k+1]*v1+A[k+w+1]*v-a)/n;B[x]=a;B[x+1]=a+q;B[x+2]=a+q*2;B[x+3]=a+q*3;if(s===3){B[x+4]=a+q*4;B[x+5]=a+q*5;B[x+6]=a+q*6;B[x+7]=a+q*7}x+=n}return B}}
 /* совсем медленному хватает сетки в 8 точек */
-function low8(f){const w=(WW>>3)+2,h=(FLD>>3)+2,A=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)A[y*w+x]=f(x*8,y*8);return(x,y)=>{const i=x>>3,j=y>>3,u=(x&7)/8,v=(y&7)/8,k=j*w+i;return(A[k]*(1-u)+A[k+1]*u)*(1-v)+(A[k+w]*(1-u)+A[k+w+1]*u)*v}}
-function lowA(A,w){return(x,y)=>{const i=x>>2,j=y>>2,u=(x&3)/4,v=(y&3)/4,k=j*w+i;return(A[k]*(1-u)+A[k+1]*u)*(1-v)+(A[k+w]*(1-u)+A[k+w+1]*u)*v}}
+function low8(f){const w=(WW>>3)+2,h=(FLD>>3)+2,A=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)A[y*w+x]=f(x*8,y*8);return Object.assign((x,y)=>{const i=x>>3,j=y>>3,u=(x&7)/8,v=(y&7)/8,k=j*w+i;return(A[k]*(1-u)+A[k+1]*u)*(1-v)+(A[k+w]*(1-u)+A[k+w+1]*u)*v},{A,w,s:3})}
+function lowA(A,w){return Object.assign((x,y)=>{const i=x>>2,j=y>>2,u=(x&3)/4,v=(y&3)/4,k=j*w+i;return(A[k]*(1-u)+A[k+1]*u)*(1-v)+(A[k+w]*(1-u)+A[k+w+1]*u)*v},{A,w,s:2})}
 const pc=(x,y,c,nx,ny,base,sp=.05,em=0,k=1)=>put(x,y,c[0]*k,c[1]*k,c[2]*k,nx,ny,base,sp,em);
 /* верх одиночного столба: камень, а не чёрная дыра */
 const pillTop=(x,y,q,h_,B,c)=>{const e=h_===30||h_===43||q===0||q===15,n=vn(x*.21,y*.3)*.3+h2(x,y)*.1;pc(x,y,c,0,-.7,B,.06,0,(h_===30?1.7:e?.85:1.2)*(.74+n))};
@@ -686,10 +694,12 @@ const blockR=(x0,y0,x1,y1,h)=>{for(let y=y0|0;y<=y1;y++)for(let x=x0|0;x<=x1;x++
 /* где место ожило после хозяина: туда не ставим костей, колёс и копий; HZF: свободен весь край */
 let HZL=[],HZF=0,GRVL=[],DEADL=[];const HZ=(x,y,k)=>{if(y>=FLD)return null;for(const q of HZL)if((!k||q[3]===k)&&Math.hypot(x-q[0],(y-q[1])*1.35)<q[2])return q[3];return HZF&&!k?'*':null},
 /* место в раскладке за убранным остаётся, пока край строится: иначе сдвинулись бы сундуки */gob=(x,y,r)=>{ob(x,y,r);OB[OB.length-1].gh=1};
-function spruce(x,base,h){
+const raw1=(x,y,r,g,b,nx,ny,B,s,e)=>raw(x|0,y|0,r,g,b,nx,ny,B|0,s,e);
+function spruce(x,base,h){const X1=T.s===1;
   for(let y=0;y<h;y++){const t=y/h,row=(y%9)/9,wd=(1-t)*h*.23*(1.12-row*.62);if(t<.05){for(let q=-1;q<2;q++)put(x+q,base-y,70,62,56,q*.6,0,base,.05,0);continue}
-    for(let q=-wd|0;q<=wd;q++){const e=Math.abs(q)/(wd+.1);if(e>.72&&h2(x+q,y)>.5||vn((x+q)*.5,y*.4)>.86)continue;const k=(.55+.6*h2(x+q,y+9))*(row<.15?.5:1),sn=SNOWY?row>.3&&vn((x+q)*.4,y*.4)>.32:row>.6&&vn((x+q)*.4,y*.4)>.62;
-      put(x+q,base-y+e*4,(sn?(SNOWY?132:112):38)*k,(sn?(SNOWY?142:120):47)*k,(sn?(SNOWY?158:130):43)*k,q/(wd+1)*.8,-.35+row*.4,base,.05,0)}}
+    /* шум vn по строке: узлы сетки меняются раз в две точки, поэтому держим их, а не считаем заново */const J=Math.floor(y*.4);let V=y*.4-J,i1=NaN,a1=0,b1=0,c1=0,d1=0,i2=NaN,a2=0,b2=0,c2=0,d2=0;V=V*V*(3-2*V);const ny=-.35+row*.4,rk=row<.15?.5:1,ms=SNOWY?row>.3:row>.6,lim=SNOWY?.32:.62;
+    for(let q=-wd|0;q<=wd;q++){const e=Math.abs(q)/(wd+.1);if(e>.72&&h2(x+q,y)>.5)continue;let X=(x+q)*.5,i=Math.floor(X),u=X-i;if(i!==i1){i1=i;a1=h2(i,J);b1=h2(i+1,J);c1=h2(i,J+1);d1=h2(i+1,J+1)}u=u*u*(3-2*u);if(mix(mix(a1,b1,u),mix(c1,d1,u),V)>.86)continue;const k=(.55+.6*h2(x+q,y+9))*rk;let sn=false;if(ms){X=(x+q)*.4;i=Math.floor(X);u=X-i;if(i!==i2){i2=i;a2=h2(i,J);b2=h2(i+1,J);c2=h2(i,J+1);d2=h2(i+1,J+1)}u=u*u*(3-2*u);sn=mix(mix(a2,b2,u),mix(c2,d2,u),V)>lim}
+      (X1?raw1:put)(x+q,base-y+e*4,(sn?(SNOWY?132:112):38)*k,(sn?(SNOWY?142:120):47)*k,(sn?(SNOWY?158:130):43)*k,q/(wd+1)*.8,ny,base,.05,0)}}
   if(!NOOCC)for(let q=9;q>1;q-=2)occDisc(S,x,base-1,q,Math.ceil(q*.6),h*.86*(1-q/11)|0);
 }
 function dead(x,base,h,s0,lean){if(onRd(x,base,17)){/* лепим за краем карты, чтобы счёт случайного не сбился */const o0=OBL,n=DEADL.length;OBL=[];dead(-900,base,h,s0,lean);OBL=o0;DEADL.length=n;gob(x,base,6);return}
@@ -737,18 +747,19 @@ function mill(){const{x,y}=MILL;for(let h=0;h<=60;h++){const w=22-h*.13;for(let 
 /* доля травы, земли, воды и дороги решается по карте мест */
 function genWorld(){
   T=S;const G=new Float32Array(WW*FLD),Kd=new Uint8Array(WW*FLD),F=LY.f,B=F.by,NX=F.nx,NY=F.ny,sdx=LY.s%99991,g=rngOf(LY.s+401),V=B.v,GR=B.g,SM=B.w,BF=B.b,ri=(a,b)=>a+(b-a)*g()|0;
-  const F1=low((x,y)=>fbm(x*.03+NX,y*.045+NY)),F2=low((x,y)=>fbm(x*.02+NX,y*.02+NY)),F3=low((x,y)=>fbm(x*.05+40+NX,y*.07+9+NY)),F4=low8((x,y)=>fbm(x*.017+90+NX,y*.026+NY)),RD=roadGrid(F.roads),IF=low8(inField),SW_=low8((x,y)=>sd(SM,x,y)*.72);
+  const F1=lowF(x=>x*.03+NX,y=>y*.045+NY),F2=lowF(x=>x*.02+NX,y=>y*.02+NY),F3=lowF(x=>x*.05+40+NX,y=>y*.07+9+NY),F4=low8((x,y)=>fbm(x*.017+90+NX,y*.026+NY)),RD=roadGrid(F.roads),IF=low8(inField),SW_=low8((x,y)=>sd(SM,x,y)*.72);
   const BG=bioOf(F),XL=isX(F,'lake').map(xLake),PL=low8((x,y)=>{let m=9;for(const[a,b,r]of F.plow)m=Math.min(m,Math.hypot(x-a,(y-b)*1.35)/r);return m}),PD=low8((x,y)=>{let m=9;for(const[a,b]of F.pond)m=Math.min(m,Math.hypot((x-a)/70,(y-b)/40));for(const l of XL)m=Math.min(m,Math.hypot((x-l.x)/l.rx,(y-l.y)/l.ry)*2.2-1.2);return m}),YD=low8((x,y)=>{let m=9;for(const[q,r]of[[V,330],[B.h0,160],[B.h1,160],[B.h2,160],[B.m,130],...xNodes(F).filter(q=>q.t!=='lake').map(q=>[q,q.r*.86])])m=Math.min(m,DD(q,{x,y})/r);return m});
-  for(let y=0;y<FLD;y++)for(let x=0;x<WW;x++){const i=y*WW+x,n=vq(x*.24,y*.32)*.6+vq(x*.55+7,y*.7)*.4,d=IF(x,y);if(d>1.16){/* глухой лес по краю */G[i]=n*1.7;continue}const f=F1(x,y);let h=n*1.7,k=0;const rd=RD(x,y)+(f-.5)*13;
-    if(d<1.12){const c0=PL(x,y)+(f-.5)*.28;if(c0<1){const fu=y+x*.22+(F2(x,y)-.5)*26,rr=Math.abs((fu/9)%1-.5)*2;h+=rr*1.35*(.3+f);k=1;if(f<.27&&rr<.55)k=2}else if(F4(x,y)>.6+(BG(x,y)-.5)*.5||YD(x,y)+(f-.5)*.9<.86)k=1;
-      const sw=SW_(x,y);if(sw<215&&sw>34){if(F1(x,y)+(215-sw)*.0011>.5+n*.05)k=2;else k=1}
-      const pd=PD(x,y)+(f-.5)*.5;if(pd<1)k=2;else if(pd<1.22)k=1;
+  const rF1=rowsOf(F1),rF2=rowsOf(F2),rF3=rowsOf(F3),rF4=rowsOf(F4),rRD=rowsOf(RD),rIF=rowsOf(IF),rSW_=rowsOf(SW_),rPL=rowsOf(PL),rPD=rowsOf(PD),rYD=rowsOf(YD),rBG=rowsOf(BG);
+  for(let y=0;y<FLD;y++){const f1_=rF1(y),f2_=rF2(y),f3_=rF3(y),f4_=rF4(y),rd_=rRD(y),if_=rIF(y),sw__=rSW_(y),pl_=rPL(y),pd_=rPD(y),yd_=rYD(y),bg_=rBG(y);for(let x=0;x<WW;x++){const i=y*WW+x,n=vq(x*.24,y*.32)*.6+vq(x*.55+7,y*.7)*.4,d=if_[x];if(d>1.16){/* глухой лес по краю */G[i]=n*1.7;continue}const f=f1_[x];let h=n*1.7,k=0;const rd=rd_[x]+(f-.5)*13;
+    if(d<1.12){const c0=pl_[x]+(f-.5)*.28;if(c0<1){const fu=y+x*.22+(f2_[x]-.5)*26,rr=Math.abs((fu/9)%1-.5)*2;h+=rr*1.35*(.3+f);k=1;if(f<.27&&rr<.55)k=2}else if(f4_[x]>.6+(bg_[x]-.5)*.5||yd_[x]+(f-.5)*.9<.86)k=1;
+      const sw=sw__[x];if(sw<215&&sw>34){if(f1_[x]+(215-sw)*.0011>.5+n*.05)k=2;else k=1}
+      const pd=pd_[x]+(f-.5)*.5;if(pd<1)k=2;else if(pd<1.22)k=1;
       if(rd<11&&!(sw<215&&sw>34)){k=4;h=n*1.1+Math.min(Math.abs(Math.abs(rd)-5),2.2)*.9;if(f<.35&&Math.abs(rd-5)<1.6&&pd>1.3)k=2}else if(rd<15&&k===0)k=1}
     const md=F.mir&&Math.abs(x-F.mir.x)<F.mir.rx*1.3&&Math.abs(y-F.mir.y)<F.mir.ry*1.3?Math.hypot((x-F.mir.x)/F.mir.rx,(y-F.mir.y)/F.mir.ry)+(f-.5)*.1:9;if(md<1)k=2;else if(md<1.1)k=1;if(md<1.1&&Math.hypot((x-F.mir.x)/24,(y-F.mir.y)/11)<1+(f-.5)*.5)k=1;
-    if(k!==2&&k!==4&&F3(x,y)+n*.05>.76){k=3;h+=1.8}if(k===2)h=0;G[i]=h;Kd[i]=k;WATER[i]=k===2&&(SW_(x,y)<230||PD(x,y)<1.3||md<1)?1:0}
-  for(let y=0;y<FLD;y++)for(let x=0;x<WW;x++){const i=y*WW+x,j=i*4,k=Kd[i],in_=y>0&&y<FLD-1&&x>0&&x<WW-1,gx=in_?G[i-1]-G[i+1]:0,gy=in_?G[i-WW]-G[i+WW]:0,n=h2(x,y),t=F1(x,y)*.6+vq(x*.2,y*.26)*.4;
-    let r,q,b,sp=.05;if(k===0){const w=cl((BG(x,y)-.36)*4,0,1);/* пустошь рыжее, к лесу темнее и зеленее */r=mix(56,38,w)+t*15;q=mix(50,48,w)+t*14;b=mix(37,38,w)+t*8}else if(k===1){r=54+t*18;q=45+t*14;b=39+t*12;sp=.12;if(n>.9985){r=80;q=73;b=66}}else if(k===4){const c=Math.abs(RD(x,y)-5);r=74+t*24-(c<1.8?16:0);q=62+t*20-(c<1.8?15:0);b=51+t*17-(c<1.8?13:0);sp=.1;if(n>.994){r=112;q=106;b=98}}else if(k===2){const s=WATER[i];r=s?22:20;q=s?27:22;b=s?25:27;sp=1;if(s&&F.mir&&Math.hypot((x-F.mir.x)/F.mir.rx,(y-F.mir.y)/F.mir.ry)<1.06){r=15;q=21;b=30}else if(s){const w=vq(x*.045+30,y*.07);if(w>.6&&n<(w-.6)*5){r=36+n*16;q=46+n*17;b=28;sp=.3}}}else{r=84+t*18;q=88+t*18;b=95+t*17;if(n>.975){r=78;q=76;b=70}}
-    const s=k===2?1:.93+n*.1;S.alb[j]=r*s;S.alb[j+1]=q*s;S.alb[j+2]=b*s;S.nrm[j]=128+cl(gx*.42,-.8,.8)*127;S.nrm[j+1]=128+cl(-.7+(k===2?0:gy*.38),-1,.3)*127;S.nrm[j+3]=sp*255}
+    if(k!==2&&k!==4&&f3_[x]+n*.05>.76){k=3;h+=1.8}if(k===2)h=0;G[i]=h;Kd[i]=k;WATER[i]=k===2&&(sw__[x]<230||pd_[x]<1.3||md<1)?1:0}}
+  for(let y=0;y<FLD;y++){const f1_=rF1(y),bg_=rBG(y),rd_=rRD(y);for(let x=0;x<WW;x++){const i=y*WW+x,j=i*4,k=Kd[i],in_=y>0&&y<FLD-1&&x>0&&x<WW-1,gx=in_?G[i-1]-G[i+1]:0,gy=in_?G[i-WW]-G[i+WW]:0,n=h2(x,y),t=f1_[x]*.6+vq(x*.2,y*.26)*.4;
+    let r,q,b,sp=.05;if(k===0){const w=cl((bg_[x]-.36)*4,0,1);/* пустошь рыжее, к лесу темнее и зеленее */r=mix(56,38,w)+t*15;q=mix(50,48,w)+t*14;b=mix(37,38,w)+t*8}else if(k===1){r=54+t*18;q=45+t*14;b=39+t*12;sp=.12;if(n>.9985){r=80;q=73;b=66}}else if(k===4){const c=Math.abs(rd_[x]-5);r=74+t*24-(c<1.8?16:0);q=62+t*20-(c<1.8?15:0);b=51+t*17-(c<1.8?13:0);sp=.1;if(n>.994){r=112;q=106;b=98}}else if(k===2){const s=WATER[i];r=s?22:20;q=s?27:22;b=s?25:27;sp=1;if(s&&F.mir&&Math.hypot((x-F.mir.x)/F.mir.rx,(y-F.mir.y)/F.mir.ry)<1.06){r=15;q=21;b=30}else if(s){const w=vq(x*.045+30,y*.07);if(w>.6&&n<(w-.6)*5){r=36+n*16;q=46+n*17;b=28;sp=.3}}}else{r=84+t*18;q=88+t*18;b=95+t*17;if(n>.975){r=78;q=76;b=70}}
+    const s=k===2?1:.93+n*.1;S.alb[j]=r*s;S.alb[j+1]=q*s;S.alb[j+2]=b*s;S.nrm[j]=128+cl(gx*.42,-.8,.8)*127;S.nrm[j+1]=128+cl(-.7+(k===2?0:gy*.38),-1,.3)*127;S.nrm[j+3]=sp*255}}
   seed=33+sdx;
   for(let i=0;i<150000;i++){const x=rnd()*WW|0,y=rnd()*FLD|0,k=Kd[y*WW+x];if(k===2||k===4||k===1&&rnd()>.14)continue;const n=2+rnd()*4|0,l=(rnd()-.5)*1.4,c=rnd()>.6?[108,96,64]:[56,62,44];for(let q=0;q<n;q++)pc(x+l*q*.5,y-q,c,l*.5,-.3,y,.04,0,.65+q*.13)}
   for(let i=0;i<2000;i++){const x=rnd()*WW,y=rnd()*FLD|0,r=1+rnd()*2.4;sc2([[0,r*.5,r*.8,r*.4,r,r*.8,'stoneD']],x|0,y)}
@@ -2201,7 +2212,7 @@ let rC=9,upT=0,noUp=0,upW=12,upS=0;/* запас есть, значит лепи
 function tuneRes(dt){if(resMode!=='auto')return;if(noUp>0)noUp=Math.max(0,noUp-dt);if(SC===2&&!noUp){upT=rC<7.5&&avg<19?upT+dt:0;if(upT>2.5){upT=upS=0;setRes(3);return}}if(SC===3){upS+=dt;slow=avg>20.5||rC>13?slow+dt:Math.max(0,slow-dt*.5);if(slow>1.4){upW=upS<8?Math.min(600,upW*3):12;noUp=upW;setRes(2)}return}if(SC===1)return;slow=avg>25?slow+dt:Math.max(0,slow-dt);if(slow>2.5)setRes(1)}
 function show(t,s,b){$('mt').textContent=t;$('ms').textContent=s;$('mgo').textContent=b;$('menu').hidden=false}
 function resume(){SND.init();$('menu').hidden=true;mode='play';last=0}
-function begin(cont){if(TOUCH)enterFull();SND.init();$('start').hidden=true;$('menu').hidden=true;$('hud').hidden=false;reset();svOwn();if(cont===1)loadGame();mode='play';last=0;relayout();homeStick()}
+function begin(cont){ecoBoot=1;if(TOUCH)enterFull();SND.init();$('start').hidden=true;$('menu').hidden=true;$('hud').hidden=false;reset();svOwn();if(cont===1)loadGame();mode='play';last=0;relayout();homeStick()}
 /* браузер не присылает нажатие, если другой палец уже лежит на экране (а он держит бег), поэтому ловим само касание */
 /* то же касание не должно следом нажать кнопку, которая открылась под пальцем: крестик книги лежит ровно на месте карты */
 let TTG=-1e9;document.addEventListener('click',e=>{if(performance.now()-TTG<450){e.stopPropagation();e.preventDefault()}},true);
@@ -2242,7 +2253,9 @@ let CLEAN;if(coarse)touchOn();
 /* видеокарту отобрали посреди игры: сохраняемся и поднимаемся заново, а не висим с чёрным экраном */
 if(gl)cv.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if((mode==='play'||mode==='bag')&&h&&h.st!=='dead')save()}catch{}mode='gone';let t=0;try{t=+sessionStorage.getItem('rubka.gl')||0;sessionStorage.setItem('rubka.gl',Date.now())}catch{}if(Date.now()-t>60000)setTimeout(()=>location.reload(),700);else alert('Телефону не хватило памяти на видеокарте. Игра сохранена. Закрой браузер полностью и открой снова.')});
 if(!gl){$('go').textContent='Попробовать ещё раз';$('go').onclick=()=>location.reload();$('go').disabled=false;$('fade').style.display='none';relayout();addEventListener('resize',relayout);{const p=document.createElement('p');p.textContent='Браузер не дал игре видеокарту (WebGL). Закрой браузер полностью, открой снова и вернись. Не помогло: перезагрузи телефон или обнови браузер. Сохранение цело.';$('go').after(p)}}
-else addEventListener('load',()=>setTimeout(()=>{{const s=readSave();layout(s?s.WS|0:newSeed())}genRegion(0);CLEAN=1;resize();initGL();reset();for(let i=0;i<70;i++)fireSim();relayout();addEventListener('resize',relayout);homeStick();$('go').disabled=false;{const sv=readSave();$('cont').hidden=!sv;$('go').textContent=sv?'Новая игра':'В бой';$('go').classList.toggle('go',!sv)}requestAnimationFrame(loop)},40));
+/* сначала узнаём, не вышла ли новая версия и нет ли в облаке игры новее: и то и другое перезагружает страницу, и собирать мир до этого незачем. Долго не ждём */
+else addEventListener('load',()=>setTimeout(async()=>{const nap=ms=>new Promise(f=>setTimeout(f,ms));await Promise.race([Promise.all([window.VCHK,window.CLW]),nap(1800)]);if(window.VGO||mode==='gone')return;await nap(30);
+  /* собираем сразу тот край, где герой уснул, а не поле, чтобы потом собирать второй раз */const s_=readSave(),r_=s_&&s_.v===2&&s_.WV===6&&s_.REG>0&&s_.REG<5?s_.REG|0:0;layout(s_?s_.WS|0:newSeed());if(r_)PROG.forEach((p,i)=>{const q=s_.PROG?.[i];if(q)PROG[i]={sites:(q.sites||[]).map(Boolean),dun:!!q.dun,dry:q.dry?1:0,phase:q.phase==='last'||q.phase==='won'?'free':['intro','hunt','free'].includes(q.phase)?q.phase:'hunt'}});genRegion(r_);CLEAN=1;resize();initGL();reset();for(let i=0;i<70;i++)fireSim();relayout();addEventListener('resize',relayout);homeStick();$('go').disabled=false;{const sv=readSave();$('cont').hidden=!sv;$('go').textContent=sv?'Новая игра':'В бой';$('go').classList.toggle('go',!sv)}requestAnimationFrame(loop)},40));
 
 </script>
 <script>
@@ -2826,15 +2839,16 @@ const beamGate=(x,y)=>{sc2([[-15,0,-13,30,2.6,2.3,'wood'],[15,0,13,30,2.6,2.3,'w
 const LAKE={x:690,y:770,rx:270,ry:164};
 function genPass(){
   T=S;const P=LY.p,B=P.by,NX=P.nx,NY=P.ny,sdx=LY.s%99991,g=rngOf(LY.s+907),C=B.c,Q=B.t,N=B.n,ri=(a,b)=>a+(b-a)*g()|0;
-  const F1=low((x,y)=>fbm(x*.028+50+NX,y*.042+NY)),F2=low((x,y)=>fbm(x*.018+9+NX,y*.027+70+NY)),RD=roadGrid(P.roads),BG=bioOf(P),XL=isX(P,'lake').map(xLake),XG=low8((x,y)=>{let m=9;for(const l of XL)m=Math.min(m,Math.hypot((x-l.x)/l.rx,(y-l.y)/l.ry));return m});
+  const F1=lowF(x=>x*.028+50+NX,y=>y*.042+NY),F2=lowF(x=>x*.018+9+NX,y=>y*.027+70+NY),RD=roadGrid(P.roads),BG=bioOf(P),XL=isX(P,'lake').map(xLake),XG=low8((x,y)=>{let m=9;for(const l of XL)m=Math.min(m,Math.hypot((x-l.x)/l.rx,(y-l.y)/l.ry));return m});
   const G=new Float32Array(WW*FLD),Kd=new Uint8Array(WW*FLD);
-  for(let y=0;y<FLD;y++)for(let x=0;x<WW;x++){const i=y*WW+x,f=F1(x,y),n=vq(x*.12,y*.17)*.7+vq(x*.4,y*.5)*.3,lk=Math.min(Math.hypot((x-LAKE.x)/LAKE.rx,(y-LAKE.y)/LAKE.ry),XG(x,y))+(f-.5)*.34,rd=RD(x,y)+(f-.5)*14;let h_=n*3+Math.sin(x*.045+y*.09+f*7)*.9,k=0;
-    if(lk<1){k=1;h_=0}else if(lk<1.05){k=0;h_+=2}else if(rd<12){k=2;h_=n*1.2+Math.min(Math.abs(rd-5),1.5)}else if(F2(x,y)>.6&&f<.47)k=3;else if(f>.5)SNOWD[i]=1;G[i]=h_;Kd[i]=k;if(k===1)ICE[i]=1}
-  for(let y=0;y<FLD;y++)for(let x=0;x<WW;x++){const i=y*WW+x,j=i*4,k=Kd[i],in_=y>0&&y<FLD-1&&x>0&&x<WW-1,gx=in_?G[i-1]-G[i+1]:0,gy=in_?G[i-WW]-G[i+WW]:0,n=h2(x,y);let r,q_,b,sp=.12,q=1;
+  const rF1=rowsOf(F1),rF2=rowsOf(F2),rRD=rowsOf(RD),rXG=rowsOf(XG);
+  for(let y=0;y<FLD;y++){const f1_=rF1(y),f2_=rF2(y),rd_=rRD(y),xg_=rXG(y);for(let x=0;x<WW;x++){const i=y*WW+x,f=f1_[x],n=vq(x*.12,y*.17)*.7+vq(x*.4,y*.5)*.3,lk=Math.min(hyp((x-LAKE.x)/LAKE.rx,(y-LAKE.y)/LAKE.ry),xg_[x])+(f-.5)*.34,rd=rd_[x]+(f-.5)*14;let h_=n*3+Math.sin(x*.045+y*.09+f*7)*.9,k=0;
+    if(lk<1){k=1;h_=0}else if(lk<1.05){k=0;h_+=2}else if(rd<12){k=2;h_=n*1.2+Math.min(Math.abs(rd-5),1.5)}else if(f2_[x]>.6&&f<.47)k=3;else if(f>.5)SNOWD[i]=1;G[i]=h_;Kd[i]=k;if(k===1)ICE[i]=1}}
+  for(let y=0;y<FLD;y++){const f1_=rF1(y);for(let x=0;x<WW;x++){const i=y*WW+x,j=i*4,k=Kd[i],in_=y>0&&y<FLD-1&&x>0&&x<WW-1,gx=in_?G[i-1]-G[i+1]:0,gy=in_?G[i-WW]-G[i+WW]:0,n=h2(x,y);let r,q_,b,sp=.12,q=1;
     if(k===1){const cr=Math.min(Math.abs(vn(x*.03,y*.05)-.5),Math.abs(vn(x*.05+40,y*.075)-.52)),d=vn(x*.02+8,y*.03);r=26+d*26;q_=50+d*34;b=66+d*36;if(cr<.012){r=112;q_=138;b=152}if(vn(x*.06+3,y*.08)>.68){r=84;q_=94;b=108}sp=.9}
     else if(k===2){const t=vq(x*.15,y*.2);r=66+t*24;q_=62+t*22;b=62+t*22;if(t<.36){r=44;q_=36;b=31}}else if(k===3){const t=vq(x*.2,y*.26);r=42+t*22;q_=39+t*20;b=39+t*20}
-    else{const t=F1(x,y);r=84+t*34;q_=92+t*34;b=108+t*32;q=.96+n*.06}
-    S.alb[j]=r*q;S.alb[j+1]=q_*q;S.alb[j+2]=b*q;S.nrm[j]=128+cl(gx*.4,-.8,.8)*127*(k===1?0:1);S.nrm[j+1]=128+cl(-.7+(k===1?0:gy*.36),-1,.3)*127;S.nrm[j+3]=sp*255}
+    else{const t=f1_[x];r=84+t*34;q_=92+t*34;b=108+t*32;q=.96+n*.06}
+    S.alb[j]=r*q;S.alb[j+1]=q_*q;S.alb[j+2]=b*q;S.nrm[j]=128+cl(gx*.4,-.8,.8)*127*(k===1?0:1);S.nrm[j+1]=128+cl(-.7+(k===1?0:gy*.36),-1,.3)*127;S.nrm[j+3]=sp*255}}
   seed=12+sdx;const near=(x,y,m)=>SITES.some(s=>sd(s,x,y)<m),onIce=(x,y)=>ICE[(y|0)*WW+(x|0)],busy=(x,y,m=1)=>P.nodes.some(q=>DD(q,{x,y})<q.r*m);
   for(let i=0;i<62000;i++){const x=rnd()*WW|0,y=rnd()*FLD|0,k=Kd[y*WW+x];if(k===1||k===0&&rnd()>.3)continue;const n=2+rnd()*4|0,l=(rnd()-.5)*1.4;for(let q=0;q<n;q++)pc(x+l*q*.5,y-q,[104,94,76],l*.5,-.3,y,.04,0,.65+q*.13)}
   SNOWY=true;
@@ -4295,11 +4309,12 @@ function genCity(){T=S;const L=LY.c,B=L.by,E=L.e,g=rngOf(LY.s+1907),dry=PROG[2].
   /* затонувшие кварталы под водой */
   const UW=[];for(let i=0;i<2000;i++){const w=ri(40,110),t=ri(24,60),x=ri(0,WW-w),y=ri(0,FLD-t);if(!UW.some(r=>r[0]-7<x+w&&r[2]+7>x&&r[1]-6<y+t&&r[3]+6>y))UW.push([x,y,x+w,y+t,g()*4|0,g()])}
   const U_=new Uint8Array(WW*FLD);UW.forEach((r,j)=>{for(let y=r[1];y<r[3];y++)for(let x=r[0];x<r[2];x++)U_[y*WW+x]=1+j%250});
-  const F1=low((x,y)=>fbm(x*.018+NX,y*.027+NY)),F2=low((x,y)=>fbm(x*.05+9+NX,y*.07+NY)),FC=[0,11,5,5,6,15,6];
+  const F1=lowF(x=>x*.018+NX,y=>y*.027+NY),F2=lowF(x=>x*.05+9+NX,y=>y*.07+NY),FC=[0,11,5,5,6,15,6];
   /* сколько точек вниз от берега: там видна стена */
-  for(let x=0;x<WW;x++){let l=-99,k=0,hu=0;for(let y=0;y<FLD;y++){const i=y*WW+x,j=i*4,v=m[i],n=h2(x,y),f=F1(x,y),e=F2(x,y);let r,q,b,sp=.08,nx=0,ny=-.7,em=0;
+  const Lc=new Int32Array(WW).fill(-99),Kc=new Uint8Array(WW),Hc=new Uint8Array(WW),rF1=rowsOf(F1),rF2=rowsOf(F2);/* идём строками, а не столбцами: так память читается подряд */
+  for(let y=0;y<FLD;y++){const f1_=rF1(y),f2_=rF2(y);for(let x=0;x<WW;x++){let l=Lc[x],k=Kc[x],hu=Hc[x];const i=y*WW+x,j=i*4,v=m[i],n=h2(x,y),f=f1_[x],e=f2_[x];let r,q,b,sp=.08,nx=0,ny=-.7,em=0;
     const cob=(s,o)=>{const row=y/s|0,c=x+(row%2)*(s+1)+o,w=s*2-1;return[h2(c/w|0,row+o),c%w<1||y%s<1]};
-    if(v){l=y;k=v;hu=HU[i];const up=y>0?m[i-WW]:0,lf=x?m[i-1]:0,rt=x<WW-1?m[i+1]:0,dn=y<FLD-1?m[i+WW]:0;
+    if(v){l=Lc[x]=y;k=Kc[x]=v;hu=Hc[x]=HU[i];const up=y>0?m[i-WW]:0,lf=x?m[i-1]:0,rt=x<WW-1?m[i+1]:0,dn=y<FLD-1?m[i+WW]:0;
       if(v===1){const[id,gr]=cob(8,0);let z=.72+id*.34+n*.08;if(gr)z*=.5;if(h2(id*977,3)>.86)z*=.74;z*=.8+f*.42;r=71*z;q=71*z;b=75*z;const pv=paveC(x,y,B);if(pv){const w=.86+f*.26;r=pv[0]*w;q=pv[1]*w;b=pv[2]*w}if(e>(pv?.62:.54)){const a=Math.min(.72,(e-(pv?.62:.54))*3.4)*((pv?pv[3]:gr)?1.25:1);r=mix(r,40,a);q=mix(q,55,a);b=mix(b,40,a)}else if(f<.4){const a=(.4-f)*2.6;r=mix(r,58*z,a);q=mix(q,49*z,a);b=mix(b,41*z,a)}if(!up||!lf||!rt||!dn){const ed=(x+(y>>3)*5)%19<1?.6:1;r=94*(.8+n*.2)*ed;q=94*(.8+n*.2)*ed;b=94*(.8+n*.2)*ed}else if(e<.32&&!gr){sp=.75;r*=.62;q*=.66;b*=.7}nx=gr?.3:0;if(pv){nx=pv[4];ny=pv[5];if(sp<.7)sp=pv[6]}}
       else if(v===2||v===3||v===6){const t=v===2?x:y,s=v===2?7:v===3?5:8,id=h2(t/s|0,v*7+(v===6?x/64|0:0)),ln=t%s<1||v===6&&(x+(t/s|0)*23)%64<1;let z=.7+id*.42+vq(x*(v===2?.6:.07),y*(v===2?.07:.6))*.28-.1;if(ln)z*=.42;r=88*z;q=68*z;b=51*z;if(e>.66){r*=.8;b*=.84}if(!dn||!up&&v!==2)z*=.8;ny=v===2?-.7:-.7+(t%s===1?-.25:0);if((!up||!dn)&&v===2&&id>.62&&(dn?1:1)){}}
       else if(v===4){const t=e*.6+vq(x*.2,y*.26)*.4;r=52+t*20;q=50+t*22;b=39+t*13;if(n>.996){r=96;q=92;b=86}ny=-.7+(vq(x*.3,y*.4)-.5)*.5}
@@ -4666,15 +4681,16 @@ function genSky(){T=S;const L=LY.k,B=L.by,E=L.e,C=L.C,g=rngOf(LY.s+2907),lit=PRO
   blob(B.o.x,B.o.y,228,150,4);blob(B.m.x,B.m.y,226,148,4,.44);blob(B.b.x,B.b.y,226,148,4,.44);blob(B.h0.x,B.h0.y,154,98,4);blob(C.x,C.y,152,100,4);blob(E.x,E.y,104,66,4);for(const q of xNodes(L))blob(q.x,q.y,q.ex-14,q.ey-14,4,.42);for(const[x,y]of L.poi)blob(x,y,72,46,4,.4);for(const[x,y,t]of L.tr)blob(x,y,t?56:32,t?37:22,4,.36);for(const q of L.gl)blob(q.x,q.y,30,20,4,.2);
   blob(B.o.x,B.o.y+4,176,112,1,.03);blob(C.x,C.y+10,104,66,1,.03);blob(E.x,E.y,52,30,1,.05);
   for(let i=0,c=0;i<3600&&c<210;i++){const x=ri(60,WW-60),y=ri(60,FLD-60),rx=ri(7,26),ry=rx*.6;let ok=1;for(let v=-46;v<=76&&ok;v+=12)for(let u=-60;u<=60;u+=12)if(m[cl(y+v,0,FLD-1)*WW+cl(x+u,0,WW-1)]){ok=0;break}if(!ok||L.gl.some(q=>segD(x,y,[q.x,q.y],[q.x+Math.cos(q.k*PI/4)*420,q.y+Math.sin(q.k*PI/4)*KY*420])<40))continue;blob(x,y,rx,ry,4,.5,.12);c++}
-  const F1=low((x,y)=>fbm(x*.018+NX,y*.027+NY)),F2=low((x,y)=>fbm(x*.05+9+NX,y*.07+NY)),NB=low((x,y)=>fbm(x*.0042+NX,y*.0062+NY)),N2=low((x,y)=>fbm(x*.011+30+NY,y*.016+NX));
-  for(let x=0;x<WW;x++){let l=-999,k=0,F_=0;const fj=vqo(x*.045,3+NX)*.62+vqo(x*.13,9)*.3+vqo(x*.4,5)*.08;for(let y=0;y<FLD;y++){const i=y*WW+x,j=i*4,v=m[i],n=h2(x,y),e=F2(x,y);let r,q,b,sp=.08,nx=0,ny=-.7,em=0;
-    if(v&&v!==3){l=y;k=v;const up=y&&m[i-WW]&&m[i-WW]!==3,lf=x&&m[i-1]&&m[i-1]!==3,rt=x<WW-1&&m[i+1]&&m[i+1]!==3;F_=(v===2?12:20)+fj*(v===2?16:44);
-      {const w=skyLand(v,x,y,m,lit,e,F1(x,y),B,C);r=w[0];q=w[1];b=w[2];nx=w[3];ny=w[4];sp=w[5];em=w[6]}
+  const F1=lowF(x=>x*.018+NX,y=>y*.027+NY),F2=lowF(x=>x*.05+9+NX,y=>y*.07+NY),NB=lowF(x=>x*.0042+NX,y=>y*.0062+NY),N2=lowF(x=>x*.011+30+NY,y=>y*.016+NX);
+  const Lc=new Int32Array(WW).fill(-999),Kc=new Uint8Array(WW),Fc=new Float64Array(WW),fjs=Float64Array.from({length:WW},(_,x)=>vqo(x*.045,3+NX)*.62+vqo(x*.13,9)*.3+vqo(x*.4,5)*.08),rF1=rowsOf(F1),rF2=rowsOf(F2),rNB=rowsOf(NB),rN2=rowsOf(N2);
+  for(let y=0;y<FLD;y++){const f1_=rF1(y),f2_=rF2(y),nb_=rNB(y),n2_=rN2(y);for(let x=0;x<WW;x++){let l=Lc[x],k=Kc[x],F_=Fc[x];const fj=fjs[x],i=y*WW+x,j=i*4,v=m[i],n=h2(x,y),e=f2_[x];let r,q,b,sp=.08,nx=0,ny=-.7,em=0;
+    if(v&&v!==3){l=Lc[x]=y;k=Kc[x]=v;const up=y&&m[i-WW]&&m[i-WW]!==3,lf=x&&m[i-1]&&m[i-1]!==3,rt=x<WW-1&&m[i+1]&&m[i+1]!==3;F_=Fc[x]=(v===2?12:20)+fj*(v===2?16:44);
+      {const w=skyLand(v,x,y,m,lit,e,f1_[x],B,C);r=w[0];q=w[1];b=w[2];nx=w[3];ny=w[4];sp=w[5];em=w[6]}
       if(!up||!lf||!rt){r=r*1.25+10;q=q*1.25+10;b=b*1.25+14}}
     else{const d=y-l;if(v===3){DPW[i]=3;/* звёздная тропа: сама не светится, видно её только в свете */const row=y/7|0,o=x+(row%2)*8,id=h2(o/16|0,row),ed=o%16<2||y%7<1;let z=ed?.16:.75+id*.5;r=92*z;q=112*z;b=150*z;sp=ed?.1:.85;if(n>.9965){r=210;q=226;b=255;em=.8}if(id<.12){z=.1;r=q=b=8}}
       else{DPW[i]=1;if(d<=F_&&l>=0){const t=d/F_,s=vq(x*.12,y*.07)*.6+vq(x*.4,y*.24)*.5,z=(1-t)*(1-t)*.9*(.45+s*.8);r=66*z;q=62*z;b=80*z;ny=.35;nx=(vq(x*.12+.6,y*.07)-vq(x*.12,y*.07))*2}
-        else if(lit){/* небо вернулось наверх, внизу утренний туман */const c=NB(x,y)*.7+N2(x,y)*.4,a=cl((c-.36)*2.6,0,1);r=mix(96,226,a);q=mix(122,204,a);b=mix(160,196,a);em=.62}
-        else{const c=NB(x,y),c2=N2(x,y),w=cl((c-.42)*3.6,0,1)*(.35+c2);const tl=cl((F1(x,y)-.4)*3,0,1);r=5+w*mix(38,8,tl);q=5+w*mix(20,36,tl);b=10+w*mix(56,50,tl);em=.05+w*.19;if(c2>.6){const a=(c2-.6)*2.4*w;r+=a*70;q+=a*34;b+=a*30}
+        else if(lit){/* небо вернулось наверх, внизу утренний туман */const c=nb_[x]*.7+n2_[x]*.4,a=cl((c-.36)*2.6,0,1);r=mix(96,226,a);q=mix(122,204,a);b=mix(160,196,a);em=.62}
+        else{const c=nb_[x],c2=n2_[x],w=cl((c-.42)*3.6,0,1)*(.35+c2);const tl=cl((f1_[x]-.4)*3,0,1);r=5+w*mix(38,8,tl);q=5+w*mix(20,36,tl);b=10+w*mix(56,50,tl);em=.05+w*.19;if(c2>.6){const a=(c2-.6)*2.4*w;r+=a*70;q+=a*34;b+=a*30}
           if(n>.9972-w*.0085){const t=h2(y,x),s=t>.93?1:t>.6?.72:.42;const cl_=t*7%1;r=(cl_<.2?255:cl_<.6?210:236)*s;q=(cl_<.2?206:cl_<.6?222:232)*s;b=(cl_<.2?150:255)*s;em=.35+s*.5}}}}
     const s=v&&v!==3?.94+n*.08:1;S.alb[j]=r*s;S.alb[j+1]=q*s;S.alb[j+2]=b*s;S.alb[j+3]=em*255;S.nrm[j]=128+cl(nx,-.8,.8)*127;S.nrm[j+1]=128+cl(ny,-1,.5)*127;S.nrm[j+3]=sp*255}}
   /* крупные звёзды на дне пропасти */
@@ -4992,20 +5008,21 @@ function fernP(x,y,s,c=[58,84,40]){for(let i=0;i<7;i++){const a=-PI/2+(i-3)*.42,
 /* ───────── земля, река, поляны ───────── */
 const pondB=L=>{const N=L.by.b;let b=null,bd=-1;for(const[u,v]of[[-66,54],[70,56],[-84,8],[-60,-62],[96,34]]){const d=Math.min(lineD(L.roads,N.x+u,N.y+v),lineD(L.roads,N.x+u-40,N.y+v),lineD(L.roads,N.x+u+40,N.y+v));if(d>bd){bd=d;b=[u,v]}}return{x:N.x+b[0],y:N.y+b[1],rx:62,ry:32}};
 function genBor(){T=S;const L=LY.b,B=L.by,E=L.e,C=L.C,g=rngOf(LY.s+4907),NX=L.nx,NY=L.ny,sdx=LY.s%99991,ri=(a,b)=>a+(b-a)*g()|0;RIV.P=L.riv;PKT=[];KNF=[];IDL=[];SKL=[];DPW.fill(0);
-  const F1=low((x,y)=>fbm(x*.024+NX,y*.036+NY)),F2=low((x,y)=>fbm(x*.017+9+NX,y*.026+NY)),F3=low((x,y)=>fbm(x*.05+40+NX,y*.07+NY)),RD=roadGrid(L.roads),RV=roadGrid([RIV.P]),K0=B.k,yR=new Float32Array(WW);
+  const F1=lowF(x=>x*.024+NX,y=>y*.036+NY),F2=lowF(x=>x*.017+9+NX,y=>y*.026+NY),F3=lowF(x=>x*.05+40+NX,y=>y*.07+NY),RD=roadGrid(L.roads),RV=roadGrid([RIV.P]),K0=B.k,yR=new Float32Array(WW);
   for(let x=0;x<WW;x++){let i=(x+40)/44|0;const a=RIV.P[i],b=RIV.P[i+1];yR[x]=mix(a[1],b[1],(x-a[0])/44)}
   const nav=(x,y)=>cl((yR[x|0]-y)/70,0,1)/* за рекой другой лес */,brg=(x,y)=>Math.abs(x-K0.x)<27&&Math.abs(y-K0.y)<54||RD(x,y)<13;
   const G=new Float32Array(WW*FLD),Kd=new Uint8Array(WW*FLD),PD=pondB(L),XL=isX(L,'lake').map(xLake),XG=low8((x,y)=>{let m=9;for(const l of XL)m=Math.min(m,Math.hypot((x-l.x)/l.rx,(y-l.y)/l.ry));return m});
-  for(let y=0;y<FLD;y++)for(let x=0;x<WW;x++){const i=y*WW+x,f=F1(x,y),n=vq(x*.22,y*.3)*.6+vq(x*.5+7,y*.66)*.4,rd=RD(x,y)+(f-.5)*13,rv=RV(x,y)+(vqo(x*.06,y*.09)-.5)*15+(vqo(x*.2,y*.26)-.5)*5,pd=Math.min(Math.hypot((x-PD.x)/PD.rx,(y-PD.y)/PD.ry),XG(x,y))+(f-.5)*.3;let h_=n*2.2,k=0;
-    if(rv<43){const br=brg(x,y);k=br?6:5;h_=0}else if(rv<52){k=7;h_=n*2.6}else if(pd<1){k=4;h_=0}else if(rd<11){k=2;h_=n*1.2+Math.min(Math.abs(Math.abs(rd)-5),2)*.8}else if(F2(x,y)>.58)k=1;else if(F3(x,y)>.64){k=3;h_+=1.6}G[i]=h_;Kd[i]=k;if(k===4)WATER[i]=1;if(k===5){WATER[i]=1;DPW[i]=1}}
-  for(let y=0;y<FLD;y++)for(let x=0;x<WW;x++){const i=y*WW+x,j=i*4,k=Kd[i],in_=y>0&&y<FLD-1&&x>0&&x<WW-1,gx=in_?G[i-1]-G[i+1]:0,gy=in_?G[i-WW]-G[i+WW]:0,n=h2(x,y),t=F1(x,y)*.6+vq(x*.2,y*.26)*.4,nv=nav(x,y);let r,q,b,sp=.06,em=0;
+  const rF1=rowsOf(F1),rF2=rowsOf(F2),rF3=rowsOf(F3),rRD=rowsOf(RD),rRV=rowsOf(RV),rXG=rowsOf(XG);
+  for(let y=0;y<FLD;y++){const f1_=rF1(y),f2_=rF2(y),f3_=rF3(y),rd_=rRD(y),rv_=rRV(y),xg_=rXG(y);for(let x=0;x<WW;x++){const i=y*WW+x,f=f1_[x],n=vq(x*.22,y*.3)*.6+vq(x*.5+7,y*.66)*.4,rd=rd_[x]+(f-.5)*13,rv=rv_[x]+(vqo(x*.06,y*.09)-.5)*15+(vqo(x*.2,y*.26)-.5)*5,pd=Math.min(hyp((x-PD.x)/PD.rx,(y-PD.y)/PD.ry),xg_[x])+(f-.5)*.3;let h_=n*2.2,k=0;
+    if(rv<43){const br=brg(x,y);k=br?6:5;h_=0}else if(rv<52){k=7;h_=n*2.6}else if(pd<1){k=4;h_=0}else if(rd<11){k=2;h_=n*1.2+Math.min(Math.abs(Math.abs(rd)-5),2)*.8}else if(f2_[x]>.58)k=1;else if(f3_[x]>.64){k=3;h_+=1.6}G[i]=h_;Kd[i]=k;if(k===4)WATER[i]=1;if(k===5){WATER[i]=1;DPW[i]=1}}}
+  for(let y=0;y<FLD;y++){const f1_=rF1(y);for(let x=0;x<WW;x++){const i=y*WW+x,j=i*4,k=Kd[i],in_=y>0&&y<FLD-1&&x>0&&x<WW-1,gx=in_?G[i-1]-G[i+1]:0,gy=in_?G[i-WW]-G[i+WW]:0,n=h2(x,y),t=f1_[x]*.6+vq(x*.2,y*.26)*.4,nv=nav(x,y);let r,q,b,sp=.06,em=0;
     if(k===0){r=40+t*17;q=47+t*19;b=31+t*9}else if(k===1){r=58+t*20;q=46+t*15;b=33+t*10;if(n>.97){r+=26;q+=14}}else if(k===2){r=70+t*22;q=60+t*19;b=46+t*14;sp=.1;if(n>.993){r=104;q=98;b=88}}else if(k===3){r=46+t*18;q=62+t*24;b=30+t*8}
     else if(k===4){r=16;q=24;b=22;sp=1;const w=vq(x*.05+30,y*.08);if(w>.62&&n<(w-.62)*5){r=40;q=56;b=26;sp=.3}}
     else if(k===7){r=34+t*10;q=26+t*8;b=24+t*6;const c=vq(x*.13+3,y*.17);if(c>.76&&n>.35){em=(c-.74)*1.2;r=112;q=40;b=18}}
     else if(k===5){/* вода чёрная, под ней жар */const wx=x+vq(x*.03,y*.05+4)*40,wy=y+vq(x*.026+8,y*.04)*26,a=Math.abs(vq(wx*.012+NX,wy*.034)-.5),c=Math.abs(vq(wx*.034+9,wy*.08+NY)-.5),dp=vq(x*.011+5,y*.03+2),v=Math.pow(cl(1-Math.min(a*20,c*30),0,1),1.5)*cl((dp-.42)*3,.05,1);r=15+v*150;q=14+v*46;b=18+v*4;sp=.985;em=v*.56+.01}
     else{r=q=b=20}
     if(nv&&k!==5&&k!==7){const l=r*.35+q*.45+b*.2,z=nv*.62;r=mix(r,l*.94,z);q=mix(q,l*.98,z);b=mix(b,l*1.18,z)}
-    const s=k===5||k===4?1:.92+n*.12;S.alb[j]=r*s;S.alb[j+1]=q*s;S.alb[j+2]=b*s;S.alb[j+3]=em*255;S.nrm[j]=128+cl(gx*.42,-.8,.8)*127;S.nrm[j+1]=128+cl(-.7+(k===5||k===4?0:gy*.38),-1,.3)*127;S.nrm[j+3]=sp*255}
+    const s=k===5||k===4?1:.92+n*.12;S.alb[j]=r*s;S.alb[j+1]=q*s;S.alb[j+2]=b*s;S.alb[j+3]=em*255;S.nrm[j]=128+cl(gx*.42,-.8,.8)*127;S.nrm[j+1]=128+cl(-.7+(k===5||k===4?0:gy*.38),-1,.3)*127;S.nrm[j+3]=sp*255}}
   /* мосты: калиновый раскалён докрасна, остальные из брёвен */
   const cool=HZ(K0.x,K0.y,'zm');for(let y=0;y<FLD;y++)for(let x=0;x<WW;x++){if(Kd[y*WW+x]!==6)continue;const j=(y*WW+x)*4,mn=Math.abs(x-K0.x)<27&&Math.abs(y-K0.y)<54;if(mn){const row=(y+300)/7|0,u=x-K0.x,ed=Math.abs(u)>23,sm=(y+300)%7<1,id=h2(row,3),hot=cool?0:vn(u*.09,y*.07+NX);let r=88*(.7+id*.4),q=50*(.7+id*.4),b=40*(.7+id*.3),em=0;if(sm){r=mix(34,170,cl(hot*2-.7,0,1));q=mix(22,54,cl(hot*2-.7,0,1));b=18;em=cl(hot*2-.8,0,1)*.4}if(ed){r=60;q=58;b=62}else if(hot>.7&&!sm){r+=46;q+=8;em=(hot-.7)*.7}S.alb[j]=r;S.alb[j+1]=q;S.alb[j+2]=b;S.alb[j+3]=em*255;S.nrm[j+3]=90}
     else{const v=RD(x,y),a=(vq(x*.04,y*.05)-.5)*2,o=(x*.9+y*.34+a+900),row=o/7|0,sm=o%7<1.2,id=h2(row,9);const z=(sm?.4:.72+id*.45)*(v>11?.6:1);S.alb[j]=98*z;S.alb[j+1]=74*z;S.alb[j+2]=52*z;S.nrm[j]=128+(o%7/7-.5)*70;S.nrm[j+3]=18}}
@@ -11185,12 +11202,12 @@ const need=()=>{const r=sync()&&ls(KEY);return r&&sum(r)!==cur().h},since=()=>pe
 let hid=0;B.addEventListener('visibilitychange',()=>{if(mode==='gone'||!sync())return;if(B.hidden){hid=performance.now();setTimeout(()=>{if(since()>15000)push()},0)}else if(hid&&performance.now()-hid>20000)look()});addEventListener('online',()=>{if(sync())look()});addEventListener('storage',e=>{if(e.key===CK||e.key===null){sync();draw()}});
 const cC=closeCamp;closeCamp=function(...a){const r=cC(...a);if(sync()){if(since()>45000)setTimeout(()=>push(),400)}
  else if(!ls('rubka.clq')&&mode==='play'&&((DAYN|0)>0||PROG.some(p=>p.sites.some(Boolean)))){/* один раз, у костра */ls('rubka.clq','1');setTimeout(()=>{if(mode!=='play'||!$('ask').hidden)return;pause();SVX.ask('Хранить игру в облаке?','Сохранение не пропадёт, даже если браузер всё забудет, и откроется на любом устройстве.\nЭто бесплатно и без регистрации.','Не надо','Хранить',()=>open_(),()=>closeBag())},500)}return r};
-const go=()=>{const m=ls('rubka.clm');if(m){ls('rubka.clm',null);setTimeout(()=>toast(m,'#f0cf7a'),600)}if(/^#k=/.test(location.hash))come(location.hash);else look()};B.readyState==='complete'?go():addEventListener('load',go);addEventListener('hashchange',()=>{if(/^#k=/.test(location.hash))come(location.hash)})}}
+const go=()=>{const m=ls('rubka.clm');if(m){ls('rubka.clm',null);setTimeout(()=>toast(m,'#f0cf7a'),600)}window.CLW=/^#k=/.test(location.hash)?come(location.hash):look()};B.readyState==='complete'?go():addEventListener('load',go);addEventListener('hashchange',()=>{if(/^#k=/.test(location.hash))come(location.hash)})}}
 
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.59-12301830',NAME='0.99.59';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.60-12301910',NAME='0.99.60';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
@@ -11199,9 +11216,9 @@ const show=()=>{sp.textContent=nw?'Вышла версия '+name(nw):'Верс�
 /* другой адрес вместо простой перезагрузки: иначе браузер может снова отдать старую копию */
 const go=()=>{if(!nw)return;if(mode!=='start'&&mode!=='over'&&h&&h.st!=='dead')save();const u=new URL(location.href);u.searchParams.set('v',nw.v);location.replace(u)};
 const look=hand=>{if(busy)return;busy=1;at=Date.now();if(hand)sp.textContent='Проверяю…';
- fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ const V0=window.VCHK;window.VCHK=null;(V0&&!hand?V0.then(j=>{if(!j)throw 0;return j}):fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})).then(j=>{
   if(!j.v||j.v===V){nw=null;show();if(hand)sp.textContent='Версия '+NAME+', самая новая';return}
-  nw=j;show();if(mode==='start'){if(q!==j.v)go()}else if(told!==j.v){told=j.v;toast('Вышла версия '+name(j)+'. Обновить можно на карте',RAR[0][1])}
+  nw=j;show();if(mode==='start'){if(q!==j.v&&!window.VGO)go()}else if(told!==j.v){told=j.v;toast('Вышла версия '+name(j)+'. Обновить можно на карте',RAR[0][1])}
  }).catch(()=>{if(hand)sp.textContent='Нет связи с сайтом'}).finally(()=>{busy=0})};
 bt.onclick=()=>nw?go():look(1);m.onclick=go;show();look();
 setInterval(()=>{if(!document.hidden)look()},6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>6e4)look()});
