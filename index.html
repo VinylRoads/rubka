@@ -8629,6 +8629,7 @@ vibOn=VBL>0;
 let vbE=0,vbW=0,vbL=0;
 vib=function(p,str=.7,force){if(!VBL||mode!=='play'&&!force)return false;let L=(Array.isArray(p)?p:[p]).map(v=>Math.max(1,Math.round(v)));const now=performance.now();let on=0,all=0;L.forEach((v,i)=>{all+=v;if(!(i&1))on+=v});
   /* пока звучит сильный рисунок, мелочь его не обрывает */if(now<vbE-25&&on<vbW*.8||on<=22&&now-vbL<70)return false;
+  /* геймпад любую мелочь превращает в дрожь: тихие намёки в нём молчат, остаются удары, сердце, гром и поступь хозяина */if(PADON&&!force&&str<=.3&&Math.max(...L.filter((v,i)=>!(i&1)))<18)return false;
   if(VBL===1)L=L.map((v,i)=>i&1?v:Math.max(6,Math.round(v*.55)));vbE=now+all;vbW=on;vbL=now;
   try{if(PADON){}else if(navigator.vibrate)navigator.vibrate(L);else if(iOS){/* айфон умеет только щелчки: до трёх, по самым заметным местам */let t=0,n=0;L.forEach((v,i)=>{if(!(i&1)&&n<3){n++;t?setTimeout(()=>{try{$('hapl').click()}catch{}},t):$('hapl').click()}t+=v})}}catch{}
   if(PADON&&padRum)padRum(L,VBL===1?str*.6:str);return true};
@@ -10196,7 +10197,7 @@ const LIK={'Фрол':['k','dr2','hairB',2,'spoon'],'Гурьян':['f','bearF',
  'Сидор':['f','deer','hairB',1,'cow'],'Назар':['k','moss2','hairG',2,'purse'],'Архип':['d','blueD','hairG',3,'star'],'Влас':['f','boar','hair',3,'charm'],'Лазарь':['d','dr5','hairG',1,'ill'],'Демьян':['s','steelD','straw',2,'sacks'],
  'Тарас':['k','cloth','hair',0,'whistle'],'Касьян':['k','scarfY','straw',0,'horse'],'Филипп':['k','clay','hairB',2,'brick'],'Глеб':['d','mourn','straw',0,'moth'],'Яков':['s','steel','hairB',1,'horn']};
 /* ждёт вестей: рука поднимается, когда подходишь к строю с чужими словами */
-const waitsV=i=>{const q=SEAT[i];return!!q&&calledN(q)&&vstUp(vstOf(q.n))};
+const waitsV=i=>{const q=SEAT[i];return!!(q&&calledN(q)&&vstUp(vstOf(q.n)))};
 {const UPH={};let LB=null,lbN='',lbA=0;
 const TUL={bearF:'dr0',furWd:'dr1',foxA:'moss2',ash2:'dr4',cloth:'leatherD',deer:'dr2',boar:'rust2'};
 const face=(P,X,Y,z,L,nm)=>{const p=(a,b,c,d,e,f,r,s,m,g=0)=>P.push([X+a,Y+b,z+c,X+d,Y+e,z+f,r,s,m,g]),[k,m,hr,bd]=L;
@@ -10974,7 +10975,7 @@ hitEnemy=function(e,k,a,d){const x=e.vx,y=e.vy,w=cur();e0(e,k,a,d);if(!(w.r||w.k
 </script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.45-12300112',NAME='0.99.45';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.46-12300926',NAME='0.99.46';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
