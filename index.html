@@ -10,11 +10,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<script>window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.89-12312245'&&u.searchParams.get('v')!==j.v){window.VGO=1;u.searchParams.set('v',j.v);location.replace(u)}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
+<script>/* вышла новая версия: сначала качаем её рядом, и только готовую открываем. Раньше уходили сразу, страница бросала свою загрузку и на слабой связи стояла заставкой сколько угодно */
+window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.90-01011251'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
-<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.89-12312245"></scr'+'ipt>')}</script>
+<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.90-01011251"></scr'+'ipt>')}</script>
 <meta name="author" content="Павел, VinylRoads"><meta name="copyright" content="© 2026 Павел, VinylRoads. Все права защищены.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -265,6 +266,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 /* привал столбиком: строка сверху бывает пустой, кнопки внизу от этого не уезжают */#w #camp .cp{display:flex;flex-direction:column}#w #camp .cp>*{flex:none}#w #camp .cp>.lst{flex:1 1 0;min-height:0}
 .t #w:not(.land) #sub{bottom:max(36%,292px)}@media(max-width:460px){#w:not(.land) .ing button{gap:6px}#w:not(.land) .ing button span{font-size:14.5px;min-width:0}#w:not(.land) #nav{justify-content:space-between}#w:not(.land) #nav button{font-size:14px;padding:0 0 3px}#w:not(.land) .card h3 small{font-size:11.5px;overflow-wrap:normal}#w:not(.land) .card h3{min-width:0}#w:not(.land) #bst{padding-left:4px;padding-right:4px;column-gap:6px}#w:not(.land) .eqw #bst dt{font-size:10.5px}#w:not(.land) .eqw #bst dd{font-size:11.5px}}
 @media(min-height:600px){.land .t3 button{font-size:19px!important}}
+#start #ldm{font-size:17px;max-width:30em;margin:10px 0 0;text-shadow:0 1px 3px #000}#start #lde{font-size:12px;opacity:.6;margin:6px 0 0}
 /* совсем низкий экран (адресная строка, половина экрана): лютне нужны струны, а еде своё место */@media(max-height:300px){.land #camp:has(#cftabs [data-t=l][aria-pressed=true]) #cs{display:none}.land #camp .cp:has(#cftabs [data-t=l][aria-pressed=true]){grid-template-rows:minmax(0,1fr) auto!important}.land #camp .cp:has(#lut) .lst{padding-top:6px;padding-bottom:6px}.land #camp .lm button{min-height:28px;padding-top:1px;padding-bottom:1px;line-height:1.1}.land #camp .lm small{display:inline;margin-right:6px}.land #camp #lut{margin:4px 2px 2px}.land #skl{grid-auto-rows:max-content;grid-template-rows:none!important}#w #touch #eat{right:calc(var(--sr) + 98px);bottom:calc(var(--sb,0px) + 152px)}}
 @media(max-height:460px) and (max-width:840px){#w.land #bst dt{font-size:12px}#w.land #bst dd{font-size:14px}}
 @media(max-width:700px){#w.land #camp #cftabs button{font-size:16px}#w.land #cftabs{gap:6px}#w.land #szr h3.tabs button{font-size:17px;white-space:nowrap;padding-left:2px;padding-right:2px}#w.land #shl .rw{font-size:14.5px}#w.land .ing button span{font-size:12px}#w.land #shtabs.t3 button{font-size:14px!important;padding-left:1px;padding-right:1px}#w.land #shl .rw i{font-size:12.5px}#w.land #shl .rw{grid-template-columns:28px minmax(0,1fr) auto 24px}#w.land #bst{padding-left:3px;padding-right:3px;column-gap:5px!important}#w.land #bst dt{font-size:10.5px!important}#w.land #bst dd{font-size:11.5px!important}}
@@ -367,7 +369,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 <div class="l"><h1>Тридцать пять душ</h1>
 <p>Осенью войско ушло через перевал и не вернулось.</p>
 <p id="turn">Держи телефон боком: игра развернётся сама.</p>
-<button class="bt go" id="cont" hidden>Продолжить</button><button class="bt go" id="go" disabled>Готовлю мир…</button></div>
+<button class="bt go" id="cont" hidden>Продолжить</button><button class="bt go" id="go" disabled>Готовлю мир…</button></div><script>window.LDP=n=>{const g=document.getElementById('go');if(g&&g.disabled){let e=0;try{e=localStorage.getItem('rubka.lng')==='en'}catch{}g.textContent=(e?'Loading ':'Загружаю ')+n+'%'}};LDP(3)</script>
 <div class="pp" data-tex="paper"><dl class="hl" id="help"></dl></div>
 </div></div>
 <div id="dlg" hidden><div class="dw"><b id="dgn"></b><p id="dgt"></p><div class="db" id="dgb"></div></div></div><div id="fin" hidden><h2 id="fnt"></h2><p id="fns"></p><div class="db" id="fnb"></div></div><div class="ov" id="menu" hidden><div class="box" data-tex="wood"><h2 id="mt"></h2><p id="ms"></p><button class="bt go" id="mgo"></button></div></div>
@@ -392,6 +394,7 @@ h3,h4{font-size:23px;letter-spacing:.01em}#say{font-size:54px}#bb{font-size:27px
 <label id="hapl" style="position:absolute;left:-99px;top:-99px" aria-hidden="true"><input id="hap" type="checkbox" switch tabindex="-1"></label>
 </div>
 <script>self.ENGL&&ENGL.sweep(document.body)</script>
+<script>LDP(6)</script>
 <script>
 /* Ядро сборки мира, готовый машинный код (WebAssembly). Исходник yadro/y.c лежит у автора */
 'use strict';
@@ -417,7 +420,7 @@ let SC=2;
 const layer=(w,h)=>({w,h,s:1,ox:0,oy:0,fx:0,fy:0,alb:new Uint8Array(w*h*4),nrm:new Uint8Array(w*h*4),occ:new Uint8Array(w*h),os:1,by:new Int16Array(w*h),z0:0,flat:false,tag:0,dyn:0});
 const liveLayer=(vw,vh)=>{const w=vw*SC,h=vh*SC,ca=new Uint32Array(w*h),cn=new Uint32Array(w*h);return{w,h,s:SC,ox:0,oy:0,fx:0,fy:0,a32:ca,n32:cn,alb:new Uint8Array(ca.buffer),nrm:new Uint8Array(cn.buffer),by:new Int16Array(w*h),z0:1,flat:false,tag:0,dyn:1,oc:{w:vw+2,h:vh+2,ox:0,oy:0,occ:new Uint8Array((vw+2)*(vh+2)*4)}}};
 /* ядро на WebAssembly держит землю у себя в памяти, а игра смотрит на ту же память. Не дал браузер ядра, всё считает обычный код */
-let YD=(()=>{try{if(window.NOYD)return null;const PG=65536,n=WW*WH,g=WW*FLD;let p=32*PG;const at={},need=(k,b)=>{at[k]=p;p+=b+15&~15};need('alb',n*4);need('nrm',n*4);need('occ',n);need('by',n*2);need('cov',(g>>3)+1);need('nt',1<<20);need('nto',1<<20);need('kd',g);need('f1',g);need('f2',g);need('und',1<<20);need('yr',WW*4);need('tmp',WW*8*23);need('par',1<<16);need('g4',5*1410*1058*4);need('g8',8*706*530*4);
+let YD=(()=>{try{/* прошлые запуски срывались: собираем без ядра, обычным кодом */if(window.NOYD||+localStorage.getItem('rubka.zap')>1)return null;const PG=65536,n=WW*WH,g=WW*FLD;let p=32*PG;const at={},need=(k,b)=>{at[k]=p;p+=b+15&~15};need('alb',n*4);need('nrm',n*4);need('occ',n);need('by',n*2);need('cov',(g>>3)+1);need('nt',1<<20);need('nto',1<<20);need('kd',g);need('f1',g);need('f2',g);need('und',1<<20);need('yr',WW*4);need('tmp',WW*8*23);need('par',1<<16);need('g4',5*1410*1058*4);need('g8',8*706*530*4);
   const m=new WebAssembly.Memory({initial:Math.ceil(p/PG)+1,maximum:8192}),f=new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(atob(YAD),c=>c.charCodeAt(0))),{env:{memory:m}}).exports,B=m.buffer;f._initialize?.();new Float32Array(B,at.nt,512*512).set(NT);new Float32Array(B,at.nto,512*512).set(NTo);f.init(at.nt,at.nto,at.alb,at.nrm,at.occ,at.by,at.cov);f.tmp(at.tmp);
   return{f,at,B,u8:(k,l)=>new Uint8Array(B,at[k],l),und:new Int32Array(B,at.und,1<<18),par:new Float64Array(B,at.par,1<<13),ptr:new Uint32Array(B,at.par,64)}}catch(e){return null}})();
 const S=YD?{w:WW,h:WH,s:1,ox:0,oy:0,fx:0,fy:0,alb:YD.u8('alb',WW*WH*4),nrm:YD.u8('nrm',WW*WH*4),occ:YD.u8('occ',WW*WH),os:1,by:new Int16Array(YD.B,YD.at.by,WW*WH),z0:0,flat:false,tag:0,dyn:0}:layer(WW,WH);let D=liveLayer(8,8),T=S;
@@ -681,6 +684,7 @@ function endFrame(t,L,hurt,steps,m){flushDirty();tex(3,D.w,D.h,D.alb);tex(4,D.w,
   gl.useProgram(P3);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U3.ds,D.w,D.h);gl.uniform2f(U3.res,cv.width,cv.height);gl.uniform1f(U3.k,OUTK);gl.uniform1f(U3.zm,ZM.z);gl.uniform2f(U3.zc,cl((ZM.x-D.ox)*D.s,0,cv.width/OUTK),cl((ZM.y-D.oy)*D.s,0,cv.height/OUTK));gl.uniform2f(U3.off,D.sx||0,D.sy||0);gl.drawArrays(gl.TRIANGLES,0,3)}
 
 </script>
+<script>LDP(10)</script>
 <script>
 /* Большое поле: пашня посередине, четыре проклятых места по углам, мельница, дороги, лес. Координаты экранные. */
 'use strict';
@@ -857,6 +861,7 @@ function genCrypt(){
 }
 
 </script>
+<script>LDP(11)</script>
 <script>
 /* Звук целиком синтезируется: слои шума, низа и щелчков, общий компрессор и тёмный зал. */
 'use strict';
@@ -1211,6 +1216,7 @@ if(typeof module!=='undefined')module.exports=VX;
 
 
 </script>
+<script>LDP(14)</script>
 <script>
 /* Музыка: струны, виолончели, хор, колокол и барабаны собраны из формул, ноты написаны вручную.
    Только спокойные темы: бой музыку не меняет. Гармонический минор, дорийский, фригийский и натуральный минор в разных тональностях. */
@@ -1527,6 +1533,7 @@ MUS.pieces=S_;window.MUS_=MUS;
 }
 
 </script>
+<script>LDP(16)</script>
 <script>
 /* Значки кнопок: силуэт рисуется контуром, потом чеканится светом и превращается в пиксели 1 к 1 с экраном. */
 'use strict';
@@ -1680,6 +1687,7 @@ ICONS.item=(cv,s,n)=>ICONS.draw(cv,{h:'helm',a:'armor',c:'charm'}[s]||s,n,null);
 }
 
 </script>
+<script>LDP(18)</script>
 <script>
 /* Мир в движении: крюк, отбив, щиты, взрывы, пожар в траве, очаги, бочки, вороны, мельница. */
 'use strict';
@@ -1813,6 +1821,7 @@ function drawExtras(vis){drawRings();drawChainB();
   if(vis(MILL.x,MILL.y-40,70)){const L=[],y=MILL.y/KY+8,z0=MILL.h+14,mk=!!WRG().rep.ml,a0=mk?time*.32:.62+Math.sin(time*.7)*.012;for(let i=0;i<4;i++){if(!mk&&i===3)continue;const a=a0+i*PI/2,c=Math.cos(a),s=Math.sin(a),q=(l,o)=>[MILL.x+c*l-s*o,y,z0+s*l+c*o];L.push([...q(0,0),...q(50,0),1.4,1,'woodD'],[...q(12,6),...q(50,6),.8,.8,'wood']);for(let l=12;l<51;l+=6.3)L.push([...q(l,0),...q(l,6),.7,.7,'wood']);if(mk?i!==1:i===2)L.push([...q(16,3),...q(i===2?30:44,3),2.4,2.4,'sheet'])}L.push([MILL.x,y,z0,MILL.x,y+2,z0,3,2.6,'steelD']);sculpt(L,MILL.y+12)}}
 
 </script>
+<script>LDP(19)</script>
 <script>
 /* Игра: скелеты с обратной кинематикой, удары с проводкой лезвия, отсечение частей, тряпичная физика тел. */
 'use strict';
@@ -2302,13 +2311,17 @@ let CLEAN;if(coarse)touchOn();
 if(gl)cv.addEventListener('webglcontextlost',e=>{e.preventDefault();try{if((mode==='play'||mode==='bag')&&h&&h.st!=='dead')save()}catch{}mode='gone';let t=0;try{t=+sessionStorage.getItem('rubka.gl')||0;sessionStorage.setItem('rubka.gl',Date.now())}catch{}if(Date.now()-t>60000)setTimeout(()=>location.reload(),700);else alert('Телефону не хватило памяти на видеокарте. Игра сохранена. Закрой браузер полностью и открой снова.')});
 /* замер запуска: по нему видно, на что уходит время на настоящем телефоне. Показываем внизу настроек */
 const BT={m:[]},bm=n=>{if(BT.f)return;BT.m.push([n,performance.now()]);/* доля пути по прошлому запуску на этом же устройстве */const w=BT.w_;if(!w)return;const i=n===''?-1:w.findIndex(q=>q[0]===n);if(n!==''&&i<0)return;let a=0,s=0;w.forEach((q,j)=>{s+=q[1];if(j<=i)a+=q[1]});const x=w[i+1];window.LD_?.step(.04+.96*a/s,.04+.96*(a+(x?x[1]:0))/s,x?x[1]:200)},btPlan=r=>{let o=null;try{o=JSON.parse(localStorage.getItem('rubka.bw'))?.[r]}catch{}return Array.isArray(o)&&o.length?o:r?[['край',2600],['убранство',150],['прочее',300],['экран',300]]:[['земля',1200],['трава',170],['дома',450],['места',90],['выбор ёлок',70],['ёлки',540],['рожь',250],['склеп',280],['край',20],['убранство',150],['прочее',420],['экран',300]]},btKeep=()=>{try{const v=$('ver')?.textContent||'';BT.nw=localStorage.getItem('rubka.bv')!==v;localStorage.setItem('rubka.bv',v);const o=JSON.parse(localStorage.getItem('rubka.bw'))||{},m=BT.m;o[BT.r]=m.slice(1).map((q,i)=>[q[0],Math.round(q[1]-m[i][1])]);o[BT.r].push(['экран',Math.round(BT.f-BT.g)]);localStorage.setItem('rubka.bw',JSON.stringify(o))}catch{}},btMore=()=>{const o=[];for(let i=1;i<BT.m.length;i++)o.push(BT.m[i][0]+' '+Math.round(BT.m[i][1]-BT.m[i-1][1]));return`${BT.nw?'Первый запуск после обновления, дальше быстрее. ':''}Раскладка ${Math.round(BT.m[0][1]-BT.w)}, счёт ${BT.cp}, рисунки ${BT.a|0}. Сборка: `+o.join(', ')},btText=()=>{if(!BT.f)return'';const n=performance.getEntriesByType?.('navigation')[0],s=v=>(Math.max(0,v)/1000).toFixed(1).replace('.',','),d=n?.responseEnd||0;return`Запуск ${s(BT.f)} с: загрузка ${s(d)}, код ${s(BT.l-d)}, связь ${s(BT.w-BT.l)}, мир ${s(BT.g-BT.w)}, экран ${s(BT.f-BT.g)}. Край ${BT.r}, ядер ${navigator.hardwareConcurrency||'?'}, ядро ${YD?'есть':'нет'}`};
+/* запуск не вышел: не молчим с вечным «Готовлю мир», а говорим об этом и даём попробовать снова, уже осторожнее (без ядра) */
+const bootSay=t=>{let p=$('ldm');if(!p){p=document.createElement('p');p.id='ldm';$('go').after(p)}p.textContent=t;p.hidden=!t},zpk_=v=>{try{if(v==null)return+localStorage.getItem('rubka.zap')||0;v?localStorage.setItem('rubka.zap',v):localStorage.removeItem('rubka.zap')}catch{}return 0},
+bootFail=e=>{try{console.error(e)}catch{}window.LD_?.end();zpk_(2);const c=$('cont'),g=$('go');c.hidden=true;g.hidden=false;g.disabled=false;g.classList.add('go');g.textContent='Попробовать ещё раз';g.onclick=()=>location.reload();bootSay('Не вышло собрать мир. Сохранение цело. Закрой другие вкладки и попробуй ещё раз.');const d=document.createElement('p');d.id='lde';d.textContent=[typeof UPD==='object'&&UPD?UPD.n:'',String(e&&e.message||e).slice(0,90),String(e&&e.stack||'').match(/:\d+:\d+/)?.[0]||'',YD?'+':'-',navigator.deviceMemory||'?'].join(' ');$('ldm').after(d)};
 if(!gl)addEventListener('load',()=>{window.LD_?.end();AFT.splice(0).forEach(f=>f())});
 if(!gl){$('go').textContent='Попробовать ещё раз';$('go').onclick=()=>location.reload();$('go').disabled=false;$('fade').style.display='none';relayout();addEventListener('resize',relayout);{const p=document.createElement('p');p.textContent='Браузер не дал игре видеокарту (WebGL). Закрой браузер полностью, открой снова и вернись. Не помогло: перезагрузи телефон или обнови браузер. Сохранение цело.';$('go').after(p)}}
 /* сначала узнаём, не вышла ли новая версия и нет ли в облаке игры новее: и то и другое перезагружает страницу, и собирать мир до этого незачем. Долго не ждём */
-else addEventListener('load',()=>setTimeout(async()=>{BT.l=performance.now();/* размеры экрана сразу, иначе заставку не видно до конца сборки. И кнопки сразу те, что будут потом */try{if(readSave()){const c=$('cont');c.disabled=true;c.textContent='Готовлю мир…';c.hidden=false;$('go').textContent='Новая игра';$('go').classList.remove('go')}relayout()}catch{}const nap=ms=>new Promise(f=>setTimeout(f,ms));await Promise.race([Promise.all([window.VCHK,window.CLW,window.KVP]),nap(1800)]);if(window.VGO||mode==='gone'){window.LD_?.end();return}BT.w=performance.now();/* заставка должна успеть появиться: дальше страница занята, и до конца сборки браузер ничего нового не покажет */await Promise.race([new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(f,0)))),nap(500)]);
-  /* собираем сразу тот край, где герой уснул, а не поле, чтобы потом собирать второй раз */const s_=readSave(),r_=s_&&s_.v===2&&s_.WV===6&&s_.REG>0&&s_.REG<5?s_.REG|0:0;layout(s_?s_.WS|0:newSeed());if(r_)PROG.forEach((p,i)=>{const q=s_.PROG?.[i];if(q)PROG[i]={sites:(q.sites||[]).map(Boolean),dun:!!q.dun,dry:q.dry?1:0,phase:q.phase==='last'||q.phase==='won'?'free':['intro','hunt','free'].includes(q.phase)?q.phase:'hunt'}});{let q=0;const t=performance.now();for(let i=0;i<4e6;i++)q=Math.imul(q^i,1274126177)+(q>>>13)|0;BT.cp=Math.round(performance.now()-t)+(q?'':' ')}BT.w_=btPlan(r_);bm('');genRegion(r_);bm('прочее');CLEAN=1;BT.r=r_;BT.g=performance.now();resize();initGL();reset();for(let i=0;i<70;i++)fireSim();relayout();addEventListener('resize',relayout);homeStick();$('go').disabled=false;{const sv=readSave();$('cont').hidden=!sv;$('cont').disabled=false;$('cont').textContent='Продолжить';$('go').textContent=sv?'Новая игра':'Начать';$('go').classList.toggle('go',!sv)}{const t=performance.now();for(const f of AFT.splice(0))f();BT.a=performance.now()-t}requestAnimationFrame(loop);BT.i=performance.now();requestAnimationFrame(()=>setTimeout(()=>{BT.f=performance.now();window.LD_?.end();btKeep();setTimeout(late1,250)}))},40));
+else addEventListener('load',()=>setTimeout(async()=>{try{BT.l=performance.now();/* размеры экрана сразу, иначе заставку не видно до конца сборки. И кнопки сразу те, что будут потом */try{if(readSave()){const c=$('cont');c.disabled=true;c.textContent='Готовлю мир…';c.hidden=false;$('go').textContent='Новая игра';$('go').classList.remove('go')}else $('go').textContent='Готовлю мир…';relayout()}catch{}const nap=ms=>new Promise(f=>setTimeout(f,ms));await Promise.race([Promise.all([window.VCHK,window.CLW,window.KVP]),nap(1800)]);if(window.VGO&&mode!=='gone'){/* новая версия качается рядом. Связь пропала или тянется больше минуты: играем в ту, что уже есть */const G=window.VGO,c=$('cont').hidden?$('go'):$('cont'),t0=performance.now();while(!G.ok&&!G.bad&&performance.now()-G.t<12000&&performance.now()-t0<60000){c.textContent=`Новая версия: ${G.s?Math.min(99,G.n/G.s*100|0):0}%`;await nap(200)}if(G.ok){c.textContent='Новая версия: 100%';location.replace(G.u);await nap(20000);try{window.stop()}catch{}}window.VGO=0;c.textContent='Готовлю мир…'}if(mode==='gone'){window.LD_?.end();return}zpk_(zpk_()+1);BT.w=performance.now();/* заставка должна успеть появиться: дальше страница занята, и до конца сборки браузер ничего нового не покажет */await Promise.race([new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(f,0)))),nap(500)]);
+  /* собираем сразу тот край, где герой уснул, а не поле, чтобы потом собирать второй раз */const s_=readSave(),r_=s_&&s_.v===2&&s_.WV===6&&s_.REG>0&&s_.REG<5?s_.REG|0:0;layout(s_?s_.WS|0:newSeed());if(r_)PROG.forEach((p,i)=>{const q=s_.PROG?.[i];if(q)PROG[i]={sites:(q.sites||[]).map(Boolean),dun:!!q.dun,dry:q.dry?1:0,phase:q.phase==='last'||q.phase==='won'?'free':['intro','hunt','free'].includes(q.phase)?q.phase:'hunt'}});{let q=0;const t=performance.now();for(let i=0;i<4e6;i++)q=Math.imul(q^i,1274126177)+(q>>>13)|0;BT.cp=Math.round(performance.now()-t)+(q?'':' ')}BT.w_=btPlan(r_);bm('');genRegion(r_);bm('прочее');CLEAN=1;BT.r=r_;BT.g=performance.now();resize();initGL();reset();for(let i=0;i<70;i++)fireSim();relayout();addEventListener('resize',relayout);homeStick();$('go').disabled=false;{const sv=readSave();$('cont').hidden=!sv;$('cont').disabled=false;$('cont').textContent='Продолжить';$('go').textContent=sv?'Новая игра':'Начать';$('go').classList.toggle('go',!sv)}{const t=performance.now();for(const f of AFT.splice(0))f();BT.a=performance.now()-t}requestAnimationFrame(loop);BT.i=performance.now();requestAnimationFrame(()=>setTimeout(()=>{BT.f=performance.now();zpk_(0);window.LD_?.end();btKeep();setTimeout(late1,250)}))}catch(e){bootFail(e)}},40));
 
 </script>
+<script>LDP(22)</script>
 <script>
 /* Хозяева мест: Мясник, Могильщик, Утопленница, Знаменосец. У каждого свои приёмы, руки можно отрубить. */
 'use strict';
@@ -2429,6 +2442,7 @@ function poseB(e,step,s,o,mv){const f=step(6.4,3.6,4),D=K[e.kind],br=Math.sin(ti
   return[q,rate]}
 
 </script>
+<script>LDP(23)</script>
 <script>
 /* Снаряжение: каждая вещь одна на весь мир, у каждой свой приём. Чисел мало, выбор большой. Приёмы отнимают у тех, кого победил. */
 'use strict';
@@ -2597,6 +2611,7 @@ function bladeFire(k,id,pal){WD_=null;capsHero(h.J);if(!WD_)return;const[G,D_]=W
   for(let i=0;i<n;i++){const u=i/(n-1),p=add(G,D_,a+(b-a)*u);flame(p[0],p[1]*KY-p[2]*KZ+2.5,(.27-.09*u+Math.sin(time*9+i*2.1)*.03)*k,by,id+i*3,1.5,pal)}}
 
 </script>
+<script>LDP(24)</script>
 <script>
 /* Добыча: оружие, броня, особые свойства, сумка. Свойства меняют бой, а не цифру. */
 'use strict';
@@ -2661,6 +2676,7 @@ let toT;function toast(t,c){const q=$('toast'),d=document.createElement('div');d
 let hr='',wr=-1;function hudRpg(){const w=h.fm&&h.fm!=='i'?Math.ceil(FO.m):COLD&&!inCrypt()?Math.ceil(WARM):night3()?Math.ceil(OIL):-1;$('wm').classList.toggle('oil',REG===3||!!h.fm);if(w!==wr){wr=w;$('wm').hidden=w<0;$('wm').firstElementChild.style.width=w+'%';$('frz').style.opacity=w<0||!COLD?0:cl((30-w)/30,0,1)}const n=MEAT+'|'+(h.hp<60);if(n!==hr){hr=n;$('mt_').textContent=MEAT;$('eat').classList.toggle('hot',h.hp<60&&MEAT>0);$('eat').hidden=!MEAT}}
 
 </script>
+<script>LDP(24)</script>
 <script>
 /* Звери: олени пасутся и бегут, волки охотятся стаей, кабан бросается, если подойти близко. */
 'use strict';
@@ -2709,6 +2725,7 @@ function stepWild(e,dt){const D=K[e.kind];e.t+=e.st==='stag'?-dt:dt;e.cd-=dt;e.f
   move(e,dt,D.r*.7);e.sp=Math.hypot(e.vx,e.vy);e.wp+=e.sp*dt*(e.sp>70?.115:.17);poseMon(e,dt)}
 
 </script>
+<script>LDP(25)</script>
 <script>
 /* Приёмы в деле: ярость, искры, пламя, волк. */
 'use strict';
@@ -2757,6 +2774,7 @@ function skClick(b){const g=KN[+b.dataset.k];if(!g||g.s==='p')return;const k=g.k
 ATK.wh={dur:1.62,free:1.42,w:[.06,1.36],dmg:16,spin:[.06,1.36],turns:4,keys:[[.06,[1,8,17,2.1,.02,-PI/2,1.05,.1,13.6]],[.7,[8,3,16,.8,-.02,-PI/2,.2,.2,14]],[1.36,[7,1,15,.6,-.05,-PI/2,.1,.26,14]],[1.45,[3,-7,15,-2.1,0,-PI/2,-.9,.2,14.6]]]};
 
 </script>
+<script>LDP(25)</script>
 <script>
 /* Склеп, ловушки, сундуки, костёр, день и ночь, сохранение, переходы. */
 'use strict';
@@ -2862,6 +2880,7 @@ function drawDeep(vis){drawTorches(vis);
 const CRYM={sky:[.04,.046,.07],moon:[0,0,0],fog:[.7,.74,.85],fd:1.1,bolt:0},DAYC0={sky:[.3,.325,.37],moon:[.5,.48,.44],fog:[.92,.93,.96]};
 
 </script>
+<script>LDP(26)</script>
 <script>
 /* Края: поле и зимний перевал. Земля пересобирается в тех же буферах, поэтому память не растёт. */
 'use strict';
@@ -2976,6 +2995,7 @@ const WBASE={sky:[.085,.108,.17],moon:[.19,.27,.45],fog:[.6,.66,.78],fd:1.2},WDA
  WMOOD=[{sky:[.15,.14,.19],moon:[.27,.3,.42],fog:[.9,.82,.76],fd:1},{sky:[.13,.12,.2],moon:[.28,.27,.46],fog:[.8,.78,.95],fd:1.6},{sky:[.1,.18,.24],moon:[.22,.4,.54],fog:[.76,.95,1],fd:1.7}];
 
 </script>
+<script>LDP(26)</script>
 <script>
 /* Враги перевала и шахты: замёрзшие солдаты, лучники, снежные рвачи, ледяной громила; четыре босса; стрелы, камни, шипы. */
 'use strict';
@@ -3063,6 +3083,7 @@ function stepArcher(e,dt){const D=K.ar,dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy)
   for(const s of STAKES)if((e.kicked>0||e.st==='stag')&&e.sp>95&&Math.hypot(e.x-s.x,e.y-s.y/KY)<13){kill(e,'pin',Math.atan2(e.vy,e.vx),100,{pin:[s.x,s.y/KY+2,15]});break}return true}
 
 </script>
+<script>LDP(27)</script>
 <script>
 /* Как это выглядит: камера и сцены, погода и свет дня, костры, следы оружия, свет добычи. */
 'use strict';
@@ -3158,6 +3179,7 @@ const FM={sky:[0,0,0],moon:[0,0,0]};let hrS=1;
 function frameMood(vis){const m=mood();FM.snw=0;Object.assign(FM,m);FM.sky=m.sky.slice();FM.moon=m.moon.slice();skyLight(FM);if(WDK>.01)for(let i=0;i<3;i++){FM.sky[i]*=1-WDK*(.74-i*.06);FM.moon[i]*=1-WDK*.88;FM.fog=FM.fog.slice();FM.fog[i]*=1-WDK*.5}hrS+=((h.st==='dead'?0:.55+.45*FOC)-hrS)*.08;FM.hr=[h.x,h.y*KY,mode==='start'?0:hrS];FM.fo=FOC;FM.bp=lootLight(vis);return FM}
 
 </script>
+<script>LDP(28)</script>
 <script>
 /* Конь: стоит на привязи, отвязать, свистнуть, ехать, рубить на скаку. */
 'use strict';
@@ -3250,6 +3272,7 @@ function tether(){const T_=hRg()&&hTie()||HPOS;Object.assign(HORSE,{x:T_.x,y:T_.
 
 
 </script>
+<script>LDP(28)</script>
 <script>
 /* Люди и привал: монеты, торговец с повозкой, огонь, в который можно бросить вещь. */
 'use strict';
@@ -3333,6 +3356,7 @@ bossDie=function(e){b0(e);for(let i=0;i<4;i++)dropCoin(e.x,e.y,9+(R()*6|0)+power
 function folkReset(){COIN=0;DAYN=0;STOCK=null;BOON=null;LURE=0;SMOKE=false;clk0=CLK;TR_.met=0;h.sit=0;for(const f of FIRES){f.col=null;f.big=0}if($('boon'))boonChip()}
 
 </script>
+<script>LDP(29)</script>
 <script>
 /* Большие края: новые места поверх старых и крупные пятна природы.
    Каждое место это узел дорог; строится из тех же деталей, что и всё остальное. */
@@ -3390,6 +3414,7 @@ const XICO={vil:'hut',farm:'hut',army:'skull',quar:'gate',ruin:'chapel',grav:'ch
 let xvT=0;function xVisit(dt){if((xvT-=dt)>0||inCrypt()||h.st==='dead')return;xvT=.5;const G=WRG().gt;for(const q of xNodes(LYR()))if(!G['v'+q.k]&&DD(q,{x:h.x,y:h.y*KY})<q.r*.92){G['v'+q.k]=1;if(!SITES.some(s=>s.st===1)&&!mob().length)say(xName(q));else toast(xName(q),'#f0dfbf');SND.glas(.5,0);save()}}
 
 </script>
+<script>LDP(29)</script>
 <script>
 /* Раскладка мира: число мира решает, где деревня, хутора, кладбище, топь, поле битвы, мельница, проходы, дороги и находки в глуши. */
 'use strict';
@@ -3475,6 +3500,7 @@ function find_(k,x,y,g,ch,i){POIS.push({k,x,y,i});const P=(k,u,v)=>PROP0.push({k
 function newWorld(){layout(newSeed());genRegion(0)}
 
 </script>
+<script>LDP(30)</script>
 <script>
 /* Люди: возвращаются в освобождённые места, живут по суткам, говорят своё; стража бьёт мертвецов и волков. */
 'use strict';
@@ -3602,6 +3628,7 @@ function openSmith(n){SMITH=n;openShop();$('shop').querySelector('h2').textConte
 function smithUp(i,p){if(i.up>=UPM||COIN<p||i.up===2&&!ECO.b.forge)return;COIN-=p;i.up++;regear(i);SND.anvil(1,0);SND.mute(.2);vib([15,20,30]);$('shq').textContent=['Держит. Пока держит.','Звенит чисто. Слышишь?','Всё. Лучше только с покойника снять.'][i.up-1];calc();save()}
 
 </script>
+<script>LDP(31)</script>
 <script>
 /* Жизнь в глуши: стоянки мародёров, круг камней, обозы, часовни, шествия, всадник без головы, кто не сожжён, тот встаёт; большой зверь. */
 'use strict';
@@ -3716,6 +3743,7 @@ function drawDrag(){if(!DRG||!h.J||!DRG.e.J)return;const a=h.J[WL],b=DRG.e.J[MI]
 const byPost=p=>!REG&&NESTS.some(n=>n&&n.post&&Math.hypot(n.x-p.x,n.y-p.y)<330);
 
 </script>
+<script>LDP(32)</script>
 <script>
 /* Лес рубится: деревья падают туда, куда бьёшь, давят врагов и ложатся поперёк дороги; из лежачих получаются дрова и свой костёр. */
 'use strict';
@@ -3772,6 +3800,7 @@ function buildFire(){if(!canFire())return false;for(let i=0;i<24;i++){const a=h.
 {const hp0=hitProps;hitProps=function(f){hp0(f);hitTrees(f)}}
 
 </script>
+<script>LDP(32)</script>
 <script>
 /* Боссы учатся: силовой под нос больше не проходит, частые удары прерывают контрударом, слабые места открываются после их промаха. */
 'use strict';
@@ -3809,6 +3838,7 @@ hurtHero=function(d,a,heavy,src){if(HSW){b0(d,a,heavy,src);return}const p=h.hp;i
 {const k0=kickProps;kickProps=function(){k0();for(const e of EN)if(e.boss&&e.gd>0&&!e.dead){const d=Math.hypot(e.x-h.x,e.y-h.y);if(d<30+ENEMY_R(e)&&Math.abs(wrap(Math.atan2(e.y-h.y,e.x-h.x)-h.a))<1){e.gd=0;e.gc=3;OKN.open(e,1.8);e.st='stag';e.t=1.05;e.sa=h.a;e.open=1.3;e.po=0;SND.parry(pan(e.x));stop(.1);shake(.5,h.a,5);vib([20,15,50],1);sparks([e.x,e.y,22],h.a,14)}}}}
 
 </script>
+<script>LDP(33)</script>
 <script>
 /* Новые места: Зеркальное озеро, Чёрный лес, Виселичный холм. Здесь же правила одежды и оберегов. */
 'use strict';
@@ -3885,6 +3915,7 @@ const ghost=e=>e.mir&&!(e.fl>.12)&&!(e.st==='strike');
 function placeLight(all){if(fl('lit')&&h.fireAt){const f=flick(3);all.push([h.fireAt[0],h.fireAt[1]*KY+4,h.fireAt[2]+4,2.3*f,1.25*f,.5*f,175])}}
 
 </script>
+<script>LDP(33)</script>
 <script>
 /* Руками: взять, нести, бросить, поставить; брёвна катятся, мостят воду и держат дорогу; фонари, колокола, могилы. Мир помнит, что ты в нём сделал. */
 'use strict';
@@ -4087,6 +4118,7 @@ function repAct(r){const W=WRG();if(!W.rep[r.id])return{t:r.id==='fr'?`Слож�
   if(r.drink&&W.rep[r.id+'d']!==DAYN)return{t:'Напиться',f:()=>{W.rep[r.id+'d']=DAYN;h.hp=ST.hpm;h.ab=0;h.bl=.05;SND.mute(0);SND.gulp();toast('Холодная, чистая','#a8cfe4');save()}};return null}
 
 </script>
+<script>LDP(35)</script>
 <script>
 /* Жизнь: рыбалка, котёл, лютня, пёс, травы и грибы. Здесь же всё, что сделано руками, подключается к ходу игры. */
 'use strict';
@@ -4261,6 +4293,7 @@ function drawListener(){const f=CF;if(!f||!LUT.w||LUT.w>3)return;if(LUT.w<3){con
   const e=LUT.e||(LUT.e={k:1.12,z:0,q:null,J:null,ph:4,a:0,wp:0,sp:0,t:0,act:'sit',role:'x',st:'free'});e.x=f.x-40;e.y=(f.y+4)/KY;e.a=Math.atan2(f.y/KY-e.y,f.x-e.x);poseFolk(e,.03);sculpt(manCaps('sx',e.k,e.J,ALL,{},{rest:1}),Math.round(e.y*KY)+4)}
 
 </script>
+<script>LDP(36)</script>
 <script>
 /* Затопленный город: третий край. Вода вместо улиц, набережные, мостки, плоские крыши; под водой светятся окна. */
 'use strict';
@@ -4432,6 +4465,7 @@ function genCist(){const MD_=carveCist(),COL=MD_.COL,at=(x,y)=>x<0||y<0||x>=CW||
   /* колесо шлюза у стены дальнего зала */VAL={x:82.4*16,y:FLD+5*16+16};const P=[];for(let i=0;i<14;i++){const a=i/14*TAU,b=(i+1)/14*TAU;P.push([Math.cos(a)*15,24+Math.sin(a)*15,Math.cos(b)*15,24+Math.sin(b)*15,2,2,'brass',3,3]);if(i%2===0)P.push([0,24,Math.cos(a)*14,24+Math.sin(a)*14,1.2,1.1,'brassD',3,3])}P.push([0,24,0,24.4,3.6,3.6,'brass',4,4],[0,0,0,22,2.6,2.2,'iron']);sc2(P,VAL.x,VAL.y-6,VAL.y+2);mirrorDung();cistStart()}
 
 </script>
+<script>LDP(38)</script>
 <script>
 /* Город в деле: лодка, ныряние, утопцы, четыре хозяина, их вещи и приёмы, колесо шлюза. */
 'use strict';
@@ -4674,6 +4708,7 @@ Object.assign(SAY,{cfolk:['Раньше тут была моя кухня. Пр�
 {const sp=speak;speak=function(n,t){if(!t&&REG===2&&n&&!zoneOf(h)){const k=n.role==='guard'?'cguard':n.role==='kid'?'ckid':n.role==='folk'?(PROG[2].dry?'cdry':night()?'cnight':'cfolk'):null;if(k){const L=SAY[k];n.li=((n.li??(R()*L.length|0))+1)%L.length;t=L[n.li]}}sp(n,t)}}
 
 </script>
+<script>LDP(39)</script>
 <script>
 /* Упавшее небо: четвёртый край. Острова над пропастью, внизу лежат звёзды; часть троп есть, только пока на них светят. */
 'use strict';
@@ -4771,6 +4806,7 @@ function genSky(){T=S;const L=LY.k,B=L.by,E=L.e,C=L.C,g=rngOf(LY.s+2907),lit=PRO
   for(let i=0;i<TX_*TY_;i++)TC.push([]);for(let i=0;i<100000&&TUFT.length<(lit?20000:11000);i++){const x=g()*WW,y=g()*FLD;if(m[(y|0)*WW+(x|0)]!==4||F2(x|0,y|0)<(lit?.36:.5)||nearR(x,y,18)||obs(x,y).some(o=>Math.hypot(o.x-x,o.y-y)<o.r))continue;TUFT.push({x,y,h:(lit?9:6)+g()*7,s:g()*99,b:0,cut:0,f:0,g:g()<.5?1:2})}for(const t of TUFT)TC[(t.y>>5)*TX_+(t.x>>5)].push(t)}
 
 </script>
+<script>LDP(40)</script>
 <script>
 /* Свет в деле: масло в фонаре, тропы из звёзд, стёкла и лучи, тени, три хозяина неба, маяк. */
 'use strict';
@@ -4912,6 +4948,7 @@ function dressSky(g,L,W,gift){const B=L.by;for(const[q,o]of[[B.o,[80,20]],[B.b,[
   /* удить можно и в небе */if(!PROG[3].dry)for(const q of[B.h0,B.m,{x:L.C.x,y:L.C.y}])for(let i=0;i<60;i++){const x=q.x+(g()-.5)*180|0;let y=q.y|0;while(y<q.y+230&&DPW[y*WW+x]===0)y+=2;if(DPW[(y+30)*WW+x]!==1||DPW[(y+16)*WW+x]!==1||!okSpot(x,y-9,8,22))continue;FSP.push({x,y:y-8,fx:x,fy:y+34,a:PI/2,sky:1});break}}
 
 </script>
+<script>LDP(41)</script>
 <script>
 /* Жизнь на воде: мачты, верёвки с бельём, проломы в домах, кран, свечи, люди на крышах, сом. */
 'use strict';
@@ -4994,6 +5031,7 @@ stepMon=function(e,dt){if(REG!==2||e.kind!=='ma'||zoneOf(e)){s0(e,dt);return}
   const p=jumpTo(e,g);if(!p||EN.some(o=>o!==e&&!o.dead&&(o.jp&&Math.hypot(o.jp.X-p[0],o.jp.Y-p[1])<20)))return;const l=Math.hypot(p[0]-e.x,p[1]-e.y);e.jp={x:e.x,y:e.y,X:p[0],Y:p[1],t:0,d:.16+l/300,a:Math.atan2(p[1]-e.y,p[0]-e.x)}}}
 
 </script>
+<script>LDP(42)</script>
 <script>
 /* Дремучий бор: пятый край. Сказка, только тёмная: изба на ногах, дуб, баня, калинов мост над огненной рекой. */
 'use strict';
@@ -5108,6 +5146,7 @@ function dressBor(g,L,W,gift){const B=L.by;for(const[q,o]of[[B.i,[60,96]],[B.k,[
   /* пень для угощения */{const s=seek(B.h0.x-150,B.h0.y+110,15,260,g,30,14)||[B.h0.x-120,B.h0.y+90];sc2([[0,0,0,9,9,8,'bark'],[0,9.6,0,10,7.4,7.2,'straw'],[-3,11,-3,11.4,2.4,2,'cloth'],[3,11,4,11.6,1.8,1.4,'bone']],s[0],s[1]);ob(s[0],s[1],9);IDL=[{x:s[0],y:s[1]/KY}];for(let i=0;i<7;i++)mushP(s[0]+Math.cos(i*.9)*22|0,s[1]+Math.sin(i*.9)*13|0,1)}}
 
 </script>
+<script>LDP(43)</script>
 <script>
 /* Оборотничество: пень с ножом, волк, медведь, изба под седлом. */
 'use strict';
@@ -5259,6 +5298,7 @@ function stepObor(dt){for(const p of PKT)if(p.t==='b'&&!WRG().gt['b'+p.i]){if(p.
 {const s0=saveGear;saveGear=function(){const L=ITEM.filter(m=>m.it&&!m.got&&!BAG.includes(m.it)).map(m=>m.it),n=BAG.length;BAG.push(...L);try{return s0()}finally{BAG.length=n}}}
 
 </script>
+<script>LDP(44)</script>
 <script>
 /* Нечисть бора, Соловей, Змей, леший, кот, баня, цвет папоротника. */
 'use strict';
@@ -5392,6 +5432,7 @@ Object.assign(SAY,{bfolk:['Изба опять на том берегу ноче
 speak=function(n,t){if(!t&&REG===4&&n&&!zoneOf(h)&&(n.role==='folk'||n.role==='guard'||n.role==='kid')){const L=SAY.bfolk;n.li=((n.li??(R()*L.length|0))+1)%L.length;t=L[n.li]}sp(n,t)}}
 
 </script>
+<script>LDP(46)</script>
 <script>
 /* Кощеев холм: подземелье, бессмертный хозяин, сундук на дубу, сокол. */
 'use strict';
@@ -5526,6 +5567,7 @@ setupRegion=function(){sr();CRT_k=null;PIKE=null;KWV=[];CHS={s:0,t:0,l:0};SEE=0}
 {const n0=NM.spikes;NM.spikes=function(e){const k=ISPK.length;n0(e);if(e.kind==='kz')for(let i=k;i<ISPK.length;i++)ISPK[i].b=1}}
 
 </script>
+<script>LDP(47)</script>
 <script>
 /* Баба-Яга в ступе, камень на распутье, жар-птица, русалки, клубок, живая вода. */
 'use strict';
@@ -5629,6 +5671,7 @@ setupRegion=function(){sr();FB_k=null;YG=null;RUS=[];YRN=null;YT=46;if(STN)STN.r
 warp=function(x,y){wp(x,y);YRN=null}}
 
 </script>
+<script>LDP(48)</script>
 <script>
 /* Четыре подземелья, у каждого своя форма и свой способ пройти к хозяину.
    Склеп: неф с приделами и гробами, три чаши. Шахта: пещеры и вагонетка с порохом. Цистерна: круглые бассейны и вентили. Кощеев холм: кольца с решётками, рычаги и истуканы. */
@@ -11776,9 +11819,10 @@ const dO=drawOpt,oT=optTap;drawOpt=function(){dO();const n=$('opts').querySelect
 const b=document.createElement('button');b.id='tlng';b.textContent=E_?'Русский':'English';b.lang=E_?'ru':'en';b.onclick=go;$('start').querySelector('.st').append(b)}}
 
 </script>
+<script>LDP(99)</script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.89-12312245',NAME='0.99.89';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.90-01011251',NAME='0.99.90';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
