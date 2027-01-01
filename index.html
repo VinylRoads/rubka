@@ -11,11 +11,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* вышла новая версия: сначала качаем её рядом, и только готовую открываем. Раньше уходили сразу, страница бросала свою загрузку и на слабой связи стояла заставкой сколько угодно */
-window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.93-01011820'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
+window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.94-01011850'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
-<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.93-01011820"></scr'+'ipt>')}</script>
+<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.94-01011850"></scr'+'ipt>')}</script>
 <meta name="author" content="Павел, VinylRoads"><meta name="copyright" content="© 2026 Павел, VinylRoads. Все права защищены.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -1945,7 +1945,7 @@ function heroPose(){
   if(h.hk){const hk=h.hk,rl=hk.ph===1?.35:1;q[5]=mix(3,14,rl);q[6]=-4;q[7]=20;q[4]=-.5}
   if(h.st==='dash'){a[0]=-9;a[2]=2;b[0]=8;b[2]=3}
   if(h.mt){a[0]=b[0]=3.4;a[1]=-7.6;b[1]=7.6;a[2]=b[2]=.6;q[0]=v[8]}else if(h.sit){a[0]=11.5;a[1]=-4.4;b[0]=9;b[1]=4.8;a[2]=b[2]=.6}
-  [q[11],q[12],q[13]]=a;[q[14],q[15],q[16]]=b;
+  if(h.lut>0)lutHands(q,a,b);[q[11],q[12],q[13]]=a;[q[14],q[15],q[16]]=b;
   if(h.car||h.dig||h.row)carryPose(q,ax);h.J=build(h,q,HD);h.ax={G:add(locW(h,ax.G),[0,0,bob]),D:locW(h,ax.D,1),B:locW(h,ax.B,1)};
 }
 function capsHero(J,dead){
@@ -3437,7 +3437,7 @@ const XICO={vil:'hut',farm:'hut',army:'skull',quar:'gate',ruin:'chapel',grav:'ch
 let xvT=0;function xVisit(dt){if((xvT-=dt)>0||inCrypt()||h.st==='dead')return;xvT=.5;const G=WRG().gt;for(const q of xNodes(LYR()))if(!G['v'+q.k]&&DD(q,{x:h.x,y:h.y*KY})<q.r*.92){G['v'+q.k]=1;if(!SITES.some(s=>s.st===1)&&!mob().length)say(xName(q));else toast(xName(q),'#f0dfbf');SND.glas(.5,0);save()}}
 
 </script>
-<script>LDP(30)</script>
+<script>LDP(29)</script>
 <script>
 /* Раскладка мира: число мира решает, где деревня, хутора, кладбище, топь, поле битвы, мельница, проходы, дороги и находки в глуши. */
 'use strict';
@@ -3823,7 +3823,7 @@ function buildFire(){if(!canFire())return false;for(let i=0;i<24;i++){const a=h.
 {const hp0=hitProps;hitProps=function(f){hp0(f);hitTrees(f)}}
 
 </script>
-<script>LDP(33)</script>
+<script>LDP(32)</script>
 <script>
 /* Боссы учатся: силовой под нос больше не проходит, частые удары прерывают контрударом, слабые места открываются после их промаха. */
 'use strict';
@@ -4168,7 +4168,7 @@ function luteMode(k){if(k==='l')ladK=(ladK+1)%LADS.length;else if(k==='t')tonK=(
 function loopTick(){const L=LOOP;if(!L||L.r||cfT!=='l')return;LUT.l=0;const t=performance.now()-L.t0;while(L.i<L.ev.length&&L.ev[L.i][0]<=t){const e=L.ev[L.i++];MUS.lute?.(e[1],e[2])}if(t>=L.len){L.t0+=L.len;if(performance.now()-L.t0>L.len)L.t0=performance.now();L.i=0}}
 
 function pluckL(i){if(!(i>=0&&i<9)||mode!=='camp')return;const m=strN(i),now=performance.now(),L=LOOP;MUS.lute?.(m,.62);if(L&&L.r){if(!L.ev.length)L.t0=now;if(L.ev.length<240)L.ev.push([now-L.t0,m,.5])}if(!L&&(now-LUT.b>2600||!LUT.b)){LUT.b=now;MUS.lute?.(38+TONS[tonK]+(i<2||i%3?0:7),.4)}const b=$('lut')?.children[i];if(b){b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
-  const f=CF,g=(now-LUT.q)/1000;LUT.q=now;if(g>.2)LUT.n+=LADS[ladK][2]===(night()?1:0)?1.5:1;LUT.l=0;if(f&&R()<.7)PT.push({k:4,x:h.x+(R()-.5)*10,y:h.y,z:18,vx:(R()-.5)*20,vy:0,vz:30+R()*20,l:.9,s:1});if(LUT.n===3)LUT.s=0}
+  const f=CF,g=(now-LUT.q)/1000;LUT.q=now;LUT.up=!LUT.up;LUT.f=i/8;if(g>.2)LUT.n+=LADS[ladK][2]===(night()?1:0)?1.5:1;LUT.l=0;if(f&&R()<.7)PT.push({k:4,x:h.x+(R()-.5)*10,y:h.y,z:18,vx:(R()-.5)*20,vy:0,vz:30+R()*20,l:.9,s:1});if(LUT.n===3)LUT.s=0}
 function luteTick(dt){loopTick();if(!LUT.n)return;LUT.l+=dt;const f=CF,nt=night(),near=FOLK.filter(n=>!n.in&&n.role!=='guard'&&Math.hypot(n.x-f.x,n.y-f.y/KY)<420),T_=TOWNS[REG][0];
   if(LUT.l>7){if(LUT.w>0&&LUT.w<3)cfMsg='Струны стихли. В темноте никого.';if(LUT.w===3)cfMsg='Тот, кто слушал, встал и ушёл.';LUT.n=0;LUT.s=0;LUT.w=0;$('cs').textContent=cfMsg;return}
   const say_=t=>{cfMsg=t;$('cs').textContent=t};
@@ -4283,8 +4283,8 @@ findAct=function(){if(h.fish){const q=h.fish;return q.ph===1?{t:'Подсека�
 stepPlaces=function(dt){p0(dt);stepHands(dt)};
 mount=function(){if(HVY())putDown();h.dig=h.fish=null;mo()};
 openCamp=function(f){if(HVY())putDown();h.car=null;h.dig=h.fish=null;POT=[];LOOP=null;LUT={n:0,l:0,q:0,s:0,w:0,b:0};oc(f);if(DOG&&DOG.md!=='s'&&!zoneOf(h)){Object.assign(DOG,{x:f.x+4,y:(f.y+30)/KY,vx:0,vy:0,a:-2.2,md:'f',st:'walk',z:0,sit:9,lay:1})}};
-closeCamp=function(){if(slp)return;cc();if(mode==='play'){LUT.n=LUT.w=0;LOOP=null;const T_=TOWNS[REG][0];if(!T_.on)FOLK=FOLK.filter(n=>n.town!==T_||n.act!=='sit'||(n.wt=0,n.at=6,true))}};
-campTick=function(dt){ct(dt);luteTick(dt);if(DOG&&DOG.J&&DOG.md!=='s'){const e=DOG;e.sp=0;e.vx=e.vy=0;e.ly=Math.min(1,(e.ly||0)+dt*2);e.st='walk';poseMon(e,dt)}};
+closeCamp=function(){if(slp)return;h.lut=0;cc();if(mode==='play'){LUT.n=LUT.w=0;LOOP=null;const T_=TOWNS[REG][0];if(!T_.on)FOLK=FOLK.filter(n=>n.town!==T_||n.act!=='sit'||(n.wt=0,n.at=6,true))}};
+/* взял лютню: разворачивается к нам, убрал: снова к огню */campTick=function(dt){const on=cfT==='l'?1:0,u=Math.min(1,dt*5);h.lut=(h.lut||0)+(on-(h.lut||0))*u;if(!on&&h.lut<.02)h.lut=0;h.a+=((on?PI*.68:PI+.2)-h.a)*u;ct(dt);luteTick(dt);if(DOG&&DOG.J&&DOG.md!=='s'){const e=DOG;e.sp=0;e.vx=e.vy=0;e.ly=Math.min(1,(e.ly||0)+dt*2);e.st='walk';poseMon(e,dt)}};
 warp=function(x,y){if(TOW)dropTow();h.dig=h.fish=null;wp(x,y);if(DOG&&DOG.md!=='s'&&!zoneOf(h)){const q=dogPut();DOG.x=q.x;DOG.y=q.y;DOG.md='f'}};
 setupRegion=function(){sr();dogReset();if(h){h.fish=h.dig=null}};
 rpgReset=function(){rr();FISH=HERB=MUSH=0;FDK.rk=FDK.eg=FDK.hn=0;setSoup();POT=[];if(h)h.car=h.dig=h.fish=null;LAN.forEach(l=>l.on=WRG().lan.has(l.i)?1:0);litN=LAN.filter(l=>l.on).length;dogReset()};
@@ -4310,7 +4310,18 @@ placeLight=function(all){l0(all);if(h.tl&&TOR()&&h.st!=='dead'){const f=flick(5)
 function drawFish(){const q=h.fish,s=q.s,ph=q.ph,dip=ph===1?-6:q.dip>0?-2.4:Math.sin(time*2.4)*.8,X=s.fx+q.dx,Y=s.fy/KY,a=h.J[WR],bend=ph===2?q.te*9:ph===1?3:0,ra=h.a+(Math.cos(h.a)<-.3?-.3:.42),d=[Math.cos(ra),Math.sin(ra),0],by=Math.round(h.y*KY)+12;let o=add(h.J[WL],d,-2);const P_=[];for(let i=1;i<7;i++){const u=i/6;P_.push([a[0]+d[0]*u*36,a[1]+d[1]*u*36,a[2]+u*20-u*u*bend*1.6])}const L=[];for(const p of P_){L.push([...o,...p,1.1-L.length*.12,1-L.length*.12,'wood']);o=p}sculpt(L,by);
   const t=P_[5],n=Math.ceil(Math.hypot(X-t[0],Y-t[1],t[2])/1.8),c=[mix(190,236,q.te),mix(194,70,q.te),mix(200,50,q.te)];for(let i=0;i<n;i++){const u=i/n;px(mix(t[0],X,u),mix(t[1],Y,u),mix(t[2],2+dip,u)-Math.sin(u*PI)*(ph===2&&I.a?.5:7),c,.9,.1,Math.max(by,s.fy+4))}
   if(ph!==1)sculpt([[X,Y,dip,X,Y,2+dip,1.7,1.5,'flag'],[X,Y,2+dip,X,Y,4.4+dip,1.2,.6,'sheet']],s.fy+3);if(ph===2&&q.run&&R()<.4)PT.push({k:2,x:X,y:Y,z:1,vx:(R()-.5)*50,vy:(R()-.5)*30,vz:50+R()*40,l:.4,s:1})}
-function drawLute(){const J=h.J;if(!J)return;const c=Math.cos(h.a),s=Math.sin(h.a),o=add(lp(J[C],J[MI],.75),[c*5,s*5,-1]),n=nor([s*.9+c*.15,-c*.9+s*.15,.42]),k=(LUT.l||9)<.25?1:0,p=(d,f=0)=>[o[0]+n[0]*d+c*f,o[1]+n[1]*d+s*f,o[2]+n[2]*d];sculpt([[...p(-5),...p(1),5.4,3.4,'leather',0,0],[...p(-4.4,2.6),...p(.4,2.2),4.2,2.6,'straw',0,0],[...p(-3.6,6),...p(-3.2,6),1.4,1.4,'hole',0,0],[...p(2,1),...p(15,1),1.2,1,'woodD',0,0],[...p(15,1),...p(18,-1.4),1.5,1.2,'wood',0,0],[...p(-6,5.6),...p(14,2.4),.5,.4,'gold',k*.5,0]],Math.round(h.y*KY)+11)}
+/* лютня лежит поперёк: корпус у правого бока, гриф уходит влево и вверх. Всё считаем от героя: вперёд, вбок (плюс: правая рука), вверх */
+const LG={B:[6.2,3.2,11.2],N:nor([.04,-.84,.62])},lutP=(d,f=0,u=0)=>{const[b,n]=[LG.B,LG.N];return[b[0]+n[0]*d+f,b[1]+n[1]*d+n[2]*-u,b[2]+n[2]*d-n[1]*u]};
+/* правая бьёт по струнам, левая ходит по грифу вслед за струной */
+function lutHands(q,a,b){const u=h.lut,l=LUT.l==null?9:LUT.l,hit=LUT.n?Math.exp(-l*8):0,sw=Math.sin(time*1.6),R_=lutP(1.2,3.4,(LUT.up?1:-1)*hit*3.2+.4),f=(LUT.f??.4),L_=lutP(mix(16.5,11.5,f),1.5,-.6);
+ for(const[k,v]of[[5,L_],[8,R_]])for(let i=0;i<3;i++)q[k+i]=mix(q[k+i],v[i],u);q[2]=mix(q[2],.2+hit*.05,u);q[4]=mix(q[4],.28+sw*.07+hit*.12,u);q[3]=mix(q[3],.06+sw*.03,u);
+ const F=[[8.5,-7,.6],[7,7.5,.6]];[a,b].forEach((p,k)=>{for(let i=0;i<3;i++)p[i]=mix(p[i],F[k][i],u)})}
+function drawLute(){const J=h.J;if(!J||!(h.lut>.5))return;const c=Math.cos(h.a),s=Math.sin(h.a),k=LUT.n&&LUT.l<.3?1:0,w=v=>[h.x+c*v[0]-s*v[1],h.y+s*v[0]+c*v[1],v[2]],L=[],C_=(a,b,r,q,m,e=0)=>L.push([...w(a),...w(b),r,q,m,e,0]);
+ /* корпус грушей: тёмная спинка, светлая дека, розетка, подставка */C_(lutP(-3,-1.6),lutP(4,-1),5.2,3,'woodD');C_(lutP(-2.6,.2),lutP(3.6,.4),4.7,2.5,'wood');C_(lutP(-2.4,1.5),lutP(3.2,1.5),3.9,1.9,'straw');C_(lutP(1.2,4.4),lutP(1.5,4.4),1.25,1.15,'hole');C_(lutP(-4,4.6,-1.5),lutP(-4,4.6,1.5),.6,.6,'woodD');
+ /* гриф, лады, голова отогнута назад, колки */C_(lutP(5,.9),lutP(17,.9),1.35,1.1,'woodD');C_(lutP(17,.9),lutP(20,-2),1.5,1.2,'wood');for(const d of[18,19.4])for(const u of[-2,2])C_(lutP(d,-.6,u),lutP(d,-.6,u),.6,.6,'bone');
+ /* струны светятся, пока звучат */for(const u of[-.7,.7])C_(lutP(-4,5,u),lutP(16.6,2.2,u*.6),.35,.3,'gold',k*.6);/* кисти поверх лютни: пальцы у розетки и на грифе */{const l=LUT.l==null?9:LUT.l,hit=LUT.n?Math.exp(-l*8)*(LUT.up?1:-1):0;C_(lutP(-4.2,2.4,5.4),lutP(-.5,5,hit*2.4+1.8),2.1,1.7,'steelD');C_(lutP(-.5,5.1,hit*3+1.6),lutP(.6,5.5,hit*3.2+.5),1.8,1.5,'leather');for(const d of[-1,.1,1.2])C_(lutP(.6+d,5.6,hit*3.2+.2),lutP(1.4+d,5.7,hit*3.2-1.7),.75,.55,'skin');
+ const d0=mix(15.5,9.5,LUT.f??.4);C_(lutP(d0,-.4,-1.4),lutP(d0+1.6,-.4,-1.6),1.9,1.7,'leather');for(let i=0;i<4;i++)C_(lutP(d0-.9+i*1.15,2.3,1.5),lutP(d0-.9+i*1.15,2.7,-.7),.7,.55,'skin')}
+ sculpt(L,Math.round(h.y*KY)+12)}
 /* кто-то слушает */
 function drawListener(){const f=CF;if(!f||!LUT.w||LUT.w>3)return;if(LUT.w<3){const d=LUT.w===1?118:70,x=f.x-d,y=(f.y-24)/KY,b=Math.sin(time*.9)>.96?0:1;if(b)for(const s of[-1,1])for(let i=0;i<2;i++)px(x+s*2.4+i*.6,y,37,[150,205,230],1,1,f.y+40);return}
   const e=LUT.e||(LUT.e={k:1.12,z:0,q:null,J:null,ph:4,a:0,wp:0,sp:0,t:0,act:'sit',role:'x',st:'free'});e.x=f.x-40;e.y=(f.y+4)/KY;e.a=Math.atan2(f.y/KY-e.y,f.x-e.x);poseFolk(e,.03);sculpt(manCaps('sx',e.k,e.J,ALL,{},{rest:1}),Math.round(e.y*KY)+4)}
@@ -11854,7 +11865,7 @@ const b=document.createElement('button');b.id='tlng';b.textContent=E_?'Русс�
 <script>LDP(99)</script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.93-01011820',NAME='0.99.93';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.94-01011850',NAME='0.99.94';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
