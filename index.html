@@ -11,11 +11,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* вышла новая версия: сначала качаем её рядом, и только готовую открываем. Раньше уходили сразу, страница бросала свою загрузку и на слабой связи стояла заставкой сколько угодно */
-window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.109-01020058'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
+window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.110-01020139'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
-<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.109-01020058"></scr'+'ipt>')}</script>
+<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.110-01020139"></scr'+'ipt>')}</script>
 <meta name="author" content="Павел, VinylRoads"><meta name="copyright" content="© 2026 Павел, VinylRoads. Все права защищены.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -1219,7 +1219,7 @@ if(typeof module!=='undefined')module.exports=VX;
 
 
 </script>
-<script>LDP(14)</script>
+<script>LDP(13)</script>
 <script>
 /* Музыка: струны, виолончели, хор, колокол и барабаны собраны из формул, ноты написаны вручную.
    Только спокойные темы: бой музыку не меняет. Гармонический минор, дорийский, фригийский и натуральный минор в разных тональностях. */
@@ -1525,6 +1525,7 @@ const next=w=>{const L=POOL[w].filter(n=>n!==last[w]&&n!==MUS.cur),n=L[rn()*L.le
 MUS.lute=(m,v)=>{const C=SND.ctx;if(!O||!SND.on||!C||C.state!=='running')return;if(!MUS.lt){const g=C.createGain(),w=C.createGain();g.gain.value=.95;w.gain.value=.8;g.connect(SND.m);w.connect(O.rv);const lw=C.createGain();MUS.lt={g,w2:w,tr:0}}if(A&&!A.done){A.stop(C.currentTime,1.6);A=null}hold=Math.max(hold,time+9);want='';O.note(MUS.lt,C.currentTime+.005,[0,'g',m,2.6,v,(m-62)*.02])};
 MUS.dawn=()=>{if(!O||!MUS.ready||!MUS.vol)return;play('dawn',0,1,1.5);if(A)A.one=1;hold=time+20};
 /* конец истории: одна песня через все сцены, место музыку уже не меняет */let finK=0;MUS.fin=k=>{finK=0;if(!S_['kon'+k])return;if(!O||!MUS.ready){finK=k;return}MUS.dropAll(1.2);play('kon'+k,0,1,1.2);if(A){A.one=1;A.fin=1;A.run(SND.ctx.currentTime+7)}hold=1e12};
+/* утро дома вышло дольше песни: вечером звучит песня лампы */MUS.tail=n=>{if(!O||hold<1e11||!S_[n])return;play(n,0,1,2);if(A){A.one=1;A.fin=1}};
 MUS.finOff=()=>{finK=0;if(!O||hold<1e11)return;if(A&&!A.done)A.stop(SND.ctx.currentTime,3);A=null;MUS.cur=null;want='';cand='';gap=0;hold=time+4};
 /* второй слой поверх края: гул строя, рожок, игрец. solo: основная тема уступает и потом возвращается */
 MUS.ok=()=>!!(O&&MUS.ready&&MUS.vol&&SND.on&&SND.ctx.state==='running');
@@ -1701,7 +1702,7 @@ ICONS.item=(cv,s,n)=>ICONS.draw(cv,{h:'helm',a:'armor',c:'charm'}[s]||s,n,null);
 }
 
 </script>
-<script>LDP(18)</script>
+<script>LDP(17)</script>
 <script>
 /* Мир в движении: крюк, отбив, щиты, взрывы, пожар в траве, очаги, бочки, вороны, мельница. */
 'use strict';
@@ -1835,7 +1836,7 @@ function drawExtras(vis){drawRings();drawChainB();
   if(vis(MILL.x,MILL.y-40,70)){const L=[],y=MILL.y/KY+8,z0=MILL.h+14,mk=!!WRG().rep.ml,a0=mk?time*.32:.62+Math.sin(time*.7)*.012;for(let i=0;i<4;i++){if(!mk&&i===3)continue;const a=a0+i*PI/2,c=Math.cos(a),s=Math.sin(a),q=(l,o)=>[MILL.x+c*l-s*o,y,z0+s*l+c*o];L.push([...q(0,0),...q(50,0),1.4,1,'woodD'],[...q(12,6),...q(50,6),.8,.8,'wood']);for(let l=12;l<51;l+=6.3)L.push([...q(l,0),...q(l,6),.7,.7,'wood']);if(mk?i!==1:i===2)L.push([...q(16,3),...q(i===2?30:44,3),2.4,2.4,'sheet'])}L.push([MILL.x,y,z0,MILL.x,y+2,z0,3,2.6,'steelD']);sculpt(L,MILL.y+12)}}
 
 </script>
-<script>LDP(19)</script>
+<script>LDP(18)</script>
 <script>
 /* Игра: скелеты с обратной кинематикой, удары с проводкой лезвия, отсечение частей, тряпичная физика тел. */
 'use strict';
@@ -2468,7 +2469,7 @@ function poseB(e,step,s,o,mv){const f=step(6.4,3.6,4),D=K[e.kind],br=Math.sin(ti
   return[q,rate]}
 
 </script>
-<script>LDP(23)</script>
+<script>LDP(22)</script>
 <script>
 /* Снаряжение: каждая вещь одна на весь мир, у каждой свой приём. Чисел мало, выбор большой. Приёмы отнимают у тех, кого победил. */
 'use strict';
@@ -2751,7 +2752,7 @@ function stepWild(e,dt){const D=K[e.kind];e.t+=e.st==='stag'?-dt:dt;e.cd-=dt;e.f
   move(e,dt,D.r*.7);e.sp=Math.hypot(e.vx,e.vy);e.wp+=e.sp*dt*(e.sp>70?.115:.17);poseMon(e,dt)}
 
 </script>
-<script>LDP(25)</script>
+<script>LDP(24)</script>
 <script>
 /* Приёмы в деле: ярость, искры, пламя, волк. */
 'use strict';
@@ -2906,7 +2907,7 @@ function drawDeep(vis){drawTorches(vis);
 const CRYM={sky:[.04,.046,.07],moon:[0,0,0],fog:[.7,.74,.85],fd:1.1,bolt:0},DAYC0={sky:[.3,.325,.37],moon:[.5,.48,.44],fog:[.92,.93,.96]};
 
 </script>
-<script>LDP(26)</script>
+<script>LDP(25)</script>
 <script>
 /* Края: поле и зимний перевал. Земля пересобирается в тех же буферах, поэтому память не растёт. */
 'use strict';
@@ -3658,7 +3659,7 @@ function openSmith(n){SMITH=n;openShop();$('shop').querySelector('h2').textConte
 function smithUp(i,p){if(i.up>=UPM||COIN<p||i.up===2&&!ECO.b.forge)return;COIN-=p;i.up++;regear(i);SND.anvil(1,0);SND.mute(.2);vib([15,20,30]);$('shq').textContent=['Держит. Пока держит.','Звенит чисто! Вот теперь сталь, а не кочерга.','Всё. Лучше только с покойника снять.'][i.up-1];calc();save()}
 
 </script>
-<script>LDP(31)</script>
+<script>LDP(30)</script>
 <script>
 /* Жизнь в глуши: стоянки мародёров, круг камней, обозы, часовни, шествия, всадник без головы, кто не сожжён, тот встаёт; большой зверь. */
 'use strict';
@@ -3773,7 +3774,7 @@ function drawDrag(){if(!DRG||!h.J||!DRG.e.J)return;const a=h.J[WL],b=DRG.e.J[MI]
 const byPost=p=>!REG&&NESTS.some(n=>n&&n.post&&Math.hypot(n.x-p.x,n.y-p.y)<330);
 
 </script>
-<script>LDP(32)</script>
+<script>LDP(31)</script>
 <script>
 /* Лес рубится: деревья падают туда, куда бьёшь, давят врагов и ложатся поперёк дороги; из лежачих получаются дрова и свой костёр. */
 'use strict';
@@ -3868,7 +3869,7 @@ hurtHero=function(d,a,heavy,src){if(HSW){b0(d,a,heavy,src);return}const p=h.hp;i
 {const k0=kickProps;kickProps=function(){k0();for(const e of EN)if(e.boss&&e.gd>0&&!e.dead){const d=Math.hypot(e.x-h.x,e.y-h.y);if(d<30+ENEMY_R(e)&&Math.abs(wrap(Math.atan2(e.y-h.y,e.x-h.x)-h.a))<1){e.gd=0;e.gc=3;OKN.open(e,1.8);e.st='stag';e.t=1.05;e.sa=h.a;e.open=1.3;e.po=0;SND.parry(pan(e.x));stop(.1);shake(.5,h.a,5);vib([20,15,50],1);sparks([e.x,e.y,22],h.a,14)}}}}
 
 </script>
-<script>LDP(33)</script>
+<script>LDP(32)</script>
 <script>
 /* Новые места: Зеркальное озеро, Чёрный лес, Виселичный холм. Здесь же правила одежды и оберегов. */
 'use strict';
@@ -4148,7 +4149,7 @@ function repAct(r){const W=WRG();if(!W.rep[r.id])return{t:r.id==='fr'?`Слож�
   if(r.drink&&W.rep[r.id+'d']!==DAYN)return{t:'Напиться',f:()=>{W.rep[r.id+'d']=DAYN;h.hp=ST.hpm;h.ab=0;h.bl=.05;SND.mute(0);SND.gulp();toast('Холодная, чистая','#a8cfe4');save()}};return null}
 
 </script>
-<script>LDP(35)</script>
+<script>LDP(34)</script>
 <script>
 /* Жизнь: рыбалка, котёл, лютня, пёс, травы и грибы. Здесь же всё, что сделано руками, подключается к ходу игры. */
 'use strict';
@@ -4506,7 +4507,7 @@ function genCist(){const MD_=carveCist(),COL=MD_.COL,at=(x,y)=>x<0||y<0||x>=CW||
   /* колесо шлюза у стены дальнего зала */VAL={x:82.4*16,y:FLD+5*16+16};const P=[];for(let i=0;i<14;i++){const a=i/14*TAU,b=(i+1)/14*TAU;P.push([Math.cos(a)*15,24+Math.sin(a)*15,Math.cos(b)*15,24+Math.sin(b)*15,2,2,'brass',3,3]);if(i%2===0)P.push([0,24,Math.cos(a)*14,24+Math.sin(a)*14,1.2,1.1,'brassD',3,3])}P.push([0,24,0,24.4,3.6,3.6,'brass',4,4],[0,0,0,22,2.6,2.2,'iron']);sc2(P,VAL.x,VAL.y-6,VAL.y+2);mirrorDung();cistStart()}
 
 </script>
-<script>LDP(38)</script>
+<script>LDP(37)</script>
 <script>
 /* Город в деле: лодка, ныряние, утопцы, четыре хозяина, их вещи и приёмы, колесо шлюза. */
 'use strict';
@@ -5072,7 +5073,7 @@ stepMon=function(e,dt){if(REG!==2||e.kind!=='ma'||zoneOf(e)){s0(e,dt);return}
   const p=jumpTo(e,g);if(!p||EN.some(o=>o!==e&&!o.dead&&(o.jp&&Math.hypot(o.jp.X-p[0],o.jp.Y-p[1])<20)))return;const l=Math.hypot(p[0]-e.x,p[1]-e.y);e.jp={x:e.x,y:e.y,X:p[0],Y:p[1],t:0,d:.16+l/300,a:Math.atan2(p[1]-e.y,p[0]-e.x)}}}
 
 </script>
-<script>LDP(42)</script>
+<script>LDP(41)</script>
 <script>
 /* Дремучий бор: пятый край. Сказка, только тёмная: изба на ногах, дуб, баня, калинов мост над огненной рекой. */
 'use strict';
@@ -5187,7 +5188,7 @@ function dressBor(g,L,W,gift){const B=L.by;for(const[q,o]of[[B.i,[60,96]],[B.k,[
   /* пень для угощения */{const s=seek(B.h0.x-150,B.h0.y+110,15,260,g,30,14)||[B.h0.x-120,B.h0.y+90];sc2([[0,0,0,9,9,8,'bark'],[0,9.6,0,10,7.4,7.2,'straw'],[-3,11,-3,11.4,2.4,2,'cloth'],[3,11,4,11.6,1.8,1.4,'bone']],s[0],s[1]);ob(s[0],s[1],9);IDL=[{x:s[0],y:s[1]/KY}];for(let i=0;i<7;i++)mushP(s[0]+Math.cos(i*.9)*22|0,s[1]+Math.sin(i*.9)*13|0,1)}}
 
 </script>
-<script>LDP(43)</script>
+<script>LDP(42)</script>
 <script>
 /* Оборотничество: пень с ножом, волк, медведь, изба под седлом. */
 'use strict';
@@ -5339,7 +5340,7 @@ function stepObor(dt){for(const p of PKT)if(p.t==='b'&&!WRG().gt['b'+p.i]){if(p.
 {const s0=saveGear;saveGear=function(){const L=ITEM.filter(m=>m.it&&!m.got&&!BAG.includes(m.it)).map(m=>m.it),n=BAG.length;BAG.push(...L);try{return s0()}finally{BAG.length=n}}}
 
 </script>
-<script>LDP(44)</script>
+<script>LDP(43)</script>
 <script>
 /* Нечисть бора, Соловей, Змей, леший, кот, баня, цвет папоротника. */
 'use strict';
@@ -5608,7 +5609,7 @@ setupRegion=function(){sr();CRT_k=null;PIKE=null;KWV=[];CHS={s:0,t:0,l:0};SEE=0}
 {const n0=NM.spikes;NM.spikes=function(e){const k=ISPK.length;n0(e);if(e.kind==='kz')for(let i=k;i<ISPK.length;i++)ISPK[i].b=1}}
 
 </script>
-<script>LDP(47)</script>
+<script>LDP(46)</script>
 <script>
 /* Баба-Яга в ступе, камень на распутье, жар-птица, русалки, клубок, живая вода. */
 'use strict';
@@ -11910,6 +11911,184 @@ chestLoot=function(x,y){const L=WANDER.filter(i=>!owns(i));CHN++;if(L.length&&R(
   else{const q=R();if(q<.34){drop(x,y,{hon:1});drop(x-6,y,{})}else if(q<.62)drop(x,y,{herb:4});else if(q<.78)dropTro(x,y,1);else dropCoin(x,y,9+(R()*9|0))}return 0};
 openChest=function(p){const n=CHN;oc(p);if(!GIFT.has(REG+':'+p.i)&&CHN>n)setTimeout(()=>mode==='play'&&toast(DNO[h2(p.i*3+REG*17,LY.s%991)*DNO.length|0],'#e8dcb8'),900)}}
 
+</script><script>
+/* Конец истории целиком: прощальный вечер и четыре конца. Каждый длится столько, сколько его песня, и в каждом есть одно простое дело.
+   Сцены идут по часам песни: ударил барабан в музыке, и войско пошло. Касание торопит, но ничего не ломает. */
+'use strict';
+let FLM_=null;
+{const $w=$('w'),rnd=Math.random,
+ css=document.createElement('style');css.textContent=`#fab{position:absolute;left:50%;bottom:calc(var(--sb,0px) + 9%);transform:translate(-50%,8px);z-index:3;opacity:0;pointer-events:none;transition:opacity .7s,transform .7s;white-space:nowrap}#fab.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#w.dd #sub{bottom:calc(var(--sb,0px) + 27%)!important}#fvs{position:absolute;inset:0;width:100%;height:100%;z-index:1;image-rendering:pixelated;object-fit:contain;background:#050506;opacity:0;transition:opacity 1.4s;pointer-events:none}#fvs.on{opacity:1}.en #cnb,.en #nmt,.liv #talk,.liv #cnb,.liv #nmt,.liv #hud,.liv #touch .act,.liv #bb,.liv #arr,.liv #aim,.liv #hrs,.liv #eat,.liv #bagb,.liv #toast,.liv #say{opacity:0!important;pointer-events:none!important}`;document.head.append(css);
+const btn=document.createElement('button');btn.id='fab';btn.className='bt';$w.append(btn);
+const cvs=document.createElement('canvas');cvs.id='fvs';cvs.hidden=true;$('c').after(cvs);
+const nb=t=>t.replace(/(^|[\s«])([а-яё]{1,2}) /gi,'$1$2\u00a0'),hold=ms=>new Promise(r=>setTimeout(r,ms));
+/* ───────── часы сцены ───────── */
+const now=()=>(performance.now()-FLM_.t0)/1000;
+document.addEventListener('visibilitychange',()=>{const F=FLM_;if(!F)return;if(document.hidden)F.hid=performance.now();else if(F.hid){F.t0+=performance.now()-F.hid;F.hid=0}});
+/* ждать до такой-то секунды песни; касание перескакивает сюда же */
+const at=t=>new Promise(r=>{const F=FLM_,s=performance.now();if(F.fast){F.fast=0;if(now()<t)F.t0-=(t-now())*1000}const end=k=>{clearInterval(q);END.skip=null;if(k&&now()<t){F.t0-=(t-now())*1000}r()},q=setInterval(()=>{if(F!==FLM_)return end(0);if(!document.hidden&&now()>=t)end(0)},40);END.skip=()=>{if(performance.now()-s>420){F.sk=1;end(1)}};if(now()>=t)end(0)}),
+ show=(t,who)=>{subEl.innerHTML=(who?`<b>${who}</b>`:'')+`<span>${nb(t)}</span>`;void subEl.offsetWidth;subEl.className='on'},off=()=>{subEl.className=''},
+ /* строка: с какой секунды, что, кто, сколько стоит */
+ line=async(t,s,who,d)=>{const F=FLM_;await at(t);F.sk=0;show(who?`«${s}»`:s,who);await at(Math.max(t,now())+(d||2+s.length*.062));off();if(F.sk)F.fast=1;F.sk=0},
+ /* дело: кнопка ждёт до такой-то секунды, дальше случится само */
+ deed=(s,till)=>new Promise(r=>{const F=FLM_;F.fast=0;btn.textContent=s;btn.classList.add('on');$w.classList.add('dd');const t=performance.now(),end=()=>{clearInterval(q);END.skip=null;btn.classList.remove('on');$w.classList.remove('dd');SND.nod(0);r()},q=setInterval(()=>{if(F!==FLM_||now()>=till)end()},40);END.skip=()=>{if(performance.now()-t>650)end()}}),
+ f=$('fade'),black=async t=>{off();f.classList.add('ftx');f.textContent=t||'';f.style.opacity=1;await hold(1100)},clear=async()=>{render(0);await hold(60);f.style.opacity=0;await hold(1000);f.textContent=''};
+/* ───────── кто ходит сам ───────── */
+const walk=(o,P,v=26,then)=>{const M=FLM_.mv,i=M.findIndex(m=>m.o===o);if(i>=0)M.splice(i,1);M.push({o,P:P.map(p=>[p[0],p[1]/KY]),v,then})};
+function movers(dt){const M=FLM_.mv;for(const m of M.slice()){if(m.w>0){m.w-=dt;continue}const o=m.o,p=m.P[0],u=p[0]-o.x,v=p[1]-o.y,d=Math.hypot(u,v),s=m.v*dt;if(d<=s){o.x=p[0];o.y=p[1];m.P.shift();if(!m.P.length){M.splice(M.indexOf(m),1);if(o===h)h.spd=0;else o.sp=0;m.then?.();continue}}else{o.x+=u/d*s;o.y+=v/d*s}
+   const a=Math.atan2(v,u);o.a+=wrap(a-o.a)*Math.min(1,dt*7);const w=o.wp||0;if(o===h){h.spd=m.v;h.mf=[Math.cos(a),Math.sin(a)];h.wp+=m.v*dt*.125}else{o.sp=m.v;o.wp+=m.v*dt*(o===DOG?.2:.16)}if(!o.qu&&Math.floor(w/PI)!==Math.floor(o.wp/PI))SND.step(o===h?.9:.5,pan(o.x))}}
+const SITP=[9,1,11,1.2,.9,0,.1,.34,6.2];
+const D0=dlgTick;
+dlgTick=function(dt){const F=FLM_;if(!F){D0(dt);return}
+  time+=dt;stepFx(dt);stepSky(dt);MUS.step(dt);trauma=Math.max(0,trauma-dt*2);stepOG(dt);kzStage(dt);if(rkT>0&&GAP)rkT=Math.min(9,rkT+dt);h.vx=h.vy=0;h.spd=0;movers(dt);
+  h.sit=F.sit?1:0;h.pv=h.pv.map((v,i)=>mix(v,F.sit?SITP[i]:IDLE[i],Math.min(1,dt*6)));heroPose();stepCloak(dt);
+  const mv=o=>F.mv.some(m=>m.o===o&&!(m.w>0)),P=F.W?FOLK.concat(F.W):FOLK;for(const n of P)if(!n.in&&Math.abs(n.x-cam[0])<vw&&Math.abs(n.y*KY-cam[1])<vh){n.t+=dt;if(!mv(n)){n.sp=0;if(n.look!=null)n.a+=wrap(n.look-n.a)*Math.min(1,dt*3)}n.spd=0;n.vx=n.vy=0;const A=n.act;if(mv(n))n.act='walk';poseFolk(n,dt);n.act=A}
+  if(DOG&&DOG.J){if(!mv(DOG))DOG.sp=0;DOG.st='walk';DOG.ly=cl((DOG.ly||0)+(mv(DOG)?-3:1.6)*dt,0,1);poseMon(DOG,dt)}
+  if(END.f0!=null)END.fly=cl((time-END.f0)/3.2,0,1);if(END.fo!=null)END.fade=cl(1-(time-END.fo)/2.6,0,1);
+  const c=F.ck;if(c){c.t+=dt;const u=cl(c.t/c.d,0,1);CLK=mix(c.a,c.b,u)}
+  const p=END.pan;if(p){p.t+=dt;const u=cl(p.t/p.d,0,1),s=u*u*(3-2*u);cam[0]=mix(p.a[0],p.b[0],s);cam[1]=mix(p.a[1],p.b[1],s)}ZM.x=cam[0];ZM.y=cam[1];ZM.z+=((F.zm||1)-ZM.z)*Math.min(1,dt*1.2)};
+const pan_=(a,b,d)=>{END.pan={a:a||cam.slice(),b,t:0,d}};
+/* ───────── край для сцены ───────── */
+const region=(r,x,y,clk)=>{FLM_.bare=0;FLM_.mv.length=0;FLM_.W=null;FLM_.sit=0;FLM_.ck=null;FLM_.bowl=0;genRegion(r);setupRegion();warp(x,y);CLK=clk;RAIN=WET=0;rainOn=0;EN=EN.filter(e=>e.boss);spawnQ=[];for(let i=0;i<60;i++)stepSky(.05);if(!r)fillTowns();$w.classList.add('en');HORSE.x=95;HORSE.y=95;if(WLD.dog.t){if(!DOG)DOG=dogPut();DOG.x=100;DOG.y=90;poseMon(DOG,.016)}},
+ cloak=()=>{h.ck.forEach(c=>c.forEach(n=>{n.p=[h.x-5,h.y,20];n.o=n.p.slice()}))},
+ put=(o,x,y,a)=>{o.x=x;o.y=y/KY;o.a=a;if(o===h)cloak()},
+ noTree=(x0,y0,x1,y1)=>{for(const t of TREES.filter(t=>t.x>x0&&t.x<x1&&t.y>y0&&t.y<y1)){TREES.splice(TREES.indexOf(t),1);eraseTree(t)}},
+ bench=()=>BNC||{x:HOM.x+44,y:HOM.y+15,my:1};
+/* двор крайнего дома */
+function yard(clk,o={}){region(0,90,90,clk);const H_=HOM;noTree(H_.x-130,H_.y-4,H_.x+170,H_.y+120);const F=FLM_,w=whoF('wife');F.bn=bench();F.bare=1;for(const n of FOLK)if(n!==w&&(n.town.k==='v'&&(clk>.8||clk<.2)||Math.hypot(n.x-H_.x,n.y-H_.y/KY)<170))n.in=1;h.x=h.y=90;if(w){Object.assign(w,{in:0,to:null,act:'idle',at:99,lmp:0,face:null,look:null});if(o.wife)put(w,H_.x+o.wife[0],H_.y+o.wife[1],o.wife[2]??1.5);else w.in=1}F.zm=ZM.z=o.zm||1.6;cam=[H_.x+18,H_.y-10];END.pan=null;return w}
+/* перевал, с которого ушли */
+function empty(clk){END.gone=1;END.dark=1;END.nokz=1;KZF=null;region(1,90,90,clk);FLM_.zm=ZM.z=1;return LYR().by.x9}
+/* весна: снег сходит, остаётся трава, земля и редкие белые пятна */
+function thaw(q,rx,ry){const A=S.alb,g=vn;for(let y=Math.max(1,q.y-ry|0);y<Math.min(FLD-1,q.y+ry);y++)for(let x=Math.max(1,q.x-rx|0);x<Math.min(WW-1,q.x+rx);x++){const j=(y*WW+x)*4,r=A[j],G=A[j+1],b=A[j+2],l=(r+G+b)/3;if(l<84||b<r-8)continue;const n=g(x*.031,y*.045),m=g(x*.13+9,y*.17),e=cl((Math.hypot((x-q.x)/rx,(y-q.y)/ry)-.86)*7,0,1);if(n>.8&&m>.4||rnd()<e)continue;const k=cl(l/150,.55,1.15)*(.8+m*.4)*(.94+h2(x,y)*.12),gr=cl((n-.22)*3.4,0,1);let c=[mix(92,78,gr),mix(76,94,gr),mix(54,48,gr)];if(h2(x*3,y*7)>.9975)c=h2(y,x)>.5?[226,220,236]:[222,196,96];A[j]=c[0]*k;A[j+1]=c[1]*k;A[j+2]=c[2]*k}
+  COLD=0;STORM=STM=0;SNOWY=false;SNOWD.fill(0);pTile(Math.max(0,q.x-rx|0),Math.max(0,q.y-ry|0),Math.min(WW-1,q.x+rx|0),Math.min(FLD-1,q.y+ry|0))}
+/* ───────── войско идёт: у каждого своё лицо ───────── */
+function march(q,to,wave=.55){const A=ranks(),W=[],luk=SEAT.findIndex(s=>s.n==='Лука'),n0=FOLK.length;A.forEach((p,i)=>{if(!seatOk(i))return;const n=person('folk',p[0],p[1]*KY,TOWNS[1][0],{w:false,beard:false,hat:.99,dress:'gamb',hair:'hairB',skin:'skinF',k:1.02,a:PI/2,act:'idle',i,l:0,sp:0,qu:W.length%4});n.drm=i===drI;n.fl_=i===luk;W.push(n)});FOLK.length=n0;
+  for(const n of W){const r=(q.y+36-n.y*KY)/34|0,P=to(n,n.i).slice();walk(n,P,27+h2(n.i,3)*3);FLM_.mv[FLM_.mv.length-1].w=r*wave*1.9+h2(n.i,5)*.5}FLM_.W=W;return W}
+const drawW=vis=>{for(const n of FLM_.W){if(!n.J||!vis(n.x,n.y*KY,60))continue;const J=n.J[H],x=n.x,y=n.y,g=y+4,b=Math.abs(Math.sin(n.wp))*.8*(n.sp>5?1:0),L=folkCaps(n),by=Math.round(y*KY)+4;
+  lookS({i:n.i,x,y:y*KY,l:0,sp:0},L,J[0],J[1],J[2],1);if(n.fl_){L.push([x+8,g,8+b,x+9,g,76+b,1,.9,'woodD',0]);for(let i=0;i<6;i++){const a=i*3.4,s=Math.sin(time*3-i*.8)*(.5+i*.35);L.push([x+10+a,g+s*.4,73+b+s,x+10+a,g+s*.4,58+b+s,2.1,2.1,i===3?'gold':'flag',0])}}
+  else if(n.drm){L.push([x,g+3,15,x,g+3,21,5.6,5.8,'cloth',0],[x,g+3,21.8,x,g+3,22.3,5.7,5.6,'linen',0]);const t=time/.5172%1;for(const k of[-1,1])L.push([x+k*8,g+2,24,x+k*1.6,g+3.6,23.4+((t<.5)===(k>0)?3.4:0),.7,.8,'wood',0])}else if(n.i%3!==1)L.push([x+7,g-1,9+b,x+8.6,g-3,50+b,.85,.75,'woodD',0],[x+8.6,g-3,50+b,x+8.9,g-3.4,57+b,1.5,.4,'steel',0]);
+  sculpt(L,by);occDisc(D.oc,x,y*KY-1,5,2,34)}};
+/* ───────── чего в крае нет, дорисовываем ───────── */
+/* дома и напоследок оружия в руках нет */const WC=weaponCaps;weaponCaps=function(...a){if(FLM_&&!REG&&FLM_.bare)return;return WC(...a)};
+const DP=drawPlaces,PL_=placeLight;
+drawPlaces=function(vis){DP(vis);const F=FLM_;if(!F||zoneOf(h))return;if(F.W)drawW(vis);const b=F.bn;if(!b||REG||!vis(b.x,b.y,60))return;const g=(b.y+1)/KY,P=[],c=(a,u,z,d,e,w,r,q,m,s=0)=>P.push([b.x+a,g+u,z,b.x+d,g+e,w,r,q,m,s]);
+  if(b.my){c(-14,0,0,-14,0,4.4,1.5,1.4,'woodD');c(14,0,0,14,0,4.4,1.5,1.4,'woodD');c(-17,1,5,17,1,5,1.9,1.9,'wood');c(-17,-2,5.4,17,-2,5.4,1.6,1.6,'woodD')}
+  if(F.bread){c(-13,1,7.4,-5,1,7.4,2.6,2.6,'linen');c(-11.4,1,9,-6.6,1,9,2.5,2.4,'crust');const q=(time*.3)%1;px(b.x-9+Math.sin(time*2)*1.4,g,13+q*10,[222,216,204],.8,.3*(1-q),b.y+6)}
+  for(let i=0;i<(F.bowl||0);i++){const u=F.bowl>1?2+i*9:6;c(u,1,7,u,1,8.2,2.1,2.8,'wood');c(u,1,9,u,1,9.2,1.9,1.9,'crust');const q=(time*.35+i*.4)%1;px(b.x+u+Math.sin(time*2+i)*1.2,g,12+q*9,[214,210,200],.8,.3*(1-q),b.y+6)}
+  if(P.length)sculpt(P,b.y+2)};
+placeLight=function(all){PL_(all);const F=FLM_;if(!F||!F.glow)return;for(const q of F.glow)all.splice(1,0,[q[0],q[1],q[2]||16,1.6*q[3]*flick(6),1.05*q[3],.48*q[3],q[4]||130])};
+/* ───────── общий вид: перевал и деревня в одном кадре, а меняются только годы ───────── */
+let V=null;
+function vista(){/* телефон стоя: кадр посередине, а не столб */const w=GW(),h_=Math.min(GH(),w*.94),s=Math.max(2,Math.round(Math.min(h_/150,w/230))),W=Math.ceil(w/s),H_=Math.ceil(h_/s);cvs.width=W;cvs.height=H_;const sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)},g=rngOf(4411),
+  hill=x=>H_*(.33+.41*sm((x/W-.2)/.5))+(vn(x*.06,3)-.5)*H_*.045,far=x=>H_*(.43-.2*Math.pow(Math.max(0,1-Math.abs(x/W-.62)/.42),1.3))+(vn(x*.045,9)-.5)*H_*.13,far2=x=>H_*(.5-.1*Math.pow(Math.max(0,1-Math.abs(x/W-.93)/.3),1.2))+(vn(x*.07,21)-.5)*H_*.08;
+  const HX_=W*.665|0,LX=W*.15|0,path=u=>{const x=mix(HX_-5,LX+7,u);return[x,hill(x)+H_*(.035+.05*Math.sin(u*PI)*(1+.55*Math.sin(u*17)))]},T_=[],B=[];
+  for(let i=0;i<64;i++){const x=g()*W,d=g(),y=hill(x)+4+d*d*(H_-hill(x)-10);if(Math.abs(x-LX)<15&&y<hill(x)+20||Math.abs(x-HX_)<16&&y<hill(x)+22||x>W*.6&&x<W*.96&&y<hill(x)+19)continue;let ok=1;for(let u=0;u<=1;u+=.03){const p=path(u);if(Math.hypot(p[0]-x,(p[1]-y)*1.5)<7)ok=0}if(ok)T_.push([x|0,y|0,(7+d*17)*(H_/150)|0,g()>.72?1:0,g()])}T_.sort((a,b)=>a[1]-b[1]);
+  for(let i=0;i<6;i++)B.push([W*(.735+i*.042+g()*.01)|0,0,g()]);B.forEach(b=>b[1]=hill(b[0])+3+b[2]*9|0);
+  const LIST=[];for(let z=0;z<4;z++){/* 0 осень, 1 зима, 2 весна, 3 лето */const c=document.createElement('canvas');c.width=W;c.height=H_;const x=c.getContext('2d'),I_=x.createImageData(W,H_),D_=I_.data,set=(X,Y,q,k=1)=>{X|=0;Y|=0;if(X<0||Y<0||X>=W||Y>=H_)return;const j=(Y*W+X)*4;D_[j]=q[0]*k;D_[j+1]=q[1]*k;D_[j+2]=q[2]*k;D_[j+3]=255},
+    sky=[[[112,100,112],[206,164,120]],[[128,142,170],[206,210,220]],[[110,142,168],[220,206,178]],[[92,130,166],[226,196,150]]][z],gr=[[[104,76,46],[78,66,44]],[[206,214,228],[176,188,210]],[[98,104,58],[88,80,52]],[[74,92,46],[62,78,42]]][z],mt=[[88,82,98],[168,178,200],[98,108,128],[84,98,120]][z];
+    for(let Y=0;Y<H_;Y++)for(let X=0;X<W;X++){const n=h2(X,Y),hl=hill(X),f1=far(X),f2=far2(X);if(Y<hl){if(Y>f2){const d=(Y-f2)/H_;set(X,Y,mt,(.72+vn(X*.11,Y*.16)*.22+n*.05)*(1-d*.3))}else if(Y>f1){const d=(Y-f1)/H_,sn=d<.1+vn(X*.2,Y*.1)*.1;set(X,Y,sn?[190,198,214]:mt,(sn?.84:.9)+vn(X*.14-Y*.1,Y*.2)*.2+n*.05)}else{const u=Math.round((Y/(H_*.5)+n*.09)*9)/9;set(X,Y,[0,1,2].map(i=>mix(sky[0][i],sky[1][i],cl(u,0,1))))}}
+      else{const d=(Y-hl)/H_,e=vn(X*.05,Y*.1),k=(Y-hl<1.4?1.22:.92-d*.45)*(.84+vn(X*.19,Y*.3)*.3)*(.95+n*.1),q=[0,1,2].map(i=>mix(gr[0][i],gr[1][i],cl((e-.3)*2.4,0,1)));if(z===0&&n>.988||z===3&&n>.995)set(X,Y,z?[206,184,96]:[170,92,42],1);else if(z===2&&n>.984)set(X,Y,[224,220,232]);else set(X,Y,q,k)}}
+    /* тропа */for(let u=0;u<=1;u+=.0016){const p=path(u),r=1.5+(1-u)*1.1;for(let a=-r;a<=r;a++)for(let b=-1;b<=1;b++)if(h2(p[0]+a,p[1]+b)>.12)set(p[0]+a,p[1]+b*.6,z===1?[150,160,186]:[122,100,72],.86+h2(a,u*999)*.16)}
+    const house=(X,Y,w_,h__,q,big)=>{for(let j=0;j<h__;j++)for(let i=0;i<w_;i++)set(X+i,Y-j,[86,64,46],(j%3===0?.62:1)*(i<1||i>w_-2?.7:1));const rh=h__*1.05|0;for(let j=0;j<rh;j++)for(let i=-2-0;i<w_+2;i++){const u=j/rh;if(i<u*w_*.16-2||i>w_+2-u*w_*.16)continue;set(X+i,Y-h__-j,z===1?[214,220,232]:q>.5?[126,104,66]:[82,86,52],(z===1?1:.7+h2(X+i>>1,j)*.5)*(j<1?.6:1))}if(big){for(let j=0;j<6;j++)for(let i=0;i<4;i++)set(X+w_-7+i,Y-j,[48,34,26]);set(X+3,Y-h__*.55-4,[176,58,42]);for(let i=-1;i<5;i++)set(X+2+i,Y-h__*.35+3.6,[176,58,42])}for(let j=0;j<4;j++)set(X+w_*.7,Y-h__-rh-j+2,[120,108,98])};
+    const tree=([X,Y,h__,k,r])=>{if(k){/* берёза или клён */for(let j=0;j<h__*.9;j++)set(X,Y-j,j%4===1?[60,54,50]:[190,184,170]);if(z!==1)for(let i=0;i<h__*h__*.5;i++){const a=rnd()*6.28,l=Math.sqrt(rnd())*h__*.36;set(X+Math.cos(a)*l,Y-h__*.82+Math.sin(a)*l*1.1,[[198,120,44],0,[150,170,84],[84,112,50]][z],.7+rnd()*.5)}return}for(let j=0;j<h__;j++){const u=j/h__,w_=(1-u)*h__*.3*(.62+.38*((j%4)/4<.5?1:.55));for(let i=-w_;i<=w_;i++){const sn=z===1&&(j%4===0||h2(X+i,Y-j)>.74);set(X+i,Y-j,sn?[204,212,228]:[40,58,46],sn?1:(.68+h2(X+i,j)*.5)*(i<0?1.2:.86))}}};
+    for(const b of B)house(b[0],b[1],11,6,b[2]);house(HX_-9,hill(HX_)+7|0,18,9,.7,1);for(const t of T_)tree(t);
+    x.putImageData(I_,0,0);LIST.push(c)}
+  V={W,H:H_,LIST,LX,LY:hill(LX)+2|0,HX:HX_,HY:hill(HX_)+7|0,path,B,z:0,z0:0,zk:1,n:0,nt:0,win:0,wt:0,lan:0,lt:0,vl:0,vt:0,mv:0,mt:0,md:9,t:0,sn:Array.from({length:150},()=>[rnd()*W,rnd()*H_,rnd()]),on:1,far:0};cvs.hidden=false;let last_=performance.now();
+  const loop=()=>{if(!V||!V.on)return;requestAnimationFrame(loop);const n=performance.now(),d=Math.min(.1,(n-last_)/1000);if(d<.03)return;last_=n;paintV(d)};paintV(.01);loop()}
+function paintV(dt){const q=V,x=cvs.getContext('2d'),{W,H:H_}=q,to=(a,b,v)=>a+cl(b-a,-dt*v,dt*v);q.t+=dt;q.n=to(q.n,q.nt,q.nv||.55);q.win=to(q.win,q.wt,1.4);q.lan=to(q.lan,q.lt,1.8);q.zk=to(q.zk,1,q.zv||.6);q.vl=to(q.vl,q.vt,1);if(q.mt)q.mv=Math.min(1,q.mv+dt/q.md);
+  x.globalCompositeOperation='source-over';x.globalAlpha=1;x.drawImage(q.LIST[q.z0],0,0);if(q.zk>0){x.globalAlpha=q.zk;x.drawImage(q.LIST[q.z],0,0);x.globalAlpha=1}
+  const wn=q.z===1?q.zk:q.z0===1?1-q.zk:0;
+  /* фигурка у фонаря и сам фонарь */const X=q.LX,Y=q.LY,P=(a,b,c,w=1,h_=1)=>{x.fillStyle=c;x.fillRect(a|0,b|0,w,h_)};P(X,Y-17,'#4a3526',1,18);P(X,Y-17,'#5a4230',5,1);P(X+4,Y-16,'#6a6a70',1,1);P(X+3,Y-15,'#3a3436',3,4);if(!q.gone){P(X-7,Y-9,'#8c93a0',3,6);P(X-8,Y-8,'#8e2226',2,8);P(X-7,Y-12,'#b9a284',3,3);P(X-7,Y-13,'#767c88',3,2);P(X-6,Y-3,'#40332a',1,4);P(X-4,Y-3,'#40332a',1,4)}
+  if(q.n>0){x.globalCompositeOperation='multiply';x.globalAlpha=q.n*.78;x.fillStyle='rgb(44,54,104)';x.fillRect(0,0,W,H_);x.globalCompositeOperation='source-over';x.globalAlpha=1;for(let i=0;i<46;i++){const a=h2(i,7)*W,b=h2(i,19)*H_*.3;x.fillStyle=`rgba(226,232,250,${q.n*(.3+.5*h2(i,3))*(.7+.3*Math.sin(q.t*2+i))})`;x.fillRect(a|0,b|0,1,1)}}
+  const glow=(a,b,k,r,c='255,186,92')=>{if(k<=.01)return;const f_=.9+.07*Math.sin(q.t*6.3+a)+.05*Math.sin(q.t*13+b);const q_=x.createRadialGradient(a,b,0,a,b,r*f_);q_.addColorStop(0,`rgba(${c},${.62*k})`);q_.addColorStop(.18,`rgba(${c},${.34*k})`);q_.addColorStop(.5,`rgba(${c},${.12*k})`);q_.addColorStop(1,`rgba(${c},0)`);x.fillStyle=q_;x.fillRect(a-r-1,b-r-1,r*2+2,r*2+2)};
+  /* окна деревни теплятся, её окно и лампа ярче */const nn=.25+.75*q.n;for(const b of q.B)if(q.n>.2){x.fillStyle=`rgba(255,190,104,${q.n*.5})`;x.fillRect(b[0]+3,b[1]-4,2,2)}
+  if(q.win>.01){glow(q.HX-4,q.HY-4,q.win*nn,17*H_/150+4);x.fillStyle=`rgba(255,214,136,${q.win})`;x.fillRect(q.HX-6,q.HY-6,4,4);x.fillStyle=`rgba(120,70,30,${q.win*.7})`;x.fillRect(q.HX-4,q.HY-6,1,4)}
+  if(q.lan>.01){glow(X+4,Y-13,q.lan*nn,32*H_/150+6);x.fillStyle=`rgba(255,224,150,${q.lan})`;x.fillRect(X+3,Y-15,3,4)}
+  if(q.vl>.01){const[a,b]=q.path(q.mv);/* она идёт наверх */if(q.mv>0||q.mt){P(a-1,b-6,'#b9b2a0',3,5);P(a-1,b-8,'#cfc4ae',3,2)}glow(a+3,b-4,q.vl*nn,15*H_/150+4);x.fillStyle=`rgba(255,220,150,${q.vl})`;x.fillRect(a+2|0,b-5|0,2,2)}
+  if(wn>0)for(const s of q.sn){s[1]+=dt*(12+s[2]*20);s[0]-=dt*(7+s[2]*12);if(s[1]>H_){s[1]=-2;s[0]=rnd()*(W+30)}if(s[0]<0)s[0]+=W;x.fillStyle=`rgba(236,242,255,${wn*(.35+s[2]*.55)})`;x.fillRect(s[0]|0,s[1]|0,1,1)}
+  const vg=x.createRadialGradient(W/2,H_*.46,H_*.45,W/2,H_/2,W*.62);vg.addColorStop(0,'rgba(5,5,8,0)');vg.addColorStop(1,'rgba(5,5,8,.62)');x.fillStyle=vg;x.fillRect(0,0,W,H_)}
+const season=(z,v=.6)=>{V.z0=V.z;V.z=z;V.zk=0;V.zv=v},vEnd=()=>{if(V)V.on=0;V=null;cvs.classList.remove('on');cvs.hidden=true};
+window.fvs_=()=>V;
+/* ───────── начало и конец любой сцены ───────── */
+const begin=k=>{pressA(0);I.key={};hush();SUBQ.length=0;subNow=0;if(TALK){TALK=null;$('talk').hidden=true}if(h.mt)dismount();END={now:k};mode='dlg';ACT=null;$('act').hidden=true;$w.classList.add('en');FLM_={k,t0:performance.now(),mv:[],W:null,sit:0,zm:1,live:null,fast:0,sk:0}},
+ over_=()=>{vEnd();btn.classList.remove('on');$w.classList.remove('liv');off();FLM_=null;ZM.z=1;h.sit=0;END.skip=null;EVT=Math.min(EVT,50);roam=Math.min(roam,20)},
+ who=()=>WLD.nm?'Тихон':'',V_='Варвара',nAll=()=>rollN()>=35,nW=()=>cap1(numW(rollN()+1));
+const downTo=q=>n=>{const u=n.x-q.x;return[[q.x+u*.5,q.y+118],[q.x+u*.34+16,q.y+210],[q.x+u*.34+40,q.y+420]]};
+/* огни садятся к своим: начало у первых двух и у последнего общее */
+const fly=()=>{rkT=Math.max(rkT,.01);END.f0=time;if(GAP)pan_(null,[(h.x+GAP.x)/2,(h.y*KY+GAP.y)/2-34],3.5)};
+/* ───────── 1. На своём месте ───────── */
+async function fin1(){rkT=Math.max(rkT,6);END.f0=time;if(GAP)pan_(null,[GAP.x-14,GAP.y-34],9);
+  await line(1,'Огни сами нашли своих.');await line(7,'Рядом кто-то выдохнул. Пошёл пар.');await line(13,'Все? Вроде все. Нет, погоди. Ещё одно место.','Из строя',4.2);await line(18.6,'Стало тихо. Все ждут.','',2.4);
+  await deed('Здесь',29);show('«Здесь.»',who());SND.glas(.7,0);vib([18,30,18],.6);await at(Math.min(30,Math.max(now()+2.2,26)));await at(30);
+  await black(`Войско пошло. ${nW()}.`);const q=empty(.3);RAIN=.5;put(h,q.x+32,q.y+36,PI/2);walk(h,downTo(q)({x:h.x}),28);march(q,downTo(q));pan_([q.x+4,q.y-8],[q.x+14,q.y+62],26);await at(33.1);FLM_.mv.forEach(m=>{if(m.o===h)m.w=.4});await clear();
+  const s=soulLine();if(s)await line(39,s);await line(47,'Никто не хромал. Никто не оглядывался.');await line(55,nAll()?'Снег до вечера засыпал следы.':'Кого не позвали, те остались стоять.');await at(61.5);
+  await black('');const w=yard(.9,{wife:[22,17,1.5]});FLM_.bowl=2;END.pan={a:[HOM.x-60,HOM.y-44],b:[HOM.x+24,HOM.y-6],t:0,d:9};await at(66.2);await clear();
+  await line(68,'По привычке она поставила две миски.');if(w&&FLM_.bn)walk(w,[[FLM_.bn.x+10,FLM_.bn.y+9]],20,()=>{w.look=-PI/2});await line(73.5,'Постояла. Одну убрала.','',3);FLM_.bowl=1;SND.spoon?.(0);await line(79,'Лампу в тот вечер она погасила сама.','',3.6);END.lo=1;SND.out?.(0);await at(85.5);
+  await black('Весной снег на перевале сошёл.');{const q=empty(.4);thaw(q,330,210);h.x=h.y=90;const X=q.x+32,Y=q.y+36;if(DOG){put(DOG,X-15,Y+9,.4);DOG.ly=1;poseMon(DOG,.5)}const v=person('folk',q.x+150,q.y+150,TOWNS[1][0],{w:true,dress:'linen',hat:.9,hair:'hairB',k:1});FLM_.wf=v;walk(v,[[X+44,Y+44],[X+17,Y+12]],31,()=>{v.look=PI*.96;v.act='pray'});FLM_.zm=ZM.z=1.15;END.pan={a:[X+40,Y+10],b:[X+4,Y-14],t:0,d:13}}
+  await at(91);await clear();await line(93,DOG?'Пёс пришёл раньше. Лёг там, где стоял ты.':'Там, где стоял ты, трава гуще.','',4);await line(100.5,'Вот ты где.',V_,4.4);await at(107)}
+/* ───────── 2. Последний фонарь ───────── */
+async function fin2(){h.a=Math.atan2(LNT.y/KY-h.y,LNT.x-h.x);await hold(500);END.lit=1;SND.lit(0);SND.glas(.6,0);flash([LNT.x+12,LNT.y/KY,38],1.4);await line(.6,'Взялось с первого раза.','',3);fly();
+  await line(6,'Огни сами нашли своих.');await line(13,'Рядом кто-то выдохнул. Пошёл пар.');await line(20.5,'Один не идёт. Оставьте его. Он светит.','Из строя',5);await at(29);
+  await black(`Войско пошло. ${cap1(numW(rollN()))}.`);const q=empty(.88);RAIN=.4;const L=LNT;put(h,L.x-17,L.y+7,PI*.8);h.a=PI*.9;march(q,n=>{const l=n.i%4*9;return[[q.x+(n.x-q.x)*.5+36,q.y+74+l],[L.x-16,L.y+40+l],[L.x+70,L.y+66+l],[L.x+330,L.y+150+l]]},.8);pan_([q.x+40,q.y+4],[L.x-4,L.y-2],15);await at(36);await clear();
+  await line(38.5,'Войско пошло мимо. Каждый кивнул фонарю.');const s=soulLine();if(s)await line(46,s);await line(54,nAll()?'Рыжий, писарь, барабанщик. Все.':'Прошли не все. Остальные смотрели им вслед.');await line(61,'Кто-то должен светить тем, кто ещё идёт.','',4);await at(66);
+  await black('');END.dark=1;vista();V.nt=V.n=.0;cvs.classList.add('on');await at(68);await clear();
+  V.nt=1;await line(69,'Вечером внизу загорается её окно.','',3.6);V.wt=1;SND.lit(-.1);await deed('Зажечь',79);V.lt=1;SND.lit(0);SND.glas(.5,0);await line(80,'И ты отвечаешь.','',2.6);
+  const year=async(z,t,s)=>{V.nt=0;V.lt=V.wt=0;season(z);await at(t+1.9);V.nt=1;V.nv=.8;await at(t+3);V.wt=1;if(s)show(s);await deed('Зажечь',t+6.6);V.lt=1;SND.lit(0);SND.glas(.35,0);await at(t+7.6);off()};
+  await year(1,84,'Зимой виднее.');await year(2,92,'Весной у неё новая занавеска. Синяя.');
+  /* годы пошли быстрее */V.nv=3;V.zk=1;for(let i=0;i<6;i++){const t=100.4+i*1.15;V.nt=0;season((3+i)%4,2.6);V.lt=V.wt=.25;await at(t+.45);V.nt=1;V.wt=V.lt=1;await at(t+1.1);if(!i)show('Потом годы пошли быстрее. Она зажигала всё раньше.');SND.lit(0)}off();
+  V.nt=0;V.nv=.7;V.lt=V.wt=0;season(0,.8);await at(108.6);V.nt=1;await at(110.4);show('Сегодня окно не загорелось.');await deed('Зажечь',114.6);V.lt=1;SND.lit(0);off();await at(116);
+  V.vt=1;V.mv=.0;V.mt=1;V.md=8.5;SND.glas(.4,0);await line(117.2,'По тропе кто-то поднимался с лампой.','',4);await at(125);SND.glas(.8,0);await line(125.4,'Далеко же ты забрался.',V_,4.6);await at(129.6)}
+/* ───────── 3. Чужая жизнь ───────── */
+async function fin3(){const e=KZF;if(e){h.a=Math.atan2(e.y-h.y,e.x-h.x);pan_(null,[(h.x+e.x)/2,h.y*KY-26],3)}SND.chain();await line(.8,'Холодные пальцы. Пустая ладонь.');for(let i=0;i<4;i++)setTimeout(()=>{SND.thud(.5,0);vib([30],1)},i*1111);await line(7.2,'Сердце ударило. Потом ещё раз.');
+  END.fo=time;{const q=LYR().by.x9;pan_(null,[q.x,q.y+4],9)}await line(14,'Тридцать пять огней погасли один за другим.');await line(21.5,'Иди. Живи. Только не спрашивай ни у кого, как тебя зовут.','Кощей',5.4);await line(30,'Строй стоит. Теперь уже насовсем.');await at(37);
+  await black('Дорогу домой ты нашёл не сразу.');END.dark=1;const w=yard(.42),H_=HOM;END.lo=1;put(h,H_.x+150,H_.y+66,PI);walk(h,[[H_.x+70,H_.y+46],[H_.x+12,H_.y+26]],27,()=>{h.a=-PI/2});END.pan={a:[H_.x+74,H_.y+16],b:[H_.x+20,H_.y-8],t:0,d:13};await at(44.4);await clear();
+  await line(46,'Пахнет хлебом. Впервые с осени хочется есть.');await line(53.5,'Ноги сами привели к крайнему дому.','',4);await at(58.4);await deed('Постучать',63);for(let i=0;i<3;i++)setTimeout(()=>SND.knock(0),i*230);await at(Math.min(64.4,now()+1.6));await at(64.4);SND.creak(0);if(w){Object.assign(w,{in:0,act:'idle'});put(w,H_.x+9,H_.y+10,1.4);w.look=1.4;put(h,H_.x+10,H_.y+30,-PI/2)}
+  await line(65.6,'Вы к кому?',V_,3.6);await line(71,'Ты открыл рот и не нашёл, что сказать.','',4);await line(77,'Воды, может? Вы бледный какой.',V_,3.8);await at(82);
+  /* работник */await black('Остался чинить. Платила она хлебом.');FLM_.mv.length=0;if(w){put(w,H_.x+34,H_.y+20,PI);w.look=PI*.9;w.act='idle'}put(h,H_.x+8,H_.y+22,-PI/2);FLM_.sit=1;CLK=.5;FLM_.ck={a:.5,b:.7,t:0,d:15};for(let i=0;i<9;i++)setTimeout(()=>{if(FLM_?.k===3)SND.chop(-.05)},1500+i*(i%3===2?900:640));await at(85);await clear();
+  await line(87,'Ты починил ей ступеньку. Третью. Больше не скрипит.','',5);await line(94,'Спасибо, добрый человек. Звать-то вас как?',V_,4);await line(99.6,'Имя было. На букву… нет.','',3.4);await at(103.6);
+  /* вечер */await black('');FLM_.sit=0;FLM_.ck={a:.74,b:.84,t:0,d:22};const b=FLM_.bn;FLM_.bowl=2;if(w){put(w,b.x-10,b.y+5,PI/2);w.act='sit';w.look=PI/2}put(h,b.x+58,b.y+42,PI);h.a=PI*1.1;END.pan={a:[b.x+10,b.y-8],b:[b.x+34,b.y+6],t:0,d:18};await at(106);await clear();
+  await line(107,'Она поставила две миски. Посмотрела на вторую и не поняла, зачем.','',5.2);FLM_.bowl=1;await line(114.4,'Напевала что-то. Ты знал эту песню. Слова не вспомнил.','',5);walk(h,[[b.x+120,b.y+70],[b.x+300,b.y+130]],21);await line(122,'Лампу на порог она больше не ставит. Некого ждать.','',5);await at(129)}
+/* ───────── 4. Домой ───────── */
+async function fin4(){const w0=FOLK.find(n=>n.wen);if(w0){h.a=Math.atan2(w0.y-h.y,w0.x-h.x);w0.a=w0.look=h.a+PI}END.nokz=1;await line(.6,'Её лампа догорала. Она поднесла её к твоей звезде.','',3.8);flash([h.x,h.y,24],1.8);SND.glas(.8,0);SND.boon(2);fly();await line(6,nAll()?'Огня хватило на всех.':'Огня хватило бы на всех. Имён не хватило.');await line(11,'Рядом кто-то выдохнул. Пошёл пар.','',2.8);await at(14.4);
+  await black(`Войско пошло. ${cap1(numW(rollN()))}.`);const q=empty(.3);{put(h,q.x-96,q.y+84,-.5);const v=person('folk',q.x-112,q.y+92,TOWNS[1][0],{w:true,dress:'linen',hat:.9,hair:'hairB',k:1,a:-.5});v.look=-.4;h.a=-.35;if(DOG){put(DOG,q.x-82,q.y+98,-.3);DOG.ly=0}}march(q,downTo(q),.5);pan_([q.x-20,q.y+4],[q.x-26,q.y+44],16);await at(18);await clear();
+  await line(19.4,'Вы стояли в стороне и смотрели, как они уходят.','',4);if(foxyC())await line(25.6,`Рыжий обернулся и помахал ${WLD.wc?'рукой':'шапкой'}.`,'',3.4);else{const s=soulLine();if(s)await line(25.6,s)}await at(32.6);
+  await black('Домой шли долго. Пёс бежал впереди.'.replace(/ Пёс.*$/,DOG?' Пёс бежал впереди.':''));END.dark=1;const w=yard(.4,{wife:[30,19,1.5],zm:1.1}),H_=HOM,b=FLM_.bn;END.lo=1;FLM_.bread=1;put(h,H_.x+4,H_.y+48,-PI/2);if(DOG)put(DOG,H_.x-34,H_.y+38,.6);await at(40);
+  /* утро, которое можно прожить */const F=FLM_,L=F.live={n:0,d:{},t:0,sit:0,w,x:H_.x+18,y:H_.y+26,end(){L.q=1}};EN=[];EVT=1e9;roam=1e9;h.st='free';h.atk=null;h.pv=IDLE.slice();h.inv=9;F.zm=1;ZM.z=1;cam=[h.x,h.y*KY];$w.classList.remove('en');$w.classList.add('liv');mode='play';last=0;subT=0;await clear();tell('Утро. Спешить некуда.','',3,1);
+  await new Promise(r=>{L.end=r;if(L.q)r()});hush();SUBQ.length=0;subT=0;off();mode='dlg';ACT=null;$('act').hidden=true;$w.classList.add('en');$w.classList.remove('liv');F.live=null;pressA(0);I.key={};
+  /* задержались дольше песни: вечер начинается со своего места, под песню лампы */if(now()>=78){F.t0=performance.now()-78e3;MUS.tail?.('lampb')}
+  for(const n of FOLK)if(n!==w&&Math.hypot(n.x-H_.x,n.y-H_.y/KY)<230)n.in=1;put(h,b.x+12,b.y+3,PI/2);F.sit=1;F.bread=0;F.bowl=0;if(w){put(w,b.x-10,b.y+5,PI/2);w.act='sit';w.look=PI/2}if(DOG){put(DOG,b.x+30,b.y+14,2.4);DOG.ly=1}END.lo=0;F.zm=1.7;pan_(null,[b.x+2,b.y-14],4);F.ck={a:Math.max(.5,CLK),b:.85,t:0,d:13};
+  await line(now()+1.5,'Просидели до темноты. Никто никуда не шёл.','',4);await line(now()+2,'Завтра крышу посмотри. Течёт.',V_,3.6);await line(now()+1,'Завтра. Хорошее слово.','',3.2);await at(Math.max(now()+.6,93));await deed('Погасить лампу',Math.max(now(),93)+7.5);END.lo=1;SND.out?.(0);vib(12,.4);await line(now()+1.4,'Ждать больше некого. Все дома.','',4.4);await at(now()+2)}
+/* что можно сделать дома */
+function liveAct(){const L=FLM_.live,b=FLM_.bn,H_=HOM,w=L.w,nr=(x,y,r)=>Math.hypot(x-h.x,y/KY-h.y)<r,go=(k,t,fn)=>({t,f:()=>{L.d[k]=1;L.n++;L.t=Math.max(L.t,1);hush();fn()}});
+  if(L.sit)return nr(b.x,b.y+8,40)?{t:'Сесть рядом',f:()=>{SND.creak(0);L.end()}}:null;
+  if(!L.d.s&&nr(H_.x+7,H_.y+10,15))return go('s','Подняться на крыльцо',()=>{SND.creak(0);tell('Третья ступенька скрипнула.','',2.6,1);tell('«Слышу, слышу. Ты это.»',V_,3,1)});
+  if(!L.d.b&&FLM_.bread&&nr(b.x-9,b.y+7,24))return go('b','Взять хлеб',()=>{FLM_.bread=0;SND.eat();h.hp=ST.hpm;tell('«Горячий ещё! Подождать не мог?»',V_,3,1)});
+  if(!L.d.d&&DOG&&Math.hypot(DOG.x-h.x,DOG.y-h.y)<30)return go('d','Погладить пса',()=>{DOG.ly=1;DOG.sit=9;DOG.lay=1;SND.bark?.(pan(DOG.x));vib(12,.4);tell('Перевернулся на спину. С осени так не лежал.','',3,1)});
+  if(!L.d.w&&w&&!w.in&&Math.hypot(w.x-h.x,w.y-h.y)<30)return go('w','Обнять',()=>{h.a=Math.atan2(w.y-h.y,w.x-h.x);w.lk=3;SND.glas(.3,0);tell('Она засмеялась. Ты и забыл, как это звучит.','',3.4,1)});return null}
+const FA=findAct,SH=stepHero,SL=stepLife,SV=save,PF=planFolk;
+findAct=function(){return FLM_?.live?liveAct():FA()};
+stepHero=function(dt){const L=FLM_?.live;if(L)I.press.a=I.press.d=I.press.k=I.press.h=0;SH(dt);if(!L)return;h.inv=9;h.hp=ST.hpm;/* двор, а не весь край */const u=h.x-L.x,v=(h.y*KY-L.y)*1.3,d=Math.hypot(u,v);if(d>165){h.x=L.x+u/d*165;h.y=(L.y+v/d*165/1.3)/KY}};
+stepLife=function(dt){const L=FLM_?.live;if(L){EN.length=0;spawnQ=[];EVT=1e9;roam=1e9;L.t+=dt;const w=L.w,b=FLM_.bn;if(!L.sit&&(L.n>=(DOG?4:3)||L.n>1&&L.t>42||L.t>75)){L.sit=1;if(w){goTo(w,b.x-10,b.y+5,'sit',999);w.face=[b.x-10,b.y+60]}tell('Она села на лавку и похлопала рядом с собой.','',3.4,1)}}SL(dt);if(L&&L.w){L.w.at=99;L.w.in=0}};
+planFolk=function(n){if(FLM_?.live&&n===FLM_.live.w){n.at=99;return}PF(n)};
+/* пока идёт конец, сохранение остаётся тем, что было у строя */save=function(){if(FLM_&&FLM_.k!=='v')return;SV()};
+/* ───────── порядок один на всех ───────── */
+
+endRun=async function(k){if(END.now)return;if(k!==3)callAll();finMark(k);keepProg();begin(k);SND.fire(0);
+  /* у строя всё решается в сумерках: так видно огни */if(dayL()>.12){const r=rkT;await black('Стемнело.');await hold(700);CLK=.88;RAIN=WET=0;rainOn=0;for(let i=0;i<60;i++)stepSky(.05);rkT=r;await clear()}
+  MUS.fin?.(k);FLM_.t0=performance.now();try{await[0,fin1,fin2,fin3,fin4][k]()}catch(e){console.error(e);window.finErr=String(e&&e.stack||e)}
+  off();btn.classList.remove('on');END.skip=null;$w.classList.remove('liv');mode='dlg';$w.classList.add('en');const F=FIN[k];$('fnt').textContent=F[0];finStat(k);$('fns').textContent=typeof F[1]==='function'?F[1]():F[1];$('fnb').innerHTML=(k>1?`<button class="bt go" data-f="on">${k===2?'Остаться у фонаря':'Жить дальше'}</button>`:'')+'<button class="bt" data-f="back">Вернуться к строю</button>';{let e=$('fnw');if(!e){e=document.createElement('p');e.id='fnw';$('fnb').after(e)}e.hidden=k<2;e.textContent=`${k===2?'Остаться у фонаря':'Жить дальше'} можно только насовсем. Чтобы увидеть другой конец, вернись к строю.`}$('fin').hidden=false;const q=setInterval(()=>{if(END.pk){clearInterval(q);setTimeout(over_,800)}},60)};
+/* нажали на экране конца: край пересоберётся под чернотой, и сцена убирается до того, как игра сохранится */
+/* ───────── прощальный вечер: огни собраны, дорога одна, а в крайнем доме ещё горит лампа ───────── */
+const eveOn=()=>!REG&&ogOn()&&WLD.wl&&!WLD.prv&&!END.now&&HOM&&!WLD.ec;
+async function eve(){begin('v');const F=FLM_;await black('Вечер.');let T_=null;const w=yard(.72,{wife:[0,0],zm:1.75}),b=F.bn;put(h,b.x+12,b.y+3,PI/2);F.sit=1;if(w){put(w,b.x-10,b.y+5,PI/2);w.act='sit';w.look=PI/2}if(DOG){put(DOG,b.x+31,b.y+13,2.5);DOG.ly=1}OG.length=OGT.length=0;F.ck={a:.72,b:.86,t:0,d:58};cam=[b.x+4,b.y-16];END.pan={a:[b.x-50,b.y-34],b:[b.x+4,b.y-16],t:0,d:8};MUS.mute?.(1,1);T_=MUS.over?.('lampb',{solo:1,after:3});F.t0=performance.now();await clear();
+  await line(2.5,'Огни расселись вокруг, как дети у печки.','',4);await line(8.5,'Тёплые какие. И все домой хотят.',V_,4);await line(14.5,'Голова её легла тебе на плечо. Плечо холодное. Она не отодвинулась.','',5);await line(22,'Ступеньку третью я нарочно не чиню. Скрипнет, значит, ты.',V_,4.8);await line(29,'Ты хотел сказать, что вернёшься. Не сказал.','',4.2);await line(35.5,'Лампу я сразу не погашу. Так что ты не торопись.',V_,4.6);await at(42);
+  await deed('Посидеть ещё',50);await line(now()+.4,'Сидели, пока не погас последний огонёк на дороге.','',4.4);await at(now()+1.5);await deed('Встать',now()+22);F.sit=0;put(h,b.x+14,b.y+17,PI*.75);if(w){w.act='idle';put(w,b.x-6,b.y+13,.3);w.look=.1}SND.creak(0);await line(now()+.6,'Она держала тебя за рукав, пока рукав не кончился.','',4.6);await at(now()+.6);
+  await black('');WLD.prv=1;genRegion(0);setupRegion();fillTowns();const p=freeSpot(HOM.x+60,HOM.y+70,60);warp(p[0],p[1]);CLK=.88;CAMP=[p[0],p[1],0];if(T_)MUS.drop?.(T_,4);over_();END={};$w.classList.remove('en');f.classList.remove('ftx');mode='play';last=0;roam=Math.max(roam,20);save();await clear();setTimeout(newPage,2500)}
+window.eve_=eve;
+{const fa=findAct;findAct=function(){const a=fa();if(!eveOn()||h.mt||h.car||h.fm||h.st!=='free'||zoneOf(h)||mob().length)return a;if(a&&!/^(Поговорить|Войти в дом|Погладить|Поднять|Сесть в)/.test(a.t))return a;const w=whoF('wife');if(w&&!w.in&&Math.hypot(w.x-h.x,w.y-h.y)<36||Math.hypot(HOM.x+7-h.x,HOM.y+10-h.y*KY)<26)return{t:'Посидеть напоследок',f:()=>{eve()}};return a};
+const gl=goal;goal=function(){const g=gl();return g.id==='f'&&WLD.wl&&!WLD.prv?{...g,s:'Тридцать пять огней идут за мной. Их ждут на перевале. А в крайнем доме ещё горит лампа.'}:g};
+const pg=pages;pages=function(){const A=pg();if(WLD.prv)A.push('Сидели до темноты. Она сказала: не торопись.');return A}}
+}
+
 </script>
 <script>LDP(99)</script>
 <script>
@@ -11924,7 +12103,7 @@ const b=document.createElement('button');b.id='tlng';b.textContent=E_?'Русс�
 <script>LDP(99)</script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.109-01020058',NAME='0.99.109';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.110-01020139',NAME='0.99.110';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
