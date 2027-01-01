@@ -6,7 +6,7 @@
 
 Код, графика, музыка и тексты созданы при помощи ИИ (Claude, Anthropic) под руководством автора.
 
-Шрифты Piazzolla (© 2018 The Piazzolla Project Authors), Ponomar (© 2025 The Ponomar Project Authors, изменён) и Almendra (© Ana Sanfelippo) распространяются по SIL Open Font License 1.1: https://openfontlicense.org
+Шрифты Piazzolla (© 2018 The Piazzolla Project Authors) и «Готика» (на основе KJV1611, © 2018 Fredrick R. Brennan) распространяются по SIL Open Font License 1.1: https://openfontlicense.org
 
 ---
 
