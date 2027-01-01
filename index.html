@@ -11,11 +11,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* вышла новая версия: сначала качаем её рядом, и только готовую открываем. Раньше уходили сразу, страница бросала свою загрузку и на слабой связи стояла заставкой сколько угодно */
-window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.98-01012048'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
+window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.99-01012115'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
-<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.98-01012048"></scr'+'ipt>')}</script>
+<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.99-01012115"></scr'+'ipt>')}</script>
 <meta name="author" content="Павел, VinylRoads"><meta name="copyright" content="© 2026 Павел, VinylRoads. Все права защищены.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -4742,7 +4742,7 @@ Object.assign(SAY,{cfolk:['Раньше тут была моя кухня. Пр�
 {const sp=speak;speak=function(n,t){if(!t&&REG===2&&n&&!zoneOf(h)){const k=n.role==='guard'?'cguard':n.role==='kid'?'ckid':n.role==='folk'?(PROG[2].dry?'cdry':night()?'cnight':'cfolk'):null;if(k){const L=SAY[k];n.li=((n.li??(R()*L.length|0))+1)%L.length;t=L[n.li]}}sp(n,t)}}
 
 </script>
-<script>LDP(40)</script>
+<script>LDP(39)</script>
 <script>
 /* Упавшее небо: четвёртый край. Острова над пропастью, внизу лежат звёзды; часть троп есть, только пока на них светят. */
 'use strict';
@@ -4982,7 +4982,7 @@ function dressSky(g,L,W,gift){const B=L.by;for(const[q,o]of[[B.o,[80,20]],[B.b,[
   /* удить можно и в небе */if(!PROG[3].dry)for(const q of[B.h0,B.m,{x:L.C.x,y:L.C.y}])for(let i=0;i<60;i++){const x=q.x+(g()-.5)*180|0;let y=q.y|0;while(y<q.y+230&&DPW[y*WW+x]===0)y+=2;if(DPW[(y+30)*WW+x]!==1||DPW[(y+16)*WW+x]!==1||!okSpot(x,y-9,8,22))continue;FSP.push({x,y:y-8,fx:x,fy:y+34,a:PI/2,sky:1});break}}
 
 </script>
-<script>LDP(42)</script>
+<script>LDP(41)</script>
 <script>
 /* Жизнь на воде: мачты, верёвки с бельём, проломы в домах, кран, свечи, люди на крышах, сом. */
 'use strict';
@@ -11854,6 +11854,29 @@ const mark=()=>{for(const b of $('skl').querySelectorAll('.kz'))b.classList.togg
 const du=drawSkillsUI;drawSkillsUI=function(){if(page==='s'&&mode==='bag'&&NPK.has(skSel)){seen_(skSel);tab()}du();mark()}}
 
 </script><script>
+/* Кара: хозяина больше не забить одними быстрыми ударами. Лёгкие его не шатают и не сбивают начатый удар, а на однообразие он отвечает всегда, и ответ видно заранее.
+   Два-три удара и уходи; нырнул под ответ, и он раскрыт. Раскрытого, замороженного и промахнувшегося бей сколько успеешь: там всё по-старому. */
+'use strict';
+const KAR={n:0,b:0};
+{const he=hitEnemy,sb=stepBoss,kp=kickProps,pb=putBoss;
+const on=e=>e.boss&&!e.dead&&e.s?.st===1,soft=e=>e.vo>0||e.open>0||e.frz>0||e.held>0;
+/* окрепшему герою терпят меньше: его удары и так вдвое тяжелее */const lim=e=>difK==='e'?8:difK==='h'||power()>12?3:4,lag=()=>difK==='e'?.75:difK==='h'?.42:.5;
+const can=e=>!e.hid&&!(e.dn>0)&&e.p2!==1&&!e.thw&&!e.jp&&!(e.gd>0)&&!(e.rdy>0)&&!(e.dg>0)&&!soft(e)&&e.kind!=='iz'&&e.kind!=='zm'&&e.mask&(bAL|bAR)&&(e.st==='walk'||e.st==='rec'||e.st==='stag');
+const answer=e=>{e.kn=0;e.krT=time+(difK==='e'?3.2:.9);e.po=0;e.ln=0;e.pn=0;KAR.n++;
+  /* Кощей не терпит: рассыпается пеплом и собирается у тебя за спиной */
+  if(e.kind==='kz'&&R()<.5){const x=e.x,y=e.y;NM.fade(e);if(e.x!==x||e.y!==y){KAR.b++;for(let i=0;i<18;i++)PT.push({k:5,x:e.x+(R()-.5)*16,y:e.y,z:R()*50,vx:(R()-.5)*30,vy:0,vz:10+R()*20,l:.5+R()*.4,s:1})}}
+  e.vx*=.3;e.vy*=.3;e.a=Math.atan2(h.y-e.y,h.x-e.x);SND.growl(e.kind,pan(e.x),1.3);if(e.J)flash(e.J[C],.55);counterB(e,R()<.6?'sweep':'chop',lag());e.gc=1;
+  if(!WLD.kar){WLD.kar=1;toast('Пару ударов стерпит. Потом бьёт сам','#e8c98a')}};
+hitEnemy=function(e,k,a,d){if(!on(e)||e.po==null){he(e,k,a,d);return}
+  const lt=/^l[123]$/.test(k)&&h.st==='atk'&&h.atk!=='wh'&&!h.fm;if(!lt||soft(e)){if(!lt)e.kn=0;he(e,k,a,d);return}
+  /* на лёгкой шатать лёгкими можно, как и раньше, но начатый удар уже не сбить */const p=e.po,s=e.st,z=difK==='e'&&s!=='wind';if(!z)e.po=-1e5;he(e,k,a,d);if(!z)e.po=e.po<-1?(e.st==='stag'&&s!=='stag'?0:p+6):e.po;
+  if(e.dead||soft(e)){e.kn=0;return}if(e.knA!==h.at0){/* считаем взмахи, а не раны от одного взмаха */e.knA=h.at0;e.kn=(e.kn||0)+1}e.knT=time};
+stepBoss=function(e,dt){if(e.kn>0&&time-e.knT>.55)e.kn=Math.max(0,e.kn-dt*4);if(e.kn>=lim(e)&&on(e)&&!(e.krT>time)&&h.st!=='dead'&&!h.mt&&can(e)&&Math.hypot(h.x-e.x,h.y-e.y)<96)answer(e);sb(e,dt)};
+/* пинок и рывок рвут счёт: кто бьёт по-разному, того не ловят */
+kickProps=function(){for(const e of EN)if(e.kn>0&&Math.hypot(e.x-h.x,e.y-h.y)<46)e.kn=0;kp()};
+putBoss=function(s){const e=pb(s);e.kn=0;return e}}
+
+</script><script>
 /* Бедный край. Сундуков осталось мало: почти всё растащили до тебя, зато в уцелевшем лежит не горсть меди, а чужая жизнь и вещь. */
 'use strict';
 {const sr=setupRegion,oc=openChest,DNO=['Детская рукавица. Одна.','Свадебное полотенце. Ни разу не вынуто.','Письмо без имени. Чернила расплылись.','Ложка, миска и ключ. Дома уже нет.','Кукла в мужской шапке.','Мешочек семян. Кто-то собирался сеять.','Сухари. Пересчитаны, каждый завёрнут.','Зеркальце, лицом вниз.','Бритва и обмылок. Думал вернуться.','Зарубки на крышке: рост по годам. Последняя низко.','Рубаха, сложенная женщиной.','Огарок в блюдце. Ждали до утра.','Ремень войсковой. Пряжка начищена.','Дно простукивали. До тебя.'];
@@ -11884,7 +11907,7 @@ const b=document.createElement('button');b.id='tlng';b.textContent=E_?'Русс�
 <script>LDP(99)</script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.98-01012048',NAME='0.99.98';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.99-01012115',NAME='0.99.99';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
