@@ -11,11 +11,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* вышла новая версия: сначала качаем её рядом, и только готовую открываем. Раньше уходили сразу, страница бросала свою загрузку и на слабой связи стояла заставкой сколько угодно */
-window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.124-01022036'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
+window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.125-01022151'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
-<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.124-01022036"></scr'+'ipt>')}</script>
+<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.125-01022151"></scr'+'ipt>')}</script>
 <meta name="author" content="Павел, VinylRoads"><meta name="copyright" content="© 2026 Павел, VinylRoads. Все права защищены.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -1100,13 +1100,18 @@ SND.otbiv=on(p=>{noise('bandpass',3100,2300,5,.09,1,p,0,.3);for(const[f,d,g]of[[
 SND.chav=on(p=>{for(let i=0;i<3;i++)noise('bandpass',J(760,.25),J(330,.2),2.2,.07,1.5,p,i*.09+Math.random()*.02,.1,.012);thump(J(190),110,.07,.2,p,.02)});
 SND.krug=on((g,p)=>{noise('bandpass',J(420),J(980),2.4,.34,.9*g,p,0,.15,.15);for(let i=0;i<5;i++)thump(J(3300,.2),J(3000,.2),.03,.05*g,p,i*.05,'triangle')});
 SND.vyaz=on(p=>{noise('lowpass',520,160,1,.16,1.3,p,0,.1,.004);thump(118,58,.16,.5,p);noise('bandpass',1500,900,3,.05,.5,p,.01)});
+/* рука из топи; верёвка лопнула; удар по кокону; кокон разошёлся */
+SND.hvat=on(p=>{noise('bandpass',J(520),J(1500),1.3,.16,1.2,p,0,.15,.03);noise('lowpass',380,120,1,.2,1,p,.05);thump(92,50,.16,.45,p,.03)});
+SND.lopn=on(p=>{noise('bandpass',2300,700,1.4,.05,1.5,p);thump(J(310),120,.09,.35,p,0,'triangle');noise('bandpass',900,2600,2,.3,.5,p,.04,.15,.05)});
+SND.shelk=on(p=>{noise('bandpass',J(1500),J(800),1.8,.11,1.1,p,0,.08,.008);thump(J(140),80,.09,.4,p)});
+SND.kokon=on(p=>{for(let i=0;i<7;i++)noise('bandpass',J(1300+i*190),700,3,.05,1.5,p,i*.028,.15);noise('lowpass',900,200,1,.3,1.1,p,.05);thump(84,44,.24,.5,p)});
 SND.mute=()=>{};
 
 /* ───────── готовые звуки: каждый удар собран из десятка шорохов, поэтому считаем их заранее, а в бою играем одной заготовкой ───────── */
 /* [место среди доводов: ширина, громкость, вид; виды; длина; важность 0..2; пауза между повторами] */
 const PREP={whoosh:[1,null,0,[0,1],.9,1,.05],flesh:[1,null,0,[0,1],.9,1,.045],bone:[0,null,null,null,.8,1,.05],wet:[0,null,null,null,1.1,0,.09],thud:[1,0,null,null,.8,1,.05],slam:[0,null,null,null,2,2,.09],clang:[0,null,null,null,1.1,1,.06],anvil:[1,0,null,null,1.2,0,.2],step:[1,0,null,null,.4,0,.05],dash:[null,null,null,null,.6,2,.05],cut:[0,null,null,null,.5,0,.07],hurt:[null,null,null,null,1.1,2,.1],sizzle:[0,null,null,null,1.6,0,.15],growl:[1,2,0,['fa','br','hd','sh'],2,0,.12],die:[1,null,0,['br','hd','sh'],2.4,1,.07],chain:[null,null,null,null,.9,2,.1],latch:[0,null,null,null,.6,1,.05],parry:[0,null,null,null,1.6,2,.05],block:[0,null,null,null,.6,1,.05],wood:[0,null,null,null,.7,1,.06],clay:[0,null,null,null,.7,1,.06],boom:[0,null,1,[0,1],2.4,2,.12],tick:[0,null,null,null,.3,1,.05],caw:[0,null,null,null,1.2,0,.2],splash:[0,null,null,null,.5,0,.05],eat:[null,null,null,null,.7,2,.1],loot:[null,null,0,[0,1,2],1.1,2,.08],zap:[0,null,null,null,.8,1,.08],ice:[0,null,null,null,1,1,.06],slow:[null,null,null,null,2.6,2,.3],whistle:[null,null,null,null,1.4,2,.2],neigh:[0,1,null,null,2,1,.2],snort:[0,null,null,null,.8,0,.15],hoof:[1,0,2,[0,1,2,3],.43,1,.03,7],coin:[0,null,null,null,.8,1,.06],howl:[0,null,null,null,3.2,1,.4],toll:[1,0,null,null,3.4,2,.2],horn:[null,null,null,null,2.6,2,.4],bark:[0,null,null,null,.9,1,.12],
- page:[0,null,null,null,0.3,1,0.04],pick:[0,null,null,null,0.3,1,0.04],nod:[0,null,null,null,0.45,1,0.05],look:[0,null,null,null,0.45,1,0.05],take:[0,null,null,null,0.45,1,0.05],pluck:[0,null,null,null,0.45,1,0.05],notch:[0,null,null,null,0.45,1,0.05],reel:[0,null,null,null,0.45,1,0.05],grass:[0,null,null,null,0.45,1,0.05],quill:[0,null,null,null,0.6,1,0.06],carve:[0,null,null,null,0.6,1,0.06],skin:[0,null,null,null,0.6,1,0.06],web:[0,null,null,null,0.6,1,0.06],dig:[0,null,null,null,0.6,1,0.06],scuff:[0,null,null,null,0.6,1,0.06],creak:[0,null,null,null,0.9,1,0.08],chest:[0,null,null,null,0.9,1,0.08],hut:[0,null,null,null,0.9,1,0.08],root:[0,null,null,null,0.9,1,0.08],logT:[0,null,null,null,0.9,1,0.08],cart:[0,null,null,null,0.9,1,0.08],flag:[0,null,null,null,0.9,1,0.08],rodc:[0,null,null,null,0.5,1,0.05],oar:[0,null,null,null,0.5,1,0.05],logs:[0,null,null,null,0.5,1,0.05],knock:[0,null,null,null,0.5,1,0.05],spoon:[0,null,null,null,0.5,1,0.05],saddle:[0,null,null,null,0.5,1,0.05],chop:[0,null,null,null,0.5,1,0.05],lever:[0,null,null,null,0.6,1,0.06],lock:[0,null,null,null,0.6,1,0.06],bow:[0,null,null,null,0.6,1,0.06],snap:[0,null,null,null,0.6,1,0.06],equip:[0,null,null,null,0.6,1,0.06],unequip:[0,null,null,null,0.6,1,0.06],dropw:[0,null,null,null,0.6,1,0.06],hookIn:[0,null,null,null,0.6,1,0.05],jaw:[0,null,null,null,0.6,1,0.05],chomp:[0,null,null,null,0.6,1,0.05],armor:[0,null,null,null,0.6,1,0.05],deflect:[0,null,null,null,0.6,1,0.05],gild:[0,null,null,null,1.1,1,0.08],gem:[0,null,null,null,1.1,1,0.08],glass:[0,null,null,null,1.1,1,0.08],star:[0,null,null,null,1.1,1,0.08],whet:[0,null,null,null,0.5,1,0.08],crash:[0,null,null,null,1,1,0.08],slab:[0,null,null,null,1,1,0.08],crack:[0,null,null,null,0.5,1,0.045],sever:[0,null,null,null,0.5,1,0.045],wade:[0,null,null,null,0.45,0,0.05],plop:[0,null,null,null,0.45,0,0.05],bob:[0,null,null,null,0.45,0,0.05],lit:[0,null,null,null,1,0,0.1],out:[0,null,null,null,1,0,0.1],burn:[0,null,null,null,1,0,0.1],flare:[0,null,null,null,1,0,0.1],steam:[0,null,null,null,1.6,0,0.15],freeze:[0,null,null,null,0.7,1,0.08],lunge:[0,null,null,null,0.6,0,0.06],evade:[0,null,null,null,0.6,0,0.06],fling:[0,null,null,null,0.6,0,0.06],wings:[0,null,null,null,0.6,0,0.06],flap:[0,null,null,null,0.6,0,0.06],sew:[null,null,null,null,0.9,2,0.08],hookT:[null,null,null,null,0.9,2,0.08],ready:[null,null,null,null,0.9,2,0.08],gulp:[null,null,null,null,0.9,2,0.08],kickw:[null,null,null,null,0.9,2,0.08],pant:[null,null,null,null,0.9,2,0.08],tro:[null,null,null,null,0.9,2,0.08],rana:[0,null,null,null,1.2,2,.15],myak:[0,null,null,null,.7,2,.06],otbiv:[0,null,null,null,.7,2,.06],chav:[0,null,null,null,.5,1,.1],krug:[1,0,null,null,.6,1,.1],vyaz:[0,null,null,null,.4,2,.1],boon:[null,null,null,null,2.2,2,0.2],skill:[null,null,null,null,2.2,2,0.2],stomp:[1,0,null,null,.7,1,.05],body:[1,0,null,null,.7,1,.05],kick:[1,0,null,null,.7,1,.05],glas:[null,0,null,null,3.8,2,.3],swing:[1,null,0,['axe','axeH','sword','swordH','hammer','hammerH','spear','spearH','flail','flailH','scythe','scytheH','club','clubH'],.8,2,.05],blow:[1,null,0,['bone','boneH','wood','woodH','iron','ironH','stone','stoneH','ice','iceH','soft','softH'],.7,1,.045],edge:[1,null,0,['cut','cutH','chop','chopH','pierce','pierceH','blunt','bluntH'],.5,1,.045]};
-const NEW_=new Set(['page','pick','nod','look','take','pluck','notch','reel','grass','quill','carve','skin','web','dig','scuff','creak','chest','hut','root','logT','cart','flag','rodc','oar','logs','knock','spoon','saddle','chop','lever','lock','bow','snap','equip','unequip','dropw','hookIn','jaw','chomp','armor','deflect','gild','gem','glass','star','whet','crash','slab','crack','sever','wade','plop','bob','lit','out','burn','flare','steam','freeze','lunge','evade','fling','wings','flap','sew','hookT','ready','gulp','kickw','pant','tro','rana','myak','otbiv','chav','krug','vyaz','boon','skill','stomp','body','kick','glas','swing','blow','edge']);
+ page:[0,null,null,null,0.3,1,0.04],pick:[0,null,null,null,0.3,1,0.04],nod:[0,null,null,null,0.45,1,0.05],look:[0,null,null,null,0.45,1,0.05],take:[0,null,null,null,0.45,1,0.05],pluck:[0,null,null,null,0.45,1,0.05],notch:[0,null,null,null,0.45,1,0.05],reel:[0,null,null,null,0.45,1,0.05],grass:[0,null,null,null,0.45,1,0.05],quill:[0,null,null,null,0.6,1,0.06],carve:[0,null,null,null,0.6,1,0.06],skin:[0,null,null,null,0.6,1,0.06],web:[0,null,null,null,0.6,1,0.06],dig:[0,null,null,null,0.6,1,0.06],scuff:[0,null,null,null,0.6,1,0.06],creak:[0,null,null,null,0.9,1,0.08],chest:[0,null,null,null,0.9,1,0.08],hut:[0,null,null,null,0.9,1,0.08],root:[0,null,null,null,0.9,1,0.08],logT:[0,null,null,null,0.9,1,0.08],cart:[0,null,null,null,0.9,1,0.08],flag:[0,null,null,null,0.9,1,0.08],rodc:[0,null,null,null,0.5,1,0.05],oar:[0,null,null,null,0.5,1,0.05],logs:[0,null,null,null,0.5,1,0.05],knock:[0,null,null,null,0.5,1,0.05],spoon:[0,null,null,null,0.5,1,0.05],saddle:[0,null,null,null,0.5,1,0.05],chop:[0,null,null,null,0.5,1,0.05],lever:[0,null,null,null,0.6,1,0.06],lock:[0,null,null,null,0.6,1,0.06],bow:[0,null,null,null,0.6,1,0.06],snap:[0,null,null,null,0.6,1,0.06],equip:[0,null,null,null,0.6,1,0.06],unequip:[0,null,null,null,0.6,1,0.06],dropw:[0,null,null,null,0.6,1,0.06],hookIn:[0,null,null,null,0.6,1,0.05],jaw:[0,null,null,null,0.6,1,0.05],chomp:[0,null,null,null,0.6,1,0.05],armor:[0,null,null,null,0.6,1,0.05],deflect:[0,null,null,null,0.6,1,0.05],gild:[0,null,null,null,1.1,1,0.08],gem:[0,null,null,null,1.1,1,0.08],glass:[0,null,null,null,1.1,1,0.08],star:[0,null,null,null,1.1,1,0.08],whet:[0,null,null,null,0.5,1,0.08],crash:[0,null,null,null,1,1,0.08],slab:[0,null,null,null,1,1,0.08],crack:[0,null,null,null,0.5,1,0.045],sever:[0,null,null,null,0.5,1,0.045],wade:[0,null,null,null,0.45,0,0.05],plop:[0,null,null,null,0.45,0,0.05],bob:[0,null,null,null,0.45,0,0.05],lit:[0,null,null,null,1,0,0.1],out:[0,null,null,null,1,0,0.1],burn:[0,null,null,null,1,0,0.1],flare:[0,null,null,null,1,0,0.1],steam:[0,null,null,null,1.6,0,0.15],freeze:[0,null,null,null,0.7,1,0.08],lunge:[0,null,null,null,0.6,0,0.06],evade:[0,null,null,null,0.6,0,0.06],fling:[0,null,null,null,0.6,0,0.06],wings:[0,null,null,null,0.6,0,0.06],flap:[0,null,null,null,0.6,0,0.06],sew:[null,null,null,null,0.9,2,0.08],hookT:[null,null,null,null,0.9,2,0.08],ready:[null,null,null,null,0.9,2,0.08],gulp:[null,null,null,null,0.9,2,0.08],kickw:[null,null,null,null,0.9,2,0.08],pant:[null,null,null,null,0.9,2,0.08],tro:[null,null,null,null,0.9,2,0.08],rana:[0,null,null,null,1.2,2,.15],myak:[0,null,null,null,.7,2,.06],otbiv:[0,null,null,null,.7,2,.06],chav:[0,null,null,null,.5,1,.1],krug:[1,0,null,null,.6,1,.1],vyaz:[0,null,null,null,.4,2,.1],hvat:[0,null,null,null,.5,2,.1],lopn:[0,null,null,null,.6,2,.1],shelk:[0,null,null,null,.4,1,.06],kokon:[0,null,null,null,.7,2,.2],boon:[null,null,null,null,2.2,2,0.2],skill:[null,null,null,null,2.2,2,0.2],stomp:[1,0,null,null,.7,1,.05],body:[1,0,null,null,.7,1,.05],kick:[1,0,null,null,.7,1,.05],glas:[null,0,null,null,3.8,2,.3],swing:[1,null,0,['axe','axeH','sword','swordH','hammer','hammerH','spear','spearH','flail','flailH','scythe','scytheH','club','clubH'],.8,2,.05],blow:[1,null,0,['bone','boneH','wood','woodH','iron','ironH','stone','stoneH','ice','iceH','soft','softH'],.7,1,.045],edge:[1,null,0,['cut','cutH','chop','chopH','pierce','pierceH','blunt','bluntH'],.5,1,.045]};
+const NEW_=new Set(['page','pick','nod','look','take','pluck','notch','reel','grass','quill','carve','skin','web','dig','scuff','creak','chest','hut','root','logT','cart','flag','rodc','oar','logs','knock','spoon','saddle','chop','lever','lock','bow','snap','equip','unequip','dropw','hookIn','jaw','chomp','armor','deflect','gild','gem','glass','star','whet','crash','slab','crack','sever','wade','plop','bob','lit','out','burn','flare','steam','freeze','lunge','evade','fling','wings','flap','sew','hookT','ready','gulp','kickw','pant','tro','rana','myak','otbiv','chav','krug','vyaz','hvat','lopn','shelk','kokon','boon','skill','stomp','body','kick','glas','swing','blow','edge']);
 const FAR=new Set(['anvil','slam','boom','parry','growl','die','howl','neigh','toll','horn','slow','caw','bark','glas','boon','crash','star','stomp','ready','hut']),BNK={},LAST={},VO=[],LV={};let READY=0,SW=null;
 async function cook_(){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC||READY)return;let sr=32000;try{new OC(1,64,sr)}catch{sr=C.sampleRate}
   for(let v=0;v<7;v++)for(const n in PREP){const q=PREP[n];if(v>=(q[7]||3))continue;for(const k of q[3]||[0]){const id=n+k;if(BNK[id]?.length>v||v>1&&NEW_.has(n))continue;
@@ -2380,7 +2385,7 @@ else addEventListener('load',()=>setTimeout(async()=>{try{BT.l=performance.now()
   /* собираем сразу тот край, где герой уснул, а не поле, чтобы потом собирать второй раз */const s_=readSave(),r_=s_&&s_.v===2&&s_.WV===6&&s_.REG>0&&s_.REG<5?s_.REG|0:0;layout(s_?s_.WS|0:newSeed());if(r_)PROG.forEach((p,i)=>{const q=s_.PROG?.[i];if(q)PROG[i]={sites:(q.sites||[]).map(Boolean),dun:!!q.dun,dry:q.dry?1:0,phase:q.phase==='last'||q.phase==='won'?'free':['intro','hunt','free'].includes(q.phase)?q.phase:'hunt'}});{let q=0;const t=performance.now();for(let i=0;i<4e6;i++)q=Math.imul(q^i,1274126177)+(q>>>13)|0;BT.cp=Math.round(performance.now()-t)+(q?'':' ')}BT.w_=btPlan(r_);bm('');genRegion(r_);bm('прочее');CLEAN=1;BT.r=r_;BT.g=performance.now();resize();initGL();reset();for(let i=0;i<70;i++)fireSim();relayout();addEventListener('resize',relayout);homeStick();$('go').disabled=false;{const sv=readSave();$('cont').hidden=!sv;$('cont').disabled=false;$('cont').textContent='Продолжить';$('go').textContent=sv?'Новая игра':'Начать';$('go').classList.toggle('go',!sv)}{const t=performance.now();for(const f of AFT.splice(0))f();BT.a=performance.now()-t}requestAnimationFrame(loop);BT.i=performance.now();requestAnimationFrame(()=>setTimeout(()=>{BT.f=performance.now();zpk_(0);SND.warm?.();window.LD_?.end();btKeep();setTimeout(late1,250)}))}catch(e){bootFail(e)}},40));
 
 </script>
-<script>LDP(22)</script>
+<script>LDP(21)</script>
 <script>
 /* Хозяева мест: Мясник, Могильщик, Утопленница, Знаменосец. У каждого свои приёмы, руки можно отрубить. */
 'use strict';
@@ -4367,7 +4372,7 @@ function drawListener(){const f=CF;if(!f||!LUT.w||LUT.w>3)return;if(LUT.w<3){con
   const e=LUT.e||(LUT.e={k:1.12,z:0,q:null,J:null,ph:4,a:0,wp:0,sp:0,t:0,act:'sit',role:'x',st:'free'});e.x=f.x-40;e.y=(f.y+4)/KY;e.a=Math.atan2(f.y/KY-e.y,f.x-e.x);poseFolk(e,.03);sculpt(manCaps('sx',e.k,e.J,ALL,{},{rest:1}),Math.round(e.y*KY)+4)}
 
 </script>
-<script>LDP(36)</script>
+<script>LDP(35)</script>
 <script>
 /* Затопленный город: третий край. Вода вместо улиц, набережные, мостки, плоские крыши; под водой светятся окна. */
 'use strict';
@@ -4782,7 +4787,7 @@ Object.assign(SAY,{cfolk:['Прямо под тобой, на два этажа 
 {const sp=speak;speak=function(n,t){if(!t&&REG===2&&n&&!zoneOf(h)){const k=n.role==='guard'?'cguard':n.role==='kid'?'ckid':n.role==='folk'?(PROG[2].dry?'cdry':night()?'cnight':'cfolk'):null;if(k){const L=SAY[k];n.li=((n.li??(R()*L.length|0))+1)%L.length;t=L[n.li]}}sp(n,t)}}
 
 </script>
-<script>LDP(39)</script>
+<script>LDP(38)</script>
 <script>
 /* Упавшее небо: четвёртый край. Острова над пропастью, внизу лежат звёзды; часть троп есть, только пока на них светят. */
 'use strict';
@@ -5022,7 +5027,7 @@ function dressSky(g,L,W,gift){const B=L.by;for(const[q,o]of[[B.o,[80,20]],[B.b,[
   /* удить можно и в небе */if(!PROG[3].dry)for(const q of[B.h0,B.m,{x:L.C.x,y:L.C.y}])for(let i=0;i<60;i++){const x=q.x+(g()-.5)*180|0;let y=q.y|0;while(y<q.y+230&&DPW[y*WW+x]===0)y+=2;if(DPW[(y+30)*WW+x]!==1||DPW[(y+16)*WW+x]!==1||!okSpot(x,y-9,8,22))continue;FSP.push({x,y:y-8,fx:x,fy:y+34,a:PI/2,sky:1});break}}
 
 </script>
-<script>LDP(41)</script>
+<script>LDP(40)</script>
 <script>
 /* Жизнь на воде: мачты, верёвки с бельём, проломы в домах, кран, свечи, люди на крышах, сом. */
 'use strict';
@@ -5506,7 +5511,7 @@ Object.assign(SAY,{bfolk:['Изба опять на том берегу ноче
 speak=function(n,t){if(!t&&REG===4&&n&&!zoneOf(h)&&(n.role==='folk'||n.role==='guard'||n.role==='kid')){const L=SAY.bfolk;n.li=((n.li??(R()*L.length|0))+1)%L.length;t=L[n.li]}sp(n,t)}}
 
 </script>
-<script>LDP(45)</script>
+<script>LDP(44)</script>
 <script>
 /* Кощеев холм: подземелье, бессмертный хозяин, сундук на дубу, сокол. */
 'use strict';
@@ -5641,7 +5646,7 @@ setupRegion=function(){sr();CRT_k=null;PIKE=null;KWV=[];CHS={s:0,t:0,l:0};SEE=0}
 {const n0=NM.spikes;NM.spikes=function(e){const k=ISPK.length;n0(e);if(e.kind==='kz')for(let i=k;i<ISPK.length;i++)ISPK[i].b=1}}
 
 </script>
-<script>LDP(46)</script>
+<script>LDP(45)</script>
 <script>
 /* Баба-Яга в ступе, камень на распутье, жар-птица, русалки, клубок, живая вода. */
 'use strict';
@@ -5745,7 +5750,7 @@ setupRegion=function(){sr();FB_k=null;YG=null;RUS=[];YRN=null;YT=46;if(STN)STN.r
 warp=function(x,y){wp(x,y);YRN=null}}
 
 </script>
-<script>LDP(47)</script>
+<script>LDP(46)</script>
 <script>
 /* Четыре подземелья, у каждого своя форма и свой способ пройти к хозяину.
    Склеп: неф с приделами и гробами, три чаши. Шахта: пещеры и вагонетка с порохом. Цистерна: круглые бассейны и вентили. Кощеев холм: кольца с решётками, рычаги и истуканы. */
@@ -7559,7 +7564,7 @@ Object.assign(P2X,{
 {for(const k of['gr','hu','og','wi','mi','ne','zv','sl']){const o=P2X[k].off;P2X[k].off=e=>{o?.(e);clearB()}}
 const ts=stepLife,dp=drawPlaces,sr=setupRegion,rv=revive;
 stepLife=function(dt){ts(dt);stepBr(dt);if(VL>.01||vEl){if(!vEl){vEl=document.createElement('div');vEl.id='veil';$('hurt').before(vEl)}if(VLC)vEl.style.background=`radial-gradient(ellipse 34% 52% at 50% 52%,#0000 34%,${VLC}${VLC==='#050404'?'f4':'c8'} 100%)`;vEl.style.opacity=VL}
-  /* хозяин далеко или мёртв, а беда осталась */if((ZN.length||VLC||GALE)&&![...SITES,DUN.s].some(s=>s.e&&!s.e.dead&&s.st===1&&(s.e.p2||s.e.pz)))clearB()};
+  /* хозяин далеко или мёртв, а беда осталась */if((ZN.length||VLC||GALE)&&![...SITES,DUN.s].some(s=>s.e&&!s.e.dead&&s.st===1&&(s.e.p2||s.e.pz||s.e.uTp)))clearB()};
 setupRegion=function(){clearB();VL=0;if(vEl)vEl.style.opacity=0;sr()};revive=function(){clearB();h.rt=0;rv()};
 drawPlaces=function(vis){dp(vis);
   for(const q of QK){if(q.t<0||!vis(q.x,q.y*KY,q.r+20))continue;const b=q.m==='bell',n=q.r*3.4|0,f=1-q.r/q.R*.6;for(let i=0;i<n;i++){const a=i/n*TAU,j=h2(i,q.x|0);for(let w=0;w<(b?5:9);w++){const r=q.r-(b?w*1.6:w*.7)-j*2,x=q.x+Math.cos(a)*r,y=q.y+Math.sin(a)*r;if(b)px(x,y,.4+w*.6,[255,214,130],(1-w*.15)*f,.9*f*(1-w*.18),y*KY+1);else if(w<9*(.35+j*.65))px(x,y,w*1.15*f,COLD?(w<3?[96,84,76]:[236,240,248]):(w<4?[74,60,48]:[186,164,132]),1,.12,y*KY+2)}}}
@@ -11814,7 +11819,7 @@ window.VPR={step,keep,left:()=>q?q.length:-1,done:()=>!step()}}
 'use strict';
 Object.assign(P2T,{bu:1.2});Object.assign(SAYS,{bu:'Кровь почуял'});
 Object.assign(M,{dirtC:[104,76,50],dirtD:[66,46,30]});MV.dirt={w:.5,s:.42,d:0};K.gr.dmg=20;
-const CLOD=[],POL={bu:1.4,gr:1.75,dr:1.1,kn:1.4,ki:1.22,dirt:0,pit:0,qk:0};
+const CLOD=[],POL={bu:1.4,gr:1.75,dr:1.5,kn:1.4,ki:1.22,dirt:0,pit:0,qk:0};
 {const pbs=putBoss,sb=stepBoss,pk=pick,ts=stepLife,dp=drawPlaces,sr=setupRegion,rv=revive,soft=()=>difK==='e';
 putBoss=function(s){const e=pbs(s),k=POL[e.kind];if(k&&REG===0){const f=soft()?1+(k-1)*.45:k;e.m0*=f;e.mh*=f;e.hp*=f;for(const q in e.pt)if(e.pt[q]<999)e.pt[q]*=1+(f-1)*.5}return e};
 /* Мясник: рёв, и дальше каждый удар сверху расходится по земле, а сам он идёт напролом */
@@ -12017,6 +12022,74 @@ drawChainB=function(){dc();for(const e of EN){if(e.kind!=='bu'||e.dead||e.hid||!
   if(e.mv==='vert'&&e.st==='strike'&&e.vr){const a=e.J[WL],b=[e.x+Math.cos(e.va)*e.vr,e.y+Math.sin(e.va)*e.vr,15],n=len(sub(b,a))/1.6|0;for(let g=0;g<4;g++){/* след за крюком */const t=e.va-e.vs*(.14+g*.13);px(e.x+Math.cos(t)*e.vr,e.y+Math.sin(t)*e.vr,15,[190,196,210],1.4-g*.25,.25,(e.y+Math.sin(t)*e.vr)*KY+4,.4-g*.08)}
    for(let i=0;i<n;i++){const u=i/n,p=lp(a,b,u),c=i%3?[170,176,190]:[84,88,100];px(p[0],p[1],p[2],c,1,.04,p[1]*KY+6,.8);if(i%3)px(p[0],p[1],p[2]-1,c,.55,0,p[1]*KY+6,.6)}
    const d=[Math.cos(e.va),Math.sin(e.va),0],s=[-d[1]*e.vs,d[0]*e.vs,0],t=add(b,d,6);sculpt([[...b,...t,1.7,1.5,'steel'],[...t,...add(add(t,s,5),d,-2),1.5,1,'steel'],[...add(add(t,s,5),d,-2),...add(add(t,s,5.4),d,-6),1,.5,'steel']],b[1]*KY+8)}}}}
+
+</script><script>
+/* Свой норов ещё четверым. Утопленница хватает из топи за ногу. Охотник ставит капканы с начала боя и сам в них попадается.
+   Неводник подтягивает пойманного за верёвку. Мотыльковая мать уходит в кокон. И поздние хозяева не рассыпаются под лучшим оружием. */
+'use strict';
+const ULV={grab:0,miss:0,free:0,drown:0,trap:0,bite:0,rope:0,cut:0,pull:0,coc:0,brk:0,rage:0};
+{const sb=stepBoss,he=hitEnemy,sh=stepHero,dp=drawPlaces,sr=setupRegion,rv=revive,wp=warp;
+let GR=null,RP=null,nL=0;/* была ли сеть в прошлый миг: прилетает она между шагами героя */
+const on=e=>e&&e.boss&&!e.dead&&e.s?.st===1,soft=()=>difK==='e',hard=()=>difK==='h',up=()=>h.st!=='dead'&&!h.mt&&!h.fm,
+ drag=(x,y,v,dt)=>{const dx=x-h.x,dy=y-h.y,d=Math.hypot(dx,dy);if(d<4)return d;const X=h.x+dx/d*v*dt,Y=h.y+dy/d*v*dt;if(!blockedAt(X,Y)){h.x=X;h.y=Y}return d},
+ fall=(e,a,t,o)=>{e.hk=null;e.gd=0;e.rdy=0;e.more=0;e.mv=null;e.st='stag';e.t=t;e.sa=a;e.po=0;e.kn=0;e.vc=0;OKN.open(e,o)},
+ drop_=()=>{GR=null;RP=null},rise=e=>{e.uHd=null;e.hid=false;e.z=0};
+/* ───────── Утопленница ───────── */
+const hand=(e,dt)=>{const H=e.uHd;H.t+=dt;e.st='under';e.t=0;e.hid=true;e.z=-40;e.vx=e.vy=0;e.fl=0;e.cd-=dt;
+  if(R()<.6)ringF(H.x+(R()-.5)*20,H.y+(R()-.5)*14);
+  if(GR){/* держит: тащит к середине топи */const d=drag(e.s.x,e.s.y/KY,soft()?26:44,dt);H.x=e.x=h.x;H.y=e.y=h.y;GR.t+=dt;if((GR.c-=dt)<=0){GR.c=.45;SND.splash(0);hurtHero(soft()?2:hard()?7:5,R()*TAU,false);shake(.2)}
+    if(h.st==='dead'){GR=null;rise(e);e.st='walk';return}
+    if(GR.n>=(soft()?2:hard()?5:4)&&GR.t>.25){const a=Math.atan2(h.y-e.s.y/KY,h.x-e.s.x);GR=null;ULV.free++;h.st='free';h.t=0;h.inv=.45;h.vx=Math.cos(a)*250;h.vy=Math.sin(a)*250;rise(e);e.x-=Math.cos(a)*14;e.y-=Math.sin(a)*14;fall(e,a+PI,.9,1.25);SND.hvat(pan(e.x));dust(e.x,e.y,20,110);shake(.5);vib([20,15,50],1);return}
+    if(GR.t>(soft()?3.4:2.5)||d<4&&GR.t>1.6){ULV.drown++;GR=null;h.st='free';h.t=0;e.uHd=null;e.st='boil';e.t=.3}return}
+  if(H.t<.5){/* руки ползут к ноге, но бегущего не догонят */const dx=h.x-H.x,dy=h.y-H.y,d=Math.hypot(dx,dy)||1,v=Math.min(d,(soft()?40:hard()?92:78)*dt);H.x+=dx/d*v;H.y+=dy/d*v;e.x=H.x;e.y=H.y;return}
+  if(up()&&Math.hypot(h.x-H.x,h.y-H.y)<15&&h.st!=='dash'&&!(h.inv>0)&&!(h.z>6)){GR={e,t:0,c:.4,n:0};ULV.grab++;SND.hvat(0);shake(.4);vib([40,15,40],1);h.atk=null;h.spin=0;h.hk=null;if(!WLD.zhv){WLD.zhv=1;toast('Держит за ногу. Рвись: бей или кувырком','#a9d0d0')}return}
+  ULV.miss++;rise(e);fall(e,e.a+PI,.5,.8);SND.splash(pan(e.x));dust(e.x,e.y,12,70)};
+/* ───────── Охотник ───────── */
+const traps=(e,dt)=>{if(e.p2===1)return;const v=Math.hypot(e.vx,e.vy);
+  if(!(e.uTr>time)&&!zoneOf(e)&&e.st==='walk'&&!(e.vo>0)&&ZN.filter(z=>z.k==='trap').length<(soft()?2:e.p2?6:3)){const z=zone('trap',e.x,e.y,8);e.uTr=time+(z?soft()?6:hard()?2.8:3.6:.6);if(z){ULV.trap++;e.uTp=1;dust(e.x,e.y,7,40);SND.latch?.(pan(e.x));if(!WLD.kpk){WLD.kpk=1;toast('Ставит капканы. И сам про них забывает','#cfe0ee')}}}
+  for(const z of ZN){if(z.k!=='trap'||z.die)continue;const d=Math.hypot(e.x-z.x,e.y-z.y);if(d>17)z.lf=1;
+    /* шагом он их обходит, а вот на прыжке, в выпаде или когда шатнуло */if(z.lf&&z.t>.7&&d<14&&(v>80||e.st==='stag'||e.dg>0)&&!(e.vo>0)&&!(e.uBi>time)){z.die=1;e.uBi=time+5;ULV.bite++;e.vx*=.05;e.vy*=.05;e.dg=0;fall(e,e.a+PI,1.6,2.3);SND.jaw(pan(e.x));SND.growl('hu',pan(e.x),1.2);bits([z.x,z.y,4],0,12,110,'ice');bloodAt([e.x,e.y,8],R()*TAU,10,80);shake(.5);stop(.06)}}};
+/* ───────── Неводник ───────── */
+const rope=(e,dt)=>{if(!RP||RP.e!==e)return false;const d=Math.hypot(e.x-h.x,e.y-h.y);RP.t+=dt;
+  if(!up()||e.st==='stag'||e.frz>0||d>280||zoneOf(e)!==zoneOf(h)){RP=null;return false}
+  if(!(h.net>0)){const a=Math.atan2(e.y-h.y,e.x-h.x);RP=null;ULV.cut++;fall(e,a,1.5,2.2);e.vx=Math.cos(a)*120;e.vy=Math.sin(a)*120;SND.lopn(pan(e.x));dust(e.x,e.y,20,110);shake(.5,a,5);vib([20,15,50],1);return false}
+  if(d<44){RP=null;ULV.pull++;h.net=Math.min(h.net,.35);e.n=0;go(e,'chop');e.wT=hard()?.36:.46;e.more=1;return false}
+  /* перебирает верёвку и тянет к себе */e.st='walk';e.t=0;e.cd=.3;e.a+=cl(wrap(Math.atan2(h.y-e.y,h.x-e.x)-e.a),-5*dt,5*dt);e.vx*=Math.exp(-8*dt);e.vy*=Math.exp(-8*dt);e.fl=Math.max(0,e.fl-dt*10);e.c1-=dt;e.c2-=dt;move(e,dt,K.ne.r);e.sp=0;poseMon(e,dt);if(R()<.3)dust(h.x,h.y,1,26);return true};
+/* ───────── Мотыльковая мать ───────── */
+const cocoon=(e,dt)=>{const c=e.uCc,T=soft()?8:hard()?5.2:6.2;c.t+=dt;c.sh=Math.max(0,(c.sh||0)-dt*5);e.hp=Math.max(e.hp,c.h0);e.st='walk';e.mv=null;e.cd=.4;e.po=0;e.kn=0;e.gd=0;e.rdy=0;e.fl=Math.max(0,e.fl-dt*10);e.vx*=Math.exp(-9*dt);e.vy*=Math.exp(-9*dt);move(e,dt,K.mm.r);e.sp=0;poseMon(e,dt);
+  if((c.q-=dt)<=0){c.q=soft()?2.4:1.7;quake(e.x,e.y,{w:.3,R:96,v:120,dmg:soft()?4:7});c.sh=1}
+  if(R()<.35)PT.push({k:3,x:e.x+(R()-.5)*34,y:e.y+(R()-.5)*16,z:6+R()*40,vx:(R()-.5)*20,vy:0,vz:8+R()*14,l:.8,s:1});
+  if(c.t>=T){e.uCc=null;ULV.rage++;e.hp=Math.min(e.mh,e.hp+e.mh*(soft()?.05:.1));e.uRg=time+(soft()?7:14);e.cd=.2;SND.kokon(pan(e.x));SND.growl('mm',pan(e.x),1.5);quake(e.x,e.y,{R:150,dmg:soft()?6:10});bits([e.x,e.y,24],0,30,170,'silk');shake(.8);say('Вылетела')}};
+/* прежде чем кинуть сеть, отскакивает: верёвке нужно место */
+const pk=pick;pick=function(e,d){const m=pk(e,d);if(m==='net'&&d<115&&on(e)){const a=Math.atan2(e.y-h.y,e.x-h.x);let b=a;for(const q of[0,.6,-.6,1.2,-1.2])if(!blockedAt(e.x+Math.cos(a+q)*70,e.y+Math.sin(a+q)*70)&&!(REG>1&&!zoneOf(e)&&deepC(e.x+Math.cos(a+q)*80,(e.y+Math.sin(a+q)*80)*KY))){b=a+q;break}e.vx=Math.cos(b)*430;e.vy=Math.sin(b)*430;SND.lunge();dust(e.x,e.y,10,60)}return m};
+stepBoss=function(e,dt){const k=e.kind;
+  if(k==='dr'){if(e.uHd){if(!on(e)||h.st==='dead'&&!GR||e.p2===1||e.frz>0){if(GR)GR=null;rise(e);if(e.st==='under')e.st='walk'}else{hand(e,dt);return}}
+    const s=e.st;sb(e,dt);if(on(e)&&s==='under'&&e.st==='boil'&&up()&&!(e.uGr>time)&&!GR){e.uGr=time+(soft()?15:hard()?7:9.5);e.uHd={t:0,x:e.x,y:e.y};e.st='under'}return}
+  if(k==='hu'){if(!on(e)){if(e.uTp){e.uTp=0;clearB()}sb(e,dt);return}sb(e,dt);if(on(e)&&h.st!=='dead')traps(e,dt);return}
+  if(k==='ne'){if(on(e)&&rope(e,dt))return;sb(e,dt);return}
+  if(k==='mm'){if(!on(e)||h.st==='dead'){e.uCc=null;if(e.s?.st!==1)e.uCn=0;sb(e,dt);return}
+    if(e.uCc){cocoon(e,dt);return}
+    if(!e.uCn&&e.hp<e.mh*.5&&(e.st==='walk'||e.st==='rec')&&!(e.vo>0)&&!(e.frz>0)&&!(e.held>0)&&!e.hid&&!(e.dg>0)){e.uCn=1;ULV.coc++;const H=e.mh*(soft()?.06:hard()?.13:.1);e.uCc={t:0,q:1.1,hp:H,m:H,h0:e.hp};e.more=0;e.hk=null;SND.kokon(pan(e.x));SND.horn();say('Кокон');if(!WLD.kkn_){WLD.kkn_=1;toast('Разбей кокон, пока не вылетела','#e8dcc0')}return}
+    if(e.uRg>time){if(e.cd>0)e.cd-=dt*.9;if(e.st==='wind'&&e.more<1&&NEXT[e.mv])e.more=1}}
+  sb(e,dt)};
+/* поздние хозяева: чем гуще сыплются удары, тем меньше проходит. Обычным вещам до этого порога почти не дотянуться */
+const LATE=new Set(['as','mm','fn','iz','so','kz']);
+hitEnemy=function(e,k,a,d){if(e.uCc&&!e.dead){const c=e.uCc,hv=k==='hv'||h.atk==='hv'||h.atk==='wh';/* даже лучшему оружию нужно несколько ударов */c.hp-=Math.min(d*(hv?1.5:1),c.m*(hv?.34:.19));c.sh=1;SND.shelk(pan(e.x));bits([e.x+(R()-.5)*16,e.y+4,14+R()*24],a,hv?12:6,110,'silk');stop(hv?.07:.03);shake(hv?.4:.15,a,4);
+    if(c.hp<=0){e.uCc=null;ULV.brk++;fall(e,a,1.9,2.8);SND.kokon(pan(e.x));bits([e.x,e.y,26],a,34,180,'silk');flash([e.x,e.y,28],.9);shake(.7,a,6);stop(.1);vib([25,15,60],1)}return}
+  if(e.boss&&!e.dead&&LATE.has(e.kind)&&on(e)&&!soft()){const t=time-(e.uBt??time);e.uBt=time;e.uBs=(e.uBs||0)*Math.exp(-t/4);const g=e.uBs/e.mh,f=1/(1+Math.max(0,g-.1)*24),p=e.hp;he(e,k,a,d*f);e.uBs+=Math.max(0,p-e.hp);return}
+  he(e,k,a,d)};
+stepHero=function(dt){if(GR){if(!on(GR.e)||!GR.e.uHd||!up()){GR=null}else{const P=I.press;if(P.d)GR.n+=2;if(P.a)GR.n++;if(P.k)GR.n++;if(P.a||P.d||P.k){SND.splash(0);shake(.15);vib(14,.5)}P.a=P.d=P.k=P.h=0;I.a=0;I.x=I.y=0;h.buf=null;h.st='hurt';h.t=.05;h.atk=null;h.hk=null;h.vx*=.5;h.vy*=.5}}
+  const n0=nL>0;
+  if(!n0&&h.net>0&&!RP&&up()){const e=EN.find(e=>e.kind==='ne'&&on(e)&&!e.hid&&e.st!=='stag');if(e){const d=Math.hypot(e.x-h.x,e.y-h.y);ULV.net=(ULV.net|0)+1;if(d>50&&d<250){RP={e,t:0};ULV.rope++;h.net=soft()?1.7:hard()?2.5:2.1}}}
+  sh(dt);nL=h.net||0;
+  if(RP&&h.net>0&&up())drag(RP.e.x,RP.e.y,soft()?42:hard()?78:62,dt)};
+/* в коконе её самой не видно */
+const cm=capsMon;capsMon=function(k0,...a){return k0==='mm'&&EN.some(e=>e.uCc&&e.uCc.t>.3&&!e.dead&&e.J===a[1])?[]:cm(k0,...a)};
+drawPlaces=function(vis){dp(vis);
+  for(const e of EN){const H=e.uHd;if(H&&vis(H.x,H.y*KY,40)){const L=[],g=GR?1:cl(H.t/.35,0,1),n=GR?2:4;for(let i=0;i<n;i++){const a=i*TAU/n+.6,r=GR?5:11-5*g,x=H.x+Math.cos(a)*r,y=H.y+Math.sin(a)*r*.8+1,z=(GR?8:9+Math.sin(time*9+i*2)*2)*g,x2=x-Math.cos(a)*(GR?3:1.5);L.push([x,y,0,x2,y,z,1.9,1.5,'drown']);for(let j=-1;j<2;j++)L.push([x2,y,z,x2-Math.cos(a)*3+j*1.1,y+1,z+(GR?.6:3.2),.8,.5,'drown'])}sculpt(L,H.y*KY+5)}
+    if(e.uCc&&vis(e.x,e.y*KY,60)){const c=e.uCc,q=c.hp/c.m,w=Math.sin(time*34)*c.sh*1.6,g=cl(c.t/.4,0,1),x=e.x+w,y=e.y,L=[];for(let i=0;i<9;i++){const u=i/8,r=(5+13*Math.sin(Math.pow(u,.85)*PI))*g;L.push([x-1,y+2,6+u*50,x+1,y+2,6+u*50,r,r*.96,'silk'])}/* намотано крест-накрест */for(let i=0;i<7;i++){const z=14+i*5.6,rr=(5+13*Math.sin(Math.pow((z-6)/50,.85)*PI))*.8;L.push([x-rr,y+13,z-3*(i%2?1:-1),x+rr,y+13,z+3*(i%2?1:-1),1.1,1,'moth'])}for(let i=0;i<6;i++){const a=i*1.05;L.push([x+Math.cos(a)*9,y+Math.sin(a)*5,16,x+Math.cos(a)*25*g,y+Math.sin(a)*15*g,1,.8,.6,'silk'])}if(q<.6)for(let i=0;i<5;i++)L.push([x-7+i*3,y+15,18+h2(i,4)*18,x-5+i*3,y+15,22+h2(i,4)*18,1.1,.9,'hole']);sculpt(L,y*KY+12,c.sh>.7?.25:0)}}
+  if(RP&&h.net>0&&RP.e.J){const a=RP.e.J[WR],b=[h.x,h.y,14],n=len(sub(b,a))/1.5|0;for(let i=0;i<n;i++){const p=lp(a,b,i/n),z=p[2]-Math.sin(i/n*PI)*2+Math.sin(i*.7-time*30)*.5;px(p[0],p[1],z,i%4<2?[168,138,92]:[120,94,58],1.2,.03,p[1]*KY+6,.8)}}};
+setupRegion=function(...a){drop_();return sr(...a)};revive=function(...a){drop_();for(const e of EN)if(e.uHd)rise(e);return rv(...a)};warp=function(...a){drop_();return wp(...a)};ULV.st=()=>[!!GR,!!RP]}
 
 </script><script>
 /* Бедный край. Сундуков осталось мало: почти всё растащили до тебя, зато в уцелевшем лежит не горсть меди, а чужая жизнь и вещь. */
@@ -12231,7 +12304,7 @@ const b=document.createElement('button');b.id='tlng';b.textContent=E_?'Русс�
 <script>LDP(99)</script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.124-01022036',NAME='0.99.124';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.125-01022151',NAME='0.99.125';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
