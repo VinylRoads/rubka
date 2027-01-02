@@ -11,11 +11,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* вышла новая версия: сначала качаем её рядом, и только готовую открываем. Раньше уходили сразу, страница бросала свою загрузку и на слабой связи стояла заставкой сколько угодно */
-window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.117-01021319'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
+window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.118-01021923'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
-<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.117-01021319"></scr'+'ipt>')}</script>
+<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.118-01021923"></scr'+'ipt>')}</script>
 <meta name="author" content="Павел, VinylRoads"><meta name="copyright" content="© 2026 Павел, VinylRoads. Все права защищены.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -954,7 +954,22 @@ SND.ice=on(p=>{for(let i=0;i<5;i++)thump(J(2600,.3),J(2400,.3),.14,.05,p,i*.02,'
 SND.slow=on(()=>{thump(70,24,1.3,1.1);noise('lowpass',1400,70,.7,1.2,.55,0,0,.6,.01);thump(48,44,1.6,.3,0,.15)});
 SND.whistle=on(()=>{thump(1300,2250,.2,.13);thump(2250,1500,.34,.13,0,.21);noise('highpass',3200,2600,.8,.4,.03,0,0,.5)});
 SND.neigh=on((p,g=1)=>{voice(560,250,.75,.17*g,p,1.7);voice(480,210,.6,.1*g,p,1.4)});SND.snort=on(p=>{noise('bandpass',620,240,1,.3,.26,p,0,.1,.03);noise('lowpass',320,140,.8,.22,.2,p,.04)});
-/* копыто: низ для наушников, стук посередине для телефона. 0 земля, 1 вода, 2 камень и доски */SND.hoof=on((v,p,w)=>{w=+w||0;thump(J(170),66,.07,.36*v,p);if(w===1){noise('bandpass',J(1000),420,.9,.13,.34*v,p,0,.1,.006);noise('highpass',2600,1700,.7,.07,.07*v,p,.02);thump(J(420),210,.05,.16*v,p,0,'triangle')}else if(w===2){thump(J(980,.1),690,.045,.3*v,p,0,'triangle');thump(J(430),230,.06,.3*v,p,0,'triangle');noise('bandpass',J(2100),1200,1.6,.028,.3*v,p)}else{thump(J(520,.1),240,.055,.46*v,p,0,'triangle');noise('bandpass',J(950),430,1.1,.05,.44*v,p);noise('bandpass',J(1900),1100,1,.022,.12*v,p)}});SND.coin=on(p=>{for(let i=0;i<3;i++)thump(J(2300,.12),J(2200,.1),.16,.06,p,i*.045,'triangle');noise('highpass',5200,4200,.8,.04,.1,p)});SND.howl=on(p=>{voice(210,330,1.7,.13,p,1.2);voice(330,190,1.2,.1,p,1.2)});
+/* копыто: не тон, а удар. Пятка, через миг носок, глухое тело, следом комья. 0 земля, 1 вода, 2 камень и доски, 3 снег */
+const hoofB=(w,sr)=>{const R=Math.random,n=sr*(w===1?.42:.3)|0,o=new Float32Array(n),q=(v,a)=>v*(1+(R()*2-1)*a),TA=Math.PI*2;
+  /* затухающий призвук тела: своя частота, без съезда вниз */const mode=(t0,f,tau,a)=>{const k=t0*sr|0,ph=R()*TA,W=TA*f/sr,m=Math.min(n-k,tau*7*sr|0);for(let i=0;i<m;i++)o[k+i]+=a*Math.sin(ph+W*i)*Math.exp(-i/(tau*sr))*Math.min(1,i/(.0012*sr))};
+  /* шорох в полосе lo..hi */const puff=(t0,lo,hi,at,tau,a)=>{const k=t0*sr|0,A=1-Math.exp(-TA*hi/sr),B=1-Math.exp(-TA*lo/sr),m=Math.min(n-k,(at+tau*6)*sr|0);let x=0,y=0,z=0;for(let i=0;i<m;i++){x+=(R()*2-1-x)*A;y+=(x-y)*A;z+=(y-z)*B;const t=i/sr;o[k+i]+=(y-z)*a*(t<at?t/at:Math.exp(-(t-at)/tau))}};
+  const hit=(t,g)=>{
+    if(w===2){for(const[f,d,a]of[[135,.02,.3],[q(470,.1),.013,.26],[q(790,.1),.011,.34],[q(1240,.1),.008,.24],[q(1910,.1),.005,.14],[q(2950,.12),.004,.07]])mode(t,q(f,.05),q(d,.2),a*q(g,.25));puff(t,500,5200,.0006,.0035,1.1*g);puff(t,90,900,.002,.014,.8*g)}
+    else if(w===1){for(const[f,d,a]of[[110,.022,.17],[195,.018,.19],[340,.013,.2],[610,.008,.12]])mode(t,q(f,.12),q(d,.2),a*q(g,.25));puff(t,150,1100,.004,.03,1.1*g)}
+    else{const s=w===3?.6:1;for(const[f,d,a]of[[86,.026,.24],[142,.022,.3],[225,.017,.3],[350,.013,.34*s],[560,.009,.3*s],[890,.006,.2*s]])mode(t,q(f,.13),q(d,.25),a*q(g,.3));puff(t,170,w===3?700:1100,.0025,.02,2*g);puff(t,500,2600,.001,.006,1.2*g*s)}};
+  const d=q(w===2?.011:.017,.3);hit(.001,q(.55,.25));hit(.001+d,q(.95,.12));
+  /* что летит из-под копыта */
+  if(w===1){puff(.012,500,3800,.016,.05,.95);puff(.05,1400,6500,.03,.06,.3);for(let i=0;i<9;i++){const t=.05+R()*.25;mode(t,500+R()*1300,.004+R()*.006,.05*R()+.015)}}
+  else if(w===3){puff(.004,350,2600,.02,.03,.8);for(let i=0;i<46;i++)puff(.006+Math.pow(R(),1.4)*.1,700,3800,.0006,.0018,(.25+R()*.9)*.8)}
+  else if(w===2){for(let i=0;i<5;i++)puff(d+.01+R()*.06,1200,5500,.0006,.002,.3*R())}
+  else{puff(d+.006,260,1700,.012,.03,.42);for(let i=0;i<15;i++){const u=Math.pow(R(),1.3);puff(d+.012+u*.13,420,2600,.0007,.0025,(.2+R()*.8)*(1-u*.7)*.55)}}
+  let m=0;for(const v of o)m=Math.max(m,Math.abs(v));const k=[.5,.46,.46,.44][w]/(m||1);for(let i=0;i<n;i++){const v=o[i]*k*1.25;o[i]=v/(1+Math.abs(v)*.35)*(i>n-300?(n-i)/300:1)}return o};
+SND.hoof=on((v,p,w)=>{const sr=C.sampleRate,a=hoofB(w=Math.max(0,Math.min(3,+w||0)),sr),b=C.createBuffer(1,a.length,sr);b.getChannelData(0).set(a);const e=C.createBufferSource(),g=C.createGain();e.buffer=b;g.gain.value=v;e.connect(g);out(g,p,.12);e.start(C.currentTime)});SND.coin=on(p=>{for(let i=0;i<3;i++)thump(J(2300,.12),J(2200,.1),.16,.06,p,i*.045,'triangle');noise('highpass',5200,4200,.8,.04,.1,p)});SND.howl=on(p=>{voice(210,330,1.7,.13,p,1.2);voice(330,190,1.2,.1,p,1.2)});
 SND.toll=on((g,p)=>{for(const[f,a,d]of[[196,.5,2.6],[233,.3,1.9],[392,.22,1.3],[587,.12,.8]])thump(f,f*.997,d,a*.34*g,p)});
 SND.bark=on(p=>{voice(J(330),J(190),.13,.15,p,1.7);noise('bandpass',900,500,1.4,.07,.16,p)});
 SND.horn=on(()=>{voice(66,62,1.5,.2,0,.7);thump(58,40,.9,.5)});
@@ -1077,26 +1092,31 @@ SND.skill=on(()=>{thump(150,68,.12,.6,0,0,'triangle');mt([415,1120],.9,.09,0,.00
 SND.tro=on(()=>{for(let i=0;i<6;i++)thump(J(700,.3),J(560,.3),.05,.24,0,i*.045*J(1,.4),'triangle');thump(112,70,.14,.4)});
 /* хозяин раскрылся: треск по кости и вдох; удар в открытое: глухо и глубоко */SND.rana=on(p=>{for(let i=0;i<5;i++)noise('bandpass',J(1900+i*260),900,5,.035,2.6,p,i*.021,.1);thump(98,196,.34,.4,p,.03,'triangle');noise('bandpass',420,1500,1.4,.42,1,p,.08,.5,.2);mt([622,933],.5,.12,p,.05)});
 SND.myak=on(p=>{thump(J(66),34,.26,.8,p);noise('lowpass',J(900),180,1.1,.16,1.5*1,p,.01,.2);thump(J(196),130.8,.2,.2,p,.02,'triangle')});
+/* отбив третьего удара; Мясник: жуёт, крутит крюк, тесак увяз */
+SND.otbiv=on(p=>{noise('bandpass',3100,2300,5,.09,1,p,0,.3);for(const[f,d,g]of[[713,.34,.2],[1187,.26,.15],[1931,.2,.1],[2873,.13,.07]])thump(f,f*.995,d,g,p,0,'triangle');thump(150,62,.13,.55,p)});
+SND.chav=on(p=>{for(let i=0;i<3;i++)noise('bandpass',J(760,.25),J(330,.2),2.2,.07,1.5,p,i*.09+Math.random()*.02,.1,.012);thump(J(190),110,.07,.2,p,.02)});
+SND.krug=on((g,p)=>{noise('bandpass',J(420),J(980),2.4,.34,.9*g,p,0,.15,.15);for(let i=0;i<5;i++)thump(J(3300,.2),J(3000,.2),.03,.05*g,p,i*.05,'triangle')});
+SND.vyaz=on(p=>{noise('lowpass',520,160,1,.16,1.3,p,0,.1,.004);thump(118,58,.16,.5,p);noise('bandpass',1500,900,3,.05,.5,p,.01)});
 SND.mute=()=>{};
 
 /* ───────── готовые звуки: каждый удар собран из десятка шорохов, поэтому считаем их заранее, а в бою играем одной заготовкой ───────── */
 /* [место среди доводов: ширина, громкость, вид; виды; длина; важность 0..2; пауза между повторами] */
-const PREP={whoosh:[1,null,0,[0,1],.9,1,.05],flesh:[1,null,0,[0,1],.9,1,.045],bone:[0,null,null,null,.8,1,.05],wet:[0,null,null,null,1.1,0,.09],thud:[1,0,null,null,.8,1,.05],slam:[0,null,null,null,2,2,.09],clang:[0,null,null,null,1.1,1,.06],anvil:[1,0,null,null,1.2,0,.2],step:[1,0,null,null,.4,0,.05],dash:[null,null,null,null,.6,2,.05],cut:[0,null,null,null,.5,0,.07],hurt:[null,null,null,null,1.1,2,.1],sizzle:[0,null,null,null,1.6,0,.15],growl:[1,2,0,['fa','br','hd','sh'],2,0,.12],die:[1,null,0,['br','hd','sh'],2.4,1,.07],chain:[null,null,null,null,.9,2,.1],latch:[0,null,null,null,.6,1,.05],parry:[0,null,null,null,1.6,2,.05],block:[0,null,null,null,.6,1,.05],wood:[0,null,null,null,.7,1,.06],clay:[0,null,null,null,.7,1,.06],boom:[0,null,1,[0,1],2.4,2,.12],tick:[0,null,null,null,.3,1,.05],caw:[0,null,null,null,1.2,0,.2],splash:[0,null,null,null,.5,0,.05],eat:[null,null,null,null,.7,2,.1],loot:[null,null,0,[0,1,2],1.1,2,.08],zap:[0,null,null,null,.8,1,.08],ice:[0,null,null,null,1,1,.06],slow:[null,null,null,null,2.6,2,.3],whistle:[null,null,null,null,1.4,2,.2],neigh:[0,1,null,null,2,1,.2],snort:[0,null,null,null,.8,0,.15],hoof:[1,0,2,[0,1,2],.4,1,.035],coin:[0,null,null,null,.8,1,.06],howl:[0,null,null,null,3.2,1,.4],toll:[1,0,null,null,3.4,2,.2],horn:[null,null,null,null,2.6,2,.4],bark:[0,null,null,null,.9,1,.12],
- page:[0,null,null,null,0.3,1,0.04],pick:[0,null,null,null,0.3,1,0.04],nod:[0,null,null,null,0.45,1,0.05],look:[0,null,null,null,0.45,1,0.05],take:[0,null,null,null,0.45,1,0.05],pluck:[0,null,null,null,0.45,1,0.05],notch:[0,null,null,null,0.45,1,0.05],reel:[0,null,null,null,0.45,1,0.05],grass:[0,null,null,null,0.45,1,0.05],quill:[0,null,null,null,0.6,1,0.06],carve:[0,null,null,null,0.6,1,0.06],skin:[0,null,null,null,0.6,1,0.06],web:[0,null,null,null,0.6,1,0.06],dig:[0,null,null,null,0.6,1,0.06],scuff:[0,null,null,null,0.6,1,0.06],creak:[0,null,null,null,0.9,1,0.08],chest:[0,null,null,null,0.9,1,0.08],hut:[0,null,null,null,0.9,1,0.08],root:[0,null,null,null,0.9,1,0.08],logT:[0,null,null,null,0.9,1,0.08],cart:[0,null,null,null,0.9,1,0.08],flag:[0,null,null,null,0.9,1,0.08],rodc:[0,null,null,null,0.5,1,0.05],oar:[0,null,null,null,0.5,1,0.05],logs:[0,null,null,null,0.5,1,0.05],knock:[0,null,null,null,0.5,1,0.05],spoon:[0,null,null,null,0.5,1,0.05],saddle:[0,null,null,null,0.5,1,0.05],chop:[0,null,null,null,0.5,1,0.05],lever:[0,null,null,null,0.6,1,0.06],lock:[0,null,null,null,0.6,1,0.06],bow:[0,null,null,null,0.6,1,0.06],snap:[0,null,null,null,0.6,1,0.06],equip:[0,null,null,null,0.6,1,0.06],unequip:[0,null,null,null,0.6,1,0.06],dropw:[0,null,null,null,0.6,1,0.06],hookIn:[0,null,null,null,0.6,1,0.05],jaw:[0,null,null,null,0.6,1,0.05],chomp:[0,null,null,null,0.6,1,0.05],armor:[0,null,null,null,0.6,1,0.05],deflect:[0,null,null,null,0.6,1,0.05],gild:[0,null,null,null,1.1,1,0.08],gem:[0,null,null,null,1.1,1,0.08],glass:[0,null,null,null,1.1,1,0.08],star:[0,null,null,null,1.1,1,0.08],whet:[0,null,null,null,0.5,1,0.08],crash:[0,null,null,null,1,1,0.08],slab:[0,null,null,null,1,1,0.08],crack:[0,null,null,null,0.5,1,0.045],sever:[0,null,null,null,0.5,1,0.045],wade:[0,null,null,null,0.45,0,0.05],plop:[0,null,null,null,0.45,0,0.05],bob:[0,null,null,null,0.45,0,0.05],lit:[0,null,null,null,1,0,0.1],out:[0,null,null,null,1,0,0.1],burn:[0,null,null,null,1,0,0.1],flare:[0,null,null,null,1,0,0.1],steam:[0,null,null,null,1.6,0,0.15],freeze:[0,null,null,null,0.7,1,0.08],lunge:[0,null,null,null,0.6,0,0.06],evade:[0,null,null,null,0.6,0,0.06],fling:[0,null,null,null,0.6,0,0.06],wings:[0,null,null,null,0.6,0,0.06],flap:[0,null,null,null,0.6,0,0.06],sew:[null,null,null,null,0.9,2,0.08],hookT:[null,null,null,null,0.9,2,0.08],ready:[null,null,null,null,0.9,2,0.08],gulp:[null,null,null,null,0.9,2,0.08],kickw:[null,null,null,null,0.9,2,0.08],pant:[null,null,null,null,0.9,2,0.08],tro:[null,null,null,null,0.9,2,0.08],rana:[0,null,null,null,1.2,2,.15],myak:[0,null,null,null,.7,2,.06],boon:[null,null,null,null,2.2,2,0.2],skill:[null,null,null,null,2.2,2,0.2],stomp:[1,0,null,null,.7,1,.05],body:[1,0,null,null,.7,1,.05],kick:[1,0,null,null,.7,1,.05],glas:[null,0,null,null,3.8,2,.3],swing:[1,null,0,['axe','axeH','sword','swordH','hammer','hammerH','spear','spearH','flail','flailH','scythe','scytheH','club','clubH'],.8,2,.05],blow:[1,null,0,['bone','boneH','wood','woodH','iron','ironH','stone','stoneH','ice','iceH','soft','softH'],.7,1,.045],edge:[1,null,0,['cut','cutH','chop','chopH','pierce','pierceH','blunt','bluntH'],.5,1,.045]};
-const NEW_=new Set(['page','pick','nod','look','take','pluck','notch','reel','grass','quill','carve','skin','web','dig','scuff','creak','chest','hut','root','logT','cart','flag','rodc','oar','logs','knock','spoon','saddle','chop','lever','lock','bow','snap','equip','unequip','dropw','hookIn','jaw','chomp','armor','deflect','gild','gem','glass','star','whet','crash','slab','crack','sever','wade','plop','bob','lit','out','burn','flare','steam','freeze','lunge','evade','fling','wings','flap','sew','hookT','ready','gulp','kickw','pant','tro','rana','myak','boon','skill','stomp','body','kick','glas','swing','blow','edge']);
+const PREP={whoosh:[1,null,0,[0,1],.9,1,.05],flesh:[1,null,0,[0,1],.9,1,.045],bone:[0,null,null,null,.8,1,.05],wet:[0,null,null,null,1.1,0,.09],thud:[1,0,null,null,.8,1,.05],slam:[0,null,null,null,2,2,.09],clang:[0,null,null,null,1.1,1,.06],anvil:[1,0,null,null,1.2,0,.2],step:[1,0,null,null,.4,0,.05],dash:[null,null,null,null,.6,2,.05],cut:[0,null,null,null,.5,0,.07],hurt:[null,null,null,null,1.1,2,.1],sizzle:[0,null,null,null,1.6,0,.15],growl:[1,2,0,['fa','br','hd','sh'],2,0,.12],die:[1,null,0,['br','hd','sh'],2.4,1,.07],chain:[null,null,null,null,.9,2,.1],latch:[0,null,null,null,.6,1,.05],parry:[0,null,null,null,1.6,2,.05],block:[0,null,null,null,.6,1,.05],wood:[0,null,null,null,.7,1,.06],clay:[0,null,null,null,.7,1,.06],boom:[0,null,1,[0,1],2.4,2,.12],tick:[0,null,null,null,.3,1,.05],caw:[0,null,null,null,1.2,0,.2],splash:[0,null,null,null,.5,0,.05],eat:[null,null,null,null,.7,2,.1],loot:[null,null,0,[0,1,2],1.1,2,.08],zap:[0,null,null,null,.8,1,.08],ice:[0,null,null,null,1,1,.06],slow:[null,null,null,null,2.6,2,.3],whistle:[null,null,null,null,1.4,2,.2],neigh:[0,1,null,null,2,1,.2],snort:[0,null,null,null,.8,0,.15],hoof:[1,0,2,[0,1,2,3],.43,1,.03,7],coin:[0,null,null,null,.8,1,.06],howl:[0,null,null,null,3.2,1,.4],toll:[1,0,null,null,3.4,2,.2],horn:[null,null,null,null,2.6,2,.4],bark:[0,null,null,null,.9,1,.12],
+ page:[0,null,null,null,0.3,1,0.04],pick:[0,null,null,null,0.3,1,0.04],nod:[0,null,null,null,0.45,1,0.05],look:[0,null,null,null,0.45,1,0.05],take:[0,null,null,null,0.45,1,0.05],pluck:[0,null,null,null,0.45,1,0.05],notch:[0,null,null,null,0.45,1,0.05],reel:[0,null,null,null,0.45,1,0.05],grass:[0,null,null,null,0.45,1,0.05],quill:[0,null,null,null,0.6,1,0.06],carve:[0,null,null,null,0.6,1,0.06],skin:[0,null,null,null,0.6,1,0.06],web:[0,null,null,null,0.6,1,0.06],dig:[0,null,null,null,0.6,1,0.06],scuff:[0,null,null,null,0.6,1,0.06],creak:[0,null,null,null,0.9,1,0.08],chest:[0,null,null,null,0.9,1,0.08],hut:[0,null,null,null,0.9,1,0.08],root:[0,null,null,null,0.9,1,0.08],logT:[0,null,null,null,0.9,1,0.08],cart:[0,null,null,null,0.9,1,0.08],flag:[0,null,null,null,0.9,1,0.08],rodc:[0,null,null,null,0.5,1,0.05],oar:[0,null,null,null,0.5,1,0.05],logs:[0,null,null,null,0.5,1,0.05],knock:[0,null,null,null,0.5,1,0.05],spoon:[0,null,null,null,0.5,1,0.05],saddle:[0,null,null,null,0.5,1,0.05],chop:[0,null,null,null,0.5,1,0.05],lever:[0,null,null,null,0.6,1,0.06],lock:[0,null,null,null,0.6,1,0.06],bow:[0,null,null,null,0.6,1,0.06],snap:[0,null,null,null,0.6,1,0.06],equip:[0,null,null,null,0.6,1,0.06],unequip:[0,null,null,null,0.6,1,0.06],dropw:[0,null,null,null,0.6,1,0.06],hookIn:[0,null,null,null,0.6,1,0.05],jaw:[0,null,null,null,0.6,1,0.05],chomp:[0,null,null,null,0.6,1,0.05],armor:[0,null,null,null,0.6,1,0.05],deflect:[0,null,null,null,0.6,1,0.05],gild:[0,null,null,null,1.1,1,0.08],gem:[0,null,null,null,1.1,1,0.08],glass:[0,null,null,null,1.1,1,0.08],star:[0,null,null,null,1.1,1,0.08],whet:[0,null,null,null,0.5,1,0.08],crash:[0,null,null,null,1,1,0.08],slab:[0,null,null,null,1,1,0.08],crack:[0,null,null,null,0.5,1,0.045],sever:[0,null,null,null,0.5,1,0.045],wade:[0,null,null,null,0.45,0,0.05],plop:[0,null,null,null,0.45,0,0.05],bob:[0,null,null,null,0.45,0,0.05],lit:[0,null,null,null,1,0,0.1],out:[0,null,null,null,1,0,0.1],burn:[0,null,null,null,1,0,0.1],flare:[0,null,null,null,1,0,0.1],steam:[0,null,null,null,1.6,0,0.15],freeze:[0,null,null,null,0.7,1,0.08],lunge:[0,null,null,null,0.6,0,0.06],evade:[0,null,null,null,0.6,0,0.06],fling:[0,null,null,null,0.6,0,0.06],wings:[0,null,null,null,0.6,0,0.06],flap:[0,null,null,null,0.6,0,0.06],sew:[null,null,null,null,0.9,2,0.08],hookT:[null,null,null,null,0.9,2,0.08],ready:[null,null,null,null,0.9,2,0.08],gulp:[null,null,null,null,0.9,2,0.08],kickw:[null,null,null,null,0.9,2,0.08],pant:[null,null,null,null,0.9,2,0.08],tro:[null,null,null,null,0.9,2,0.08],rana:[0,null,null,null,1.2,2,.15],myak:[0,null,null,null,.7,2,.06],otbiv:[0,null,null,null,.7,2,.06],chav:[0,null,null,null,.5,1,.1],krug:[1,0,null,null,.6,1,.1],vyaz:[0,null,null,null,.4,2,.1],boon:[null,null,null,null,2.2,2,0.2],skill:[null,null,null,null,2.2,2,0.2],stomp:[1,0,null,null,.7,1,.05],body:[1,0,null,null,.7,1,.05],kick:[1,0,null,null,.7,1,.05],glas:[null,0,null,null,3.8,2,.3],swing:[1,null,0,['axe','axeH','sword','swordH','hammer','hammerH','spear','spearH','flail','flailH','scythe','scytheH','club','clubH'],.8,2,.05],blow:[1,null,0,['bone','boneH','wood','woodH','iron','ironH','stone','stoneH','ice','iceH','soft','softH'],.7,1,.045],edge:[1,null,0,['cut','cutH','chop','chopH','pierce','pierceH','blunt','bluntH'],.5,1,.045]};
+const NEW_=new Set(['page','pick','nod','look','take','pluck','notch','reel','grass','quill','carve','skin','web','dig','scuff','creak','chest','hut','root','logT','cart','flag','rodc','oar','logs','knock','spoon','saddle','chop','lever','lock','bow','snap','equip','unequip','dropw','hookIn','jaw','chomp','armor','deflect','gild','gem','glass','star','whet','crash','slab','crack','sever','wade','plop','bob','lit','out','burn','flare','steam','freeze','lunge','evade','fling','wings','flap','sew','hookT','ready','gulp','kickw','pant','tro','rana','myak','otbiv','chav','krug','vyaz','boon','skill','stomp','body','kick','glas','swing','blow','edge']);
 const FAR=new Set(['anvil','slam','boom','parry','growl','die','howl','neigh','toll','horn','slow','caw','bark','glas','boon','crash','star','stomp','ready','hut']),BNK={},LAST={},VO=[],LV={};let READY=0,SW=null;
 async function cook_(){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC||READY)return;let sr=32000;try{new OC(1,64,sr)}catch{sr=C.sampleRate}
-  for(let v=0;v<3;v++)for(const n in PREP){const q=PREP[n];for(const k of q[3]||[0]){const id=n+k;if(BNK[id]?.length>v||v>1&&NEW_.has(n))continue;
+  for(let v=0;v<7;v++)for(const n in PREP){const q=PREP[n];if(v>=(q[7]||3))continue;for(const k of q[3]||[0]){const id=n+k;if(BNK[id]?.length>v||v>1&&NEW_.has(n))continue;
       const o=new OC(1,Math.ceil(sr*q[4]),sr),g=o.createGain(),r=o.createGain();g.connect(o.destination);
       const a=[];if(q[0]!=null)a[q[0]]=0;if(q[1]!=null)a[q[1]]=1;if(q[2]!=null)a[q[2]]=k;const C0=C,b0=bus,r0=rev;C=o;bus=g;rev=r;try{LV[n].raw(...a)}finally{C=C0;bus=b0;rev=r0}
       try{const b=await new Promise((ok,no)=>{const p=o.startRendering();o.oncomplete=e=>ok(e.renderedBuffer);p?.then?.(ok,no)}),d=b.getChannelData(0);let e=d.length;while(e>400&&Math.abs(d[e-1])<.0012)e--;const c=LIVE.createBuffer(1,e,sr),w=c.getChannelData(0);w.set(d.subarray(0,e));for(let i=0;i<200;i++)w[e-1-i]*=i/200;(BNK[id]=BNK[id]||[]).push(c)}catch{return}
       await new Promise(f=>setTimeout(f,PHN&&mode==='start'?70:v?60:PHN?16:8))}if(v===0)READY=1}READY=2}
-function play_(n,a){const q=PREP[n];if(!C||!SND.on||C.state!=='running')return;let k=0;if(q[3]){k=a[q[2]];k=typeof q[3][0]==='string'?q[3].includes(k)?k:'sh':q[3].length>2?Math.min(2,k|0):k?1:0}
+function play_(n,a){const q=PREP[n];if(!C||!SND.on||C.state!=='running')return;let k=0;if(q[3]){k=a[q[2]];k=typeof q[3][0]==='string'?q[3].includes(k)?k:'sh':q[3].length>2?Math.min(q[3].length-1,k|0):k?1:0}
   const id=n+k,B=BNK[id],t=C.currentTime,g=q[1]!=null?a[q[1]]??1:1;if(g<.02)return;
   /* одинаковые звуки в один миг сливаются, а в большой свалке второстепенные уступают место */
   const l=LAST[id];if(l&&t-l[0]<q[6]&&g<=l[1]*1.3)return;for(let i=VO.length;i--;)if(VO[i]<t)VO.splice(i,1);const full=VO.length/MAXV;if(full>=1&&q[5]<2||full>.6&&q[5]<1||full>1.4)return;LAST[id]=[t,g];
   if(!B){if(full>.5&&q[5]<2)return;VO.push(t+.3,t+.3,t+.3);LV[n](...a);return}
-  const b=B[Math.random()*B.length|0],s=C.createBufferSource();s.buffer=b;const r=.95+Math.random()*.1;s.playbackRate.value=r;const p0=q[0]!=null?a[q[0]]||0:0,p=Math.max(-1,Math.min(1,p0)),bs=PB[Math.round((p+1)*3)]||bus,G=g*(1-.35*Math.min(1,full))*farK(p0);if(G<g*.05)return true;let e=s;if(Math.abs(G-1)>.03){e=C.createGain();e.gain.value=G;s.connect(e)}e.connect(bs);/* эхо зала одно на всех */if(!SW){SW=[.13,.42].map(v=>{const w=C.createGain();w.gain.value=v;w.connect(rev);return w})}e.connect(SW[FAR.has(n)?1:0]);s.start(t);VO.push(t+Math.min(b.duration/r,.5))}
+  let bi=Math.random()*B.length|0;if(B.length>3&&bi===B.li)bi=(bi+1)%B.length;B.li=bi;const b=B[bi],s=C.createBufferSource();s.buffer=b;const r=.95+Math.random()*.1;s.playbackRate.value=r;const p0=q[0]!=null?a[q[0]]||0:0,p=Math.max(-1,Math.min(1,p0)),bs=PB[Math.round((p+1)*3)]||bus,G=g*(1-.35*Math.min(1,full))*farK(p0);if(G<g*.05)return true;let e=s;if(Math.abs(G-1)>.03){e=C.createGain();e.gain.value=G;s.connect(e)}e.connect(bs);/* эхо зала одно на всех */if(!SW){SW=[.13,.42].map(v=>{const w=C.createGain();w.gain.value=v;w.connect(rev);return w})}e.connect(SW[FAR.has(n)?1:0]);s.start(t);VO.push(t+Math.min(b.duration/r,.5))}
 for(const n in PREP){LV[n]=SND[n];SND[n]=(...a)=>play_(n,a)}
 {const t0=SND.thunder;SND.thunder=d=>{if(VO.length<MAXV*.7)t0(d)}}
 /* готовый отрезок (голоса): те же общие места, эхо и уступка в свалке */
@@ -3118,7 +3138,7 @@ function stepArcher(e,dt){const D=K.ar,dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy)
   for(const s of STAKES)if((e.kicked>0||e.st==='stag')&&e.sp>95&&Math.hypot(e.x-s.x,e.y-s.y/KY)<13){kill(e,'pin',Math.atan2(e.vy,e.vx),100,{pin:[s.x,s.y/KY+2,15]});break}return true}
 
 </script>
-<script>LDP(27)</script>
+<script>LDP(26)</script>
 <script>
 /* Как это выглядит: камера и сцены, погода и свет дня, костры, следы оружия, свет добычи. */
 'use strict';
@@ -3271,8 +3291,8 @@ function stepHorse(dt){const e=HORSE;if(!hOn()||h.mt)return;const dx=h.x-e.x,dy=
   gait(dt)}
 /* шаг: четыре ровных удара. Рысца: два парных. Галоп: та-да-дам и пауза. Доли одного круга ног, сила удара */
 const HBT=[[[0,.9],[.25,.62],[.5,.8],[.75,.62]],[[0,1],[.07,.5],[.5,.9],[.57,.5]],[[0,.72],[.2,.8],[.4,1]]];
-function hoofs(e,w0){const a=w0/(2*PI),b=e.wp/(2*PI);if(!(b>a)||b-a>1)return;const v=cl(1-Math.hypot(e.x-h.x,e.y-h.y)/320,0,1);if(v<=.05)return;const H_=HBT[e.sp>128?2:e.sp>62?1:0],j=((e.y*KY)|0)*WW+(e.x|0),out=!zoneOf(e),w=out&&WATER[j]?1:!out||REG===2||REG===3?2:0,sn=out&&(SNOWD[j]||COLD);
-  for(const[f,g]of H_){const n=Math.floor(a-f)+1+f;if(n>b)continue;const k=v*g*.8*(e.sp>128?1:e.sp>62?.88:.72)*(sn&&!w?.72:1);SND.hoof(k,pan(e.x),w);if(sn&&!w)SND.step(1.5*k,pan(e.x));if(e.sp>95)dust(e.x,e.y,COLD?1:2,26)}}
+function hoofs(e,w0){const a=w0/(2*PI),b=e.wp/(2*PI);if(!(b>a)||b-a>1)return;const v=cl(1-Math.hypot(e.x-h.x,e.y-h.y)/320,0,1);if(v<=.05)return;const H_=HBT[e.sp>128?2:e.sp>62?1:0],j=((e.y*KY)|0)*WW+(e.x|0),out=!zoneOf(e),w=out&&WATER[j]?1:!out||REG===2||REG===3?2:0,sn=out&&(SNOWD[j]||COLD),W_=sn&&!w?3:w;
+  for(const[f,g]of H_){const n=Math.floor(a-f)+1+f;if(n>b)continue;const k=v*g*.8*(e.sp>128?1:e.sp>62?.88:.72)*(.86+Math.random()*.28);SND.hoof(k,pan(e.x),W_);if(e.sp>95)dust(e.x,e.y,COLD?1:2,26)}}
 function gait(dt,e=HORSE){e.sp=Math.hypot(e.vx,e.vy);const w0=e.wp;{const r=cl(e.sp/150,0,1);e.wp+=e.sp*dt*mix(PI/(2*HK*(2.6+r*9)),.066,cl((e.sp-50)/60,0,1))}if(e.sp>8)hoofs(e,w0);poseHorse(dt,e)}
 
 /* ───────── верхом ───────── */
@@ -3954,7 +3974,7 @@ const ghost=e=>e.mir&&!(e.fl>.12)&&!(e.st==='strike');
 function placeLight(all){if(fl('lit')&&h.fireAt){const f=flick(3);all.push([h.fireAt[0],h.fireAt[1]*KY+4,h.fireAt[2]+4,2.3*f,1.25*f,.5*f,175])}}
 
 </script>
-<script>LDP(33)</script>
+<script>LDP(32)</script>
 <script>
 /* Руками: взять, нести, бросить, поставить; брёвна катятся, мостят воду и держат дорогу; фонари, колокола, могилы. Мир помнит, что ты в нём сделал. */
 'use strict';
@@ -4856,7 +4876,7 @@ function genSky(){T=S;const L=LY.k,B=L.by,E=L.e,C=L.C,g=rngOf(LY.s+2907),lit=PRO
   for(let i=0;i<TX_*TY_;i++)TC.push([]);for(let i=0;i<100000&&TUFT.length<(lit?20000:11000);i++){const x=g()*WW,y=g()*FLD;if(m[(y|0)*WW+(x|0)]!==4||F2(x|0,y|0)<(lit?.36:.5)||nearR(x,y,18)||obs(x,y).some(o=>Math.hypot(o.x-x,o.y-y)<o.r))continue;TUFT.push({x,y,h:(lit?9:6)+g()*7,s:g()*99,b:0,cut:0,f:0,g:g()<.5?1:2})}for(const t of TUFT)TC[(t.y>>5)*TX_+(t.x>>5)].push(t)}
 
 </script>
-<script>LDP(40)</script>
+<script>LDP(39)</script>
 <script>
 /* Свет в деле: масло в фонаре, тропы из звёзд, стёкла и лучи, тени, три хозяина неба, маяк. */
 'use strict';
@@ -10218,7 +10238,7 @@ const step=()=>{const g=padRaw();if(g){/* что браузер видит пр�
   $('pms').textContent='';SND.page(0);padRum([40],.5);next()};
 $('pmk').onclick=()=>{$('pms').textContent='';next()};$('pmx').onclick=stop;$('pmr').onclick=()=>{const g=padRaw();if(g){LS.s(key(g),null);mpK=null}stop();toast('Обычная раскладка','#f0dfbf')};
 addEventListener('keydown',e=>{if(!PM.on||e.code==='Tab'||e.code==='Enter'||e.code==='Space')return;e.stopImmediatePropagation();e.preventDefault();if(e.code==='Escape')stop()},true);
-/* ───────── DualSense: упругие курки. Только Chrome и Edge на компьютере, с разрешения игрока ───────── */
+/* ───────── DualSense: упругие курки. Chrome и Edge на компьютере, Chrome 158 на Android 17, с разрешения игрока ───────── */
 const DS={d:null,on:0,rm:[0,0],pad:null,pt:-1e9,bt:0,n:0,k:'',t:0,len:47},FLT=[{vendorId:0x054c,productId:0x0ce6},{vendorId:0x054c,productId:0x0df2}],hid=navigator.hid,
  crc=A=>{let c=-1;for(const v of A){c^=v;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}return(c^-1)>>>0},
  OFF=[5],fb=(z,s)=>{s=cl(Math.round(s),1,8);let a=0,f=0;for(let i=z;i<10;i++){a|=1<<i;f+=(s-1)*2**(3*i)}return[0x21,a&255,a>>8,f&255,f>>>8&255,f>>>16&255,f>>>24&255]},
@@ -10231,21 +10251,24 @@ const RD={dp:[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]]},mkPad=()=>
 let rmT=0;const rumble=(s,w,ms)=>{clearTimeout(rmT);DS.rm=[Math.round(cl(w,0,1)*255),Math.round(cl(s,0,1)*255)];send(DS.on?kurok():OFF);rmT=setTimeout(()=>{DS.rm=[0,0];send(DS.on?kurok():OFF)},Math.max(30,ms))};
 padHid=()=>DS.d?.opened&&DS.pad&&performance.now()-DS.pt<2500?DS.pad:null;
 const send=R=>{const d=DS.d;if(!d?.opened)return;const c=new Uint8Array(DS.bt?77:Math.max(47,DS.len)),o=DS.bt?2:0;if(DS.bt){c[0]=(DS.n=(DS.n+1)&15)<<4;c[1]=0x10}c[o]=0x0f;c[o+2]=DS.rm[0];c[o+3]=DS.rm[1];for(let i=0;i<11;i++){c[o+10+i]=R[i]||0;c[o+21+i]=i?0:5}
-  if(DS.bt){const q=crc([0xa2,0x31,...c.subarray(0,73)]);for(let i=0;i<4;i++)c[73+i]=q>>>8*i&255}d.sendReport(DS.bt?0x31:2,c).catch(()=>{DS.k=''})};
+  if(DS.bt){const q=crc([0xa2,0x31,...c.subarray(0,73)]);for(let i=0;i<4;i++)c[73+i]=q>>>8*i&255}d.sendReport(DS.bt?0x31:2,c).then(()=>{DS.er=0},()=>{DS.k='';DS.er=(DS.er|0)+1})};
 const WS={sword:2,spear:3,axe:4,flail:4,scythe:5,club:6,hammer:8};
 kurok=()=>{if(mode!=='play'||!PADON||document.hidden||!h||h.st==='dead'||PM.on)return OFF;const f=h.fish;if(f){if(f.ph===1)return vb(1,5,14);if(f.ph===2)return f.run?vb(1,3+f.te*5,26):fb(1,2+f.te*6);return OFF}
   if(h.st==='chg')return h.chg>=.5?vb(2,3,22):fb(4,3+h.chg*9);if(h.wd)return fb(1,8);return sn(3,5,WS[ST.type]||4)};
 const dsStep=ms=>{if(!DS.d||!DS.on||ms-DS.t<35)return;const R=kurok(),k=R.join();if(k===DS.k)return;DS.k=k;DS.t=ms;send(R)},
  dsOpen=async d=>{try{if(!d.opened)await d.open();const O=[];const go=c=>{for(const r of c.outputReports||[])O.push(r);for(const x of c.children||[])go(x)};d.collections.forEach(go);const ids=O.map(r=>r.reportId);if(!ids.includes(2)&&!ids.includes(0x31))return false;DS.bt=ids.includes(2)?0:1;const u=O.find(r=>r.reportId===2);DS.len=u?Math.min(63,Math.round((u.items||[]).reduce((a,i)=>a+i.reportSize*i.reportCount,0)/8))||47:47;if(DS.d!==d){d.addEventListener?.('inputreport',onRep)}DS.d=d;DS.k='';return true}catch{return false}},
  /* курки отпускаем, а читать продолжаем: режим у геймпада уже не вернуть */dsOff=()=>{DS.on=0;send(OFF);DS.k=''};
+/* связь оборвалась (геймпад уснул, телефон свернули, Bluetooth моргнул): закрываем и открываем заново, сначала скоро, потом всё реже */
+let dsW=0,dsN=0;const dsLost=()=>DS.d&&(!DS.d.opened||(DS.er|0)>2||DS.pt>0&&performance.now()-DS.pt>4000),
+ dsWatch=ms=>{if(!hid||document.hidden||ms<dsW||LS.g('rubka.kur')!=='1')return;if(DS.d&&!dsLost()){dsN=0;dsW=ms+1500;return}const g=padRaw();if(!g||!isPS(g)){dsW=ms+1500;return}dsW=ms+Math.min(30000,1500*2**dsN++);const d=DS.d;DS.d=null;DS.pad=null;DS.k='';DS.er=0;DS.pt=-1e9;if(d){try{d.close?.()?.catch?.(()=>{})}catch{}}setTimeout(dsAuto,d?250:0)};
 async function dsAuto(){if(!hid||DS.d)return;DS.on=LS.g('rubka.kur')==='1'?1:0;try{for(const d of await hid.getDevices())if(FLT.some(f=>f.productId===d.productId&&f.vendorId===d.vendorId)&&await dsOpen(d))return}catch{}}
-if(hid){dsAuto();hid.addEventListener?.('disconnect',e=>{if(e.device===DS.d){DS.d=null;DS.pad=null;DS.k=''}});hid.addEventListener?.('connect',()=>dsAuto());addEventListener('pagehide',()=>send(OFF));document.addEventListener('visibilitychange',()=>{if(document.hidden){send(OFF);DS.k=''}})}
-const dsAsk=async()=>{if(DS.d&&!DS.on){DS.on=1;DS.k='';LS.s('rubka.kur','1');toast('Курки отвечают','#a9c98a');drawOpt();return}if(DS.d){dsOff();LS.s('rubka.kur',null);drawOpt();return}let L;try{L=await hid.requestDevice({filters:FLT})}catch(e){const deny=e?.name==='SecurityError'&&/polic|disallow/i.test(e.message||'');toast(deny?'Здесь браузер не даёт. Открой игру по ссылке с GitHub':'Нажми это мышью: браузер так требует','#d08a6a');return}
-  if(!L?.length)return;let ok=0;for(const d of L)if(await dsOpen(d)){ok=1;break}if(ok){DS.on=1;LS.s('rubka.kur','1')}toast(ok?'Курки отвечают':'Не вышло подключить курки',ok?'#a9c98a':'#d08a6a');if(mode==='bag'&&page==='o')drawOpt()};
+if(hid){dsAuto();hid.addEventListener?.('disconnect',e=>{if(e.device===DS.d){DS.d=null;DS.pad=null;DS.k=''}});hid.addEventListener?.('connect',()=>dsAuto());addEventListener('pagehide',()=>send(OFF));document.addEventListener('visibilitychange',()=>{dsN=0;dsW=0;if(document.hidden){send(OFF);DS.k=''}})}
+const AND=/Android/i.test(navigator.userAgent),dsAsk=async()=>{if(!hid){toast(AND?'Браузер не умеет. Нужны Chrome 158 и Android 17':'Браузер не умеет. Нужен Chrome или Edge','#d08a6a');return}if(DS.d&&dsLost()){dsN=0;dsW=0;const d=DS.d;DS.d=null;DS.pad=null;DS.er=0;DS.pt=-1e9;try{await d.close?.()}catch{}}if(DS.d&&!DS.on){DS.on=1;DS.k='';LS.s('rubka.kur','1');toast('Курки отвечают','#a9c98a');drawOpt();return}if(DS.d){dsOff();LS.s('rubka.kur',null);drawOpt();return}let L;try{L=await hid.requestDevice({filters:FLT})}catch(e){const deny=e?.name==='SecurityError'&&/polic|disallow/i.test(e.message||'');toast(deny?'Здесь браузер не даёт. Открой игру по ссылке с GitHub':'Нажми это мышью: браузер так требует','#d08a6a');return}
+  if(!L?.length){if(AND)toast('Геймпад не дали. Разреши браузеру доступ к HID в настройках Android','#d08a6a');return}let ok=0;for(const d of L)if(await dsOpen(d)){ok=1;break}if(ok){DS.on=1;LS.s('rubka.kur','1')}toast(ok?'Курки отвечают':'Не вышло подключить курки',ok?'#a9c98a':'#d08a6a');if(mode==='bag'&&page==='o')drawOpt()};
 /* ───────── в настройках ───────── */
-const dO=drawOpt,oT=optTap;drawOpt=function(){dO();const g=padRaw();if(!g)return;const n=$('opts').querySelector('[data-o="vb"]');if(!n)return;const row=(o,a,b)=>{const e=document.createElement('button');e.className='op';e.dataset.o=o;e.innerHTML=`<span>${a}</span><b>${b}</b>`;return e},L=[row('pm','Кнопки геймпада',mapOf(g)?'свои':'обычные')];if(hid&&isDS(g))L.push(row('ku','Упругие курки',DS.on?'есть':'нет'));n.after(...L)};
+const dO=drawOpt,oT=optTap;drawOpt=function(){dO();const g=padRaw();if(!g)return;const n=$('opts').querySelector('[data-o="vb"]');if(!n)return;const row=(o,a,b)=>{const e=document.createElement('button');e.className='op';e.dataset.o=o;e.innerHTML=`<span>${a}</span><b>${b}</b>`;return e},L=[row('pm','Кнопки геймпада',mapOf(g)?'свои':'обычные')];if(isDS(g)||isPS(g)&&!/09cc|05c4|dualshock/i.test(g.id))L.push(row('ku','Упругие курки',!hid?'не здесь':DS.on&&DS.d?.opened?'есть':'нет'));n.after(...L)};
 optTap=function(b,e){const o=b.dataset.o;if(o==='pm'){SND.page(0);start();return}if(o==='ku'){SND.page(0);dsAsk();return}oT(b,e)};
-const ps=padStep;padStep=ms=>{if(PM.on){step();return}if(PM.lk){const g=padRaw();if(g&&!idle(g))return;PM.lk=0}ps(ms);dsStep(ms)}}
+const ps=padStep;padStep=ms=>{if(PM.on){step();return}if(PM.lk){const g=padRaw();if(g&&!idle(g))return;PM.lk=0}ps(ms);dsWatch(ms);dsStep(ms)}}
 
 </script><script>
 /* Люди ходят в обход, а не в стену: если прямой дороги нет, ищут её по клеткам один раз и идут по точкам. */
@@ -11901,25 +11924,90 @@ const du=drawSkillsUI;drawSkillsUI=function(){if(page==='s'&&mode==='bag'&&NPK.h
 /* Кара: хозяина больше не забить одними быстрыми ударами. Лёгкие его не шатают и не сбивают начатый удар, а на однообразие он отвечает всегда, и ответ видно заранее.
    Два-три удара и уходи; нырнул под ответ, и он раскрыт. Раскрытого, замороженного и промахнувшегося бей сколько успеешь: там всё по-старому. */
 'use strict';
-const KAR={n:0,b:0};
+const KAR={n:0,b:0,p:0,o:0},RCH=new Set(['chop','sweep','claw','bite','kick']);
 {const he=hitEnemy,sb=stepBoss,kp=kickProps,pb=putBoss;
 const on=e=>e.boss&&!e.dead&&e.s?.st===1,soft=e=>e.vo>0||e.open>0||e.frz>0||e.held>0;
-/* окрепшему герою терпят меньше: его удары вдвое тяжелее. Пока герой слаб, забить хозяина он и так не может, и правило почти спит */
-const young=()=>difK==='e'||power()<7,lim=e=>difK==='e'?8:power()<7?6:difK==='h'||power()>12?3:4,lag=()=>difK==='e'?.75:difK==='h'?.42:.5;
+/* два удара твои, третий подряд он ловит на оружие. С первого же хозяина, каким бы слабым ни был герой */
+const young=()=>difK==='e',lim=e=>difK==='e'?5:3,lag=()=>difK==='e'?.7:difK==='h'?.4:.48;
 const can=e=>!e.hid&&!e.pr&&!(e.z>14)&&!(e.dn>0)&&e.p2!==1&&!e.thw&&!e.jp&&!(e.gd>0)&&!(e.rdy>0)&&!(e.dg>0)&&!soft(e)&&e.kind!=='iz'&&e.kind!=='zm'&&e.mask&(bAL|bAR)&&(e.st==='walk'||e.st==='rec'||e.st==='stag');
+/* поймать он может и в начале своего замаха: бросит его и отобьёт */const canG=e=>{if(can(e))return true;if(e.st!=='wind'||e.mv==='raise'||e.t>e.wT-.14)return false;e.st='walk';const q=can(e);e.st='wind';return q};
 const answer=e=>{e.kn=0;e.krT=time+(young()?3.2:.9);e.po=0;e.ln=0;e.pn=0;KAR.n++;
   /* Кощей не терпит: рассыпается пеплом и собирается у тебя за спиной */
   if(e.kind==='kz'&&R()<.5){const x=e.x,y=e.y;NM.fade(e);if(e.x!==x||e.y!==y){KAR.b++;for(let i=0;i<18;i++)PT.push({k:5,x:e.x+(R()-.5)*16,y:e.y,z:R()*50,vx:(R()-.5)*30,vy:0,vz:10+R()*20,l:.5+R()*.4,s:1})}}
   e.vx*=.3;e.vy*=.3;e.a=Math.atan2(h.y-e.y,h.x-e.x);SND.growl(e.kind,pan(e.x),1.3);if(e.J)flash(e.J[C],.55);counterB(e,R()<.6?'sweep':'chop',lag());e.gc=1;
   if(!WLD.kar){WLD.kar=1;toast('Пару ударов стерпит. Потом бьёт сам','#e8c98a')}};
+/* отбив: звон, искры, тебя отбрасывает, и сразу ответ. Урона нет */
+const grab=(e,a)=>{KAR.p=(KAR.p||0)+1;e.kn=0;e.krT=time+.4;e.po=0;e.ln=0;e.pn=0;e.bkT=time+.17;const pt=lp(e.J[WR],e.J[C],.35),hd=Math.atan2(h.y-e.y,h.x-e.x);sparks(pt,hd,22);bits(pt,hd,4,110,'steelD');flash(pt,1);SND.otbiv(pan(e.x));stop(.1);shake(.55,hd,5);vib([30,18,55],1);
+  if(h.st!=='dead'&&!h.mt){h.st='hurt';h.t=-.02;h.atk=null;h.spin=0;h.buf=null;h.combo=0;h.cbT=0;h.vx=Math.cos(hd)*215;h.vy=Math.sin(hd)*215;RPT=0}
+  e.vx*=.2;e.vy*=.2;e.a=hd;SND.growl(e.kind,pan(e.x),1.2);/* ловит снова и снова: ответ длиннее и другой */const rp=time-(e.gbT??-99)<5;e.gbT=time;if(rp&&e.kind==='bu'&&e.mask&bAL&&!((e.vrt||0)>time)){e.vrt=time+7;counterB(e,'vert',lag()+.12);e.more=0}else{counterB(e,R()<.55?'chop':'sweep',lag());if(rp)e.more=Math.max(e.more,difK==='e'?0:1)}e.gc=1;
+  if(!WLD.kar){WLD.kar=1;toast('Третий подряд он ловит. Меняй удары','#e8c98a')}};
 hitEnemy=function(e,k,a,d){if(!on(e)||e.po==null){he(e,k,a,d);return}
   const lt=/^l[123]$/.test(k)&&h.st==='atk'&&h.atk!=='wh'&&!h.fm;if(!lt||soft(e)){if(!lt)e.kn=0;he(e,k,a,d);return}
-  /* на лёгкой шатать лёгкими можно, как и раньше, но начатый удар уже не сбить */const p=e.po,s=e.st,z=young()&&(s!=='wind'||power()<7);if(!z)e.po=-1e5;he(e,k,a,d);if(!z)e.po=e.po<-1?(e.st==='stag'&&s!=='stag'?0:p+6):e.po;
+  if(e.knA!==h.at0&&(e.kn||0)+1>=lim(e)&&!(e.krT>time)&&canG(e)&&frontOf(e)&&!h.mt&&h.st==='atk'){e.knA=h.at0;grab(e,a);return}
+  /* на лёгкой шатать лёгкими можно, как и раньше, но начатый удар уже не сбить */const p=e.po,s=e.st,z=young()&&s!=='wind',PL=e.pt?.AL,PR=e.pt?.AR;if(!z)e.po=-1e5;he(e,k,a,d);/* руку берут замахом: лёгкие её только царапают */if(!e.dead&&!young())for(const[q,v]of[['AL',PL],['AR',PR]])if(v<900&&e.pt[q]>0&&e.pt[q]<v)e.pt[q]=v-(v-e.pt[q])*.35;if(!z)e.po=e.po<-1?(e.st==='stag'&&s!=='stag'?0:p+6):e.po;
   if(e.dead||soft(e)){e.kn=0;return}if(e.knA!==h.at0){/* считаем взмахи, а не раны от одного взмаха */e.knA=h.at0;e.kn=(e.kn||0)+1}e.knT=time};
-stepBoss=function(e,dt){if(e.kn>0&&time-e.knT>.55)e.kn=Math.max(0,e.kn-dt*4);if(e.kn>=lim(e)&&on(e)&&!(e.krT>time)&&h.st!=='dead'&&!h.mt&&can(e)&&Math.hypot(h.x-e.x,h.y-e.y)<96)answer(e);sb(e,dt)};
+stepBoss=function(e,dt){if(e.kn>0&&time-e.knT>.55)e.kn=Math.max(0,e.kn-dt*4);if(e.kn>=lim(e)&&on(e)&&!(e.krT>time)&&h.st!=='dead'&&!h.mt&&can(e)&&Math.hypot(h.x-e.x,h.y-e.y)<96)answer(e);
+  if(!on(e)||h.st==='dead'||h.mt||e.hid||e.kind==='iz'||e.kind==='zm'){sb(e,dt);return}
+  /* кружат вокруг него: копит, а потом бьёт туда, куда ты идёшь */const a0=Math.atan2(h.y-e.y,h.x-e.x),d0=Math.hypot(h.x-e.x,h.y-e.y),eas=difK==='e';
+  if(d0<86&&h.st!=='dash'){const w=wrap(a0-(e.orA??a0));e.orb=cl((e.orb||0)*Math.exp(-dt*.28)+w,-4,4)}else e.orb=(e.orb||0)*Math.exp(-dt*2);e.orA=a0;
+  if(!eas&&Math.abs(e.orb)>(difK==='h'?1.7:2.1)&&d0<78&&!(e.orT>time)&&can(e)&&e.st!=='stag'){e.orT=time+3+R()*1.5;e.ols=Math.sign(e.orb);e.orb=0;KAR.o++;counterB(e,'sweep',lag()+.02);e.lead=1}
+  const s0=e.st;sb(e,dt);if(e.dead||soft(e))return;const m=MV[e.mv];
+  if(e.st==='wind'&&RCH.has(e.mv)){/* подступает, пока замахивается */if(d0>34&&d0<100){const v=(eas?50:difK==='h'?150:115)*dt*6;e.vx+=Math.cos(a0)*v;e.vy+=Math.sin(a0)*v}if(e.lead)e.a+=cl(wrap(a0+e.ols*.42-e.a),-5*dt,5*dt)}
+  /* удар с шагом: на самый край топора тоже достаёт */
+  if(s0==='wind'&&e.st==='strike'&&RCH.has(e.mv)&&m?.r&&!eas){e.lead=0;const q=Math.atan2(h.y+h.vy*.09-e.y,h.x+h.vx*.09-e.x);e.a+=cl(wrap(q-e.a),-.6,.6);const v=cl((d0-22)*9,110,difK==='h'?370:320);e.vx=Math.cos(e.a)*v;e.vy=Math.sin(e.a)*v;if(d0>40)dust(e.x,e.y,6,45)}
+  /* меньше передышек между ударами */if(!eas&&e.st==='walk'&&e.cd>0&&d0<110)e.cd-=dt*(difK==='h'?.8:.5)};
 /* пинок и рывок рвут счёт: кто бьёт по-разному, того не ловят */
 kickProps=function(){for(const e of EN)if(e.kn>0&&Math.hypot(e.x-h.x,e.y-h.y)<46)e.kn=0;kp()};
-putBoss=function(s){const e=pb(s);e.kn=0;return e}}
+putBoss=function(s){const e=pb(s);e.kn=0;return e}
+const pz=poseB;poseB=function(e,...a){const r=pz(e,...a);if(e.bkT>time){const q=r[0];q[0]-=1.4;q[2]=.12;q[4]=.25;q[5]=13;q[6]=-1.5;q[7]=23;q[8]=14;q[9]=1.5;q[10]=21;r[1]=40}return r}}
+
+</script><script>
+/* Мясник: первый хозяин и первый учитель. Тесак вязнет в земле, крюк ходит кругом, а мясо лечит его так же, как тебя, и так же выбивается изо рта. */
+'use strict';
+const MYS={eat:0,fed:0,kno:0,stk:0,vert:0,vhit:0,vpar:0};
+MV.vert={w:.75,s:2.1,d:0};
+{const sb=stepBoss,he=hitEnemy,kp=kickProps,pk=pick,pz=poseB,dc=drawChainB,pb=putBoss;
+const on=e=>e.kind==='bu'&&!e.dead&&e.s?.st===1,soft=()=>difK==='e',hard=()=>difK==='h',
+ busy=e=>e.p2===1||e.vo>0||e.open>0||e.frz>0||e.held>0||e.gd>0||e.hk||e.thw||e.dg>0;
+putBoss=function(s){const e=pb(s);e.mzN=0;return e};
+/* выбили кусок: он твой, а хозяин раскрыт */
+const knock=(e,a)=>{e.mz=null;MYS.kno++;drop(e.x+Math.cos(a)*16,e.y+Math.sin(a)*16,{});e.st='stag';e.t=.9;e.sa=a;e.po=0;e.kn=0;OKN.open(e,1.8);bits(e.J[H],a,8,120,'raw');SND.growl('bu',pan(e.x),1.1);stop(.09);shake(.45,a,5);vib([20,15,50],1)};
+pick=function(e,d){if(on(e)&&e.mask&bAL&&d<84&&(e.vrt||0)<time&&e.hp<e.mh*(soft()?.6:.88)){e.vrt=time+(soft()?11:hard()?6.5:8)+R()*2;e.fast=1;e.n=0;e.more=0;return'vert'}/* без рук не стоит столбом: бодается */if(on(e)&&!(e.mask&(bAL|bAR))&&d<190&&R()<.75){e.fast=.8;e.n=0;e.more=0;return'charge'}return pk(e,d)};
+NM.vert=function(e){MYS.vert++;e.va=Math.atan2(h.y-e.y,h.x-e.x)+Math.PI*.9;e.vs=R()<.5?-1:1;e.vr=26;e.vh=0;e.vn=0};
+const whirl=(e,dt)=>{const k=cl(e.t/.35,0,1);e.vr=mix(26,66,k);const w=e.vs*(soft()?5:6.1)*dt,a0=e.va;e.va+=w;e.vn+=Math.abs(w);if(e.vn>PI){e.vn-=PI;SND.krug(1,pan(e.x))}
+  const dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy)||1;/* надвигается, пока крутит */e.a+=cl(wrap(Math.atan2(dy,dx)-e.a),-2*dt,2*dt);if(d>30){e.vx+=dx/d*44*6*dt;e.vy+=dy/d*44*6*dt}
+  e.vh-=dt;if(R()<.5)dust(e.x+Math.cos(e.va)*e.vr,e.y+Math.sin(e.va)*e.vr,1,26);smashNear(e.x+Math.cos(e.va)*e.vr,e.y+Math.sin(e.va)*e.vr,10);
+  if(e.vh>0||h.st==='dead'||h.z>10||d>e.vr+10||d<12)return;const r=wrap(Math.atan2(dy,dx)-a0)*e.vs;if(r<-.1||r>Math.abs(w)+9/d)return;
+  /* цепь ловится на топор, но только точным взмахом, а не частоколом */
+  if(h.st==='atk'&&h.atk!=='ki'&&h.t<.26&&h.gap>.75){MYS.vpar++;const c=[h.x,h.y,20];sparks(c,e.va,16);flash(c,1);SND.parry(pan(h.x));stop(.11);shake(.5);vib([18,12,50],1);e.mv=null;e.st='stag';e.t=.9;e.sa=e.va;e.po=0;OKN.open(e,1.9);return}
+  e.vh=.45;if(h.inv>0||h.st==='dash')return;MYS.vhit++;const t=e.va+e.vs*PI/2;SND.hookIn(0);hurtHero(soft()?6:10,t,true,{boss:1,x:e.x,y:e.y});if(h.st!=='dead'&&!h.mt){h.st='hurt';h.t=0;h.atk=null;h.spin=0;h.buf=null;h.vx=Math.cos(t)*190+dx/d*120;h.vy=Math.sin(t)*190+dy/d*120}};
+stepBoss=function(e,dt){if(e.kind!=='bu'){sb(e,dt);return}
+  if(!on(e)||h.st==='dead'||e.p2===1){e.mz=null;e.stk=0;if(e.s?.st!==1)e.mzN=0;sb(e,dt);return}
+  /* жуёт: отскочил, вытащил кусок, проглотил, тогда и помогло */
+  if(!e.mz&&e.st==='walk'&&!busy(e)&&!e.hid&&e.mask&(bAL|bAR)&&(e.mzN|0)<2&&e.hp<e.mh*(e.mzN?.32:.66)){e.mzN=(e.mzN|0)+1;MYS.eat++;e.mz={t:0,c:0};e.po=0;e.kn=0;const a=Math.atan2(e.y-h.y,e.x-h.x);let b=a;for(const q of[0,.7,-.7,1.3,-1.3])if(!blockedAt(e.x+Math.cos(a+q)*60,e.y+Math.sin(a+q)*60)){b=a+q;break}e.vx=Math.cos(b)*330;e.vy=Math.sin(b)*330;SND.lunge();dust(e.x,e.y,10,60);if(!WLD.mzj){WLD.mzj=1;toast('Тоже ест. Выбей кусок пинком','#e8c98a')}}
+  if(e.mz){if(e.frz>0||e.held>0||!(e.mask&(bAL|bAR))){e.mz=null}else{const z=e.mz;z.t+=dt;e.st='walk';e.cd=Math.max(e.cd,.25);e.c1-=dt;e.c2-=dt;e.fl=Math.max(0,e.fl-dt*10);e.po=0;const an=Math.atan2(h.y-e.y,h.x-e.x);e.a+=cl(wrap(an-e.a),-3*dt,3*dt);e.vx*=Math.exp(-(z.t<.25?2:6)*dt);e.vy*=Math.exp(-(z.t<.25?2:6)*dt);move(e,dt,K.bu.r);e.sp=Math.hypot(e.vx,e.vy);e.wp+=.15*e.sp*dt/e.k;
+    const T=soft()?3:hard()?2.1:2.5;if(z.t>.6+z.c*.42&&z.t<T-.15){z.c++;SND.chav(pan(e.x));bits(e.J[H],e.a,2,50,'raw')}
+    if(z.t>=T){e.mz=null;MYS.fed++;const u=e.mh*(soft()?.08:hard()?.18:.14);e.hp=Math.min(e.mh,e.hp+u);SND.growl('bu',pan(e.x),1.3);for(let i=0;i<14;i++)PT.push({k:1,m:'raw',x:e.x+(R()-.5)*26,y:e.y,z:8+R()*40,vx:0,vy:0,vz:22+R()*20,l:.5+R()*.4,s:1,b:0})}
+    poseMon(e,dt);return}}
+  /* ударил мимо, и тесак увяз: дёргает, пока бьёшь */
+  if(e.stk>0){if(e.st!=='strike'||e.mv!=='slam'){e.stk=0}else{e.stk-=dt;e.t=.4;e.more=0;if(R()<.25)dust(e.x+Math.cos(e.a)*26,e.y+Math.sin(e.a)*26,1,30);if(e.stk<=0){e.t=9;e.stk=0;SND.dig(pan(e.x));dust(e.x+Math.cos(e.a)*26,e.y+Math.sin(e.a)*26,12,80)}}}
+  const p=h.hp,w=e.st==='strike'&&e.mv==='slam'&&!e.hitd;sb(e,dt);
+  if(w&&e.hitd&&h.hp>=p&&e.st==='strike'&&e.mask&bAR&&!(e.more>0&&R()<.5)){e.stk=soft()?1.35:1.05;e.more=0;MYS.stk++;SND.vyaz(pan(e.x));OKN.open(e,e.stk)}
+  if(e.st==='strike'&&e.mv==='vert')whirl(e,dt)};
+/* лёгким от еды не оторвать: отпихнёт плечом. Тяжёлый или пинок выбивают кусок */
+hitEnemy=function(e,k,a,d){if(!(on(e)&&e.mz)){he(e,k,a,d);return}const hv=k==='hv'||h.atk==='hv'||h.atk==='wh';if(hv){he(e,k,a,d);if(!e.dead)knock(e,a);return}
+  he(e,k,a,d*.5);if(e.dead||!/^l/.test(k)||h.st!=='atk'||h.mt||!e.mz)return;e.kn=0;e.po=0;if(e.st==='stag')e.st='walk';const b=Math.atan2(h.y-e.y,h.x-e.x);h.st='hurt';h.t=.02;h.atk=null;h.spin=0;h.buf=null;h.combo=0;h.vx=Math.cos(b)*270;h.vy=Math.sin(b)*270;SND.thud(.8,pan(e.x));shake(.35,b,4);vib(30,.8)};
+kickProps=function(){kp();for(const e of EN)if(on(e)&&e.mz){const d=Math.hypot(e.x-h.x,e.y-h.y),a=Math.atan2(e.y-h.y,e.x-h.x);if(d<32+ENEMY_R(e)&&Math.abs(wrap(a-h.a))<1.1)knock(e,a)}};
+poseB=function(e,...a){const v=e.kind==='bu'&&e.mv==='vert';if(v)e.mv='chain';const r=pz(e,...a),q=r[0];if(v)e.mv='vert';if(e.kind!=='bu'||e.dead||e.st==='stag')return r;
+  if(e.mz){const c=Math.sin(e.mz.t*15),n=e.mz.t>.4,L=e.mask&bAL?5:8,s=L===5?-1:1;q[2]=.05;q[3]=n?.28+c*.09:0;q[4]=-.3*s;q[L]=n?10+c*.6:2;q[L+1]=s*(n?1.5:8);q[L+2]=n?27.5+c*.7:13;r[1]=14}
+  else if(v&&(e.st==='wind'||e.st==='strike')){const t=e.st==='strike'?e.va-e.a:e.t*9;q[0]+=.6;q[2]=.08;q[4]=-.2;q[5]=2+Math.cos(t)*4;q[6]=-4+Math.sin(t)*4;q[7]=35;r[1]=26}
+  else if(e.stk>0){q[2]+=Math.sin(time*34)*.07;q[0]+=Math.sin(time*34)*.5}return r};
+/* цепь по кругу и кусок в руке */
+drawChainB=function(){dc();for(const e of EN){if(e.kind!=='bu'||e.dead||e.hid||!e.J)continue;
+  if(e.mz&&e.mz.t>.35){const p=e.J[e.mask&bAL?WL:WR],k=1-cl(e.mz.t/3,0,.6);sculpt([[p[0]-2.5,p[1]+2,p[2]+1,p[0]+3.5*k,p[1]+2,p[2]+2.5,3.4*k+.6,2.8*k+.5,'raw'],[p[0]-2,p[1]+2,p[2],p[0]-7,p[1]+2,p[2]-3,1.1,1.4,'bone']],p[1]*KY+14)}
+  if(e.mv==='vert'&&e.st==='strike'&&e.vr){const a=e.J[WL],b=[e.x+Math.cos(e.va)*e.vr,e.y+Math.sin(e.va)*e.vr,15],n=len(sub(b,a))/1.6|0;for(let g=0;g<4;g++){/* след за крюком */const t=e.va-e.vs*(.14+g*.13);px(e.x+Math.cos(t)*e.vr,e.y+Math.sin(t)*e.vr,15,[190,196,210],1.4-g*.25,.25,(e.y+Math.sin(t)*e.vr)*KY+4,.4-g*.08)}
+   for(let i=0;i<n;i++){const u=i/n,p=lp(a,b,u),c=i%3?[170,176,190]:[84,88,100];px(p[0],p[1],p[2],c,1,.04,p[1]*KY+6,.8);if(i%3)px(p[0],p[1],p[2]-1,c,.55,0,p[1]*KY+6,.6)}
+   const d=[Math.cos(e.va),Math.sin(e.va),0],s=[-d[1]*e.vs,d[0]*e.vs,0],t=add(b,d,6);sculpt([[...b,...t,1.7,1.5,'steel'],[...t,...add(add(t,s,5),d,-2),1.5,1,'steel'],[...add(add(t,s,5),d,-2),...add(add(t,s,5.4),d,-6),1,.5,'steel']],b[1]*KY+8)}}}}
 
 </script><script>
 /* Бедный край. Сундуков осталось мало: почти всё растащили до тебя, зато в уцелевшем лежит не горсть меди, а чужая жизнь и вещь. */
@@ -12134,7 +12222,7 @@ const b=document.createElement('button');b.id='tlng';b.textContent=E_?'Русс�
 <script>LDP(99)</script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.117-01021319',NAME='0.99.117';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.118-01021923',NAME='0.99.118';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
