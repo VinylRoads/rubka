@@ -11,11 +11,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* вышла новая версия: сначала качаем её рядом, и только готовую открываем. Раньше уходили сразу, страница бросала свою загрузку и на слабой связи стояла заставкой сколько угодно */
-window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.127-01022225'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
+window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.128-01030011'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
-<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.127-01022225"></scr'+'ipt>')}</script>
+<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.128-01030011"></scr'+'ipt>')}</script>
 <meta name="author" content="Павел, VinylRoads"><meta name="copyright" content="© 2026 Павел, VinylRoads. Все права защищены.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -2185,6 +2185,7 @@ function poseMon(e,dt){
   if(!e.q)e.q=q;const r=1-Math.exp(-rate*dt);for(let i=0;i<17;i++)e.q[i]+=(q[i]-e.q[i])*(i>10?Math.max(r,.3):r);
   e.J=build(e,e.q,D)}
 function stepMon(e,dt){
+  /* хозяина холод берёт ненадолго: стряхнёт и какое-то время не поддаётся, иначе ледяной меч держал бы его вечно */if(e.boss){if(e.slow>0){if(e.slC>time)e.slow=0;else if((e.slA=(e.slA||0)+dt)>2.2){e.slA=0;e.slow=0;e.slC=time+4}}else e.slA=0}
   if(e.slow>0){e.slow-=dt;dt*=.5}if(e.boss){stepBoss(e,dt);return}if(e.frz>0){e.frz-=dt;e.fl=Math.max(0,e.fl-dt*10);e.vx*=.9;e.vy*=.9;move(e,dt,7);for(let i=0;i<18&&e.J;i++){e.J[i][0]+=e.vx*dt;e.J[i][1]+=e.vy*dt}return}if(K[e.kind].wild){stepWild(e,dt);return}
   if(e.sleep){e.fl=0;e.los=0;if(Math.hypot(h.x-e.x,h.y-e.y)<150&&h.st!=='dead'&&sees(e))wakeUp(e);else{e.st='walk';poseMon(e,dt);return}}
   if(ARK[e.kind]&&!(e.doom>0)&&e.st!=='rise'&&stepArcher(e,dt))return;
@@ -2385,7 +2386,7 @@ else addEventListener('load',()=>setTimeout(async()=>{try{BT.l=performance.now()
   /* собираем сразу тот край, где герой уснул, а не поле, чтобы потом собирать второй раз */const s_=readSave(),r_=s_&&s_.v===2&&s_.WV===6&&s_.REG>0&&s_.REG<5?s_.REG|0:0;layout(s_?s_.WS|0:newSeed());if(r_)PROG.forEach((p,i)=>{const q=s_.PROG?.[i];if(q)PROG[i]={sites:(q.sites||[]).map(Boolean),dun:!!q.dun,dry:q.dry?1:0,phase:q.phase==='last'||q.phase==='won'?'free':['intro','hunt','free'].includes(q.phase)?q.phase:'hunt'}});{let q=0;const t=performance.now();for(let i=0;i<4e6;i++)q=Math.imul(q^i,1274126177)+(q>>>13)|0;BT.cp=Math.round(performance.now()-t)+(q?'':' ')}BT.w_=btPlan(r_);bm('');genRegion(r_);bm('прочее');CLEAN=1;BT.r=r_;BT.g=performance.now();resize();initGL();reset();for(let i=0;i<70;i++)fireSim();relayout();addEventListener('resize',relayout);homeStick();$('go').disabled=false;{const sv=readSave();$('cont').hidden=!sv;$('cont').disabled=false;$('cont').textContent='Продолжить';$('go').textContent=sv?'Новая игра':'Начать';$('go').classList.toggle('go',!sv)}{const t=performance.now();for(const f of AFT.splice(0))f();BT.a=performance.now()-t}requestAnimationFrame(loop);BT.i=performance.now();requestAnimationFrame(()=>setTimeout(()=>{BT.f=performance.now();zpk_(0);SND.warm?.();window.LD_?.end();btKeep();setTimeout(late1,250)}))}catch(e){bootFail(e)}},40));
 
 </script>
-<script>LDP(21)</script>
+<script>LDP(22)</script>
 <script>
 /* Хозяева мест: Мясник, Могильщик, Утопленница, Знаменосец. У каждого свои приёмы, руки можно отрубить. */
 'use strict';
@@ -5648,7 +5649,7 @@ setupRegion=function(){sr();CRT_k=null;PIKE=null;KWV=[];CHS={s:0,t:0,l:0};SEE=0}
 {const n0=NM.spikes;NM.spikes=function(e){const k=ISPK.length;n0(e);if(e.kind==='kz')for(let i=k;i<ISPK.length;i++)ISPK[i].b=1}}
 
 </script>
-<script>LDP(45)</script>
+<script>LDP(46)</script>
 <script>
 /* Баба-Яга в ступе, камень на распутье, жар-птица, русалки, клубок, живая вода. */
 'use strict';
@@ -12309,7 +12310,7 @@ const b=document.createElement('button');b.id='tlng';b.textContent=E_?'Русс�
 <script>LDP(99)</script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.127-01022225',NAME='0.99.127';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.128-01030011',NAME='0.99.128';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
