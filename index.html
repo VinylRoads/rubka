@@ -11,11 +11,11 @@
 <head>
 <meta charset="utf-8">
 <script>/* вышла новая версия: сначала качаем её рядом, и только готовую открываем. Раньше уходили сразу, страница бросала свою загрузку и на слабой связи стояла заставкой сколько угодно */
-window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.118-01021923'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
+window.VCHK=fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{try{const u=new URL(location.href);if(j&&j.v&&j.v!=='0.99.119-01021925'&&u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);const G=window.VGO={u:u.href,n:0,s:j.s||0,t:performance.now(),ok:0,bad:0},w=new URL(u);w.hash='';fetch(w).then(async r=>{if(!r.ok)throw 0;const d=r.body.getReader();for(;;){const q=await d.read();if(q.done)break;G.n+=q.value.length;G.t=performance.now()}G.ok=1}).catch(()=>{G.bad=1})}}catch{}return j});try{const k=localStorage.getItem('rubka.clu');if(k&&/^https:\/\/firestore\.googleapis\.com\//.test(k)&&!/^#k=/.test(location.hash))window.CLE={k,p:fetch(k,{cache:'no-store'}).then(async r=>{const j=await r.json();return{status:r.status,ok:r.ok,json:async()=>j}}).catch(()=>null)}}catch{}</script>
 <title>Тридцать пять душ</title>
 <meta name="description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta property="og:title" content="Тридцать пять душ"><meta property="og:description" content="Войско ушло через перевал и не вернулось. Мрачный пиксельный экшен по русским сказкам, прямо в браузере."><meta name="theme-color" content="#04060c"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png?3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABP0lEQVR4XmNgwAO4uQT+gzA+NUy4JEEar85zYJgbLwNm41LHiE0CpAGkERkkL3zC8PXbBwz1GAIgzfPW7ADrNTPSYjh17hrD2bOXwPyp7WUYhqB4AaQ5u7ILp5cdfeMwvAM3AKbZ2FgPpwFaOjoYhmAEIsy5IIDsfBC4duUKhuHgMIAFmoW9CoaCEwfvYHURSqCCDChrnvWfnY0LA58IkcEQ8wnPg6cPnOkABA76CeFLQ2DAAlNxeP8eFMUgzeYxChCDGBgY7De9g8s/eXgPzsbqAmTNIAAyCJdr4AaoaWgxGNn4oDrZqYUBjJGAppETAycXF8IFoAAMSShguHXjGtgQQgCk+fu3bwx6Fm7gwAeHAUwziI5IKWOwn9MF9rc5Qw3YvJNLHoDDAORCkGaYIfBABNmMzRAGpIBD1wzzBgATkY17WXpAVgAAAABJRU5ErkJggg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACXUlEQVR4XtVXP0hbQRw+i7Q0XUrnDCJF2oc4RDAOQjSDi6lTwA6iBXUSxMVAQbpYKHRzcBEVhA4dOhVKJZRI0CER7BBsaFVEIXPpYhwj3yW/eO9y997dJQ794HEv7937fX9+l8sLY/8znkSe1nC04+GB68Mg/rUzyrZno/zctY6zgE7BSQC5J7STQpetE5CDUIW53Qq7rv6zqmk1GeQ7X/Y491DM4+PRzzIfj49LfNz4kLESYdwCkXwiGW8JYHBwgF9bfPvRalEaCQA5CgMqchljr2aMRYQKIHI4JPJvuWILKbUA8Pr7jUUECpCdg1hFroNJEqEJAO9WFqyIKQUTaAWI7m1c264HowTuE0YCxAVGoO+/uAeIKJ+cGOlWbkTibjeceB5YqJA/NyLS7ZKhCZgSdBRIILO2WXv0MBJ6FNLR0DmpqSXte0NoAkHITz5r27izAJDHp3v4QUJcBDkL6BS0Ag72fyg5XFxWri60ertdnFD8LPmePx5nqyzvUogxuxaQe/RdBl2zTUjbgr4XHouNpJo8u3O9dbdE3nDPQUk07tFc4GUsyR5HItp8WgRgD0i/WWanv8tcBGF2W99HGeJckN9Uq2xgeFz5kqJMgMgxvp7P+ByZAikgQZCTCBWUAuBcFPG9K80LJr7+ZcVPl/U6udW7eo1z3MMczF3/4/nIdW3w/RjJ8YsiIOrzVv29EJAXG4gJsnNKAGOpkPW9NbcIQK/kBMTPoggVgsjRjrPSoU9Acx8Q3QcBBOLiREoEEIQBBkuFbI3+wPjWgBx50GcA94lUXGxi5KrrIm4BhNVL9Ar9bdIAAAAASUVORK5CYII="><meta property="og:image" content="https://vinylroads.github.io/rubka/icon-512.png?3">
 <style>#ver{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:10px 0 0;font-size:16px;opacity:.85}#ver button{background:none;border:0;padding:12px 0;margin:-6px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#updm{width:100%;margin-top:6px}</style>
-<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.118-01021923"></scr'+'ipt>')}</script>
+<script>{let l=null;try{const S=localStorage;if(/^\?en\b/.test(location.search))S.setItem('rubka.lng','en');l=S.getItem('rubka.lng');if(!l){l=S.getItem('rubka.save.1')||(navigator.languages||[navigator.language]).some(x=>/^(ru|uk|be|kk|ky|uz|tg|hy|az|ka|tt)/i.test(x))?'ru':'en';S.setItem('rubka.lng',l)}}catch{}self.LNG=l==='en'?'en':'ru';if(LNG==='en')document.write('<scr'+'ipt src="en.js?0.99.119-01021925"></scr'+'ipt>')}</script>
 <meta name="author" content="Павел, VinylRoads"><meta name="copyright" content="© 2026 Павел, VinylRoads. Все права защищены.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -1250,7 +1250,7 @@ if(typeof module!=='undefined')module.exports=VX;
 <script>LDP(13)</script>
 <script>
 /* Музыка: струны, виолончели, хор, колокол и барабаны собраны из формул, ноты написаны вручную.
-   Только спокойные темы: бой музыку не меняет. Гармонический минор, дорийский, фригийский и натуральный минор в разных тональностях. */
+   Только спокойные темы: бой музыку не меняет, хозяева тоже. Гармонический минор, дорийский, фригийский и натуральный минор в разных тональностях. */
 'use strict';
 const MUS={vol:2,cur:null,ready:false,tr:null};
 {
@@ -1568,6 +1568,7 @@ MUS.one=(k,m,d,v,p=0,w=0)=>{if(!MUS.ok())return;const C=SND.ctx;if(!HT){const g=
 MUS.mute=(s,f=2.5)=>{if(!O||hold>1e11)return;if(A){if(!A.done)A.stop(SND.ctx.currentTime,f);A=null}want='';cand='';gap=0;hold=Math.max(hold,time+s)};
 /* хватит молчать */
 MUS.free=(s=4)=>{if(hold<1e11)hold=Math.min(hold,time+s)};
+/* идёт бой с хозяином: между темами долго не молчим */MUS.near=()=>{if(!O||hold>time)return;const t=SND.ctx.currentTime;if(A&&A.end&&t>A.end+1&&(!gap||gap>t+2))gap=t+1.5};
 MUS.step=dt=>{if(finK&&O&&MUS.ready)MUS.fin(finK);if(!O||!MUS.ready||!MUS.vol||hold>time)return;const w=mode==='start'?'title':mode==='camp'?'camp':inCrypt()?(REG===2?'cist':REG===4?'kosh':'crypt'):typeof townNear==='function'&&townNear()?'village':REG===4?'bor':REG===3?'sky':REG===2?'city':COLD?'pass':gnIn()||msIn()?'bor':dayL()<.18?'night':'field',C=SND.ctx,far=(a,b)=>a!==b&&!(a+b==='fieldnight'||a+b==='nightfield');
   /* место сменилось всерьёз, а не на пару шагов: одна тема медленно уступает другой */
   if(far(w,want)){if(cand!==w){cand=w;candT=0}candT+=dt;if(!A||candT>(w==='camp'||w==='crypt'||w==='cist'||w==='kosh'||want==='cist'||want==='kosh'||want==='crypt'||want==='camp'?1:5)){cand='';put_(w,want?4:3)}return}cand='';
@@ -3138,7 +3139,7 @@ function stepArcher(e,dt){const D=K.ar,dx=h.x-e.x,dy=h.y-e.y,d=Math.hypot(dx,dy)
   for(const s of STAKES)if((e.kicked>0||e.st==='stag')&&e.sp>95&&Math.hypot(e.x-s.x,e.y-s.y/KY)<13){kill(e,'pin',Math.atan2(e.vy,e.vx),100,{pin:[s.x,s.y/KY+2,15]});break}return true}
 
 </script>
-<script>LDP(26)</script>
+<script>LDP(27)</script>
 <script>
 /* Как это выглядит: камера и сцены, погода и свет дня, костры, следы оружия, свет добычи. */
 'use strict';
@@ -11049,11 +11050,11 @@ const player=dt=>{if((igT-=dt)<=0){igT=.4;if(!igOn()){if(IGR)igOff()}else if(!IG
    const n=IGR;if(n&&igX){if(n.act==='sit'&&Math.hypot(n.x-igX[0],n.y-igX[1]/KY)<40)n.at=Math.max(n.at,3);else if(!n.to&&!(TALK&&TALK.n===n))planFolk(n);/* пересел или поправил струну: наигрыш не обрывается */if(n.act==='sit'&&!n.in)igG=time+3.5;const sit=igG>time&&!n.in,d=Math.hypot(n.x-h.x,n.y-h.y),T=igOff.T;if(sit&&d<(igOff.T?430:380)&&mode==='play'&&!zoneOf(h)&&!(TALK&&TALK.n===n)){const v=cl(1.12-d/470,.2,1),p=cl((n.x-h.x)/420,-.7,.7);MUS.mute(4,2.6);if(!T||T.done)igOff.T=MUS.over('igrec',{loop:1,wait:3,near:[v*v,p,.3]});else T.near(v*v,p,.3)}else if(T){MUS.drop(T,1.6);igOff.T=null}}}};
 const dp=drawPlaces;drawPlaces=function(vis){dp(vis);const n=IGR;if(!n||n.in||n.act!=='sit'||!n.J||!vis(n.x,n.y*KY,40))return;const c=n.J[C],s=Math.cos(n.a)<0?-1:1,b=Math.sin(time*11)*(igOff.T?.5:0),x=c[0]+s*2,y=c[1]+5,z=c[2]-4.5;
   /* треугольный корпус из светлой ели, гриф вверх, колки */sculpt([[x-s*6.4,y,z-4.8,x-s*6.4,y,z+4.6,1.7,1.7,'cutW'],[x-s*4.2,y,z-3.6,x-s*4.2,y,z+3.8,1.7,1.7,'cutW'],[x-s*2,y,z-2,x-s*2,y,z+2.8,1.7,1.7,'cutW'],[x+s*.2,y,z-.4,x+s*1.8,y,z+1.6,1.6,1.3,'cutW'],[x-s*3.8,y+2,z+.3,x-s*3.6,y+2,z+.4,1.1,1.1,'hole'],[x+s*1.6,y+.6,z+1.4,x+s*14,y+.6,z+6.6,.9,.8,'woodD'],[x+s*14,y+.6,z+6.6,x+s*16,y+.6,z+7.6,1.6,1.4,'wood'],[x-s*4+b,y+3,z+2.8+b,x-s*3+b,y+3,z+1.2+b,1.5,1.2,'pale']],Math.round(n.y*KY)+5)};
-/* ───────── хозяева: только низкий барабан ───────── */
+/* ───────── хозяева: музыка места не умолкает, барабан только со второй половины боя ───────── */
 let bsE=null,bsQ=-99,bsT=0,bsS=0,bsK=0;const boss_=()=>{const s=SITES.find(s=>s.st===1&&s.e&&!s.e.dead)||(DUN.s?.st===1&&DUN.s.e&&!DUN.s.e.dead?DUN.s:null);return s?s.e:null};
 /* рассвет ждёт, пока отзвонит колокол */const dw=MUS.dawn;MUS.dawn=()=>{const w=bsE?9.5:9.5-(time-bsQ);if(w>0)setTimeout(()=>{if(!END.now&&!boss_())dw()},w*1000);else dw()};
-const drum=dt=>{if(END.now)return;const e=mode==='play'?boss_():bsE;if(e){if(bsE!==e){bsE=e;bsT=1.2;bsK=0}MUS.mute(3,2);if(mode!=='play'||h.st==='dead')return;const f=e.p2===2,P=f?1.12:2.3;bsT+=dt;const s=Math.sin(e.wp||0)>0,st=s!==bsS&&e.sp>12;bsS=s;
-    /* бьёт под шаг, а если хозяин стоит или летит, то сам по себе */if(bsT>P*1.25||st&&bsT>P*.8){bsT=0;bsK++;const p=cl((e.x-h.x)/500,-.4,.4);MUS.one('d',0,1,f?1:.85,p);if(f){MUS.one('k',0,1,.42,-p,.28);MUS.one('d',0,1,.5,p,.56);if(bsK%2)MUS.one('k',0,1,.34,-p,.84)}else{MUS.one('k',0,1,.3,-p,1.15);if(bsK%4===0){MUS.one('d',0,1,.45,p,.3);MUS.one('k',0,1,.22,-p,1.45)}}}return}
+const drum=dt=>{if(END.now)return;const e=mode==='play'?boss_():bsE;if(e){if(bsE!==e){bsE=e;bsT=1.2;bsK=0}MUS.near?.();if(mode!=='play'||h.st==='dead')return;/* первая половина боя: только музыка места. Со второй глухой барабан под шаг хозяина, тише темы */const f=e.p2===2||e.hp<e.mh*.5;if(!f||e.p2===1)return;const P=1.5;bsT+=dt;const s=Math.sin(e.wp||0)>0,st=s!==bsS&&e.sp>12;bsS=s;
+    if(bsT>P*1.3||st&&bsT>P*.8){bsT=0;bsK++;const p=cl((e.x-h.x)/500,-.4,.4);MUS.one('d',0,1,.5,p);if(bsK%4===0)MUS.one('d',0,1,.3,p,.3)}return}
   if(bsE){const w=bsE;bsE=null;if(w.dead)bsQ=time;if(w.dead&&h.st!=='dead'){/* тишина, потом один колокол */MUS.mute(11,1);MUS.one('b',50,1,.75,0,4.2)}}};
 const ts=stepLife;stepLife=function(dt){ts(dt);if(!MUS.ok?.())return;pass(dt);horn(dt);player(dt);drum(dt)};
 const sr=setupRegion;setupRegion=function(){igOff();MUS.dropAll?.(1.2);bsE=null;stT=7;roT=Math.max(roT,40);sr()};
@@ -12222,7 +12223,7 @@ const b=document.createElement('button');b.id='tlng';b.textContent=E_?'Русс�
 <script>LDP(99)</script>
 <script>
 /* обновления: сверка версии с сайтом. До игры ставим сами, во время игры спрашиваем */
-const UPD=(()=>{const V='0.99.118-01021923',NAME='0.99.118';if(!/^http/.test(location.protocol))return null;
+const UPD=(()=>{const V='0.99.119-01021925',NAME='0.99.119';if(!/^http/.test(location.protocol))return null;
 let nw=null,busy=0,told=0,at=0;const q=new URL(location.href).searchParams.get('v');
 const l=document.createElement('p');l.id='ver';l.innerHTML='<span></span><button></button>';document.querySelector('#start .l').append(l);
 const m=document.createElement('button');m.id='updm';m.className='bt go';m.hidden=true;m.textContent='Обновить игру';document.querySelector('#pg_m .td').append(m);
